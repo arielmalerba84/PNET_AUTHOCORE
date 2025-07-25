@@ -1,0 +1,85 @@
+﻿using FluentValidation;
+using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.ResponseCompression;
+using PNetauthCoreService.Application.Common.Extensions;
+using PNetauthCoreService.Application.Common.Interfaces;
+using PNetauthCoreService.Infrastructure.Data;
+using PNetauthCoreService.Api.Services;
+using System.IO.Compression;
+
+namespace Microsoft.Extensions.DependencyInjection;
+
+public static class DependencyInjection
+{
+    public static IServiceCollection AddWebServices(this IServiceCollection services)
+    {
+
+        services.AddControllers();
+
+        services.AddDatabaseDeveloperPageExceptionFilter();
+
+        services.AddScoped<IUser, CurrentUser>();
+
+        services.AddHttpContextAccessor();
+
+        services.AddHealthChecks()
+            .AddDbContextCheck<ApplicationDbContext>();
+
+        services.AddRazorPages();
+
+        // Customise default API behaviour
+        services.Configure<ApiBehaviorOptions>(options =>
+            options.SuppressModelStateInvalidFilter = true);
+
+        services.AddMapsterServices();
+
+        services.AddEndpointsApiExplorer();
+
+        services.AddSwaggerServices();
+        services.AddSwaggerGen();
+
+        services.AddLogging(loggingBuilder =>
+        {
+            loggingBuilder.AddConsole(); 
+        });
+
+
+
+        // Configura el LanguageManager global
+        ////ValidatorOptions.Global.LanguageManager = new CustomSpanishLanguageManager();
+
+        services.AddResponseCompression(options =>
+        {
+            var MimeTypes = new List<string>
+                {
+                     "text/plain",
+                     "application/json"
+                };
+            options.EnableForHttps = true;
+            options.MimeTypes = MimeTypes;
+            options.Providers.Add<GzipCompressionProvider>();
+        });
+
+        services.Configure<GzipCompressionProviderOptions>(options =>
+        {
+            options.Level = CompressionLevel.Optimal;
+        });
+
+        services.AddCors(options =>
+        {
+            options.AddPolicy("_configCors",
+                policy
+                        =>
+                {
+                    policy.AllowAnyMethod()
+                    .SetIsOriginAllowed(origin => true)
+                            .AllowAnyHeader()
+                            .AllowCredentials();
+                });
+        });
+
+        return services;
+    }
+
+
+}
