@@ -1,9 +1,9 @@
 ﻿using Mapster;
 using PNet.Framework.Aplication.Common.Models;
-using PNetauthCoreService.Application.authCore.Dto;
-using PNetauthCoreService.Domain.Entities;
+using PNetAuthCoreService.Application.AuthCore.Dto;
+using PNetAuthCoreService.Domain.Entities;
 
-namespace PNetauthCoreService.Application.Common.Mappings
+namespace PNetAuthCoreService.Application.Common.Mappings
 {
     public static class MappingConfig
     {

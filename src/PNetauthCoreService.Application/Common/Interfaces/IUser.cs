@@ -1,4 +1,4 @@
-﻿namespace PNetauthCoreService.Application.Common.Interfaces;
+﻿namespace PNetAuthCoreService.Application.Common.Interfaces;
 
 public interface IUser
 {

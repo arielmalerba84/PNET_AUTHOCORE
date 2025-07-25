@@ -2,12 +2,12 @@
 using Microsoft.EntityFrameworkCore;
 using PNet.Framework.Infrastructure.Data;
 using PNet.Framework.Infrastructure.Repositories;
-using PNetauthCoreService.Application.Interfaces.Repositories;
-using PNetauthCoreService.Application.authCore.Dto;
-using PNetauthCoreService.Domain.Entities;
-using PNetauthCoreService.Infrastructure.Data;
+using PNetAuthCoreService.Application.Interfaces.Repositories;
+using PNetAuthCoreService.Application.AuthCore.Dto;
+using PNetAuthCoreService.Domain.Entities;
+using PNetAuthCoreService.Infrastructure.Data;
 
-namespace PNetauthCoreService.Infrastructure.Repositories
+namespace PNetAuthCoreService.Infrastructure.Repositories
 {
     public class ProcessItemRepository :  BaseRepository<ProcessItem>, IProcessItemRepository
     {

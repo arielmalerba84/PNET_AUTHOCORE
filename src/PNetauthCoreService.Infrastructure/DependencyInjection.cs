@@ -5,10 +5,10 @@ using PNet.Framework.Aplication.Interfaces.Data;
 using PNet.Framework.Aplication.Interfaces.Repositories.Base;
 using PNet.Framework.Infrastructure.Data;
 using PNet.Framework.Infrastructure.Repositories;
-using PNetauthCoreService.Application.Common.Interfaces;
-using PNetauthCoreService.Application.Interfaces.Repositories;
-using PNetauthCoreService.Infrastructure.Data;
-using PNetauthCoreService.Infrastructure.Repositories;
+using PNetAuthCoreService.Application.Common.Interfaces;
+using PNetAuthCoreService.Application.Interfaces.Repositories;
+using PNetAuthCoreService.Infrastructure.Data;
+using PNetAuthCoreService.Infrastructure.Repositories;
 
 namespace Microsoft.Extensions.DependencyInjection;
 

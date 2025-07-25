@@ -1,6 +1,6 @@
 ﻿using PNet.Framework.Domain.Common;
 
-namespace PNetauthCoreService.Domain.Events;
+namespace PNetAuthCoreService.Domain.Events;
 
 public class ProcessItemCompletedEvent : BaseEvent
 {

@@ -1,9 +1,9 @@
 ﻿using Mapster;
 using MapsterMapper;
 using Microsoft.Extensions.DependencyInjection;
-using PNetauthCoreService.Application.Common.Mappings;
+using PNetAuthCoreService.Application.Common.Mappings;
 
-namespace PNetauthCoreService.Application.Common.Extensions
+namespace PNetAuthCoreService.Application.Common.Extensions
 {
     public static class MapsterExtensions
     {

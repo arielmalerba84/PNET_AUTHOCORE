@@ -1,4 +1,4 @@
-﻿global using PNetauthCoreService.Domain.Entities;
-global using PNetauthCoreService.Domain.Enums;
-global using PNetauthCoreService.Domain.Events;
-global using PNetauthCoreService.Domain.Exceptions;
+﻿global using PNetAuthCoreService.Domain.Entities;
+global using PNetAuthCoreService.Domain.Enums;
+global using PNetAuthCoreService.Domain.Events;
+global using PNetAuthCoreService.Domain.Exceptions;

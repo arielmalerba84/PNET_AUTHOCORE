@@ -1,8 +1,8 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
 
   <PropertyGroup>
-    <RootNamespace>PNetauthCoreService.Domain</RootNamespace>
-    <AssemblyName>PNetauthCoreService.Domain</AssemblyName>
+    <RootNamespace>PNetAuthCoreService.Domain</RootNamespace>
+    <AssemblyName>PNetAuthCoreService.Domain</AssemblyName>
   </PropertyGroup>
 
   <ItemGroup>

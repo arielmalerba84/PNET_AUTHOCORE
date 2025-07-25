@@ -1,7 +1,7 @@
 ﻿using PNet.Framework.Domain.Common;
 using PNet.Framework.Domain.Interfaces;
 
-namespace PNetauthCoreService.Domain.Entities;
+namespace PNetAuthCoreService.Domain.Entities;
 
 public class ProcessItem : BaseEntity, ISoftDeletable
 {

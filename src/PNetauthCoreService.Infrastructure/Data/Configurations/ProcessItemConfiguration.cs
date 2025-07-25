@@ -1,8 +1,8 @@
 ﻿using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
-using PNetauthCoreService.Domain.Entities;
+using PNetAuthCoreService.Domain.Entities;
 
-namespace PNetauthCoreService.Infrastructure.Data.Configurations;
+namespace PNetAuthCoreService.Infrastructure.Data.Configurations;
 
 public class ProcessItemConfiguration : IEntityTypeConfiguration<ProcessItem>
 {

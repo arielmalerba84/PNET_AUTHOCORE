@@ -1,13 +1,13 @@
 ﻿using Mapster;
 using PNet.Framework.Aplication.Common.Wrappers;
-using PNetauthCoreService.Application.Common.Interfaces;
-using PNetauthCoreService.Application.Interfaces.Repositories;
-using PNetauthCoreService.Application.authCore.Dto;
+using PNetAuthCoreService.Application.Common.Interfaces;
+using PNetAuthCoreService.Application.Interfaces.Repositories;
+using PNetAuthCoreService.Application.AuthCore.Dto;
 using System.ComponentModel.DataAnnotations;
 
-namespace PNetauthCoreService.Application.authCore.Queries.GetauthCoreWithPagination;
+namespace PNetAuthCoreService.Application.AuthCore.Queries.GetAuthCoreWithPagination;
 
-public record GetauthCoreWithPagination : IRequest<PaginatedList<MonitorDto>>
+public record GetAuthCoreWithPagination : IRequest<PaginatedList<MonitorDto>>
 {
     public string Search { get; init; } = string.Empty;
     [Required]
@@ -16,16 +16,16 @@ public record GetauthCoreWithPagination : IRequest<PaginatedList<MonitorDto>>
     public int PageSize { get; init; } = 10;
 }
 
-public class GetauthCoreWithPaginationQueryHandler : IRequestHandler<GetauthCoreWithPagination, PaginatedList<MonitorDto>>
+public class GetAuthCoreWithPaginationQueryHandler : IRequestHandler<GetAuthCoreWithPagination, PaginatedList<MonitorDto>>
 {
     private readonly IProcessItemRepository _processItemRepository;
 
-    public GetauthCoreWithPaginationQueryHandler(IProcessItemRepository processItemRepository)
+    public GetAuthCoreWithPaginationQueryHandler(IProcessItemRepository processItemRepository)
     {
         _processItemRepository = processItemRepository;
     }
 
-    public async Task<PaginatedList<MonitorDto>> Handle(GetauthCoreWithPagination request, CancellationToken cancellationToken)
+    public async Task<PaginatedList<MonitorDto>> Handle(GetAuthCoreWithPagination request, CancellationToken cancellationToken)
     {
         var query = _processItemRepository.GetProcessItemQuery(asTracking: false)
                             .ProjectToType<MonitorDto>();

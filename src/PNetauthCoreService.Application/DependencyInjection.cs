@@ -1,5 +1,5 @@
 ﻿using PNet.Framework.Aplication.Common.Behaviours;
-using PNetauthCoreService.Application.Common.Interfaces;
+using PNetAuthCoreService.Application.Common.Interfaces;
 using System.Reflection;
 
 namespace Microsoft.Extensions.DependencyInjection;

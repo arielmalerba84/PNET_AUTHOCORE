@@ -1,7 +1,7 @@
 ﻿using FluentValidation;
 using MediatR;
 
-namespace PNetauthCoreService.Application.authCore.Commands.CreateProcess;
+namespace PNetAuthCoreService.Application.AuthCore.Commands.CreateProcess;
 
 public class CreateProcessItemCommandValidator : AbstractValidator<CreateProcessItemCommand>
 {

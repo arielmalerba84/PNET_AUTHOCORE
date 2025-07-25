@@ -1,8 +1,8 @@
-﻿namespace PNetauthCoreService.Application.authCore.Queries.GetauthCoreWithPagination;
+﻿namespace PNetAuthCoreService.Application.AuthCore.Queries.GetAuthCoreWithPagination;
 
-public class GetauthCoreWithPaginationQueryValidator : AbstractValidator<GetauthCoreWithPagination>
+public class GetAuthCoreWithPaginationQueryValidator : AbstractValidator<GetAuthCoreWithPagination>
 {
-    public GetauthCoreWithPaginationQueryValidator()
+    public GetAuthCoreWithPaginationQueryValidator()
     {
 
         RuleFor(x => x.PageNumber)

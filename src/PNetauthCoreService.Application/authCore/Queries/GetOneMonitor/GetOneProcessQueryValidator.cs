@@ -1,4 +1,4 @@
-﻿namespace PNetauthCoreService.Application.authCore.Queries.GetOneMonitor;
+﻿namespace PNetAuthCoreService.Application.AuthCore.Queries.GetOneMonitor;
 
 public class GetOneProcessQueryValidator : AbstractValidator<GetOneProcess>
 {

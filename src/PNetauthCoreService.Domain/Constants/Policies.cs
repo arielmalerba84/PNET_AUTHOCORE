@@ -1,4 +1,4 @@
-﻿namespace PNetauthCoreService.Domain.Constants;
+﻿namespace PNetAuthCoreService.Domain.Constants;
 
 public abstract class Policies
 {

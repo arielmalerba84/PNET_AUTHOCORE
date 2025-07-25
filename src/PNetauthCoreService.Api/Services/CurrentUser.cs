@@ -1,7 +1,7 @@
-﻿using PNetauthCoreService.Application.Common.Interfaces;
+﻿using PNetAuthCoreService.Application.Common.Interfaces;
 using System.Security.Claims;
 
-namespace PNetauthCoreService.Api.Services;
+namespace PNetAuthCoreService.Api.Services;
 
 public class CurrentUser : IUser
 {

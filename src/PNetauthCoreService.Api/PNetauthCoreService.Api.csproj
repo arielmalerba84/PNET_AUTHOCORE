@@ -1,13 +1,13 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk.Web">
 
   <PropertyGroup>
-    <RootNamespace>PNetauthCoreService.Api</RootNamespace>
-    <AssemblyName>PNetauthCoreService.Api</AssemblyName>
+    <RootNamespace>PNetAuthCoreService.Api</RootNamespace>
+    <AssemblyName>PNetAuthCoreService.Api</AssemblyName>
   </PropertyGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\PNetauthCoreService.Application\PNetauthCoreService.Application.csproj" />
-    <ProjectReference Include="..\PNetauthCoreService.Infrastructure\PNetauthCoreService.Infrastructure.csproj" />
+    <ProjectReference Include="..\PNetAuthCoreService.Application\PNetAuthCoreService.Application.csproj" />
+    <ProjectReference Include="..\PNetAuthCoreService.Infrastructure\PNetAuthCoreService.Infrastructure.csproj" />
   </ItemGroup>
 
   <ItemGroup>

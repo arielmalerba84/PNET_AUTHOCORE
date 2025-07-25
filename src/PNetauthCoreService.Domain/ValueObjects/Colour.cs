@@ -1,6 +1,6 @@
 ﻿using PNet.Framework.Domain.Common;
 
-namespace PNetauthCoreService.Domain.ValueObjects;
+namespace PNetAuthCoreService.Domain.ValueObjects;
 
 public class Colour(string code) : ValueObject
 {

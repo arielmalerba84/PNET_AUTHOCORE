@@ -4,7 +4,7 @@ using Microsoft.OpenApi.Any;
 using Microsoft.OpenApi.Models;
 using PNet.Framework.Aplication.Common.Extensions;
 
-namespace PNetauthCoreService.Application.Common.Extensions
+namespace PNetAuthCoreService.Application.Common.Extensions
 {
     public static class SwaggerExtensions
     {
@@ -20,7 +20,7 @@ namespace PNetauthCoreService.Application.Common.Extensions
 
             app.UseSwaggerUI(options =>
             {
-                options.SwaggerEndpoint("v1/swagger.json", "authCore API");
+                options.SwaggerEndpoint("v1/swagger.json", "AuthCore API");
             });
 
             return app;
@@ -34,8 +34,8 @@ namespace PNetauthCoreService.Application.Common.Extensions
                 swagger.SwaggerDoc("v1", new OpenApiInfo
                 {
                     Version = "v1",
-                    Title = "PNet authCore",
-                    Description = $"API authCore Build Date: {BuildInfoExtension.GetBuildDate()} <br/>"
+                    Title = "PNet AuthCore",
+                    Description = $"API AuthCore Build Date: {BuildInfoExtension.GetBuildDate()} <br/>"
 
                 });
                 swagger.MapType<TimeSpan>(() => new OpenApiSchema

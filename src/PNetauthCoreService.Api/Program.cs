@@ -1,7 +1,7 @@
 ﻿using Microsoft.EntityFrameworkCore;
 using PNet.Framework.Aplication.Common.Middleware;
-using PNetauthCoreService.Application.Common.Extensions;
-using PNetauthCoreService.Infrastructure.Data;
+using PNetAuthCoreService.Application.Common.Extensions;
+using PNetAuthCoreService.Infrastructure.Data;
 using Serilog;
 
 var builder = WebApplication.CreateBuilder(args);

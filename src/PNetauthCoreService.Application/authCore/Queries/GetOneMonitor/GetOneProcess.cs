@@ -1,11 +1,11 @@
 ﻿using Mapster;
 using PNet.Framework.Aplication.Common.Wrappers;
-using PNetauthCoreService.Application.Common.Interfaces;
-using PNetauthCoreService.Application.Interfaces.Repositories;
-using PNetauthCoreService.Application.authCore.Dto;
+using PNetAuthCoreService.Application.Common.Interfaces;
+using PNetAuthCoreService.Application.Interfaces.Repositories;
+using PNetAuthCoreService.Application.AuthCore.Dto;
 using System.ComponentModel.DataAnnotations;
 
-namespace PNetauthCoreService.Application.authCore.Queries.GetOneMonitor;
+namespace PNetAuthCoreService.Application.AuthCore.Queries.GetOneMonitor;
 
 public record GetOneProcess : IRequest<ResultResponse<MonitorDto>>
 {

@@ -1,7 +1,7 @@
 ﻿using Microsoft.Extensions.Logging;
-using PNetauthCoreService.Domain.Events;
+using PNetAuthCoreService.Domain.Events;
 
-namespace PNetauthCoreService.Application.authCore.EventHandlers;
+namespace PNetAuthCoreService.Application.AuthCore.EventHandlers;
 
 public class ProcessItemCompletedEventHandler : INotificationHandler<ProcessItemCompletedEvent>
 {
@@ -14,7 +14,7 @@ public class ProcessItemCompletedEventHandler : INotificationHandler<ProcessItem
 
     public Task Handle(ProcessItemCompletedEvent notification, CancellationToken cancellationToken)
     {
-        _logger.LogInformation("PNet-authCore Domain Event: {DomainEvent}", notification.GetType().Name);
+        _logger.LogInformation("PNet-AuthCore Domain Event: {DomainEvent}", notification.GetType().Name);
 
         return Task.CompletedTask;
     }

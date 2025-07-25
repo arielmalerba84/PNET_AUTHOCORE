@@ -1,8 +1,8 @@
 ﻿using Microsoft.EntityFrameworkCore;
 using PNet.Framework.Infrastructure.Data;
-using PNetauthCoreService.Domain.Entities;
+using PNetAuthCoreService.Domain.Entities;
 
-namespace PNetauthCoreService.Infrastructure.Data;
+namespace PNetAuthCoreService.Infrastructure.Data;
 
 public class ApplicationDbContext : AppDbContext
 {

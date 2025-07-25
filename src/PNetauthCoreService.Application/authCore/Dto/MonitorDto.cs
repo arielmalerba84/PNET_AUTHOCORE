@@ -1,4 +1,4 @@
-﻿namespace PNetauthCoreService.Application.authCore.Dto;
+﻿namespace PNetAuthCoreService.Application.AuthCore.Dto;
 
 public class MonitorDto
 {

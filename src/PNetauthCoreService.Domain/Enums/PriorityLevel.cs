@@ -1,4 +1,4 @@
-﻿namespace PNetauthCoreService.Domain.Enums;
+﻿namespace PNetAuthCoreService.Domain.Enums;
 
 public enum PriorityLevel
 {

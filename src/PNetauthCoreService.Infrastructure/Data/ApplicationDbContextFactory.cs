@@ -7,7 +7,7 @@ using System.Text;
 using System.Threading.Tasks;
 using PNet.Framework.Infrastructure.Data;
 
-namespace PNetauthCoreService.Infrastructure.Data
+namespace PNetAuthCoreService.Infrastructure.Data
 {
     public class ApplicationDbContextFactory : IDesignTimeDbContextFactory<ApplicationDbContext>
     {

@@ -2,9 +2,9 @@
 using Microsoft.EntityFrameworkCore.ChangeTracking;
 using Microsoft.EntityFrameworkCore.Diagnostics;
 using PNet.Framework.Domain.Common;
-using PNetauthCoreService.Application.Common.Interfaces;
+using PNetAuthCoreService.Application.Common.Interfaces;
 
-namespace PNetauthCoreService.Infrastructure.Data.Interceptors;
+namespace PNetAuthCoreService.Infrastructure.Data.Interceptors;
 
 public class AuditableEntityInterceptor : SaveChangesInterceptor
 {

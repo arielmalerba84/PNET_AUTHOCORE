@@ -3,7 +3,7 @@ using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Diagnostics;
 using PNet.Framework.Domain.Common;
 
-namespace PNetauthCoreService.Infrastructure.Data.Interceptors;
+namespace PNetAuthCoreService.Infrastructure.Data.Interceptors;
 
 public class DispatchDomainEventsInterceptor : SaveChangesInterceptor
 {

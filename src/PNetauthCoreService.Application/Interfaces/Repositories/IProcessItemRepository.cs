@@ -1,9 +1,9 @@
 ﻿using PNet.Framework.Aplication.Interfaces.Repositories.Base;
-using PNetauthCoreService.Application.Common.Interfaces;
-using PNetauthCoreService.Application.authCore.Dto;
-using PNetauthCoreService.Domain.Entities;
+using PNetAuthCoreService.Application.Common.Interfaces;
+using PNetAuthCoreService.Application.AuthCore.Dto;
+using PNetAuthCoreService.Domain.Entities;
 
-namespace PNetauthCoreService.Application.Interfaces.Repositories
+namespace PNetAuthCoreService.Application.Interfaces.Repositories
 {
     public interface IProcessItemRepository : IBaseRepository<ProcessItem>
     {

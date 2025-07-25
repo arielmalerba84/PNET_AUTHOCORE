@@ -1,12 +1,12 @@
 ﻿using PNet.Framework.Aplication.Common.Wrappers;
 using PNet.Framework.Aplication.Interfaces.Data;
-using PNetauthCoreService.Application.Common.Interfaces;
-using PNetauthCoreService.Application.Interfaces.Repositories;
-using PNetauthCoreService.Domain.Entities;
-using PNetauthCoreService.Domain.Events;
+using PNetAuthCoreService.Application.Common.Interfaces;
+using PNetAuthCoreService.Application.Interfaces.Repositories;
+using PNetAuthCoreService.Domain.Entities;
+using PNetAuthCoreService.Domain.Events;
 using System.ComponentModel.DataAnnotations;
 
-namespace PNetauthCoreService.Application.authCore.Commands.CreateProcess
+namespace PNetAuthCoreService.Application.AuthCore.Commands.CreateProcess
 {
     public class CreateProcessItemCommand : IRequest<ResultResponse<int>>
     {

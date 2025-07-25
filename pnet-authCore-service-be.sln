@@ -3,13 +3,13 @@ Microsoft Visual Studio Solution File, Format Version 12.00
 # Visual Studio Version 17
 VisualStudioVersion = 17.13.35825.156
 MinimumVisualStudioVersion = 10.0.40219.1
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "PNetauthCoreService.Application", "src\PNetauthCoreService.Application\PNetauthCoreService.Application.csproj", "{BBC8F630-A4FE-411A-B2E3-9A5604933F04}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "PNetAuthCoreService.Application", "src\PNetAuthCoreService.Application\PNetAuthCoreService.Application.csproj", "{BBC8F630-A4FE-411A-B2E3-9A5604933F04}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "PNetauthCoreService.Domain", "src\PNetauthCoreService.Domain\PNetauthCoreService.Domain.csproj", "{27917C8A-B371-49C8-8EF4-FC55307CEBF2}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "PNetAuthCoreService.Domain", "src\PNetAuthCoreService.Domain\PNetAuthCoreService.Domain.csproj", "{27917C8A-B371-49C8-8EF4-FC55307CEBF2}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "PNetauthCoreService.Infrastructure", "src\PNetauthCoreService.Infrastructure\PNetauthCoreService.Infrastructure.csproj", "{B2563B41-E61E-4CEF-AEC7-2989D84DC590}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "PNetAuthCoreService.Infrastructure", "src\PNetAuthCoreService.Infrastructure\PNetAuthCoreService.Infrastructure.csproj", "{B2563B41-E61E-4CEF-AEC7-2989D84DC590}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "PNetauthCoreService.Api", "src\PNetauthCoreService.Api\PNetauthCoreService.Api.csproj", "{952A71E0-4816-400C-AF07-8D7761496DF1}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "PNetAuthCoreService.Api", "src\PNetAuthCoreService.Api\PNetAuthCoreService.Api.csproj", "{952A71E0-4816-400C-AF07-8D7761496DF1}"
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Application.FunctionalTests", "tests\Application.FunctionalTests\Application.FunctionalTests.csproj", "{EDD1C1D0-1A73-42E4-824C-D8AE9D845A36}"
 EndProject

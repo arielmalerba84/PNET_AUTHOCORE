@@ -1,8 +1,8 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
 
   <PropertyGroup>
-    <RootNamespace>PNetauthCoreService.Infrastructure</RootNamespace>
-    <AssemblyName>PNetauthCoreService.Infrastructure</AssemblyName>
+    <RootNamespace>PNetAuthCoreService.Infrastructure</RootNamespace>
+    <AssemblyName>PNetAuthCoreService.Infrastructure</AssemblyName>
   </PropertyGroup>
 
   <ItemGroup>
@@ -23,7 +23,7 @@
   <ItemGroup>
     <ProjectReference Include="..\..\..\pnet-framework-be\ApiBase\PNet.Framework.Aplication\PNet.Framework.Aplication.csproj" />
     <ProjectReference Include="..\..\..\pnet-framework-be\ApiBase\PNet.Framework.Infrastructure\PNet.Framework.Infrastructure.csproj" />
-    <ProjectReference Include="..\PNetauthCoreService.Application\PNetauthCoreService.Application.csproj" />
+    <ProjectReference Include="..\PNetAuthCoreService.Application\PNetAuthCoreService.Application.csproj" />
   </ItemGroup>
 
 </Project>

@@ -1,4 +1,4 @@
-﻿namespace PNetauthCoreService.Domain.Exceptions;
+﻿namespace PNetAuthCoreService.Domain.Exceptions;
 
 public class UnsupportedColourException : Exception
 {

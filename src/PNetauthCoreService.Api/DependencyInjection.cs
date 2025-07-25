@@ -1,10 +1,10 @@
 ﻿using FluentValidation;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.ResponseCompression;
-using PNetauthCoreService.Application.Common.Extensions;
-using PNetauthCoreService.Application.Common.Interfaces;
-using PNetauthCoreService.Infrastructure.Data;
-using PNetauthCoreService.Api.Services;
+using PNetAuthCoreService.Application.Common.Extensions;
+using PNetAuthCoreService.Application.Common.Interfaces;
+using PNetAuthCoreService.Infrastructure.Data;
+using PNetAuthCoreService.Api.Services;
 using System.IO.Compression;
 
 namespace Microsoft.Extensions.DependencyInjection;
