@@ -1,6 +1,6 @@
 ﻿using Microsoft.Data.SqlClient;
 using Microsoft.EntityFrameworkCore;
-using PNetauthCoreService.Infrastructure.Data;
+
 using Respawn;
 using System.Data.Common;
 using Testcontainers.MsSql;

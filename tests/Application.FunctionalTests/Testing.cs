@@ -1,7 +1,8 @@
 ﻿using MediatR;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.DependencyInjection;
-using PNetauthCoreService.Infrastructure.Data;
+using PNetAuthCoreService.Infrastructure.Data;
+
 
 namespace PNetauthCoreService.Application.FunctionalTests;
 
