@@ -41,6 +41,8 @@ public static class DependencyInjection
         
         services.AddScoped<IProcessItemRepository, ProcessItemRepository>();
 
+        services.AddScoped<IRolRepository, RolRepository>();    
+
         return services;
     }
 }

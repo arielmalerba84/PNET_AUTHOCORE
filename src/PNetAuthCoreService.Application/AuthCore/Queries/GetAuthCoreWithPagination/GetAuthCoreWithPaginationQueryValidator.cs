@@ -11,4 +11,6 @@ public class GetAuthCoreWithPaginationQueryValidator : AbstractValidator<GetAuth
         RuleFor(x => x.PageSize)
             .GreaterThanOrEqualTo(1).WithMessage("PageSize at least greater than or equal to 1.");
     }
+
+     
 }

@@ -10,5 +10,6 @@ public class ProcessItemConfiguration : IEntityTypeConfiguration<ProcessItem>
     {
         builder.Property(t => t.Origin).HasMaxLength(200).IsRequired();
         builder.Property(t => t.ProcessDescription).HasMaxLength(200).IsRequired();
+        builder.HasKey(t => t.Id);
     }
 }
