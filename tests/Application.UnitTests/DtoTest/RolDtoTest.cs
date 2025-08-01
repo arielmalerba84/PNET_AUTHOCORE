@@ -1,5 +1,5 @@
 ﻿using NUnit.Framework;
-using PNetAuthCoreService.Application.AuthCore.Dto;
+using PNetAuthCoreService.Application.Role.Dto;
 using System;
 using System.Collections.Generic;
 using System.Linq;

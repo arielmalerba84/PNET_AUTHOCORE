@@ -4,13 +4,13 @@ using Moq;
 using NUnit.Framework;
 using PNet.Framework.Aplication.Common.Wrappers;
 using PNetAuthCoreService.Api.Controllers;
-using PNetAuthCoreService.Application.AuthCore.Commands.CreateRol;
-using PNetAuthCoreService.Application.AuthCore.Commands.DeleteRol;
-using PNetAuthCoreService.Application.AuthCore.Commands.UdpdateRol;
-using PNetAuthCoreService.Application.AuthCore.Dto;
-using PNetAuthCoreService.Application.AuthCore.Queries.GetAllRoles;
-using PNetAuthCoreService.Application.AuthCore.Queries.GetOneRole;
-using PNetAuthCoreService.Application.AuthCore.Queries.GetRolByName;
+using PNetAuthCoreService.Application.Role.Commands.CreateRol;
+using PNetAuthCoreService.Application.Role.Commands.DeleteRol;
+using PNetAuthCoreService.Application.Role.Commands.UdpdateRol;
+using PNetAuthCoreService.Application.Role.Dto;
+using PNetAuthCoreService.Application.Role.Queries.GetAllRoles;
+using PNetAuthCoreService.Application.Role.Queries.GetOneRole;
+using PNetAuthCoreService.Application.Role.Queries.GetRolByName;
 using System.Threading;
 using System.Threading.Tasks;
 
@@ -123,7 +123,7 @@ namespace PNetAuthCoreService.UnitTests.Controllers
         public async Task CreateRol_ShouldReturnCreatedRol()
         {
             // Arrange
-            var createCommand = new CreateRolCommand
+            var createCommand = new CreatePerfilCommand
             {
                 Name = "DashboardAccess",
                 Description = "Acceso al panel principal",
@@ -147,7 +147,7 @@ namespace PNetAuthCoreService.UnitTests.Controllers
             };
 
             _mediatorMock
-                .Setup(m => m.Send(It.IsAny<CreateRolCommand>(), It.IsAny<CancellationToken>()))
+                .Setup(m => m.Send(It.IsAny<CreatePerfilCommand>(), It.IsAny<CancellationToken>()))
                 .ReturnsAsync(ResultResponse<RolDto>.Ok(createdRolDto));
 
             // Act

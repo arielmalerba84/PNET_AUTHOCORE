@@ -1,14 +1,14 @@
 ﻿using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using PNet.Framework.Aplication.Common.Wrappers;
-using PNetAuthCoreService.Application.AuthCore.Commands.CreateRol;
-using PNetAuthCoreService.Application.AuthCore.Commands.DeleteRol;
-using PNetAuthCoreService.Application.AuthCore.Commands.UdpdateRol;
-using PNetAuthCoreService.Application.AuthCore.Dto;
-using PNetAuthCoreService.Application.AuthCore.Queries.GetAllRoles;
-using PNetAuthCoreService.Application.AuthCore.Queries.GetOneMonitor;
-using PNetAuthCoreService.Application.AuthCore.Queries.GetOneRole;
-using PNetAuthCoreService.Application.AuthCore.Queries.GetRolByName;
+using PNetAuthCoreService.Application.Role.Commands.CreateRol;
+using PNetAuthCoreService.Application.Role.Commands.DeleteRol;
+using PNetAuthCoreService.Application.Role.Commands.UdpdateRol;
+using PNetAuthCoreService.Application.Role.Dto;
+using PNetAuthCoreService.Application.Role.Queries.GetAllRoles;
+using PNetAuthCoreService.Application.Role.Queries.GetOneMonitor;
+using PNetAuthCoreService.Application.Role.Queries.GetOneRole;
+using PNetAuthCoreService.Application.Role.Queries.GetRolByName;
 using Swashbuckle.AspNetCore.Annotations;
 
 namespace PNetAuthCoreService.Api.Controllers
@@ -40,23 +40,23 @@ namespace PNetAuthCoreService.Api.Controllers
 
         [HttpPost("CreateRol")]
         [SwaggerOperation("Crear un rol", "Devuelve el rolDto creado")]
-        public Task<ResultResponse<RolDto>> CreteRol(ISender sender, [FromQuery] CreateRolCommand query)
+        public Task<ResultResponse<RolDto>> CreteRol(ISender sender, [FromQuery] CreateRolCommand command)
         {
-            return sender.Send(query);
+            return sender.Send(command);
         }
 
         [HttpPut("UpdateRol")]
         [SwaggerOperation("Actualizar un rol", "Devuelve el rolDto actualizado")]
-        public Task<ResultResponse<RolDto>> UpdateRol(ISender sender, [FromQuery] UpdateRolCommand query)
+        public Task<ResultResponse<RolDto>> UpdateRol(ISender sender, [FromQuery] UpdateRolCommand command)
         {
-            return sender.Send(query);
+            return sender.Send(command);
         }
 
         [HttpDelete("DeleteRol")]
         [SwaggerOperation("borrado logico de un rol", "Devuelve el rolDto actualizado con IsDeleted valor true")]
-        public Task<ResultResponse<RolDto>> Delete(ISender sender, [FromQuery] DeleteRolCommand query)
+        public Task<ResultResponse<RolDto>> Delete(ISender sender, [FromQuery] DeleteRolCommand command)
         {
-            return sender.Send(query);
+            return sender.Send(command);
         }
     }
 }

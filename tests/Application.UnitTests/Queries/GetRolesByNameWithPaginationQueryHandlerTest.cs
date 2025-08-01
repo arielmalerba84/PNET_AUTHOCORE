@@ -1,7 +1,7 @@
 ﻿using Moq;
 using NUnit.Framework;
-using PNetAuthCoreService.Application.AuthCore.Dto;
-using PNetAuthCoreService.Application.AuthCore.Queries.GetRolByName;
+using PNetAuthCoreService.Application.Role.Dto;
+using PNetAuthCoreService.Application.Role.Queries.GetRolByName;
 using PNetAuthCoreService.Application.Interfaces.Repositories;
 using PNetAuthCoreService.Domain.Entities;
 using System;

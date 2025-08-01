@@ -22,10 +22,6 @@ namespace PNetAuthCoreService.Infrastructure.Repositories
             _contextDB = context;
         }
 
-       /* public async Task<List<Rol>> GetByNameAsync(string name)
-        {
-            return await _dbSet.Where(x => x.Name.Contains(name)).ToListAsync();
-        }*/
 
         public IQueryable<Rol> GetAllQueryableByName(string name)
         {

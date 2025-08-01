@@ -1,7 +1,7 @@
 ﻿using FluentValidation.TestHelper;
 using Moq;
 using NUnit.Framework;
-using PNetAuthCoreService.Application.AuthCore.Commands.DeleteRol;
+using PNetAuthCoreService.Application.Role.Commands.DeleteRol;
 using PNetAuthCoreService.Application.Interfaces.Repositories;
 using PNetAuthCoreService.Domain.Entities;
 using System.Threading.Tasks;

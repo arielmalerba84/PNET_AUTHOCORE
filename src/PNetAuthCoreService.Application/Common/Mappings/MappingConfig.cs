@@ -1,6 +1,6 @@
 ﻿using Mapster;
 using PNet.Framework.Aplication.Common.Models;
-using PNetAuthCoreService.Application.AuthCore.Dto;
+using PNetAuthCoreService.Application.Role.Dto;
 using PNetAuthCoreService.Domain.Entities;
 
 namespace PNetAuthCoreService.Application.Common.Mappings

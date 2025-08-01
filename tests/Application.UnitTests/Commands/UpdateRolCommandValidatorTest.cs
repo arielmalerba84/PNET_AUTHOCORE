@@ -2,7 +2,7 @@
 using Moq;
 using NUnit.Framework;
 using PNet.Framework.Aplication.Interfaces.Repositories;
-using PNetAuthCoreService.Application.AuthCore.Commands.UdpdateRol;
+using PNetAuthCoreService.Application.Role.Commands.UdpdateRol;
 using PNetAuthCoreService.Application.Interfaces.Repositories;
 using PNetAuthCoreService.Domain.Entities;
 using System;

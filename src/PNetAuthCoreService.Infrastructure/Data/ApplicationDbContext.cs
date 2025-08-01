@@ -10,4 +10,5 @@ public class ApplicationDbContext : AppDbContext
 
     public DbSet<ProcessItem> ProcessItems => Set<ProcessItem>();
     public DbSet<Rol> Roles => Set<Rol>();
+    public DbSet<Perfil> Perfiles => Set<Perfil>();
 }

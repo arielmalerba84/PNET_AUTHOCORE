@@ -40,8 +40,10 @@ public static class DependencyInjection
         services.AddScoped(typeof(IBaseRepository<>), typeof(BaseRepository<>));
         
         services.AddScoped<IProcessItemRepository, ProcessItemRepository>();
+        services.AddScoped<IRolRepository, RolRepository>();
+        services.AddScoped<IPerfilRepository, PerfilRepository>();
 
-        services.AddScoped<IRolRepository, RolRepository>();    
+        
 
         return services;
     }
