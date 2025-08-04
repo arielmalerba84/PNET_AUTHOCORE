@@ -6,6 +6,7 @@ using PNetAuthCoreService.Application.AuthCore.Dto;
 using PNetAuthCoreService.Application.AuthCore.Queries.GetAuthCoreWithPagination;
 using PNetAuthCoreService.Application.AuthCore.Queries.GetOneMonitor;
 using PNetAuthCoreService.Application.PnetSystems.Commands.CreateSystem;
+using PNetAuthCoreService.Application.PnetSystems.Commands.DeleteSystem;
 using PNetAuthCoreService.Application.PnetSystems.Commands.UpdateSystem;
 using PNetAuthCoreService.Application.PnetSystems.Dto;
 using PNetAuthCoreService.Application.PnetSystems.Queries;
@@ -49,6 +50,13 @@ namespace PNetAuthCoreService.Api.Controllers
             return sender.Send(command);
         }
 
+
+        [HttpPost("DeleteSystem")]
+        [SwaggerOperation("Actualizar un sistema", "dfdfdf")]
+        public Task<ResultResponse<int>> UpdateSystem(ISender sender, [FromQuery] DeleteSystemCommand command)
+        {
+            return sender.Send(command);
+        }
 
     }
 }

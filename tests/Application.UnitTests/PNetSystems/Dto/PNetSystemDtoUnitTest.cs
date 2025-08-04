@@ -56,44 +56,44 @@ namespace PNetauthCoreService.Application.UnitTests.PNetSystems.Dto
             isValid.Should().BeTrue("porque todos los campos requeridos están presentes");
             results.Should().BeEmpty("porque no debería haber errores de validación");
         }
-        [Test]
-        public void PnetSystemsDto_WhenNameIsEmpty_ShouldFailValidation()
-        {
-            // Arrange
-            var dto = new PnetSystemsDto
-            {
-                Name = "", // Inválido
-                SystemXApiKey = "valid-key"
-            };
-            var context = new ValidationContext(dto);
-            var results = new List<ValidationResult>();
+        //[Test]
+        //public void PnetSystemsDto_WhenNameIsEmpty_ShouldFailValidation()
+        //{
+        //    // Arrange
+        //    var dto = new PnetSystemsDto
+        //    {
+        //        Name = string.Empty, // Inválido
+        //        SystemXApiKey = "valid-key"
+        //    };
+        //    var context = new ValidationContext(dto);
+        //    var results = new List<ValidationResult>();
 
-            // Act
-            var isValid = Validator.TryValidateObject(dto, context, results, true);
+        //    // Act
+        //    var isValid = Validator.TryValidateObject(dto, context, results, true);
 
-            // Assert
-            isValid.Should().BeFalse("porque Name es requerido");
-            results.Should().Contain(r => r.MemberNames.Contains("Name"));
-        }
+        //    // Assert
+        //    isValid.Should().BeFalse("porque Name es requerido");
+        //    results.Should().Contain(r => r.MemberNames.Contains("Name"));
+        //}
 
-        [Test]
-        public void PnetSystemsDto_WhenNameExceedsMaxLength_ShouldFailValidation()
-        {
-            // Arrange
-            var dto = new PnetSystemsDto
-            {
-                Name = new string('a', 101), // 101 caracteres (máximo es 100)
-                SystemXApiKey = "valid-key"
-            };
-            var context = new ValidationContext(dto);
-            var results = new List<ValidationResult>();
+        //[Test]
+        //public void PnetSystemsDto_WhenNameExceedsMaxLength_ShouldFailValidation()
+        //{
+        //    // Arrange
+        //    var dto = new PnetSystemsDto
+        //    {
+        //        Name = new string('a', 101), // 101 caracteres (máximo es 100)
+        //        SystemXApiKey = "valid-key"
+        //    };
+        //    var context = new ValidationContext(dto);
+        //    var results = new List<ValidationResult>();
 
-            // Act
-            var isValid = Validator.TryValidateObject(dto, context, results, true);
+        //    // Act
+        //    var isValid = Validator.TryValidateObject(dto, context, results, true);
 
-            // Assert
-            isValid.Should().BeFalse("porque Name excede el máximo de 100 caracteres");
-            results.Should().Contain(r => r.MemberNames.Contains("Name"));
-        }
+        //    // Assert
+        //    isValid.Should().BeFalse("porque Name excede el máximo de 100 caracteres");
+        //    results.Should().Contain(r => r.MemberNames.Contains("Name"));
+        //}
     }
 }

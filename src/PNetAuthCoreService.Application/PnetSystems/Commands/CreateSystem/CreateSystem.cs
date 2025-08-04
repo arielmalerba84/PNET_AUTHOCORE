@@ -10,9 +10,7 @@ namespace PNetAuthCoreService.Application.PnetSystems.Commands.CreateSystem
 {
     public class CreateSystemCommand : IRequest<ResultResponse<int>>
     {
-    //    [Key]
-    //    [DatabaseGenerated(DatabaseGeneratedOption.Identity)]
-    //    public int SystemId { get; set; }
+   
 
         public string Name { get; set; } = string.Empty;
         public string? Description { get; set; }

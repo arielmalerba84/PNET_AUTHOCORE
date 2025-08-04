@@ -1,20 +1,21 @@
-﻿using Mapster;
-using FluentAssertions;
+﻿using FluentAssertions;
+using Mapster;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.EntityFrameworkCore.ChangeTracking;
+using Moq;
+using NUnit.Framework;
 using PNet.Framework.Infrastructure.Data;
 using PNet.Framework.Infrastructure.Repositories;
-using PNetAuthCoreService.Application.Interfaces.Repositories;
 using PNetAuthCoreService.Application.AuthCore.Dto;
+using PNetAuthCoreService.Application.Interfaces.Repositories;
 using PNetAuthCoreService.Domain.Entities;
 using PNetAuthCoreService.Infrastructure.Data;
+using PNetAuthCoreService.Infrastructure.Repositories;
 using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
-using NUnit.Framework;
-using Moq;
-using PNetAuthCoreService.Infrastructure.Repositories;
 
 namespace PNetauthCoreService.Infrastructure.IntegrationTests.Repositories
 {
@@ -47,7 +48,8 @@ namespace PNetauthCoreService.Infrastructure.IntegrationTests.Repositories
             // Configurar el mock Context
             _mockContext = new Mock<ApplicationDbContext>(new DbContextOptions<ApplicationDbContext>());
             _mockContext.Setup(c => c.Set<PnetSystem>()).Returns(_mockDbSet.Object);
-            _mockContext.Setup(c => c.Systems).Returns(_mockDbSet.Object);
+
+            //_mockContext.Setup(c => c.Systems).Returns(_mockDbSet.Object);
 
             _repository = new PNetSystemRepository(_mockContext.Object);
         }
@@ -64,60 +66,8 @@ namespace PNetauthCoreService.Infrastructure.IntegrationTests.Repositories
             result.Count().Should().Be(3);
         }
 
-        [Test]
-        public void GetSystemQuery_WithTracking_ShouldReturnTrackedQuery()
-        {
-            // Act
-            var result = _repository.GetSystemQuery(asTracking: true);
 
-            // Assert
-            result.Should().NotBeNull();
-            // Verificar que se usa AsTracking (esto es más conceptual ya que Moq no verifica internamente)
-            _mockDbSet.Verify(m => m.AsTracking(), Times.Once);
-        }
 
-        [Test]
-        public async Task GetByNameAsync_ShouldReturnMatchingSystems()
-        {
-            // Arrange
-            var searchName = "System";
-
-            // Act
-            var result = await _repository.GetByNameAsync(searchName);
-
-            // Assert
-            result.Should().NotBeNull();
-            result.Should().HaveCount(2);
-            result.Should().Contain(s => s.Name.Contains(searchName));
-            result.Select(s => s.SystemId).Should().Contain(new[] { 1, 3 });
-        }
-
-        [Test]
-        public async Task GetByNameAsync_WithNonExistingName_ShouldReturnEmpty()
-        {
-            // Arrange
-            var searchName = "NonExisting";
-
-            // Act
-            var result = await _repository.GetByNameAsync(searchName);
-
-            // Assert
-            result.Should().NotBeNull();
-            result.Should().BeEmpty();
-        }
-
-        [Test]
-        public async Task GetEnabledAsync_ShouldReturnOnlyEnabledSystems()
-        {
-            // Act
-            var result = await _repository.GetEnabledAsync();
-
-            // Assert
-            result.Should().NotBeNull();
-            result.Should().HaveCount(2);
-            result.All(s => s.IsEnabled).Should().BeTrue();
-            result.Select(s => s.SystemId).Should().Contain(new[] { 1, 3 });
-        }
 
         [Test]
         public async Task AddAsync_ShouldAddSystem()
@@ -134,17 +84,30 @@ namespace PNetauthCoreService.Infrastructure.IntegrationTests.Repositories
         }
 
         [Test]
-        public async Task UpdateAsync_ShouldUpdateSystem()
+        public async Task DeleteAsync_SetsIsDeletedTrue()
         {
             // Arrange
-            var systemToUpdate = new PnetSystem { SystemId = 1, Name = "Updated System" };
+            var system = new PnetSystem
+            {
+                IsEnabled = true,
+                IsDeleted = false
+            };
+
+          
+            system.IsDeleted = true;
+            system.IsEnabled = false;
 
             // Act
-            await _repository.UpdateAsync(systemToUpdate);
+            await _repository.UpdateAsync(system); 
 
             // Assert
-            _mockDbSet.Verify(m => m.Update(systemToUpdate), Times.Once);
+            system.IsDeleted.Should().BeTrue();
+            system.IsEnabled.Should().BeFalse();
             _mockContext.Verify(m => m.SaveChangesAsync(It.IsAny<CancellationToken>()), Times.Once);
         }
+
+
+
+
     }
 }

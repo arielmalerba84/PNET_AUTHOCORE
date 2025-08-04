@@ -45,10 +45,19 @@ namespace PNetAuthCoreService.Application.PnetSystems.Commands.UpdateSystem
                 }
 
                 // Actualizar propiedades
-                existingSystem.Name = request.Name;
-                existingSystem.Description = request.Description;
-                existingSystem.SystemXApiKey = request.SystemXApiKey;
-                existingSystem.SystemCode = request.SystemCode;
+                // Actualizar solo propiedades proporcionadas
+                if (request.Name != null)
+                    existingSystem.Name = request.Name;
+
+                if (request.Description != null)
+                    existingSystem.Description = request.Description;
+
+                if (request.SystemXApiKey != null)
+                    existingSystem.SystemXApiKey = request.SystemXApiKey;
+
+                if (request.SystemCode != null)
+                    existingSystem.SystemCode = request.SystemCode;
+
                 existingSystem.UpdateAt = request.UpdateAt ?? DateTime.UtcNow;
                 existingSystem.IsEnabled = request.IsEnabled;
                 existingSystem.IsDeleted = request.IsDeleted;
