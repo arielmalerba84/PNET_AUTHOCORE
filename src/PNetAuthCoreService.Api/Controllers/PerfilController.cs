@@ -2,6 +2,8 @@
 using Microsoft.AspNetCore.Mvc;
 using PNet.Framework.Aplication.Common.Wrappers;
 using PNetAuthCoreService.Application.Profile.Commands.CreateProfile;
+using PNetAuthCoreService.Application.Profile.Commands.DeleteProfile;
+using PNetAuthCoreService.Application.Profile.Commands.UpdateProfile;
 using PNetAuthCoreService.Application.Profile.Dto;
 using PNetAuthCoreService.Application.Profile.Queries.GetAllPerfiles;
 using PNetAuthCoreService.Application.Profile.Queries.GetOnePerfil;
@@ -40,7 +42,21 @@ namespace PNetAuthCoreService.Api.Controllers
 
         [HttpPost("CreatePerfil")]
         [SwaggerOperation("Crear un perfil", "Devuelve el perfildto creado")]
-        public  Task<ResultResponse<PerfilDto>> CretePerfil(ISender sender, [FromQuery] CreatePerfilCommand command)
+        public  Task<ResultResponse<PerfilDto>> CretePerfil(ISender sender, [FromQuery] CreateProfileCommand command)
+        {
+            return sender.Send(command);
+        }
+
+        [HttpPut("UpdatePerfil")]
+        [SwaggerOperation("Actualizar un perfil", "Devuelve el perfildto actualizado")]
+        public Task<ResultResponse<PerfilDto>> UpdatePerfil(ISender sender, [FromQuery] UpdateProfileCommand command)
+        {
+            return sender.Send(command);
+        }
+
+        [HttpDelete("DeletePerfil")]
+        [SwaggerOperation("borrado logico de un rol", "Devuelve el rolDto actualizado con IsDeleted valor true")]
+        public Task<ResultResponse<PerfilDto>> Delete(ISender sender, [FromQuery] DeleteProfileCommand command)
         {
             return sender.Send(command);
         }

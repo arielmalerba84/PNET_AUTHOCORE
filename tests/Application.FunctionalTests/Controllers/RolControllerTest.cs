@@ -69,10 +69,10 @@ namespace PNetAuthCoreService.UnitTests.Controllers
             var paginatedList = new PaginatedList<RolDto>(roles, roles.Count, pageNumber: 1, pageSize: 10);
 
             _mediatorMock
-                .Setup(m => m.Send(It.IsAny<GetRolesByNameWithPaginationQuery>(), It.IsAny<CancellationToken>()))
+                .Setup(m => m.Send(It.IsAny<GetPefilesByNameWithPaginationQuery>(), It.IsAny<CancellationToken>()))
                 .ReturnsAsync(paginatedList);
 
-            var query = new GetRolesByNameWithPaginationQuery
+            var query = new GetPefilesByNameWithPaginationQuery
             {
                 Search = "Dashboard",
                 PageNumber = 1,
@@ -123,7 +123,7 @@ namespace PNetAuthCoreService.UnitTests.Controllers
         public async Task CreateRol_ShouldReturnCreatedRol()
         {
             // Arrange
-            var createCommand = new CreatePerfilCommand
+            var createCommand = new CreateRolCommand
             {
                 Name = "DashboardAccess",
                 Description = "Acceso al panel principal",
@@ -147,7 +147,7 @@ namespace PNetAuthCoreService.UnitTests.Controllers
             };
 
             _mediatorMock
-                .Setup(m => m.Send(It.IsAny<CreatePerfilCommand>(), It.IsAny<CancellationToken>()))
+                .Setup(m => m.Send(It.IsAny<CreateRolCommand>(), It.IsAny<CancellationToken>()))
                 .ReturnsAsync(ResultResponse<RolDto>.Ok(createdRolDto));
 
             // Act

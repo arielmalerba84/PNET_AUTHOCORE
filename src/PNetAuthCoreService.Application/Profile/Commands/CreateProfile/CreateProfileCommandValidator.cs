@@ -7,7 +7,7 @@ using System.Threading.Tasks;
 
 namespace PNetAuthCoreService.Application.Profile.Commands.CreateProfile
 {
-    public class CreateProfileCommandValidator : AbstractValidator<CreatePerfilCommand>    
+    public class CreateProfileCommandValidator : AbstractValidator<CreateProfileCommand>    
     {
         private readonly IPerfilRepository _perfilRepository;
 

@@ -1,4 +1,5 @@
-﻿using PNet.Framework.Aplication.Interfaces.Repositories.Base;
+﻿using Microsoft.EntityFrameworkCore;
+using PNet.Framework.Aplication.Interfaces.Repositories.Base;
 using PNet.Framework.Infrastructure.Repositories;
 using PNetAuthCoreService.Application.Interfaces.Repositories;
 using PNetAuthCoreService.Domain.Entities;
@@ -24,6 +25,15 @@ namespace PNetAuthCoreService.Infrastructure.Repositories
         public IQueryable<Perfil> GetAllQueryableByName(string name)
         {
             return _dbSet.Where(x => x.Name.Contains(name));
+        }
+
+        // PARA QUE NO GENERE ERROR DE TRACKING LO USO EN EL VALIDADOR UPDATE PARA QUE NO FALLE CUANDO EL HANDLE QUIERA ACTUALIZAR
+        public async Task<Perfil?> GetByIdAsNoTrackingAsync(int profileId)
+        {
+            return await _dbSet
+               .AsNoTracking()
+               .FirstOrDefaultAsync(x => x.ProfileId == profileId);
+                
         }
     }
 }

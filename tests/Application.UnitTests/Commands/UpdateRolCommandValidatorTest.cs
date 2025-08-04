@@ -63,7 +63,7 @@ namespace PNetAuthCoreService.Test.Validators
                 IsEnabled = true,
                 IsDeleted = false,
                 DateFrom = DateTime.UtcNow.AddDays(-1),   // Fecha válida pasada
-                CreatedAt = DateTime.UtcNow.AddDays(-1)   // Fecha válida pasada
+                UpdateAt = DateTime.UtcNow.AddDays(-1)   // Fecha válida pasada
             };
 
         [Test] // Test para validar que el campo Name no puede estar vacío

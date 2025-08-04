@@ -1,4 +1,6 @@
-﻿using System;
+﻿using PNet.Framework.Domain.Common;
+using PNet.Framework.Domain.Interfaces;
+using System;
 using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
@@ -9,7 +11,7 @@ using System.Threading.Tasks;
 namespace PNetAuthCoreService.Domain.Entities
 {
     [Table("Profiles")]
-    public class Perfil
+    public class Perfil : BaseEntity, ISoftDeletable
     {
         [Key]
         public int ProfileId { get; set; }

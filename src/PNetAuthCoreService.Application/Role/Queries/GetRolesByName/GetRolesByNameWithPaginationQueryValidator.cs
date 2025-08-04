@@ -7,7 +7,7 @@ using System.Threading.Tasks;
 
 namespace PNetAuthCoreService.Application.Role.Queries.GetRolesByName
 {
-     public class GetRolesByNameWithPaginationQueryValidator : AbstractValidator<GetRolesByNameWithPaginationQuery>
+     public class GetRolesByNameWithPaginationQueryValidator : AbstractValidator<GetPefilesByNameWithPaginationQuery>
     {
         public GetRolesByNameWithPaginationQueryValidator()
         {

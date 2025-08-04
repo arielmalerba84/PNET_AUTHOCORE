@@ -13,10 +13,11 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using static Microsoft.EntityFrameworkCore.DbLoggerCategory;
+using PNetAuthCoreService.Application.Profile.Queries.GetPerfilesByName;
 
 namespace PNetAuthCoreService.Application.Role.Queries.GetRolByName
 {
-    public record GetRolesByNameWithPaginationQuery : IRequest<PaginatedList<RolDto>>
+    public record GetPefilesByNameWithPaginationQuery : IRequest<PaginatedList<RolDto>>
     {
         public string Search { get; init; } = string.Empty;
         [Required]
@@ -25,7 +26,7 @@ namespace PNetAuthCoreService.Application.Role.Queries.GetRolByName
         public int PageSize { get; init; } = 10;
     }
 
-    public class GetRolByNameWithPaginationQueryHandler : IRequestHandler<GetRolesByNameWithPaginationQuery, PaginatedList<RolDto>>
+    public class GetRolByNameWithPaginationQueryHandler : IRequestHandler<GetPefilesByNameWithPaginationQuery, PaginatedList<RolDto>>
     {
         private readonly IRolRepository _rolRepository;
         private readonly IUnitOfWork _unitOfWork;
@@ -38,7 +39,7 @@ namespace PNetAuthCoreService.Application.Role.Queries.GetRolByName
 
 
 
-        public async Task<PaginatedList<RolDto>> Handle(GetRolesByNameWithPaginationQuery request, CancellationToken cancellationToken)
+        public async Task<PaginatedList<RolDto>> Handle(GetPefilesByNameWithPaginationQuery request, CancellationToken cancellationToken)
         {
             var queryable = _rolRepository.GetAllQueryableByName(request.Search);
 
@@ -58,6 +59,9 @@ namespace PNetAuthCoreService.Application.Role.Queries.GetRolByName
             return await Task.FromResult(new PaginatedList<RolDto>(items, totalCount, request.PageNumber, request.PageSize));
         }
 
-
+        public static implicit operator GetRolByNameWithPaginationQueryHandler(GetPerfilesByNameWithPaginationHandler v)
+        {
+            throw new NotImplementedException();
+        }
     }
 }

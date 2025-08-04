@@ -12,7 +12,7 @@ using System.Threading.Tasks;
 
 namespace PNetAuthCoreService.Application.Profile.Commands.CreateProfile
 {
-    public record CreatePerfilCommand : IRequest<ResultResponse<PerfilDto>>
+    public record CreateProfileCommand : IRequest<ResultResponse<PerfilDto>>
     {
         
         public string Name { get; init; } = string.Empty;
@@ -32,7 +32,7 @@ namespace PNetAuthCoreService.Application.Profile.Commands.CreateProfile
         public bool IsDeleted { get; init; }
     }
 
-    public class CreatePerfilCommandHandler : IRequestHandler<CreatePerfilCommand, ResultResponse<PerfilDto>>
+    public class CreatePerfilCommandHandler : IRequestHandler<CreateProfileCommand, ResultResponse<PerfilDto>>
     {
         private readonly IPerfilRepository _perfilRepository;
         private readonly IUnitOfWork _unitOfWork;
@@ -43,7 +43,7 @@ namespace PNetAuthCoreService.Application.Profile.Commands.CreateProfile
             _unitOfWork = unitOfWork;
         }
 
-        public async Task<ResultResponse<PerfilDto>> Handle(CreatePerfilCommand command, CancellationToken cancellationToken)
+        public async Task<ResultResponse<PerfilDto>> Handle(CreateProfileCommand command, CancellationToken cancellationToken)
         {
 
             try

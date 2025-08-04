@@ -33,23 +33,12 @@ namespace PNetAuthCoreService.Application.Role.Commands.DeleteRol
         public async Task<ResultResponse<RolDto>> Handle(DeleteRolCommand request, CancellationToken cancellationToken)
         {
             //1 buscar el rol
-          var rolDB = await  _rolRepository.GetOneAsync( x => x.RoleId == request.RolId);
+          var rolDBtoDelete = await  _rolRepository.GetOneAsync( x => x.RoleId == request.RolId);
 
-            if (rolDB == null) {
+            rolDBtoDelete!.IsEnabled = false;
+            await _rolRepository.DeleteAsync(rolDBtoDelete!);
 
-               return ResultResponse<RolDto>.Failure
-                      (new Error(ErrorCodeResponse.NotFound, $"rol no  encontrado con el id {request.RolId}"));
-
-            }
-           
-                rolDB!.IsDeleted = true;
-                rolDB!.IsEnabled = false;
-                await _unitOfWork.BeginTransactionAsync();
-                await _rolRepository.UpdateAsync(rolDB);
-                await _unitOfWork.SaveChangesAsync();
-                await _unitOfWork.CommitAsync();
-           
-            return rolDB.Adapt<RolDto>();
+            return rolDBtoDelete.Adapt<RolDto>();
 
         }
     }

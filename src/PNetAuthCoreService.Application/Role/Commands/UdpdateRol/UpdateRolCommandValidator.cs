@@ -60,13 +60,13 @@ namespace PNetAuthCoreService.Application.Role.Commands.UdpdateRol
                  .LessThanOrEqualTo(DateTime.UtcNow) // Valida que no sea posterior a la fecha actual UTC
                      .WithMessage($"El campo DateFrom no puede ser una fecha posterior a la fecha actual {DateTime.UtcNow:dd/MM/yyyy}");
 
-            //CreatedAt
-            RuleFor(x => x.CreatedAt)
+            //UdpateAt
+            RuleFor(x => x.UpdateAt)
                 .Cascade(CascadeMode.Stop)
                 .Must(date => date != default(DateTime)) // No puede ser la fecha por defecto 01/01/0001
-                    .WithMessage("El campo CreatedAt es obligatorio y no puede ser la fecha por defecto.")
+                    .WithMessage("El campo UdpateAt es obligatorio y no puede ser la fecha por defecto.")
                 .LessThanOrEqualTo(DateTime.UtcNow) // No puede ser posterior a la fecha actual UTC
-                    .WithMessage($"El campo CreatedAt no puede ser una fecha posterior a la fecha actual {DateTime.UtcNow:dd/MM/yyyy}");
+                    .WithMessage($"El campo UdpateAt no puede ser una fecha posterior a la fecha actual {DateTime.UtcNow:dd/MM/yyyy}");
 
         }
 

@@ -48,7 +48,7 @@ namespace PNetauthCoreService.Application.UnitTests.Queries
                         .AsQueryable()
                 );
 
-            var query = new GetRolesByNameWithPaginationQuery
+            var query = new GetPefilesByNameWithPaginationQuery
             {
                 Search = "Admin",
                 PageNumber = 1,

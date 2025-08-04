@@ -1,11 +1,14 @@
 ﻿using Microsoft.EntityFrameworkCore;
+using Moq;
 using NUnit.Framework;
-using System;
-using System.Linq;
-using System.Threading.Tasks;
+using PNet.Framework.Aplication.Interfaces.Data;
+using PNetAuthCoreService.Application.Role.Commands.DeleteRol;
 using PNetAuthCoreService.Domain.Entities;
 using PNetAuthCoreService.Infrastructure.Data;
 using PNetAuthCoreService.Infrastructure.Repositories;
+using System;
+using System.Linq;
+using System.Threading.Tasks;
 
 namespace PNetAuthCoreService.Infrastructure.UnitTests.Repositories
 {
@@ -145,36 +148,41 @@ namespace PNetAuthCoreService.Infrastructure.UnitTests.Repositories
         }
 
         [Test]
-        public async Task DeleteAsync_SetsIsDeletedTrue()
+        public async Task DeleteRolCommandHandler_SoftDeletesCorrectly()
         {
+            // Arrange
             var context = GetDbContext();
 
-            var role = new Rol
+            var rol = new Rol
             {
-                RoleId = 40,
-                Name = "ToDeleteRole",
-                Description = "Role to be soft deleted",
-                DateFrom = DateTime.Now,
-                SystemId = 5,
+                RoleId = 100,
+                Name = "SoftDeletable",
+                Description = "Rol para soft delete",
                 CreatedAt = DateTime.Now,
+                DateFrom = DateTime.Now,
+                SystemId = 1,
                 IsEnabled = true,
                 IsDeleted = false
             };
-            context.Roles.Add(role);
+            context.Roles.Add(rol);
             await context.SaveChangesAsync();
 
-            var repository = new RolRepository(context);
+            var rolRepository = new RolRepository(context);
 
-            // Simulamos soft delete
-            role.IsDeleted = true;
-            role.IsEnabled = false;
+            var unitOfWorkMock = new Mock<IUnitOfWork>();
 
-            await repository.UpdateAsync(role);
-            await context.SaveChangesAsync();
+            var handler = new DeleteRolCommandHandler(rolRepository, unitOfWorkMock.Object);
+            var command = new DeleteRolCommand { RolId = 100 };
 
-            var deletedRole = await context.Roles.FindAsync(40);
-            Assert.IsTrue(deletedRole!.IsDeleted);
-            Assert.IsFalse(deletedRole.IsEnabled);
+            // Act
+            var result = await handler.Handle(command, CancellationToken.None);
+
+            // Assert
+            var deletedRol = await context.Roles.FindAsync(100);
+            Assert.IsNotNull(deletedRol);
+            Assert.IsTrue(deletedRol!.IsDeleted);
+            Assert.IsFalse(deletedRol.IsEnabled);
+            Assert.AreEqual("SoftDeletable", result.Data!.Name);
         }
     }
 }

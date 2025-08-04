@@ -11,5 +11,8 @@ namespace PNetAuthCoreService.Application.Interfaces.Repositories
     public interface IPerfilRepository : IBaseRepository<Perfil>
     {
         IQueryable<Perfil> GetAllQueryableByName(string name);
+
+        Task<Perfil?> GetByIdAsNoTrackingAsync(int profileId);
+
     }
 }

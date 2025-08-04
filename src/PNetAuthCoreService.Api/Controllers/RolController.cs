@@ -26,7 +26,7 @@ namespace PNetAuthCoreService.Api.Controllers
 
         [HttpGet("GetRolesByName")]
         [SwaggerOperation("Obtener roles by Name ", "Devuelve el paginado con los RolesDto")]
-        public Task<PaginatedList<RolDto>> GetRolesByName(ISender sender, [FromQuery] GetRolesByNameWithPaginationQuery query)
+        public Task<PaginatedList<RolDto>> GetRolesByName(ISender sender, [FromQuery] GetPefilesByNameWithPaginationQuery query)
         {
             return sender.Send(query);
         }
