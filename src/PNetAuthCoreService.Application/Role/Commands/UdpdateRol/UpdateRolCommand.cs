@@ -18,13 +18,13 @@ namespace PNetAuthCoreService.Application.Role.Commands.UdpdateRol
         public int RolId { get; set; }
         public string Name { get; set; } = string.Empty;
         public string? Description { get; set; }
-        public DateTime DateFrom { get; set; } 
+        //public DateTime DateFrom { get; set; } 
         public DateTime? DateTo { get; set; }  
         public int SystemId { get; set; } 
-        public DateTime CreatedAt { get; set; }
-        public DateTime? UpdateAt { get; set; } = DateTime.UtcNow;
-        public bool IsEnabled { get; set; }
-        public bool IsDeleted { get; set; }
+        //public DateTime CreatedAt { get; set; }
+        // public DateTime? UpdateAt { get; set; } = DateTime.UtcNow;
+        //public bool IsEnabled { get; set; }
+       // public bool IsDeleted { get; set; }
 
     }
     public class UpdateRolCommandHandler : IRequestHandler<UpdateRolCommand, ResultResponse<RolDto>>
@@ -38,24 +38,17 @@ namespace PNetAuthCoreService.Application.Role.Commands.UdpdateRol
             _UnitOfWork = unitOfWork;
         }
 
-        public async Task<ResultResponse<RolDto>> Handle(UpdateRolCommand request, CancellationToken cancellationToken)
+        public async Task<ResultResponse<RolDto>> Handle(UpdateRolCommand command, CancellationToken cancellationToken)
         {
 
             try
             {
                 // 1. Buscar el rol
-                var roldb = await _RolRepository.GetOneAsync(x => x.RoleId == request.RolId);
+                var roldb = await _RolRepository.GetOneAsync(x => x.RoleId == command.RolId);
 
-                // 3. Mapear los campos editables desde el request
-                roldb!.Name = request.Name;
-                roldb.Description = request.Description;
-                roldb.DateFrom = request.DateFrom;// NUEVO
-                roldb.DateTo = request.DateTo;// NUEVO
-                roldb.SystemId = request.SystemId; // NUEVO
-                roldb.IsEnabled = request.IsEnabled;
-                roldb.IsDeleted = request.IsDeleted;
-                roldb.UpdateAt = DateTime.UtcNow;
-
+                // 3. Mapear los campos del command a rolDb (destino)
+                command.Adapt(roldb);
+                roldb!.UpdateAt = DateTime.UtcNow;
 
                 await _UnitOfWork.BeginTransactionAsync();
                 await _RolRepository.UpdateAsync(roldb);
@@ -63,7 +56,7 @@ namespace PNetAuthCoreService.Application.Role.Commands.UdpdateRol
                 await _UnitOfWork.CommitAsync();
 
                 return roldb.Adapt<RolDto>();
-                //return ResultResponse<RolDto>.Ok(roldb.Adapt<RolDto>());
+               
             }
             catch (Exception)
             {

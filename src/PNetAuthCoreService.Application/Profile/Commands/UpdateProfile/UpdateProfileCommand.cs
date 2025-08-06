@@ -17,13 +17,14 @@ namespace PNetAuthCoreService.Application.Profile.Commands.UpdateProfile
         public int ProfileId { get; set; }
         public string Name { get; set; } = string.Empty;
         public string? Description { get; set; }
-        public DateTime DateFrom { get; set; } 
+        //public DateTime DateFrom { get; set; } 
         public DateTime? DateTo { get; set; }  
         public int SystemId { get; set; } 
-        public DateTime CreatedAt { get; set; }
-        public DateTime? UpdateAt { get; set; } = DateTime.UtcNow;
-        public bool IsEnabled { get; set; }
-        public bool IsDeleted { get; set; }
+        
+       // public DateTime CreatedAt { get; set; }
+        //public DateTime? UpdateAt { get; set; } = DateTime.UtcNow;
+       // public bool IsEnabled { get; set; }
+       // public bool IsDeleted { get; set; }
     }
 
     public class UpdateProfileCommandHandler : IRequestHandler<UpdateProfileCommand, ResultResponse<PerfilDto>> 
@@ -37,17 +38,23 @@ namespace PNetAuthCoreService.Application.Profile.Commands.UpdateProfile
             _unitOfWork = unitOfWork;
         }
 
-        public async Task<ResultResponse<PerfilDto>> Handle(UpdateProfileCommand request, CancellationToken cancellationToken)
+        public async Task<ResultResponse<PerfilDto>> Handle(UpdateProfileCommand command, CancellationToken cancellationToken)
         {
             try
             {
                 await _unitOfWork.BeginTransactionAsync();
-               var perfilToUpdate = request.Adapt<Perfil>();
-                await _perfilRepository.UpdateAsync(perfilToUpdate);
+               var perfilDb = await _perfilRepository.GetOneAsync( x => x.ProfileId == command.ProfileId );
+
+                command.Adapt(perfilDb);
+                perfilDb!.UpdateAt = DateTime.UtcNow;
+                //perfilDb!.DateTo = command.DateTo;
+                //perfilDb.Description = command.Description;
+                
+                await _perfilRepository.UpdateAsync(perfilDb!);
                 await _unitOfWork.SaveChangesAsync();
                 await _unitOfWork.CommitAsync();
 
-                return perfilToUpdate.Adapt<PerfilDto>();
+                return perfilDb.Adapt<PerfilDto>();
             }
             catch (Exception)
             {

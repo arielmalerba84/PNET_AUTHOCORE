@@ -126,7 +126,7 @@ namespace PNetauthCoreService.Application.FunctionalTests.Profile.Commands
         var result = await _validator.TestValidateAsync(command);
 
         result.ShouldHaveValidationErrorFor(x => x.Name)
-              .WithErrorMessage("Ya existe un rol con ese nombre.");
+              .WithErrorMessage("Ya existe un perfil con ese nombre.");
     }
 
     [Test]

@@ -40,7 +40,7 @@ namespace PNetAuthCoreService.Application.Role.Commands.CreateRol
             _UnitOfWork = unitOfWork;
         }
 
-        public async Task<ResultResponse<RolDto>> Handle(CreateRolCommand request, CancellationToken cancellationToken)
+        public async Task<ResultResponse<RolDto>> Handle(CreateRolCommand command, CancellationToken cancellationToken)
         {
               
             
@@ -48,7 +48,7 @@ namespace PNetAuthCoreService.Application.Role.Commands.CreateRol
 
                 try
                 {
-                    var rolToAdd = request.Adapt<Rol>();
+                    var rolToAdd = command.Adapt<Rol>();
                     await _RolRepository.AddAsync(rolToAdd);
                     await _UnitOfWork.SaveChangesAsync();
                     await _UnitOfWork.CommitAsync();

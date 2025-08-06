@@ -4,6 +4,7 @@ using Microsoft.EntityFrameworkCore;
 using PNet.Framework.Aplication.Common.Wrappers;
 using PNetAuthCoreService.Application.Interfaces.Repositories;
 using PNetAuthCoreService.Application.Profile.Dto;
+using PNetAuthCoreService.Domain.Entities;
 using System.ComponentModel.DataAnnotations;
 
 namespace PNetAuthCoreService.Application.Profile.Queries.GetPerfilesByName
@@ -38,19 +39,22 @@ namespace PNetAuthCoreService.Application.Profile.Queries.GetPerfilesByName
 
             var totalCount = await Task.Run(() => query.Count(), cancellationToken);
 
-            var items = await Task.Run(() =>
-                query
-                    .OrderBy(p => p.Name)
-                    .Skip((request.PageNumber - 1) * request.PageSize)
-                    .Take(request.PageSize)
-                    .AsEnumerable()
-                    .Select(p => p.Adapt<PerfilDto>())
-                    .ToList(), cancellationToken);
-
-            return new PaginatedList<PerfilDto>(items, totalCount, request.PageNumber, request.PageSize);
+            return MapAndPaginatedlist(query.ToList(), request.PageNumber, request.PageSize);
+        }
 
 
+        private PaginatedList<PerfilDto> MapAndPaginatedlist(IEnumerable<Perfil> lista, int pageNumber, int pageSize)
+        {
+            var totalCount = lista.Count();
 
+            var items = lista
+                .OrderBy(r => r.Name)
+                .Skip((pageNumber - 1) * pageSize)
+                .Take(pageSize)
+                .Select(r => r.Adapt<PerfilDto>())
+                .ToList();
+
+            return new PaginatedList<PerfilDto>(items, totalCount, pageNumber, pageSize);
         }
     }
 }

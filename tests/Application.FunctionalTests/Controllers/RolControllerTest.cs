@@ -101,10 +101,10 @@ namespace PNetAuthCoreService.UnitTests.Controllers
             var paginatedList = new PaginatedList<RolDto>(roles, roles.Count, 1, 10);
 
             _mediatorMock
-                .Setup(x => x.Send(It.IsAny<GetAllRolesWithPaginationQuery>(), It.IsAny<CancellationToken>()))
+                .Setup(x => x.Send(It.IsAny<GetActivosWithPaginationQuery>(), It.IsAny<CancellationToken>()))
                 .ReturnsAsync(paginatedList);
 
-            var query = new GetAllRolesWithPaginationQuery
+            var query = new GetActivosWithPaginationQuery
             {
                 PageNumber = 1,
                 PageSize = 10
@@ -172,12 +172,12 @@ namespace PNetAuthCoreService.UnitTests.Controllers
                 Name = "DashboardAccess Updated",
                 Description = "Acceso al panel principal actualizado",
                 SystemId = 1,
-                DateFrom = DateTime.UtcNow.AddDays(-10),
+                //DateFrom = DateTime.UtcNow.AddDays(-10),
                 DateTo = null,
-                CreatedAt = DateTime.UtcNow.AddMonths(-1),
-                UpdateAt = DateTime.UtcNow,
-                IsEnabled = true,
-                IsDeleted = false
+               // CreatedAt = DateTime.UtcNow.AddMonths(-1),
+               // UpdateAt = DateTime.UtcNow,
+                //IsEnabled = true,
+               // IsDeleted = false
             };
 
             var updatedRolDto = new RolDto
@@ -186,12 +186,12 @@ namespace PNetAuthCoreService.UnitTests.Controllers
                 Name = updateCommand.Name,
                 Description = updateCommand.Description,
                 SystemId = updateCommand.SystemId,
-                DateFrom = updateCommand.DateFrom,
+               // DateFrom = updateCommand.DateFrom,
                 DateTo = updateCommand.DateTo,
-                CreatedAt = updateCommand.CreatedAt,
-                UpdateAt = updateCommand.UpdateAt,
-                IsEnabled = updateCommand.IsEnabled,
-                IsDeleted = updateCommand.IsDeleted
+               // CreatedAt = updateCommand.CreatedAt,
+               // UpdateAt = updateCommand.UpdateAt,
+               // IsEnabled = updateCommand.IsEnabled,
+               // IsDeleted = updateCommand.IsDeleted
             };
 
             _mediatorMock

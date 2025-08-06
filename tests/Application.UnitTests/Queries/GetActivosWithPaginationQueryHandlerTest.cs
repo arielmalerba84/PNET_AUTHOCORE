@@ -10,15 +10,16 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Threading;
 using System.Threading.Tasks;
+using System.Linq.Expressions;
 
 namespace PNetauthCoreService.Application.UnitTests.Queries
 {
     [TestFixture]
-    public class GetAllRolesWithPaginationQueryHandlerTest
+    public class GetActivosWithPaginationQueryHandlerTest
     {
         private Mock<IRolRepository> _rolRepositoryMock;
         private Mock<IUnitOfWork> _unitOfWorkMock;
-        private GetAllRolesWithPaginationQueryHandler _handler;
+        private GetActivosWithPaginationQueryHandler _handler;
 
         [SetUp]
         public void Setup()
@@ -26,7 +27,7 @@ namespace PNetauthCoreService.Application.UnitTests.Queries
             _rolRepositoryMock = new Mock<IRolRepository>();
             _unitOfWorkMock = new Mock<IUnitOfWork>();
 
-            _handler = new GetAllRolesWithPaginationQueryHandler(
+            _handler = new GetActivosWithPaginationQueryHandler(
                 _rolRepositoryMock.Object,
                 _unitOfWorkMock.Object
             );
@@ -38,17 +39,18 @@ namespace PNetauthCoreService.Application.UnitTests.Queries
             var baseDate = DateTime.Parse("2025-07-29 16:14:08");
 
             var roles = new List<Rol>
-    {
-        new Rol { RoleId = 1, Name = "DashboardAccess", Description = "Acceso al panel principal", DateFrom = baseDate, SystemId = 1, CreatedAt = baseDate, IsEnabled = true, IsDeleted = false },
-        new Rol { RoleId = 2, Name = "UserAdmin", Description = "Administración de usuarios", DateFrom = baseDate, SystemId = 1, CreatedAt = baseDate, IsEnabled = true, IsDeleted = false },
-        new Rol { RoleId = 3, Name = "MonitorReader", Description = "Lectura de métricas", DateFrom = baseDate, SystemId = 2, CreatedAt = baseDate, IsEnabled = true, IsDeleted = false }
-    };
+            {
+                new Rol { RoleId = 1, Name = "DashboardAccess", Description = "Acceso al panel principal", DateFrom = baseDate, SystemId = 1, CreatedAt = baseDate, IsEnabled = true, IsDeleted = false },
+                new Rol { RoleId = 2, Name = "UserAdmin", Description = "Administración de usuarios", DateFrom = baseDate, SystemId = 1, CreatedAt = baseDate, IsEnabled = true, IsDeleted = false },
+                new Rol { RoleId = 3, Name = "MonitorReader", Description = "Lectura de métricas", DateFrom = baseDate, SystemId = 2, CreatedAt = baseDate, IsEnabled = true, IsDeleted = false }
+            };
 
+            // ❗ CORRECCIÓN CLAVE: usar It.IsAny<Expression<Func<Rol, bool>>>() para que coincida con la expresión del handler
             _rolRepositoryMock
-                .Setup(repo => repo.GetAllAsync())
+                .Setup(repo => repo.GetAllByAsync(It.IsAny<Expression<Func<Rol, bool>>>()))
                 .ReturnsAsync(roles);
 
-            var query = new GetAllRolesWithPaginationQuery
+            var query = new GetActivosWithPaginationQuery
             {
                 PageNumber = 1,
                 PageSize = 2
@@ -78,7 +80,7 @@ namespace PNetauthCoreService.Application.UnitTests.Queries
             var second = items[1];
             Assert.Multiple(() =>
             {
-                Assert.That(second.RoleId, Is.EqualTo(3));  // <-- Cambiado a MonitorReader
+                Assert.That(second.RoleId, Is.EqualTo(3));  // Ordenado por Name alfabéticamente
                 Assert.That(second.Name, Is.EqualTo("MonitorReader"));
                 Assert.That(second.Description, Is.EqualTo("Lectura de métricas"));
                 Assert.That(second.DateFrom, Is.EqualTo(baseDate));

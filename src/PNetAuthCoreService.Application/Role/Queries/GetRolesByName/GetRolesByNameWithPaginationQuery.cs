@@ -41,27 +41,30 @@ namespace PNetAuthCoreService.Application.Role.Queries.GetRolByName
 
         public async Task<PaginatedList<RolDto>> Handle(GetPefilesByNameWithPaginationQuery request, CancellationToken cancellationToken)
         {
-            var queryable = _rolRepository.GetAllQueryableByName(request.Search);
+            var queryable =  _rolRepository.GetAllQueryableByName(request.Search);
 
             // Materializamos sincrónicamente la lista (para evitar problemas con ToListAsync en mocks)
-            var list = queryable.ToList();
+            // Forzamos la ejecución asíncrona aunque sea sobre un mock sin EF
+            var list = await Task.Run(() => queryable.ToList());
 
             var totalCount = list.Count;
 
-            var items = list
+            return MapAndPaginatedlist(list, request.PageNumber, request.PageSize);
+        }
+
+
+        private PaginatedList<RolDto> MapAndPaginatedlist(List<Rol> lista, int pageNumber, int pageSize)
+        {
+            var totalCount = lista.Count();
+
+            var items = lista
                 .OrderBy(r => r.Name)
-                .Skip((request.PageNumber - 1) * request.PageSize)
-                .Take(request.PageSize)
+                .Skip((pageNumber - 1) * pageSize)
+                .Take(pageSize)
                 .Select(r => r.Adapt<RolDto>())
                 .ToList();
 
-            // Como no hay await real, devolvemos Task.FromResult para cumplir async signature
-            return await Task.FromResult(new PaginatedList<RolDto>(items, totalCount, request.PageNumber, request.PageSize));
-        }
-
-        public static implicit operator GetRolByNameWithPaginationQueryHandler(GetPerfilesByNameWithPaginationHandler v)
-        {
-            throw new NotImplementedException();
+            return new PaginatedList<RolDto>(items, totalCount, pageNumber, pageSize);
         }
     }
 }

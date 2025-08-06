@@ -21,10 +21,10 @@ namespace PNetAuthCoreService.Application.Profile.Commands.CreateProfile
                .MaximumLength(100).WithMessage("El campo Name no debe superar los 100 caracteres.")
                .MustAsync(async (command, name, cancellation) =>
                {
-                   var existingRol = await _perfilRepository.GetOneAsync(r => r.Name.ToLower() == name.ToLower());
-                   return existingRol == null;
+                   var existingPerfil = await _perfilRepository.GetOneAsync(r => r.Name.ToLower() == name.ToLower());
+                   return existingPerfil == null;
                })
-                 .WithMessage("Ya existe un rol con ese nombre.");
+                 .WithMessage("Ya existe un perfil con ese nombre.");
 
 
             //Description

@@ -8,17 +8,19 @@ using PNetAuthCoreService.Domain.Entities;
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Linq.Expressions;
 using System.Text;
 using System.Threading.Tasks;
+using GetActivosWithPaginationQueryHandler = PNetAuthCoreService.Application.Profile.Queries.GetAllPerfiles.GetActivosWithPaginationQueryHandler;
 
 namespace PNetauthCoreService.Application.FunctionalTests.Profile.Queries
 {
     [TestFixture]
-    public class GetAllPerfilesWithPaginationQueryValidatorTest
+    public class GetActivosWithPaginationQueryValidatorTest
     {
         private Mock<IPerfilRepository> _perfilRepositoryMock;
         private Mock<IUnitOfWork> _unitOfWorkMock;
-        private GetAllPerfilesWithPaginationQueryHandler _handler;
+        private GetActivosWithPaginationQueryHandler _handler;
 
         [SetUp]
         public void Setup()
@@ -27,7 +29,7 @@ namespace PNetauthCoreService.Application.FunctionalTests.Profile.Queries
             _perfilRepositoryMock = new Mock<IPerfilRepository>();
             _unitOfWorkMock = new Mock<IUnitOfWork>(); // No lo usás pero podés dejarlo
 
-            _handler = new GetAllPerfilesWithPaginationQueryHandler(_perfilRepositoryMock.Object);
+            _handler = new GetActivosWithPaginationQueryHandler(_perfilRepositoryMock.Object);
         }
 
         [Test]
@@ -43,10 +45,11 @@ namespace PNetauthCoreService.Application.FunctionalTests.Profile.Queries
     };
 
             _perfilRepositoryMock
-                .Setup(repo => repo.GetAllAsync())
-                .ReturnsAsync(perfiles);
+                 .Setup(repo => repo.GetAllByAsync(It.IsAny<Expression<Func<Perfil, bool>>>()))
+                 .ReturnsAsync(perfiles);
 
-            var query = new GetAllPerfilesWithPaginationQuery
+
+            var query = new PNetAuthCoreService.Application.Profile.Queries.GetAllPerfiles.GetActivosWithPaginationQuery
             {
                 PageNumber = 1,
                 PageSize = 2

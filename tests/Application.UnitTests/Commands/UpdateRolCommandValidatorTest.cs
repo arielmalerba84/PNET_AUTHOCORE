@@ -60,10 +60,10 @@ namespace PNetAuthCoreService.Test.Validators
                 RolId = 1,
                 Name = "Nombre válido",
                 Description = "Descripción válida",
-                IsEnabled = true,
-                IsDeleted = false,
-                DateFrom = DateTime.UtcNow.AddDays(-1),   // Fecha válida pasada
-                UpdateAt = DateTime.UtcNow.AddDays(-1)   // Fecha válida pasada
+                //IsEnabled = true,
+                //IsDeleted = false,
+                //DateFrom = DateTime.UtcNow.AddDays(-1),   // Fecha válida pasada
+                DateTo = DateTime.UtcNow.AddDays(-1)   // Fecha válida pasada
             };
 
         [Test] // Test para validar que el campo Name no puede estar vacío
