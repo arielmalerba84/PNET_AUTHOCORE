@@ -1,4 +1,5 @@
-﻿using System;
+﻿using PNetAuthCoreService.Application.Interfaces.Repositories;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -8,21 +9,37 @@ namespace PNetAuthCoreService.Application.PnetSystems.Commands.CreateSystem
 {
     public class CreateSystemCommandValidator : AbstractValidator<CreateSystemCommand>
     {
-        public CreateSystemCommandValidator()
+
+        private readonly IPnetSystemRepository _repo;
+        public CreateSystemCommandValidator(IPnetSystemRepository repo)
         {
 
-          
+            _repo = repo;
 
             RuleFor(x => x.Name)
                 .NotEmpty().WithMessage("El nombre es obligatorio")
-                .MaximumLength(100).WithMessage("El nombre no debe tener mas de 100 caracteres");
+                .MaximumLength(100).WithMessage("El nombre no debe tener mas de 100 caracteres")
+                .MustAsync(async (command, name, cancellation) =>
+                {
+                    var existingSystem = await _repo.GetOneAsync(p => p.Name.ToLower() == name.ToLower());
+                    return existingSystem == null;
 
-            RuleFor(x => x.SystemXApiKey)
-              .NotEmpty().WithMessage("El SystemXApiKey es obligatorio")
+                })
+                .WithMessage("Ya existe Sistema con ese nombre");
+
+            RuleFor(x => x.SystemXApiKey)          
               .MaximumLength(500).WithMessage("El SystemXApiKey no debe tener mas de 500 caracteres");
 
+
+            RuleFor(x => x.CreatedAt)
+               .Cascade(CascadeMode.Stop)
+               .Must(date => date != default(DateTime)) // No puede ser la fecha por defecto 01/01/0001
+                   .WithMessage("El campo CreatedAt es obligatorio y no puede ser la fecha por defecto.");
+               //.LessThan(DateTime.Now) // No puede ser posterior a la fecha actual UTC
+               //    .WithMessage($"El campo CreatedAt no puede ser una fecha posterior a la fecha actual {DateTime.Now:dd/MM/yyyy}");
+
             RuleFor(x => x.Description)
-              .MaximumLength(100).WithMessage("Description no debe tener mas de 500 caracteres");
+              .MaximumLength(500).WithMessage("Description no debe tener mas de 500 caracteres");
 
             RuleFor(x => x.SystemCode)
               .MaximumLength(100).WithMessage("El SystemCode no debe tener mas de 100 caracteres");

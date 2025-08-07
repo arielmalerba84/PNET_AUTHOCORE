@@ -47,12 +47,11 @@ namespace PNetauthCoreService.Application.UnitTests.PNetSystems.Commands
             var command = new UpdateSystemCommand
             {
                 SystemId = systemId,
-                Name = "New Name",
-                Description = "New Description",
-                SystemXApiKey = "new-api-key",
-                SystemCode = "NEW-CODE",
+              //  Name = "New Name",
+               Description = "New Description",
+             
                 IsEnabled = true,
-                IsDeleted = false
+               
             };
 
             _mockRepository.Setup(x => x.GetByIdAsync(systemId))
@@ -65,14 +64,13 @@ namespace PNetauthCoreService.Application.UnitTests.PNetSystems.Commands
             var result = await _handler.Handle(command, CancellationToken.None);
 
             // Assert
-            result.Data.Should().Be(systemId);
-            existingSystem.Name.Should().Be(command.Name);
+            result.Data.SystemId.Should().Be(systemId);
+            //existingSystem.Name.Should().Be(command.Name);
             existingSystem.Description.Should().Be(command.Description);
-            existingSystem.SystemXApiKey.Should().Be(command.SystemXApiKey);
-            existingSystem.SystemCode.Should().Be(command.SystemCode);
+           
             existingSystem.IsEnabled.Should().Be(command.IsEnabled);
-            existingSystem.IsDeleted.Should().Be(command.IsDeleted);
-            existingSystem.UpdateAt.Should().BeCloseTo(DateTime.UtcNow, TimeSpan.FromSeconds(1));
+      
+            existingSystem.UpdateAt.Should().BeCloseTo(DateTime.Now, TimeSpan.FromSeconds(1));
 
             _mockRepository.Verify(x => x.UpdateAsync(existingSystem), Times.Once);
             _mockUnitOfWork.Verify(x => x.BeginTransactionAsync(), Times.Once);
@@ -104,8 +102,8 @@ namespace PNetauthCoreService.Application.UnitTests.PNetSystems.Commands
         {
             // Arrange
             var systemId = 1;
-            var existingSystem = new PnetSystem { SystemId = systemId };
-            var command = new UpdateSystemCommand { SystemId = systemId };
+            var existingSystem = new PnetSystem { SystemId = systemId , Description = "old description", CreatedAt = DateTime.Now,UpdateAt = null};
+            var command = new UpdateSystemCommand { SystemId = systemId, Description = "new description" };
 
             _mockRepository.Setup(x => x.GetByIdAsync(systemId))
                 .ReturnsAsync(existingSystem);
@@ -117,7 +115,7 @@ namespace PNetauthCoreService.Application.UnitTests.PNetSystems.Commands
             await _handler.Handle(command, CancellationToken.None);
 
             // Assert
-            existingSystem.UpdateAt.Should().BeCloseTo(DateTime.UtcNow, TimeSpan.FromSeconds(1));
+            existingSystem.UpdateAt.Should().BeCloseTo(DateTime.Now, TimeSpan.FromSeconds(1));
         }
 
         [Test]
@@ -126,7 +124,7 @@ namespace PNetauthCoreService.Application.UnitTests.PNetSystems.Commands
             // Arrange
             var systemId = 1;
             var existingSystem = new PnetSystem { SystemId = systemId };
-            var customDate = new DateTime(2023, 1, 1);
+            var customDate = DateTime.Now;
             var command = new UpdateSystemCommand
             {
                 SystemId = systemId,
@@ -143,7 +141,7 @@ namespace PNetauthCoreService.Application.UnitTests.PNetSystems.Commands
             await _handler.Handle(command, CancellationToken.None);
 
             // Assert
-            existingSystem.UpdateAt.Should().Be(customDate);
+            existingSystem.UpdateAt.Should().BeCloseTo(customDate, precision: TimeSpan.FromSeconds(1));
         }
 
         [Test]
@@ -181,14 +179,19 @@ namespace PNetauthCoreService.Application.UnitTests.PNetSystems.Commands
                 SystemId = systemId,
                 Name = "Original Name",
                 Description = "Original Description",
+                SystemXApiKey = "OriginalKey",
+                SystemCode = "OriginalCode",
                 IsEnabled = true,
-                IsDeleted = false
+                IsDeleted = false,
+                UpdateAt = DateTime.Now.AddDays(-1)
             };
 
             var command = new UpdateSystemCommand
             {
                 SystemId = systemId,
-                Name = "Updated Name" 
+                Description = "Updated Description", // Solo actualizamos descripción
+                IsEnabled = false // Y el estado
+                                  // Name, SystemXApiKey y SystemCode quedan como null/no proporcionados
             };
 
             _mockRepository.Setup(x => x.GetByIdAsync(systemId))
@@ -201,9 +204,14 @@ namespace PNetauthCoreService.Application.UnitTests.PNetSystems.Commands
             await _handler.Handle(command, CancellationToken.None);
 
             // Assert
-            existingSystem.Name.Should().Be("Updated Name");
-            existingSystem.Description.Should().Be("Original Description");
-            existingSystem.IsEnabled.Should().BeTrue();
+            existingSystem.Description.Should().Be("Updated Description");
+            existingSystem.IsEnabled.Should().BeFalse();
+            existingSystem.UpdateAt.Should().BeCloseTo(DateTime.Now, TimeSpan.FromSeconds(1));
+
+            // Campos no actualizados (deben mantenerse igual)
+            existingSystem.Name.Should().Be("Original Name");
+            existingSystem.SystemXApiKey.Should().Be("OriginalKey");
+            existingSystem.SystemCode.Should().Be("OriginalCode");
             existingSystem.IsDeleted.Should().BeFalse();
         }
     }

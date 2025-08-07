@@ -31,9 +31,22 @@ namespace PNetAuthCoreService.Infrastructure.Repositories
             return await _dbSet.Where(u => u.Name.Contains(name)).ToListAsync();
         }
 
-        public async Task<IList<PnetSystem>> GetEnabledAsync()
+        public async Task<IList<PnetSystem>> GetEnabledAsync(bool IsEnabled )
         {
-            return await _dbSet.Where(s => s.IsEnabled).ToListAsync();
+            //return await _dbSet.Where(s => s.IsEnabled).ToListAsync();
+            return await _dbSet
+    .Where(s => s.IsEnabled == IsEnabled)
+    .AsNoTracking()  // Recomendado para operaciones de solo lectura
+    .ToListAsync();
+        }
+
+        public async Task<IList<PnetSystem>> GetExistingAsync(bool isDeleted)
+        {
+            
+            return await _dbSet
+       .Where(s => s.IsDeleted == isDeleted)
+       .AsNoTracking()  
+       .ToListAsync();
         }
     }
 }

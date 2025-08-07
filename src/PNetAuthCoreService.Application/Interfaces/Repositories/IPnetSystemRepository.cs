@@ -10,7 +10,9 @@ namespace PNetAuthCoreService.Application.Interfaces.Repositories
         IQueryable<PnetSystem> GetSystemQuery(bool asTracking = false);
         Task<IList<PnetSystem>> GetByNameAsync(string name);
 
-        Task<IList<PnetSystem>> GetEnabledAsync();
+        Task<IList<PnetSystem>> GetEnabledAsync(bool IsEnabled);
+
+        Task<IList<PnetSystem>> GetExistingAsync(bool isDeleted);
 
     }
 }

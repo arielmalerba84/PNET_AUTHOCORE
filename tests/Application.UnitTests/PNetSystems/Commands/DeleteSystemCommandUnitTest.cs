@@ -58,7 +58,7 @@ namespace PNetauthCoreService.Application.UnitTests.PNetSystems.Commands
             // Assert
             // result.Should().Be(systemId);
             result.Should().NotBeNull();
-            result.Data.Should().Be(systemId);
+            result.Data.SystemId.Should().Be(systemId);
             existingSystem.IsDeleted.Should().BeTrue();
             existingSystem.UpdateAt.Should().BeCloseTo(DateTime.UtcNow, TimeSpan.FromSeconds(1));
 
@@ -138,31 +138,13 @@ namespace PNetauthCoreService.Application.UnitTests.PNetSystems.Commands
 
             // Assert
             result.Should().NotBeNull();
-            result.Data.Should().Be(systemId);
+            result.Data.SystemId.Should().Be(systemId);
 
             // Verificar que se actualizó con el valor correcto
             _mockRepository.Verify(x => x.UpdateAsync(existingSystem), Times.Once);
         }
 
-        //[Test]
-        //public async Task Handle_WhenRepositoryFails_ShouldReturnFailedResult()
-        //{
-        //    // Arrange
-        //    var expectedError = ErrorCodeResponse.FieldDataInvalid;
-
-        //    _mockRepository.Setup(x => x.GetByIdAsync(It.IsAny<int>()))
-        //        .ThrowsAsync(new Exception("Database error"));
-
-         
-        //    // Act
-        //    var result = await _handler.Handle(new DeleteSystemCommand(), CancellationToken.None);
-
-        //    // Assert
-        //    result.Success.Should().BeFalse();
-        //    result.Errors.Should().NotBeEmpty();
-        //    result.Errors.Should().Be(expectedError);
-        //    _mockRepository.Verify(x => x.GetByIdAsync(It.IsAny<int>()), Times.Once);
-        //}
+       
 
     }
 }

@@ -88,7 +88,7 @@ namespace PNetauthCoreService.Application.UnitTests.PNetSystems.Commands
             public async Task Handle_WithCustomCreatedAt_ShouldUseProvidedValue()
             {
                 // Arrange
-                var customDate = new DateTime(2023, 1, 1);
+                var customDate = DateTime.Now;
                 var command = new CreateSystemCommand
                 {
                     Name = "Test System",
@@ -108,19 +108,19 @@ namespace PNetauthCoreService.Application.UnitTests.PNetSystems.Commands
                 await _handler.Handle(command, CancellationToken.None);
 
                 // Assert
-                createdSystem?.CreatedAt.Should().Be(customDate);
-            }
+                createdSystem?.CreatedAt.Should().BeCloseTo(customDate, precision: TimeSpan.FromSeconds(1));
+        }
 
             [Test]
             public async Task Handle_WithUpdateAtProvided_ShouldUseProvidedValue()
             {
                 // Arrange
-                var customDate = new DateTime(2023, 1, 1);
+              
                 var command = new CreateSystemCommand
                 {
                     Name = "Test System",
                     SystemXApiKey = "test-api-key",
-                    UpdateAt = customDate
+                    UpdateAt = null
                 };
 
                 PnetSystem? createdSystem = null;
@@ -135,7 +135,7 @@ namespace PNetauthCoreService.Application.UnitTests.PNetSystems.Commands
                 await _handler.Handle(command, CancellationToken.None);
 
                 // Assert
-                createdSystem?.UpdateAt.Should().Be(customDate);
+                createdSystem?.UpdateAt.Should().Be(null);
             }
         }
 }

@@ -18,8 +18,8 @@ namespace PNetAuthCoreService.Application.PnetSystems.Queries.GetEnabledSystems
             _pnetrepository = repository;
 
             RuleFor(x => x.IsEnabled)
-                .NotNull().WithMessage("El estado es obligatorio")        
-                .Equal(true).WithMessage("El sistema debe estar habilitado");
+                .NotNull().WithMessage("El estado es obligatorio");        
+               
 
 
 

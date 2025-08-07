@@ -10,6 +10,8 @@ using PNetAuthCoreService.Application.PnetSystems.Commands.DeleteSystem;
 using PNetAuthCoreService.Application.PnetSystems.Commands.UpdateSystem;
 using PNetAuthCoreService.Application.PnetSystems.Dto;
 using PNetAuthCoreService.Application.PnetSystems.Queries;
+using PNetAuthCoreService.Application.PnetSystems.Queries.GetEnabledSystems;
+using PNetAuthCoreService.Application.PnetSystems.Queries.GetExistingSystems;
 using PNetAuthCoreService.Application.PnetSystems.Queries.GetOneSystem;
 using PNetAuthCoreService.Application.PnetSystems.Queries.GetSystemsWithPagination;
 using Swashbuckle.AspNetCore.Annotations;
@@ -36,24 +38,40 @@ namespace PNetAuthCoreService.Api.Controllers
             return sender.Send(query);
         }
 
+        [HttpGet("GetExistingSystems")]
+        [SwaggerOperation("Obtener Areas existentes", "Listado de sistemas existentes")]
+        public Task<ResultResponse<IList<PnetSystemsDto>>> GetExistingAreas(ISender sender, [FromQuery] GetExistingSystems query)
+        {
+            return sender.Send(query);
+        }
+
+        [HttpGet("GetEnabledSystems")]
+        [SwaggerOperation("Obtener Areas activas", "Listado de sistemas Activos")]
+        public Task<ResultResponse<IList<PnetSystemsDto>>> GetEnabledAreas(ISender sender, [FromQuery] GetEnabledSystems query)
+        {
+            return sender.Send(query);
+        }
+
+
+
         [HttpPost("CreateSystem")]
-        [SwaggerOperation("Crear un sistema", "dfdfdf")]
+        [SwaggerOperation("Crear un sistema", "Datos del sistema")]
         public Task<ResultResponse<int>> CreateSystem(ISender sender, [FromQuery] CreateSystemCommand command)
         {
             return sender.Send(command);
         }
 
-        [HttpPost("UpdateSystem")]
-        [SwaggerOperation("Actualizar un sistema", "dfdfdf")]
-        public Task<ResultResponse<int>> UpdateSystem(ISender sender, [FromQuery] UpdateSystemCommand command)
+        [HttpPut("UpdateSystem")]
+        [SwaggerOperation("Actualizar un sistema", "Formulario Sistemas")]
+        public Task<ResultResponse<PnetSystemsDto>> UpdateSystem(ISender sender, [FromQuery] UpdateSystemCommand command)
         {
             return sender.Send(command);
         }
 
 
-        [HttpPost("DeleteSystem")]
-        [SwaggerOperation("Actualizar un sistema", "dfdfdf")]
-        public Task<ResultResponse<int>> UpdateSystem(ISender sender, [FromQuery] DeleteSystemCommand command)
+        [HttpDelete("DeleteSystem")]
+        [SwaggerOperation("Eliminar un sistema", "Sistema a eliminar")]
+        public Task<ResultResponse<PnetSystemsDto>> UpdateSystem(ISender sender, [FromQuery] DeleteSystemCommand command)
         {
             return sender.Send(command);
         }

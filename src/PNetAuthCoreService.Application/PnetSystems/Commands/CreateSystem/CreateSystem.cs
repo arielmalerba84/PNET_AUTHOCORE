@@ -47,8 +47,8 @@ namespace PNetAuthCoreService.Application.PnetSystems.Commands.CreateSystem
                 Description = request.Description,
                 SystemXApiKey = request.SystemXApiKey,
                 SystemCode = request.SystemCode,
-                CreatedAt = request.CreatedAt,
-                UpdateAt = request.UpdateAt,
+                CreatedAt = DateTime.Now,
+                UpdateAt = null,
                 IsEnabled = request.IsEnabled,
                 IsDeleted = request.IsDeleted
 

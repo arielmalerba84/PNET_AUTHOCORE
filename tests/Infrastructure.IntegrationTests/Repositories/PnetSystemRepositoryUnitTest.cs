@@ -20,7 +20,7 @@ using System.Threading.Tasks;
 namespace PNetauthCoreService.Infrastructure.IntegrationTests.Repositories
 {
     [TestFixture]
-    public class PnetSystemRepositoryUnitTest
+    public class PnetSystemRepositoryUnitTest 
     {
 
         private Mock<ApplicationDbContext> _mockContext;
@@ -28,14 +28,15 @@ namespace PNetauthCoreService.Infrastructure.IntegrationTests.Repositories
         private PNetSystemRepository _repository;
         private List<PnetSystem> _testSystems;
 
+       
         [SetUp]
         public void Setup()
         {
             _testSystems = new List<PnetSystem>
             {
-                new PnetSystem { SystemId = 1, Name = "System A", IsEnabled = true },
-                new PnetSystem { SystemId = 2, Name = "System B", IsEnabled = false },
-                new PnetSystem { SystemId = 3, Name = "Another System", IsEnabled = true }
+                new PnetSystem { SystemId = 1, Name = "System A", IsEnabled = true , IsDeleted = false},
+                new PnetSystem { SystemId = 2, Name = "System B", IsEnabled = false ,IsDeleted = true},
+                new PnetSystem { SystemId = 3, Name = "Another System", IsEnabled = true , IsDeleted = false}
             };
 
             // Configurar el mock DbSet
@@ -66,8 +67,10 @@ namespace PNetauthCoreService.Infrastructure.IntegrationTests.Repositories
             result.Count().Should().Be(3);
         }
 
-
-
+      
+       
+       
+       
 
         [Test]
         public async Task AddAsync_ShouldAddSystem()
@@ -107,7 +110,27 @@ namespace PNetauthCoreService.Infrastructure.IntegrationTests.Repositories
         }
 
 
+        [Test]
+        public async Task UpdateAsync_UpdatesRoleSuccessfully()
+        {
 
+            // Arrange
+            var systemToUpdate = new PnetSystem { SystemId = 1, Name = "System A", Description = "System A ", IsEnabled = true };
+           
+         
+
+          
+
+            systemToUpdate.Description = "Actualizada descripción";
+            // Act
+            await _repository.UpdateAsync(systemToUpdate);
+
+            // Assert
+            Assert.AreEqual("Actualizada descripción", systemToUpdate!.Description);
+            _mockContext.Verify(m => m.SaveChangesAsync(It.IsAny<CancellationToken>()), Times.Once);
+        }
 
     }
+
+   
 }

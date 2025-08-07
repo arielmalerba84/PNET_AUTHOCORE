@@ -42,20 +42,20 @@ namespace PNetAuthCoreService.Domain.Entities
 
         public bool IsEnabled { get; set; } = true;
 
-        private bool _done;
-        public bool Done
-        {
-            get => _done;
-            set
-            {
-                if (value && !_done)
-                {
-                    AddDomainEvent(new PnetSystemCompletedEvent(this));
-                }
+        //private bool _done;
+        //public bool Done
+        //{
+        //    get => _done;
+        //    set
+        //    {
+        //        if (value && !_done)
+        //        {
+        //            AddDomainEvent(new PnetSystemCompletedEvent(this));
+        //        }
 
-                _done = value;
-            }
-        }
+        //        _done = value;
+        //    }
+        //}
 
     }
 }

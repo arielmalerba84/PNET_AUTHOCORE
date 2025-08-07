@@ -20,6 +20,7 @@ namespace PNetAuthCoreService.Application.PnetSystems.Queries.GetOneSystem
 
             RuleFor(x => x.SystemId)
                 .NotEmpty().WithMessage("El campo ID es obligatorio")
+                .GreaterThan(0).WithMessage("Id debe ser mayor a 0")
                 .MustAsync(ExistId).WithMessage(x => $"El proceso con ID {x.SystemId} no existe");
 
 
