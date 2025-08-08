@@ -12,6 +12,7 @@
     <PackageReference Include="Mapster.EFCore" />
     <PackageReference Include="Microsoft.AspNetCore.Http.Abstractions" />
     <PackageReference Include="Microsoft.EntityFrameworkCore" />
+    <PackageReference Include="Newtonsoft.Json" />
     <PackageReference Include="Swashbuckle.AspNetCore" />
     <PackageReference Include="Swashbuckle.AspNetCore.Annotations" />
   </ItemGroup>
@@ -19,6 +20,10 @@
   <ItemGroup>
     <ProjectReference Include="..\..\..\pnet-framework-be\ApiBase\PNet.Framework.Aplication\PNet.Framework.Aplication.csproj" />
     <ProjectReference Include="..\PNetAuthCoreService.Domain\PNetAuthCoreService.Domain.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Folder Include="Security\Commands\" />
   </ItemGroup>
 
 </Project>
