@@ -11,14 +11,13 @@ using System.Threading.Tasks;
 
 namespace PNetAuthCoreService.Domain.Entities
 {
-    [Table("Systems")]
+   
     public class PnetSystem : BaseEntity, ISoftDeletable
     {
         public bool IsDeleted { get; set; }
 
 
-        [Key]
-        [DatabaseGenerated(DatabaseGeneratedOption.Identity)]
+      
         public int SystemId { get; set; }
 
 
