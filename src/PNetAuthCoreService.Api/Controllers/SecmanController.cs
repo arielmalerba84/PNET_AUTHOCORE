@@ -2,10 +2,13 @@
 using Microsoft.AspNetCore.Mvc;
 using PNet.Framework.Aplication.Common.Wrappers;
 using PNetAuthCoreService.Application.Role.Dto;
+using PNetAuthCoreService.Application.Security.Commands;
 using PNetAuthCoreService.Application.Security.Dto;
 using PNetAuthCoreService.Application.Security.Queries.GeneratePassword;
 using PNetAuthCoreService.Application.Security.Queries.HealthCheck;
 using PNetAuthCoreService.Application.Security.Queries.Policies;
+using PNetAuthCoreService.Application.Security.Queries.SecmanRoles;
+using PNetAuthCoreService.Application.Security.Queries.SecmanUsers;
 using Swashbuckle.AspNetCore.Annotations;
 
 namespace PNetAuthCoreService.Api.Controllers
@@ -39,6 +42,31 @@ namespace PNetAuthCoreService.Api.Controllers
         public async Task<ResultResponse<PoliciesDto>> GetPolicies(ISender sender)
         {
             return await sender.Send(new GetPoliciesQuery());
+        }
+
+        [HttpGet("GetUsers")]
+        [SwaggerOperation(Summary = "Mostrar los usuarios de secman",
+         Description = "Retorna la lista de usuarios de secman con sus propiedades respectivas")]
+        public async Task<ResultResponse<List<SecmanUserDto>>> GetUsers(ISender sender)
+        {
+            return await sender.Send(new GetSecmanUsersQuery());    
+        }
+
+        [HttpGet("GetRoles")]
+        [SwaggerOperation(Summary = "Mostrar los roles de secman",
+         Description = "Retorna la lista de roles de secman con sus propiedades respectivas")]
+        public async Task<ResultResponse<SecmanRolesData>> GetRoles(ISender sender)
+        {
+            return await sender.Send(new GetSecmanRolesQuery());
+        }
+
+
+        [HttpPost("GenerateRecoveryToken")]
+        [SwaggerOperation(Summary = "Mostrar los roles de secman",
+         Description = "Retorna la lista de roles de secman con sus propiedades respectivas")]
+        public async Task<ResultResponse<RecoveryTokenDto>> GenerateRecoveryToken(ISender sender,GenerateRecoveryTokenCommand command)
+        {
+            return await sender.Send(command);
         }
     }
 }

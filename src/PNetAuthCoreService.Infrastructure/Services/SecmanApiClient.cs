@@ -4,6 +4,7 @@ using PNet.Framework.Aplication.Common.Wrappers;
 using PNet.Framework.Aplication.Interfaces.RestApi;
 using PNetAuthCoreService.Application.Interfaces.Services;
 using PNetAuthCoreService.Application.Role.Dto;
+using PNetAuthCoreService.Application.Security.Commands;
 using PNetAuthCoreService.Application.Security.Dto;
 using PNetAuthCoreService.Infrastructure.Data.Configurations;
 using RestSharp;
@@ -70,7 +71,7 @@ namespace PNetAuthCoreService.Infrastructure.Services
                 {
                     { "x-api-key", _settings.ApiKey }
                 };
-            var apiResponse = await _clientRestApi.GetAsync<ApiResponse<PoliciesDto>>(
+            var apiResponse = await _clientRestApi.GetAsync<SecmanApiResponse<PoliciesDto>>(
                 url,
                 parameters,
                 urlSegmentType: false,
@@ -80,5 +81,70 @@ namespace PNetAuthCoreService.Infrastructure.Services
             return ResultResponse<PoliciesDto>.Ok(apiResponse.Data!);
 
         }
+
+        public async Task<ResultResponse<List<SecmanUserDto>>> GetSecmanUsers()
+        {
+
+            var url = $"{_settings.BaseUrl}/api/v1/application/users";
+
+            var parameters = new Dictionary<string, object>
+            {
+                { "x-api-key", _settings.ApiKey}
+            };
+
+            var apiResponse = await _clientRestApi
+            .GetAsync<SecmanApiResponse<List<SecmanUserDto>>>(
+                url,
+                parameters,
+                urlSegmentType: false,
+                useKey: true
+        );
+
+            return ResultResponse<List<SecmanUserDto>>.Ok(apiResponse.Data!);
+        }
+
+        public async Task<ResultResponse<SecmanRolesData>> GetSecmanRoles()
+        {
+            var url = $"{_settings.BaseUrl}/api/v1/application_get_rols";
+
+            var parameters = new Dictionary<string, object>
+    {
+        { "x-api-key", _settings.ApiKey }
+    };
+
+            var apiResponse = await _clientRestApi
+                .GetAsync<SecmanApiResponse<SecmanRolesData>>(
+                    url,
+                    parameters,
+                    urlSegmentType: false,
+                    useKey: true
+                );
+
+            return ResultResponse<SecmanRolesData>.Ok(apiResponse.Data!);
+        }
+
+        public async Task<ResultResponse<RecoveryTokenDto>> RecoveryToken(GenerateRecoveryTokenCommand command)
+        {
+            var url = $"{_settings.BaseUrl}/api/v1/auth/password_reset/generate_recovery_token";
+
+            var parameters = new Dictionary<string, object>
+                {
+                    {"x-api-key", _settings.ApiKey}
+                };
+
+            
+            var apiResponse = await _clientRestApi.PostAsyncGeneric<RecoveryTokenDto>(
+                url,
+                body: command!,
+                parameters: parameters,
+                urlSegmentType: false
+            );
+
+                return ResultResponse<RecoveryTokenDto>.Ok(apiResponse);
+           
+        }
     }
+
+
 }
+

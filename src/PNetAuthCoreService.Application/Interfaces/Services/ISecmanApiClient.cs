@@ -1,5 +1,6 @@
 ﻿using PNet.Framework.Aplication.Common.Wrappers;
 using PNetAuthCoreService.Application.Role.Dto;
+using PNetAuthCoreService.Application.Security.Commands;
 using PNetAuthCoreService.Application.Security.Dto;
 using System;
 using System.Collections.Generic;
@@ -14,5 +15,9 @@ namespace PNetAuthCoreService.Application.Interfaces.Services
         Task<ResultResponse<GeneratePasswordDto>> GeneratePasswordAsync();
         Task<ResultResponse<HealthCheckDto>> GetHealthCheck();
         Task<ResultResponse<PoliciesDto>> GetPolicies();
+        Task<ResultResponse<List<SecmanUserDto>>> GetSecmanUsers();
+        Task<ResultResponse<SecmanRolesData>> GetSecmanRoles();
+
+        Task<ResultResponse<RecoveryTokenDto>> RecoveryToken(GenerateRecoveryTokenCommand command);
     }
 }
