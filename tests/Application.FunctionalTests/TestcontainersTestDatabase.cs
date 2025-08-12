@@ -1,66 +1,66 @@
-﻿using Microsoft.Data.SqlClient;
-using Microsoft.EntityFrameworkCore;
-using PNetauthCoreService.Infrastructure.Data;
-using Respawn;
-using System.Data.Common;
-using Testcontainers.MsSql;
+﻿//using Microsoft.Data.SqlClient;
+//using Microsoft.EntityFrameworkCore;
 
-namespace PNetauthCoreService.Application.FunctionalTests;
+//using Respawn;
+//using System.Data.Common;
+//using Testcontainers.MsSql;
 
-public class TestcontainersTestDatabase : ITestDatabase
-{
-    private readonly MsSqlContainer _container;
-    private DbConnection _connection = null!;
-    private string _connectionString = null!;
-    private Respawner _respawner = null!;
+//namespace PNetauthCoreService.Application.FunctionalTests;
 
-    public TestcontainersTestDatabase()
-    {
-        _container = new MsSqlBuilder()
-            .WithAutoRemove(true)
-            .Build();
-    }
+//public class TestcontainersTestDatabase : ITestDatabase
+//{
+//    private readonly MsSqlContainer _container;
+//    private DbConnection _connection = null!;
+//    private string _connectionString = null!;
+//    private Respawner _respawner = null!;
 
-    //public async Task InitialiseAsync()
-    //{
-    //    await _container.StartAsync();
+//    public TestcontainersTestDatabase()
+//    {
+//        _container = new MsSqlBuilder()
+//            .WithAutoRemove(true)
+//            .Build();
+//    }
 
-    //    _connectionString = _container.GetConnectionString();
+//    //public async Task InitialiseAsync()
+//    //{
+//    //    await _container.StartAsync();
 
-    //    _connection = new SqlConnection(_connectionString);
+//    //    _connectionString = _container.GetConnectionString();
 
-    //    var options = new DbContextOptionsBuilder<ApplicationDbContext>()
-    //        .UseSqlServer(_connectionString)
-    //        .Options;
+//    //    _connection = new SqlConnection(_connectionString);
 
-    //    var context = new ApplicationDbContext(options);
+//    //    var options = new DbContextOptionsBuilder<ApplicationDbContext>()
+//    //        .UseSqlServer(_connectionString)
+//    //        .Options;
 
-    //    context.Database.Migrate();
+//    //    var context = new ApplicationDbContext(options);
 
-    //    _respawner = await Respawner.CreateAsync(_connectionString, new RespawnerOptions
-    //    {
-    //        TablesToIgnore = new Respawn.Graph.Table[] { "__EFMigrationsHistory" }
-    //    });
-    //}
+//    //    context.Database.Migrate();
 
-    public DbConnection GetConnection()
-    {
-        return _connection;
-    }
+//    //    _respawner = await Respawner.CreateAsync(_connectionString, new RespawnerOptions
+//    //    {
+//    //        TablesToIgnore = new Respawn.Graph.Table[] { "__EFMigrationsHistory" }
+//    //    });
+//    //}
 
-    public async Task ResetAsync()
-    {
-        await _respawner.ResetAsync(_connectionString);
-    }
+//    public DbConnection GetConnection()
+//    {
+//        return _connection;
+//    }
 
-    public async Task DisposeAsync()
-    {
-        await _connection.DisposeAsync();
-        await _container.DisposeAsync();
-    }
+//    public async Task ResetAsync()
+//    {
+//        await _respawner.ResetAsync(_connectionString);
+//    }
 
-    public Task InitialiseAsync()
-    {
-        throw new NotImplementedException();
-    }
-}
+//    public async Task DisposeAsync()
+//    {
+//        await _connection.DisposeAsync();
+//        await _container.DisposeAsync();
+//    }
+
+//    public Task InitialiseAsync()
+//    {
+//        throw new NotImplementedException();
+//    }
+//}

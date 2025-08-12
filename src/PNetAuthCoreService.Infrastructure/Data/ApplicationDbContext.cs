@@ -9,4 +9,6 @@ public class ApplicationDbContext : AppDbContext
     public ApplicationDbContext(DbContextOptions<ApplicationDbContext> options) : base(options) { }
 
     public DbSet<ProcessItem> ProcessItems => Set<ProcessItem>();
+    
+   public DbSet<PnetSystem> Systems => Set<PnetSystem>();
 }

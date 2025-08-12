@@ -1,7 +1,7 @@
 ﻿using FluentAssertions;
 using NUnit.Framework;
-using PNetauthCoreService.Domain.Exceptions;
-using PNetauthCoreService.Domain.ValueObjects;
+using PNetAuthCoreService.Domain.Exceptions;
+using PNetAuthCoreService.Domain.ValueObjects;
 
 namespace PNetauthCoreService.Domain.UnitTests.ValueObjects;
 

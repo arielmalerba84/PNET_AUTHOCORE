@@ -1,14 +1,14 @@
-﻿using System.Data.Common;
+﻿//using System.Data.Common;
 
-namespace PNetauthCoreService.Application.FunctionalTests;
+//namespace PNetauthCoreService.Application.FunctionalTests;
 
-public interface ITestDatabase
-{
-    Task InitialiseAsync();
+//public interface ITestDatabase
+//{
+//    Task InitialiseAsync();
 
-    DbConnection GetConnection();
+//    DbConnection GetConnection();
 
-    Task ResetAsync();
+//    Task ResetAsync();
 
-    Task DisposeAsync();
-}
+//    Task DisposeAsync();
+//}
