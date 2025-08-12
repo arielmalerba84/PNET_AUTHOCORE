@@ -108,9 +108,9 @@ namespace PNetAuthCoreService.Infrastructure.Services
             var url = $"{_settings.BaseUrl}/api/v1/application_get_rols";
 
             var parameters = new Dictionary<string, object>
-    {
-        { "x-api-key", _settings.ApiKey }
-    };
+                {
+                    { "x-api-key", _settings.ApiKey }
+                };
 
             var apiResponse = await _clientRestApi
                 .GetAsync<SecmanApiResponse<SecmanRolesData>>(
@@ -118,8 +118,8 @@ namespace PNetAuthCoreService.Infrastructure.Services
                     parameters,
                     urlSegmentType: false,
                     useKey: true
-                );
-
+                ); 
+            
             return ResultResponse<SecmanRolesData>.Ok(apiResponse.Data!);
         }
 
@@ -142,6 +142,26 @@ namespace PNetAuthCoreService.Infrastructure.Services
 
                 return ResultResponse<RecoveryTokenDto>.Ok(apiResponse);
            
+        }
+
+        public async Task<ResultResponse<SecmanCreateUserResponseDto>> CreateUser(CreateUserCommand user)
+        {
+            var url = $"{_settings.BaseUrl}/api/v1/application/users/new";
+
+            var parameters = new Dictionary<string, object>
+    {
+        { "x-api-key", _settings.ApiKey }
+    };
+
+            var apiResponse = await _clientRestApi.PostAsync<Application.Security.Dt.SecmanApiResponse>(
+          url,
+          body: user,
+          parameters: parameters,
+          urlSegmentType: false
+      );
+
+            // Mapear el contenido 'data' dentro del ResultResponse
+            return ResultResponse<SecmanCreateUserResponseDto>.Ok(apiResponse.Data);
         }
     }
 

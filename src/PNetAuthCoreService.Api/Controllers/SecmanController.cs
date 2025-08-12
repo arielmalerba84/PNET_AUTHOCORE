@@ -68,5 +68,12 @@ namespace PNetAuthCoreService.Api.Controllers
         {
             return await sender.Send(command);
         }
+
+        [HttpPost("CreateUser")]
+        public async Task<ResultResponse<SecmanCreateUserResponseDto>> CreateUser(ISender sender,[FromBody] CreateUserCommand command) 
+        {
+            return await sender.Send(command);
+        }
+
     }
 }

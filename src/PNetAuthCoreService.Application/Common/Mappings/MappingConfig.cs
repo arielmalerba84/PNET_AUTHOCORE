@@ -16,6 +16,8 @@ namespace PNetAuthCoreService.Application.Common.Mappings
             config.NewConfig<ProcessItem, LookupDto>()
                  .Map(dest => dest.Description, src => src.ProcessDescription);
 
+
+          
         }
     }
 }
