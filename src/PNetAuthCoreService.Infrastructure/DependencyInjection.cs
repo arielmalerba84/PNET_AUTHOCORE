@@ -38,12 +38,11 @@ public static class DependencyInjection
         services.AddScoped<AppDbContext, ApplicationDbContext>();
         services.AddScoped<IUnitOfWork, UnitOfWork>();
         services.AddScoped(typeof(IBaseRepository<>), typeof(BaseRepository<>));
-        
-        services.AddScoped<IProcessItemRepository, ProcessItemRepository>();
+
         services.AddScoped<IRolRepository, RolRepository>();
         services.AddScoped<IPerfilRepository, PerfilRepository>();
-
-        
+        services.AddScoped<IProcessItemRepository, ProcessItemRepository>();
+        services.AddScoped<IPnetSystemRepository, PNetSystemRepository>();
 
         return services;
     }

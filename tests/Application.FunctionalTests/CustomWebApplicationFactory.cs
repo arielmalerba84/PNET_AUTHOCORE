@@ -6,8 +6,8 @@
 //using Microsoft.Extensions.DependencyInjection;
 //using Microsoft.Extensions.DependencyInjection.Extensions;
 //using Microsoft.VisualStudio.TestPlatform.TestHost;
-//using PNetauthCoreService.Application.Common.Interfaces;
-//using PNetauthCoreService.Infrastructure.Data;
+//using PNetAuthCoreService.Application.Common.Interfaces;
+//using PNetAuthCoreService.Infrastructure.Data;
 //using System.Data.Common;
 
 //namespace PNetauthCoreService.Application.FunctionalTests;
