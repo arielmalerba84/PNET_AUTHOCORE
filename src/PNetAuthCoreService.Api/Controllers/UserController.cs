@@ -22,7 +22,7 @@ namespace PNetAuthCoreService.Api.Controllers
 
         [HttpGet("GetOneUSer")]
         [SwaggerOperation("Obtener un usuario", "Detalle del Usuario")]
-        public Task<ResultResponse<UserDto>> GetAreas(ISender sender, [FromQuery] GetOneUser query)
+        public Task<ResultResponse<UserDto>> GetUser(ISender sender, [FromQuery] GetOneUserQuery query)
         {
             return sender.Send(query);
         }
@@ -69,7 +69,7 @@ namespace PNetAuthCoreService.Api.Controllers
 
         [HttpDelete("DeleteUserCommand")]
         [SwaggerOperation("Actualizar un sistema", "dfdfdf")]
-        public Task<ResultResponse<UserDto>> UpdateSystem(ISender sender, [FromQuery] DeleteUserCommand command)
+        public Task<ResultResponse<UserDto>> DeleteUser(ISender sender, [FromQuery] DeleteUserCommand command)
         {
             return sender.Send(command);
         }

@@ -8,7 +8,7 @@ using System.Threading.Tasks;
 
 namespace PNetAuthCoreService.Application.Users.Queries.GetOneUser
 {
-    public class GetOneUserQueryValidator : AbstractValidator<GetOneUser>
+    public class GetOneUserQueryValidator : AbstractValidator<GetOneUserQuery>
     {
 
         private readonly IUserRepository _repo;
@@ -19,16 +19,16 @@ namespace PNetAuthCoreService.Application.Users.Queries.GetOneUser
 
             _repo = repo;
 
-            RuleFor(x => x.UserID)
+            RuleFor(x => x.UserId)
                   .NotEmpty().WithMessage("El campo ID es obligatorio")
-                .MustAsync(ExistId).WithMessage(x => $"El usuario con ID {x.UserID} no existe");
+                .MustAsync(ExistId).WithMessage(x => $"El usuario con ID {x.UserId} no existe");
         }
 
 
-        private async Task<bool> ExistId(int UserID, CancellationToken token)
+        private async Task<bool> ExistId(int UserId, CancellationToken token)
         {
-            if (UserID <= 0) return false; 
-            var result = await _repo.GetByIdAsync(UserID);
+            if (UserId <= 0) return false; 
+            var result = await _repo.GetByIdAsync(UserId);
             return result != null;
         }
     }

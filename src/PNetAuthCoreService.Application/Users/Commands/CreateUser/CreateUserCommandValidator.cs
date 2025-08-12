@@ -41,7 +41,7 @@ namespace PNetAuthCoreService.Application.Users.Commands.CreateUser
 
             RuleFor(x => x.Email)
       .NotEmpty().WithMessage("El Email es obligatorio")
-            .MaximumLength(100).WithMessage("El Email no debe tener mas de 150 caracteres")
+            .MaximumLength(150).WithMessage("El Email no debe tener mas de 150 caracteres")
           .MustAsync(async (command, Email, cancellation) =>
           {
               var existingUser = await _userRepository.GetOneAsync(r => r.Email.ToLower() == Email.ToLower());
@@ -50,7 +50,7 @@ namespace PNetAuthCoreService.Application.Users.Commands.CreateUser
 
             RuleFor(x => x.FullName)
       .NotEmpty().WithMessage("El FullName es obligatorio")
-            .MaximumLength(250).WithMessage("El FullName no debe tener mas de 100 caracteres");
+            .MaximumLength(250).WithMessage("El FullName no debe tener mas de 250 caracteres");
 
             //RuleFor(x => x.IsEnabled)
             //.NotNull().WithMessage("El estado es obligatorio")
@@ -61,11 +61,11 @@ namespace PNetAuthCoreService.Application.Users.Commands.CreateUser
             // .Equal(false).WithMessage("El sistema debe estar habilitado");
 
 
-            //RuleFor(x => x.CreatedAt)
-            //    .Cascade(CascadeMode.Stop)
-            //    .Must(date => date != default(DateTime)) // No puede ser la fecha por defecto 01/01/0001
-            //        .WithMessage("El campo CreatedAt es obligatorio y no puede ser la fecha por defecto.");
-                
+            RuleFor(x => x.CreatedAt)
+                .Cascade(CascadeMode.Stop)
+                .Must(date => date != default(DateTime)) // No puede ser la fecha por defecto 01/01/0001
+                    .WithMessage("El campo CreatedAt es obligatorio y no puede ser la fecha por defecto.");
+
             //      RuleFor(x => x.Perfiles)
             //.NotEmpty().WithMessage("El nombre es obligatorio")
             //      .MaximumLength(100).WithMessage("El Perfiles no debe tener mas de 100 caracteres")

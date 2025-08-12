@@ -11,14 +11,14 @@ using System.Threading.Tasks;
 
 namespace PNetAuthCoreService.Application.Users.Queries.GetOneUser
 {
-    public record GetOneUser : IRequest<ResultResponse<UserDto>>
+    public record GetOneUserQuery : IRequest<ResultResponse<UserDto>>
     {
 
         [Required]
-        public int UserID { get; set; }
+        public int UserId { get; set; }
     }
 
-    public class GetOneUserQueryHandler : IRequestHandler<GetOneUser, ResultResponse<UserDto>>
+    public class GetOneUserQueryHandler : IRequestHandler<GetOneUserQuery, ResultResponse<UserDto>>
     {
         private readonly IUserRepository _repo;
 
@@ -28,9 +28,9 @@ namespace PNetAuthCoreService.Application.Users.Queries.GetOneUser
         }
 
 
-        public async Task<ResultResponse<UserDto>> Handle(GetOneUser request, CancellationToken cancellationToken)
+        public async Task<ResultResponse<UserDto>> Handle(GetOneUserQuery request, CancellationToken cancellationToken)
         {
-            var result = await _repo.GetByIdAsync(request.UserID);
+            var result = await _repo.GetByIdAsync(request.UserId);
 
             return result.Adapt<UserDto>();
 

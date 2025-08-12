@@ -7,7 +7,7 @@ using System.Threading.Tasks;
 
 namespace PNetAuthCoreService.Application.Users.Queries.GetExistingAsync
 {
-    internal class GetExistingAsyncQueryValidator : AbstractValidator<GetExistingUser>
+    public class GetExistingAsyncQueryValidator : AbstractValidator<GetExistingUser>
     {
 
 

@@ -19,11 +19,11 @@ namespace PNetAuthCoreService.Application.Users.Queries.GetExistingAsync
         public bool IsDeleted { get; set; }
     }
 
-    public class GetEnabledAsyncQueryHandler : IRequestHandler<GetExistingUser, ResultResponse<IList<UserDto>>>
+    public class GetExistingAsyncQueryHandler : IRequestHandler<GetExistingUser, ResultResponse<IList<UserDto>>>
     {
         private readonly IUserRepository _repo;
 
-        public GetEnabledAsyncQueryHandler(IUserRepository repo)
+        public GetExistingAsyncQueryHandler(IUserRepository repo)
         {
             _repo = repo;
         }

@@ -45,7 +45,7 @@ El estado inicial debe ser válido.
 
         public int UserStatesId { get; set; }
 
-       // public DateTime CreatedAt { get; set; } = DateTime.Now;
+        public DateTime CreatedAt { get; set; } = DateTime.Now;
       //  public DateTime? UpdatedAt { get; set; }
       //  public bool IsEnabled { get; set; } = true;
       //  public bool IsDeleted { get; set; } = false;
