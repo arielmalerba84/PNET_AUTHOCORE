@@ -1,6 +1,5 @@
 ﻿using Mapster;
 using PNet.Framework.Aplication.Common.Wrappers;
-using PNetAuthCoreService.Application.AuthCore.Dto;
 using PNetAuthCoreService.Application.Interfaces.Repositories;
 using PNetAuthCoreService.Application.PnetSystems.Dto;
 using System;

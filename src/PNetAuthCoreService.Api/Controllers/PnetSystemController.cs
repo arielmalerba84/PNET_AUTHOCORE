@@ -2,9 +2,6 @@
 using Microsoft.AspNetCore.Mvc;
 using PNet.Framework.Aplication.Common.Wrappers;
 using PNetAuthCoreService.Application.AuthCore.Commands.CreateProcess;
-using PNetAuthCoreService.Application.AuthCore.Dto;
-using PNetAuthCoreService.Application.AuthCore.Queries.GetAuthCoreWithPagination;
-using PNetAuthCoreService.Application.AuthCore.Queries.GetOneMonitor;
 using PNetAuthCoreService.Application.PnetSystems.Commands.CreateSystem;
 using PNetAuthCoreService.Application.PnetSystems.Commands.DeleteSystem;
 using PNetAuthCoreService.Application.PnetSystems.Commands.UpdateSystem;

@@ -39,6 +39,8 @@ public static class DependencyInjection
         services.AddScoped<IUnitOfWork, UnitOfWork>();
         services.AddScoped(typeof(IBaseRepository<>), typeof(BaseRepository<>));
 
+        services.AddScoped<IRolRepository, RolRepository>();
+        services.AddScoped<IPerfilRepository, PerfilRepository>();
         services.AddScoped<IProcessItemRepository, ProcessItemRepository>();
         services.AddScoped<IPnetSystemRepository, PNetSystemRepository>();
 

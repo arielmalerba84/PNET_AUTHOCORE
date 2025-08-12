@@ -1,9 +1,9 @@
 ﻿using Microsoft.AspNetCore.Mvc;
 using PNet.Framework.Aplication.Common.Wrappers;
-using PNetAuthCoreService.Application.AuthCore.Commands.CreateProcess;
-using PNetAuthCoreService.Application.AuthCore.Dto;
-using PNetAuthCoreService.Application.AuthCore.Queries.GetAuthCoreWithPagination;
-using PNetAuthCoreService.Application.AuthCore.Queries.GetOneMonitor;
+using PNetAuthCoreService.Application.Role.Commands.CreateProcess;
+using PNetAuthCoreService.Application.Role.Dto;
+using PNetAuthCoreService.Application.Role.Queries.GetAuthCoreWithPagination;
+using PNetAuthCoreService.Application.Role.Queries.GetOneMonitor;
 using Swashbuckle.AspNetCore.Annotations;
 
 namespace PNetAuthCoreService.Api.Controllers;

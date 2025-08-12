@@ -1,0 +1,17 @@
+﻿using PNet.Framework.Aplication.Interfaces.Repositories.Base;
+using PNetAuthCoreService.Domain.Entities;
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace PNetAuthCoreService.Application.Interfaces.Repositories
+{
+    public interface IRolRepository: IBaseRepository<Rol>
+    {
+        //Task<List<Rol>> GetByNameAsync(string name);
+        IQueryable<Rol> GetAllQueryableByName(string name);
+
+    }
+}
