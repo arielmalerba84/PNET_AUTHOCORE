@@ -50,7 +50,7 @@ namespace PNetauthCoreService.Application.UnitTests.PNetSystems.Commands
 
             // Assert
             result.IsValid.Should().BeFalse();
-            result.Errors.Should().Contain(e => e.ErrorMessage == "System must be enabled on creation");
+            result.Errors.Should().Contain(e => e.ErrorMessage == "El sistema debe estar habilitado");
         }
 
         [Test]
@@ -70,7 +70,7 @@ namespace PNetauthCoreService.Application.UnitTests.PNetSystems.Commands
 
             // Assert
             result.IsValid.Should().BeFalse();
-            result.Errors.Should().Contain(e => e.ErrorMessage == "Cannot create a deleted system");
+            result.Errors.Should().Contain(e => e.ErrorMessage == "El sistema debe estar habilitado");
         }
 
         [Test]
@@ -96,7 +96,7 @@ namespace PNetauthCoreService.Application.UnitTests.PNetSystems.Commands
 
             // Assert
             result.IsValid.Should().BeFalse();
-            result.Errors.Should().Contain(e => e.ErrorMessage == "System name already exists");
+            result.Errors.Should().Contain(e => e.ErrorMessage == "Ya existe Sistema con ese nombre");
         }
 
         [Test]
