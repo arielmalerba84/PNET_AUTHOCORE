@@ -10,10 +10,10 @@ using System.Threading.Tasks;
 
 namespace PNetAuthCoreService.Domain.Entities
 {
-    [Table("Profiles")]
+    //[Table("Profiles")]
     public class Perfil : BaseEntity, ISoftDeletable
     {
-        [Key]
+       // [Key]
         public int ProfileId { get; set; }
 
         public string Name { get; set; } = string.Empty;
