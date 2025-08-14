@@ -4,12 +4,19 @@ using PNet.Framework.Aplication.Common.Wrappers;
 using PNet.Framework.Aplication.Interfaces.RestApi;
 using PNetAuthCoreService.Application.Interfaces.Services;
 using PNetAuthCoreService.Application.Role.Dto;
-using PNetAuthCoreService.Application.Security.Commands;
+using PNetAuthCoreService.Application.Security.Commands.CreateUser;
+using PNetAuthCoreService.Application.Security.Commands.DeleteUser;
+using PNetAuthCoreService.Application.Security.Commands.GenerateRecoveryToken;
+using PNetAuthCoreService.Application.Security.Commands.Login;
+using PNetAuthCoreService.Application.Security.Commands.Logout;
+using PNetAuthCoreService.Application.Security.Commands.ResetPassword;
+using PNetAuthCoreService.Application.Security.Commands.ValidateToken;
 using PNetAuthCoreService.Application.Security.Dto;
 using PNetAuthCoreService.Infrastructure.Data.Configurations;
 using RestSharp;
 using System.Collections.Generic;
 using System.Threading.Tasks;
+using static System.Runtime.InteropServices.JavaScript.JSType;
 
 namespace PNetAuthCoreService.Infrastructure.Services
 {
@@ -118,8 +125,8 @@ namespace PNetAuthCoreService.Infrastructure.Services
                     parameters,
                     urlSegmentType: false,
                     useKey: true
-                ); 
-            
+                );
+
             return ResultResponse<SecmanRolesData>.Ok(apiResponse.Data!);
         }
 
@@ -132,7 +139,7 @@ namespace PNetAuthCoreService.Infrastructure.Services
                     {"x-api-key", _settings.ApiKey}
                 };
 
-            
+
             var apiResponse = await _clientRestApi.PostAsyncGeneric<RecoveryTokenDto>(
                 url,
                 body: command!,
@@ -140,8 +147,8 @@ namespace PNetAuthCoreService.Infrastructure.Services
                 urlSegmentType: false
             );
 
-                return ResultResponse<RecoveryTokenDto>.Ok(apiResponse);
-           
+            return ResultResponse<RecoveryTokenDto>.Ok(apiResponse);
+
         }
 
         public async Task<ResultResponse<SecmanCreateUserResponseDto>> CreateUser(CreateUserCommand user)
@@ -153,15 +160,127 @@ namespace PNetAuthCoreService.Infrastructure.Services
         { "x-api-key", _settings.ApiKey }
     };
 
-            var apiResponse = await _clientRestApi.PostAsync<Application.Security.Dt.SecmanApiResponse>(
-          url,
-          body: user,
-          parameters: parameters,
-          urlSegmentType: false
-      );
+            // Usando el wrapper genérico SecmanApiResponse<T>
+            var apiResponse = await _clientRestApi.PostAsync<SecmanApiResponse<SecmanCreateUserResponseDto>>(
+                url,
+                body: user,
+                parameters: parameters,
+                urlSegmentType: false
+            );
 
-            // Mapear el contenido 'data' dentro del ResultResponse
-            return ResultResponse<SecmanCreateUserResponseDto>.Ok(apiResponse.Data);
+            return ResultResponse<SecmanCreateUserResponseDto>.Ok(apiResponse.Data!);
+        }
+
+        public async Task<ResultResponse<DeleteUserResponseDto>> DeleteUserAsync(DeleteUserCommand command)
+        {
+            var url = $"{_settings.BaseUrl}/api/v1/application/user/delete";
+
+            var parameters = new Dictionary<string, object>
+                {
+                    { "x-api-key", _settings.ApiKey }
+                };
+
+            // Como esta API espera JSON en el body, usamos PUT o POST según corresponda
+            var apiResponse = await _clientRestApi.PutAsyncGeneric<DeleteUserResponseDto>(
+                url,
+                body: command,
+                parameters: parameters,
+                urlSegmentType: false
+            );
+
+            return ResultResponse<DeleteUserResponseDto>.Ok(apiResponse);
+        }
+
+        public async Task<ResultResponse<LoginResponseDto>> LoginAsync(LoginCommand command)
+        {
+            var url = $"{_settings.BaseUrl}/api/v1/auth/login";
+
+            var parameters = new Dictionary<string, object>
+                {
+                    { "x-api-key", _settings.ApiKey }
+                };
+
+            var apiResponse = await _clientRestApi.PostAsync<LoginResponseDto>(
+
+                 url,
+                body: command,
+                parameters: parameters,
+                urlSegmentType: false
+                );
+            return ResultResponse<LoginResponseDto>.Ok(apiResponse);
+        }
+
+        public async Task<ResultResponse<ResetPasswordResponseDto>>ResetPasswordAsync(ResetPasswordCommand command)
+        {
+            var url = $"{_settings.BaseUrl}/api/v1/auth/password_reset/reset_password";
+
+            var parameters = new Dictionary<string, object>
+                {
+                    { "x-api-key", _settings.ApiKey }
+                };
+
+            var apiResponse = await _clientRestApi.PostAsync<ResetPasswordResponseDto>(
+                  url,
+                  body: command,
+                  parameters: parameters,
+                  urlSegmentType: false
+                );
+            return ResultResponse<ResetPasswordResponseDto>.Ok(apiResponse );
+        }
+
+        public async Task<ResultResponse<ValidateTokenResponseDto>> ValidateTokenAsync(ValidateTokenCommand command)
+        {
+            var url = $"{_settings.BaseUrl}/api/v1/auth/validate_token";
+
+            var parameters = new Dictionary<string, object>
+            {
+                { "x-api-key", _settings.ApiKey },
+                { "bearerToken", command.Token }
+            };
+
+            var apiResponse = await _clientRestApi.PostAsync<ValidateTokenResponseDto>(
+                    url,
+                    body: null!,
+                    parameters: parameters,
+                    urlSegmentType: false
+                );
+
+            return ResultResponse<ValidateTokenResponseDto>.Ok(apiResponse);
+        }
+
+        public async Task<ResultResponse<LogoutResponseDto>>LogoutAsync(LogoutCommand command)
+            {
+                var url = $"{_settings.BaseUrl}/api/v1/auth/logout";
+
+                var parameters = new Dictionary<string, object>
+                {
+                    { "x-api-key", _settings.ApiKey },
+                    { "bearerToken", command.Token }
+                };
+
+                var apiResponse = await _clientRestApi.PostAsync<LogoutResponseDto>(
+
+                        url,
+                        body: null!,
+                        parameters: parameters,
+                        urlSegmentType: false
+                        );
+
+                // Si hay un código distinto a 200(error), devolverlo tal cual
+                if (apiResponse != null && apiResponse.Code.HasValue && apiResponse.Code != 200)
+                    {
+                        return ResultResponse<LogoutResponseDto>.Ok(apiResponse);
+                    }
+
+                // Si es 200 o la API devuelve {}, entonces devolvemos un DTO  consistente para que no retorne vacio
+                var successResponse = new LogoutResponseDto
+                {
+                    Code = 200,
+                    Message = "Logout successful"
+                };
+
+                return ResultResponse<LogoutResponseDto>.Ok(successResponse);
+
         }
     }
 

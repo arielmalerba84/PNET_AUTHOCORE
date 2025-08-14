@@ -7,7 +7,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace PNetAuthCoreService.Application.Security.Commands
+namespace PNetAuthCoreService.Application.Security.Commands.GenerateRecoveryToken
 {
     public record GenerateRecoveryTokenCommand : IRequest<ResultResponse<RecoveryTokenDto>>
     {

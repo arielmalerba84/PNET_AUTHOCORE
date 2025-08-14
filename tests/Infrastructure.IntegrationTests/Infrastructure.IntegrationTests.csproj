@@ -7,10 +7,9 @@
 
     <ItemGroup>
         <PackageReference Include="FluentAssertions" />
-<<<<<<< HEAD
+
         <PackageReference Include="Microsoft.EntityFrameworkCore.InMemory" />
-=======
->>>>>>> develop
+
         <PackageReference Include="Microsoft.NET.Test.Sdk" />
         <PackageReference Include="Moq" />
         <PackageReference Include="NUnit" />
@@ -26,11 +25,10 @@
     </ItemGroup>
 
     <ItemGroup>
-<<<<<<< HEAD
-      <ProjectReference Include="..\..\src\PNetAuthCoreService.Application\PNetAuthCoreService.Application.csproj" />
-=======
+
+
       <ProjectReference Include="..\..\..\pnet-framework-be\ApiBase\PNet.Framework.Infrastructure\PNet.Framework.Infrastructure.csproj" />
->>>>>>> develop
+
       <ProjectReference Include="..\..\src\PNetAuthCoreService.Infrastructure\PNetAuthCoreService.Infrastructure.csproj" />
     </ItemGroup>
 

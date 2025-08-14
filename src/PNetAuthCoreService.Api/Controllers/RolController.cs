@@ -9,6 +9,7 @@ using PNetAuthCoreService.Application.Role.Queries.GetAllRoles;
 using PNetAuthCoreService.Application.Role.Queries.GetOneMonitor;
 using PNetAuthCoreService.Application.Role.Queries.GetOneRole;
 using PNetAuthCoreService.Application.Role.Queries.GetRolByName;
+using PNetAuthCoreService.Application.Role.Queries.GetRolesByFilters;
 using Swashbuckle.AspNetCore.Annotations;
 
 namespace PNetAuthCoreService.Api.Controllers
@@ -57,6 +58,14 @@ namespace PNetAuthCoreService.Api.Controllers
         public Task<ResultResponse<RolDto>> Delete(ISender sender, [FromQuery] DeleteRolCommand command)
         {
             return sender.Send(command);
+        }
+
+        [HttpGet("GetRolesByFilters")]
+        [SwaggerOperation("Filtrar roles por nombre (mín. 5 caracteres) y vigencia",
+        "Devuelve un paginado con los RolesDto filtrados")]
+        public Task<PaginatedList<RolDto>> GetRolesByFilters(ISender sender,[FromQuery] GetRolesByFiltersWithPaginationQuery query)
+        {
+            return sender.Send(query);
         }
     }
 }

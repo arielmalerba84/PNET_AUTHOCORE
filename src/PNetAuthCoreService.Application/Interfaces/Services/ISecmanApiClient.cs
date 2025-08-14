@@ -1,6 +1,12 @@
 ﻿using PNet.Framework.Aplication.Common.Wrappers;
 using PNetAuthCoreService.Application.Role.Dto;
-using PNetAuthCoreService.Application.Security.Commands;
+using PNetAuthCoreService.Application.Security.Commands.CreateUser;
+using PNetAuthCoreService.Application.Security.Commands.DeleteUser;
+using PNetAuthCoreService.Application.Security.Commands.GenerateRecoveryToken;
+using PNetAuthCoreService.Application.Security.Commands.Login;
+using PNetAuthCoreService.Application.Security.Commands.Logout;
+using PNetAuthCoreService.Application.Security.Commands.ResetPassword;
+using PNetAuthCoreService.Application.Security.Commands.ValidateToken;
 using PNetAuthCoreService.Application.Security.Dto;
 using System;
 using System.Collections.Generic;
@@ -19,5 +25,10 @@ namespace PNetAuthCoreService.Application.Interfaces.Services
         Task<ResultResponse<SecmanRolesData>> GetSecmanRoles();
         Task<ResultResponse<RecoveryTokenDto>> RecoveryToken(GenerateRecoveryTokenCommand command);
         Task<ResultResponse<SecmanCreateUserResponseDto>> CreateUser(CreateUserCommand command);
+        Task<ResultResponse<DeleteUserResponseDto>> DeleteUserAsync(DeleteUserCommand command);
+        Task<ResultResponse<LoginResponseDto>> LoginAsync(LoginCommand command);
+        Task<ResultResponse<ValidateTokenResponseDto>> ValidateTokenAsync(ValidateTokenCommand command);
+        Task<ResultResponse<LogoutResponseDto>> LogoutAsync(LogoutCommand command);
+        Task<ResultResponse<ResetPasswordResponseDto>> ResetPasswordAsync(ResetPasswordCommand command);
     }
 }
