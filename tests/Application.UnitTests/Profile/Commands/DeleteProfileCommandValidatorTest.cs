@@ -6,7 +6,7 @@ using PNetAuthCoreService.Application.Interfaces.Repositories;
 using PNetAuthCoreService.Domain.Entities;
 using System.Threading.Tasks;
 
-namespace PNetAuthCoreService.Application.Tests.AuthCore.Validators
+namespace PNetAuthCoreService.Application.UnitTests.AuthCore.Validators
 {
     [TestFixture]
     public class DeleteProfileCommandValidatorTest
@@ -29,40 +29,40 @@ namespace PNetAuthCoreService.Application.Tests.AuthCore.Validators
         [Test]
         public async Task Should_Have_Error_When_ProfileId_Is_Empty()
         {
-            var command = new DeleteProfileCommand { ProfileId = 0 };
+            var command = new DeleteProfileCommand { Id = 0 };
 
             var result = await _validator.TestValidateAsync(command);
 
-            result.ShouldHaveValidationErrorFor(x => x.ProfileId)
+            result.ShouldHaveValidationErrorFor(x => x.Id)
                 .WithErrorMessage("El campo ID es obligatorio");
         }
 
         [Test]
         public async Task Should_Have_Error_When_ProfileId_Is_Less_Than_Or_Equal_To_Zero()
         {
-            var command = new DeleteProfileCommand { ProfileId = -10 };
+            var command = new DeleteProfileCommand { Id = -10 };
 
             var result = await _validator.TestValidateAsync(command);
 
-            result.ShouldHaveValidationErrorFor(x => x.ProfileId)
+            result.ShouldHaveValidationErrorFor(x => x.Id)
                 .WithErrorMessage("El ID debe ser mayor a cero.");
         }
 
         [Test]
         public async Task Should_Have_Error_When_ProfileId_Does_Not_Exist()
         {
-            var command = new DeleteProfileCommand { ProfileId = 999 }; // Inexistente
+            var command = new DeleteProfileCommand { Id = 999 }; // Inexistente
 
             var result = await _validator.TestValidateAsync(command);
 
-            result.ShouldHaveValidationErrorFor(x => x.ProfileId)
+            result.ShouldHaveValidationErrorFor(x => x.Id)
                 .WithErrorMessage("El perfil no existe en nuetros registros.");
         }
 
         [Test]
         public async Task Should_Not_Have_Error_When_ProfileId_Is_Valid()
         {
-            var command = new DeleteProfileCommand { ProfileId = 1 };
+            var command = new DeleteProfileCommand { Id = 1 };
 
             var result = await _validator.TestValidateAsync(command);
 

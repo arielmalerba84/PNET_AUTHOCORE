@@ -8,7 +8,7 @@ namespace PNetAuthCoreService.Application.Role.Dto
 {
     public class RolDto
     {
-        public int RoleId { get; set; } 
+       public int Id { get; set; } 
 
         public  string Name { get; set; } = string.Empty;
 
@@ -22,7 +22,7 @@ namespace PNetAuthCoreService.Application.Role.Dto
 
         public DateTime? UpdateAt { get; set; } 
 
-        public bool IsEnabled { get; set; } 
+       // public bool IsEnabled { get; set; } 
 
         public bool IsDeleted { get; set; } 
 

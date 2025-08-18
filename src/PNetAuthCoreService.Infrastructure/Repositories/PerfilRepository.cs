@@ -37,7 +37,7 @@ namespace PNetAuthCoreService.Infrastructure.Repositories
         {
             return await _dbSet
                .AsNoTracking()
-               .FirstOrDefaultAsync(x => x.ProfileId == profileId);
+               .FirstOrDefaultAsync(x => x.Id == profileId);
                 
         }
     }

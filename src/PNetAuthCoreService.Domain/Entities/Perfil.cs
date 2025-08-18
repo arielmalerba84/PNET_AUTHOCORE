@@ -14,7 +14,7 @@ namespace PNetAuthCoreService.Domain.Entities
     public class Perfil : BaseEntity, ISoftDeletable
     {
        // [Key]
-        public int ProfileId { get; set; }
+       // public int ProfileId { get; set; }
 
         public string Name { get; set; } = string.Empty;
 
@@ -28,7 +28,7 @@ namespace PNetAuthCoreService.Domain.Entities
 
         public DateTime? UpdateAt { get; set; }
 
-        public bool IsEnabled { get; set; }
+       // public bool IsEnabled { get; set; }
 
         public bool IsDeleted { get; set; }
     }

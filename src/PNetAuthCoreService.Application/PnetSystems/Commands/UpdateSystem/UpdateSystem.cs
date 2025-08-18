@@ -11,7 +11,7 @@ namespace PNetAuthCoreService.Application.PnetSystems.Commands.UpdateSystem
     public class UpdateSystemCommand : IRequest<ResultResponse<PnetSystemsDto>>
     {
         [Required]
-        public int SystemId { get; set; }
+        public int Id { get; set; }
 
         public string Name { get; set; } = string.Empty;
         public string? Description { get; set; }
@@ -39,7 +39,7 @@ namespace PNetAuthCoreService.Application.PnetSystems.Commands.UpdateSystem
 
             try
             {
-                var existingSystem = await _pnetRepository.GetByIdAsync(request.SystemId);
+                var existingSystem = await _pnetRepository.GetByIdAsync(request.Id);
 
                 //if (existingSystem == null)
                 //{

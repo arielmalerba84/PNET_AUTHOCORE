@@ -8,7 +8,7 @@ using System;
 using System.Linq.Expressions;
 using System.Threading.Tasks;
 
-namespace PNetAuthCoreService.Application.Tests.AuthCore.Validators
+namespace PNetauthCoreService.Application.UnitTests.Roles.Commands
 {
     [TestFixture]
     public class CreateRolCommandValidatorTests

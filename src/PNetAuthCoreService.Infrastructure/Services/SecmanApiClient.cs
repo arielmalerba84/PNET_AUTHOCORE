@@ -282,8 +282,15 @@ namespace PNetAuthCoreService.Infrastructure.Services
                 return ResultResponse<LogoutResponseDto>.Ok(successResponse);
 
         }
+
+    
+
     }
 
 
+
 }
+
+
+
 

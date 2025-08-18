@@ -6,7 +6,7 @@ using PNetAuthCoreService.Application.Interfaces.Repositories;
 using PNetAuthCoreService.Domain.Entities;
 using System.Threading.Tasks;
 
-namespace PNetAuthCoreService.Application.Tests.AuthCore.Validators
+namespace PNetauthCoreService.Application.UnitTests.Roles.Commands
 {
     [TestFixture]
     public class DeleteRolCommandValidatorTest
@@ -29,40 +29,40 @@ namespace PNetAuthCoreService.Application.Tests.AuthCore.Validators
         [Test]
         public async Task Should_Have_Error_When_RolId_Is_Empty()
         {
-            var command = new DeleteRolCommand { RolId = 0 };
+            var command = new DeleteRolCommand { Id = 0 };
 
             var result = await _validator.TestValidateAsync(command);
 
-            result.ShouldHaveValidationErrorFor(x => x.RolId)
+            result.ShouldHaveValidationErrorFor(x => x.Id)
                 .WithErrorMessage("El campo ID es obligatorio");
         }
 
         [Test]
         public async Task Should_Have_Error_When_RolId_Is_Less_Than_Or_Equal_To_Zero()
         {
-            var command = new DeleteRolCommand { RolId = -5 };
+            var command = new DeleteRolCommand { Id = -5 };
 
             var result = await _validator.TestValidateAsync(command);
 
-            result.ShouldHaveValidationErrorFor(x => x.RolId)
+            result.ShouldHaveValidationErrorFor(x => x.Id)
                 .WithErrorMessage("El ID debe ser mayor a cero.");
         }
 
         [Test]
         public async Task Should_Have_Error_When_RolId_Does_Not_Exist()
         {
-            var command = new DeleteRolCommand { RolId = 999 }; // Rol inexistente
+            var command = new DeleteRolCommand { Id = 999 }; // Rol inexistente
 
             var result = await _validator.TestValidateAsync(command);
 
-            result.ShouldHaveValidationErrorFor(x => x.RolId)
+            result.ShouldHaveValidationErrorFor(x => x.Id)
                 .WithErrorMessage("El rol no existe.");
         }
 
         [Test]
         public async Task Should_Not_Have_Error_When_RolId_Is_Valid()
         {
-            var command = new DeleteRolCommand { RolId = 1 };
+            var command = new DeleteRolCommand { Id = 1 };
 
             var result = await _validator.TestValidateAsync(command);
 

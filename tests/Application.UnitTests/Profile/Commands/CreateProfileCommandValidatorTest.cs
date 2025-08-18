@@ -1,4 +1,6 @@
 ﻿using FluentValidation.TestHelper;
+using Moq;
+using NUnit.Framework;
 using PNetAuthCoreService.Application.Interfaces.Repositories;
 using PNetAuthCoreService.Application.Profile.Commands.CreateProfile;
 using PNetAuthCoreService.Domain.Entities;
@@ -9,7 +11,7 @@ using System.Linq.Expressions;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace PNetauthCoreService.Application.FunctionalTests.Profile.Commands
+namespace PNetauthCoreService.Application.UnitTests.Profile.Commands
 {
     [TestFixture]
     public class CreateProfileCommandValidatorTest

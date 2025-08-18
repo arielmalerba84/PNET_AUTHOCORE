@@ -68,7 +68,7 @@ namespace PNetAuthCoreService.Application.PnetSystems.Commands.CreateSystem
                 //
                 // entity.AddDomainEvent(new)
                 entity!.AddDomainEvent(new PnetSystemCreatedEvent(entity));
-                return entity.SystemId;
+                return entity.Id;
 
             }
             catch (Exception)

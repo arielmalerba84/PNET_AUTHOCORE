@@ -15,7 +15,7 @@ namespace PNetAuthCoreService.Infrastructure.Data.Configurations
         {
             builder.ToTable("Profiles"); // define el nombre de la tabla
 
-            builder.HasKey(p => p.ProfileId);
+            builder.HasKey(p => p.Id);
 
             builder.Property(p => p.Name)
                    .HasMaxLength(100)
@@ -39,8 +39,8 @@ namespace PNetAuthCoreService.Infrastructure.Data.Configurations
             builder.Property(p => p.UpdateAt)
                    .IsRequired(false);
 
-            builder.Property(p => p.IsEnabled)
-                   .IsRequired();
+           // builder.Property(p => p.IsEnabled)
+              //     .IsRequired();
 
             builder.Property(p => p.IsDeleted)
                    .IsRequired();

@@ -32,24 +32,24 @@ namespace PNetAuthCoreService.Infrastructure.UnitTests.Repositories
             context.Roles.AddRange(
                 new Rol
                 {
-                    RoleId = 1,
+                    Id = 1,
                     Name = "UserAdmin",
                     Description = "Administración de usuarios",
                     DateFrom = new DateTime(2025, 7, 29, 16, 14, 8, 623),
                     SystemId = 1,
                     CreatedAt = new DateTime(2025, 7, 29, 16, 14, 8, 623),
-                    IsEnabled = true,
+                    //IsEnabled = true,
                     IsDeleted = false
                 },
                 new Rol
                 {
-                    RoleId = 2,
+                    Id = 2,
                     Name = "AdminDashboard",
                     Description = "Acceso al panel principal",
                     DateFrom = new DateTime(2025, 7, 29, 16, 14, 8, 623),
                     SystemId = 1,
                     CreatedAt = new DateTime(2025, 7, 29, 16, 14, 8, 623),
-                    IsEnabled = true,
+                    //IsEnabled = true,
                     IsDeleted = false
                 }
             );
@@ -70,13 +70,13 @@ namespace PNetAuthCoreService.Infrastructure.UnitTests.Repositories
 
             var role = new Rol
             {
-                RoleId = 10,
+                Id = 10,
                 Name = "MonitorReader",
                 Description = "Lectura de métricas",
                 DateFrom = DateTime.Now,
                 SystemId = 2,
                 CreatedAt = DateTime.Now,
-                IsEnabled = true,
+                //IsEnabled = true,
                 IsDeleted = false
             };
             context.Roles.Add(role);
@@ -98,13 +98,13 @@ namespace PNetAuthCoreService.Infrastructure.UnitTests.Repositories
 
             var newRole = new Rol
             {
-                RoleId = 20,
+                Id = 20,
                 Name = "ProcessManager",
                 Description = "Gestión de procesos",
                 DateFrom = DateTime.Now,
                 SystemId = 3,
                 CreatedAt = DateTime.Now,
-                IsEnabled = true,
+                //IsEnabled = true,
                 IsDeleted = false
             };
 
@@ -124,13 +124,13 @@ namespace PNetAuthCoreService.Infrastructure.UnitTests.Repositories
 
             var role = new Rol
             {
-                RoleId = 30,
+                Id = 30,
                 Name = "SupplierPortalUser",
                 Description = "Usuario de autogestión de proveedores",
                 DateFrom = DateTime.Now,
                 SystemId = 4,
                 CreatedAt = DateTime.Now,
-                IsEnabled = true,
+                //IsEnabled = true,
                 IsDeleted = false
             };
             context.Roles.Add(role);
@@ -155,13 +155,13 @@ namespace PNetAuthCoreService.Infrastructure.UnitTests.Repositories
 
             var rol = new Rol
             {
-                RoleId = 100,
+                Id = 100,
                 Name = "SoftDeletable",
                 Description = "Rol para soft delete",
                 CreatedAt = DateTime.Now,
                 DateFrom = DateTime.Now,
                 SystemId = 1,
-                IsEnabled = true,
+                //IsEnabled = true,
                 IsDeleted = false
             };
             context.Roles.Add(rol);
@@ -172,7 +172,7 @@ namespace PNetAuthCoreService.Infrastructure.UnitTests.Repositories
             var unitOfWorkMock = new Mock<IUnitOfWork>();
 
             var handler = new DeleteRolCommandHandler(rolRepository, unitOfWorkMock.Object);
-            var command = new DeleteRolCommand { RolId = 100 };
+            var command = new DeleteRolCommand { Id = 100 };
 
             // Act
             var result = await handler.Handle(command, CancellationToken.None);

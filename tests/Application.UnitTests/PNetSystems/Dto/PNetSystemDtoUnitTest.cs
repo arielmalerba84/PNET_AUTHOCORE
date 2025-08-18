@@ -26,7 +26,7 @@ namespace PNetauthCoreService.Application.UnitTests.PNetSystems.Dto
             // Assert
             dto.Should().NotBeNull();
             dto.IsDeleted.Should().BeFalse("porque el valor por defecto debe ser false");
-            dto.SystemId.Should().Be(0, "porque es el valor por defecto para un int");
+            dto.Id.Should().Be(0, "porque es el valor por defecto para un int");
             dto.Name.Should().BeEmpty("porque se inicializa como string.Empty");
             dto.Description.Should().BeNull("porque es nullable");
             dto.SystemXApiKey.Should().BeEmpty("porque se inicializa como string.Empty");

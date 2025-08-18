@@ -9,7 +9,7 @@ public class DeleteRolCommandValidator : AbstractValidator<DeleteRolCommand>
     {
         _rolRepository = rolRepository;
 
-        RuleFor(x => x.RolId)
+        RuleFor(x => x.Id)
             .Cascade(CascadeMode.Stop)
             .NotEmpty().WithMessage("El campo ID es obligatorio")
             .GreaterThan(0).WithMessage("El ID debe ser mayor a cero.")

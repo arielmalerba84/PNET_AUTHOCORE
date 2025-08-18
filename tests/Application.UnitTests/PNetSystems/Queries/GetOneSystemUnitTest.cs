@@ -36,7 +36,7 @@ namespace PNetauthCoreService.Application.UnitTests.PNetSystems.Queries
             // Arrange
             var testSystem = new PnetSystem
             {
-                SystemId = 1,
+                Id = 1,
                 Name = "Test System",
                 IsEnabled = true
             };
@@ -51,7 +51,7 @@ namespace PNetauthCoreService.Application.UnitTests.PNetSystems.Queries
 
             // Assert
             Assert.IsTrue(result.Success);
-            Assert.AreEqual(1, result.Data.SystemId);
+            Assert.AreEqual(1, result.Data.Id);
             Assert.AreEqual("Test System", result.Data.Name);
             _mockRepository.Verify(x => x.GetByIdAsync(1), Times.Once);
         }

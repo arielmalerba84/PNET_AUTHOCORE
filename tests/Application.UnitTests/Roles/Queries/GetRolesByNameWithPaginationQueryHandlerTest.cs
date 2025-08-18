@@ -10,7 +10,7 @@ using System.Linq;
 using System.Threading;
 using System.Threading.Tasks;
 
-namespace PNetauthCoreService.Application.UnitTests.Queries
+namespace PNetauthCoreService.Application.UnitTests.Roles.Queries
 {
     [TestFixture]
     public class GetRolByNameWithPaginationQueryHandlerTest
@@ -35,9 +35,9 @@ namespace PNetauthCoreService.Application.UnitTests.Queries
             var now = DateTime.Now;
             var roles = new List<Rol>
             {
-                new Rol { RoleId = 1, Name = "DashboardAccess", Description = "Acceso", DateFrom = now, SystemId = 1, CreatedAt = now, IsEnabled = true, IsDeleted = false },
-                new Rol { RoleId = 2, Name = "UserAdmin", Description = "Admin usuarios", DateFrom = now, SystemId = 1, CreatedAt = now, IsEnabled = true, IsDeleted = false },
-                new Rol { RoleId = 3, Name = "MonitorReader", Description = "Métricas", DateFrom = now, SystemId = 2, CreatedAt = now, IsEnabled = true, IsDeleted = false }
+                new Rol { Id = 1, Name = "DashboardAccess", Description = "Acceso", DateFrom = now, SystemId = 1, CreatedAt = now, IsDeleted = false },
+                new Rol { Id = 2, Name = "UserAdmin", Description = "Admin usuarios", DateFrom = now, SystemId = 1, CreatedAt = now, IsDeleted = false },
+                new Rol { Id = 3, Name = "MonitorReader", Description = "Métricas", DateFrom = now, SystemId = 2, CreatedAt = now, IsDeleted = false }
             };
 
             _rolRepositoryMock

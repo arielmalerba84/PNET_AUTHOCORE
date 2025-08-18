@@ -1,4 +1,5 @@
 ﻿using Moq;
+using NUnit.Framework;
 using PNetAuthCoreService.Application.Interfaces.Repositories;
 using PNetAuthCoreService.Application.Profile.Queries.GetOnePerfil;
 using PNetAuthCoreService.Application.Role.Queries.GetOneRole;
@@ -9,7 +10,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace PNetauthCoreService.Application.FunctionalTests.Profile.Queries
+namespace PNetauthCoreService.Application.UnitTests.Profile.Queries
 {
     public class GetOnePerfilByIdQueryValidatorTest
     {
@@ -29,9 +30,9 @@ namespace PNetauthCoreService.Application.FunctionalTests.Profile.Queries
             // Arrange
             int existingProfileId = 1;
             _perfilRepositoryMock.Setup(r => r.GetByIdAsync(existingProfileId))
-                              .ReturnsAsync(new Perfil { ProfileId = existingProfileId });
+                              .ReturnsAsync(new Perfil { Id = existingProfileId });
 
-            var query = new GetOnePerfilById { ProfileId = existingProfileId };
+            var query = new GetOnePerfilById { Id = existingProfileId };
 
             // Act
             var result = await _validator.ValidateAsync(query);
@@ -48,7 +49,7 @@ namespace PNetauthCoreService.Application.FunctionalTests.Profile.Queries
             _perfilRepositoryMock.Setup(r => r.GetByIdAsync(nonExistingProfileId))
                               .ReturnsAsync((Perfil)null!);
 
-            var query = new GetOnePerfilById { ProfileId = nonExistingProfileId };
+            var query = new GetOnePerfilById { Id = nonExistingProfileId };
 
             // Act
             var result = await _validator.ValidateAsync(query);

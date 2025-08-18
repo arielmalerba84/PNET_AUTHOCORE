@@ -12,8 +12,8 @@ namespace PNetAuthCoreService.Infrastructure.Data.Configurations
         public void Configure(EntityTypeBuilder<PnetSystem> builder)
         {
             builder.ToTable("Systems");
-            builder.HasKey(x => x.SystemId);
-            builder.Property(x => x.SystemId).ValueGeneratedOnAdd();
+            builder.HasKey(x => x.Id);
+            builder.Property(x => x.Id).ValueGeneratedOnAdd();
             
             // builder.Property(t => t.SystemId).IsRequired();
            // builder.Property(x => x.Id).HasColumnName("SystemId");

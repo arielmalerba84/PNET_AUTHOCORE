@@ -1,4 +1,6 @@
-﻿using PNet.Framework.Aplication.Interfaces.Data;
+﻿using Moq;
+using NUnit.Framework;
+using PNet.Framework.Aplication.Interfaces.Data;
 using PNetAuthCoreService.Application.Interfaces.Repositories;
 using PNetAuthCoreService.Application.Profile.Dto;
 using PNetAuthCoreService.Application.Profile.Queries.GetAllPerfiles;
@@ -13,7 +15,7 @@ using System.Text;
 using System.Threading.Tasks;
 using GetActivosWithPaginationQueryHandler = PNetAuthCoreService.Application.Profile.Queries.GetAllPerfiles.GetActivosWithPaginationQueryHandler;
 
-namespace PNetauthCoreService.Application.FunctionalTests.Profile.Queries
+namespace PNetauthCoreService.Application.UnitTests.Profile.Queries
 {
     [TestFixture]
     public class GetActivosWithPaginationQueryValidatorTest
@@ -39,14 +41,15 @@ namespace PNetauthCoreService.Application.FunctionalTests.Profile.Queries
 
             var perfiles = new List<Perfil>
     {
-        new Perfil { ProfileId = 1, Name = "AdminProfile", Description = "Perfil administrador", DateFrom = baseDate, SystemId = 1, CreatedAt = baseDate, IsEnabled = true, IsDeleted = false },
-        new Perfil { ProfileId = 2, Name = "MonitoreoProfile", Description = "Perfil de monitoreo", DateFrom = baseDate, SystemId = 1, CreatedAt = baseDate, IsEnabled = true, IsDeleted = false },
-        new Perfil { ProfileId = 3, Name = "prueba", Description = "probando testing", DateFrom = baseDate, SystemId = 2, CreatedAt = baseDate, IsEnabled = true, IsDeleted = false }
+        new Perfil { Id = 1, Name = "AdminProfile", Description = "Perfil administrador", DateFrom = baseDate, SystemId = 1, CreatedAt = baseDate, IsDeleted = false },
+        new Perfil { Id = 2, Name = "MonitoreoProfile", Description = "Perfil de monitoreo", DateFrom = baseDate, SystemId = 1, CreatedAt = baseDate , IsDeleted = false },
+        new Perfil { Id = 3, Name = "prueba", Description = "probando testing", DateFrom = baseDate, SystemId = 2, CreatedAt = baseDate, IsDeleted = false }
     };
 
             _perfilRepositoryMock
-                 .Setup(repo => repo.GetAllByAsync(It.IsAny<Expression<Func<Perfil, bool>>>()))
-                 .ReturnsAsync(perfiles);
+                  .Setup(repo => repo.GetAllAsync())
+                  .ReturnsAsync(perfiles);
+
 
 
             var query = new PNetAuthCoreService.Application.Profile.Queries.GetAllPerfiles.GetActivosWithPaginationQuery
@@ -67,24 +70,24 @@ namespace PNetauthCoreService.Application.FunctionalTests.Profile.Queries
             var first = items[0];
             Assert.Multiple(() =>
             {
-                Assert.That(first.ProfileId, Is.EqualTo(1));
+                Assert.That(first.Id, Is.EqualTo(1));
                 Assert.That(first.Name, Is.EqualTo("AdminProfile"));
                 Assert.That(first.Description, Is.EqualTo("Perfil administrador"));
                 Assert.That(first.DateFrom, Is.EqualTo(baseDate));
                 Assert.That(first.SystemId, Is.EqualTo(1));
-                Assert.That(first.IsEnabled, Is.True);
+                Assert.That(first.Id, Is.GreaterThan(0));
                 Assert.That(first.IsDeleted, Is.False);
             });
 
             var second = items[1];
             Assert.Multiple(() =>
             {
-                Assert.That(second.ProfileId, Is.EqualTo(2));
+                Assert.That(second.Id, Is.EqualTo(2));
                 Assert.That(second.Name, Is.EqualTo("MonitoreoProfile"));
                 Assert.That(second.Description, Is.EqualTo("Perfil de monitoreo"));
                 Assert.That(second.DateFrom, Is.EqualTo(baseDate));
                 Assert.That(second.SystemId, Is.EqualTo(1));
-                Assert.That(second.IsEnabled, Is.True);
+              //  Assert.That(second.IsEnabled, Is.True);
                 Assert.That(second.IsDeleted, Is.False);
             });
 

@@ -16,7 +16,7 @@ namespace PNetAuthCoreService.Application.Profile.Queries.GetOnePerfil
     public record class GetOnePerfilById : IRequest<ResultResponse<PerfilDto>>
     {
         [Required]
-        public int ProfileId { get; init; }
+        public int Id { get; init; }
     }
 
     public class GetOneRolByIdQuery : IRequestHandler<GetOnePerfilById, ResultResponse<PerfilDto>>
@@ -30,7 +30,7 @@ namespace PNetAuthCoreService.Application.Profile.Queries.GetOnePerfil
 
         public async Task<ResultResponse<PerfilDto>> Handle(GetOnePerfilById request, CancellationToken cancellationToken)
         {
-           var result = await _perfilRepository.GetByIdAsync( request.ProfileId);
+           var result = await _perfilRepository.GetByIdAsync( request.Id);
 
             return result.Adapt<PerfilDto>();
         }

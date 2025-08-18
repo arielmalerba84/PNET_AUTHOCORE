@@ -17,8 +17,8 @@ namespace PNetAuthCoreService.Domain.Entities
         public bool IsDeleted { get; set; }
 
 
-        [Key]
-        public int SystemId { get; set; }
+        //[Key]
+       // public int SystemId { get; set; }
 
 
         public string Name { get; set; } = string.Empty;

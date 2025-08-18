@@ -9,7 +9,7 @@ using System;
 using System.Linq.Expressions;
 using System.Threading.Tasks;
 
-namespace PNetAuthCoreService.Test.Validators
+namespace PNetauthCoreService.Application.UnitTests.Roles.Commands
 {
     [TestFixture] 
     public class UpdateRolCommandValidatorTests
@@ -23,19 +23,19 @@ namespace PNetAuthCoreService.Test.Validators
             _rolRepositoryMock = new Mock<IRolRepository>();
 
             // Setup del mock para el método GetOneAsync, que recibe una expresión y devuelve un Rol
-            _rolRepositoryMock.Setup(r => r.GetOneAsync(It.IsAny<System.Linq.Expressions.Expression<Func<Rol, bool>>>()))
-                .ReturnsAsync((System.Linq.Expressions.Expression<Func<Rol, bool>> predicate) =>
+            _rolRepositoryMock.Setup(r => r.GetOneAsync(It.IsAny<Expression<Func<Rol, bool>>>()))
+                .ReturnsAsync((Expression<Func<Rol, bool>> predicate) =>
                 {
                     // Compilamos la expresión para poder evaluarla sobre instancias de Rol
                     var compiled = predicate.Compile();
 
                     // Si la expresión coincide con un Rol con RoleId=1 y Name="Actual", devolvemos ese objeto Rol
-                    if (compiled(new Rol { RoleId = 1, Name = "Actual" }))
-                        return new Rol { RoleId = 1, Name = "Actual" };
+                    if (compiled(new Rol { Id = 1, Name = "Actual" }))
+                        return new Rol { Id = 1, Name = "Actual" };
 
                     // Si la expresión coincide con un Rol con RoleId=2 y Name="Duplicado", devolvemos ese objeto Rol
-                    if (compiled(new Rol { RoleId = 2, Name = "Duplicado" }))
-                        return new Rol { RoleId = 2, Name = "Duplicado" };
+                    if (compiled(new Rol { Id = 2, Name = "Duplicado" }))
+                        return new Rol { Id = 2, Name = "Duplicado" };
 
                     // Si no coincide con ningún caso, devolvemos null (no existe ese rol)
                     return null;
@@ -43,7 +43,7 @@ namespace PNetAuthCoreService.Test.Validators
 
             // Setup para GetByIdAsync cuando se consulta por RoleId=1, devuelve un rol válido
             _rolRepositoryMock.Setup(r => r.GetByIdAsync(1))
-                .ReturnsAsync(new Rol { RoleId = 1, Name = "Actual" });
+                .ReturnsAsync(new Rol { Id = 1, Name = "Actual" });
 
             // Setup para GetByIdAsync con cualquier id distinto de 1, devuelve null (no existe)
             _rolRepositoryMock.Setup(r => r.GetByIdAsync(It.Is<int>(id => id != 1)))
@@ -57,7 +57,7 @@ namespace PNetAuthCoreService.Test.Validators
         private UpdateRolCommand GetValidCommand() =>
             new UpdateRolCommand
             {
-                RolId = 1,
+                Id = 1,
                 Name = "Nombre válido",
                 Description = "Descripción válida",
                 //IsEnabled = true,
@@ -96,12 +96,12 @@ namespace PNetAuthCoreService.Test.Validators
         public async Task Should_Have_Error_When_RolId_Not_Exists()
         {
             var command = GetValidCommand();
-            command.RolId = 999; // Forzamos un RolId inexistente
+            command.Id = 999; // Forzamos un RolId inexistente
 
             var result = await _validator.TestValidateAsync(command);
 
             // Debe generar error en RolId con mensaje esperado
-            result.ShouldHaveValidationErrorFor(x => x.RolId)
+            result.ShouldHaveValidationErrorFor(x => x.Id)
                   .WithErrorMessage("No se encontró un rol con ID 999");
         }
 

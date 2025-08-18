@@ -17,5 +17,7 @@ namespace PNetAuthCoreService.Application.Security.Dto
 
         [JsonProperty("rols")]
         public List<SecmanRol> Roles { get; set; } = new();
+
+       
     }
 }

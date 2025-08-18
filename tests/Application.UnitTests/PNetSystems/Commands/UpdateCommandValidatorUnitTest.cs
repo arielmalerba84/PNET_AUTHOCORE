@@ -31,7 +31,7 @@ namespace PNetauthCoreService.Application.UnitTests.PNetSystems.Commands
             // Arrange
             var validCommand = new UpdateSystemCommand
             {
-                SystemId = 1,
+                Id = 1,
                 Name = "Valid System Name",
                 Description = "Valid Description",
                 IsEnabled = true
@@ -50,7 +50,7 @@ namespace PNetauthCoreService.Application.UnitTests.PNetSystems.Commands
             // Arrange
             var invalidCommand = new UpdateSystemCommand
             {
-                SystemId = 1,
+                Id = 1,
                 Name = "", // Nombre vacío
                 IsEnabled = true
             };
@@ -69,7 +69,7 @@ namespace PNetauthCoreService.Application.UnitTests.PNetSystems.Commands
             // Arrange
             var invalidCommand = new UpdateSystemCommand
             {
-                SystemId = 1,
+                Id = 1,
                 Name = new string('a', 101), // 101 caracteres
                 IsEnabled = true
             };
@@ -88,7 +88,7 @@ namespace PNetauthCoreService.Application.UnitTests.PNetSystems.Commands
             // Arrange
             var invalidCommand = new UpdateSystemCommand
             {
-                SystemId = 1,
+                Id = 1,
                 Name = "Valid Name",
                 Description = new string('a', 501), // 501 caracteres
                 IsEnabled = true

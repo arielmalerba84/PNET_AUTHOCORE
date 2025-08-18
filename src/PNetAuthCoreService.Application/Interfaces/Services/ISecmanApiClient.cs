@@ -30,5 +30,6 @@ namespace PNetAuthCoreService.Application.Interfaces.Services
         Task<ResultResponse<ValidateTokenResponseDto>> ValidateTokenAsync(ValidateTokenCommand command);
         Task<ResultResponse<LogoutResponseDto>> LogoutAsync(LogoutCommand command);
         Task<ResultResponse<ResetPasswordResponseDto>> ResetPasswordAsync(ResetPasswordCommand command);
+
     }
 }

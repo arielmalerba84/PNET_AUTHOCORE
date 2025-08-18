@@ -1,4 +1,6 @@
 ﻿using FluentValidation.TestHelper;
+using Moq;
+using NUnit.Framework;
 using PNetAuthCoreService.Application.Interfaces.Repositories;
 using PNetAuthCoreService.Application.Profile.Commands.UpdateProfile;
 using PNetAuthCoreService.Application.Role.Commands.UdpdateRol;
@@ -9,7 +11,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace PNetauthCoreService.Application.FunctionalTests.Profile.Commands
+namespace PNetauthCoreService.Application.UnitTests.Profile.Commands
 {
     [TestFixture]
     public class UpdateProfileCommandValidatorTest
@@ -26,7 +28,7 @@ namespace PNetauthCoreService.Application.FunctionalTests.Profile.Commands
 
             // Setup para GetByIdAsNoTrackingAsync con ID 1
             _perfilRepositoryMock.Setup(r => r.GetByIdAsNoTrackingAsync(1))
-                .ReturnsAsync(new Perfil { ProfileId = 1, Description = "Test" });
+                .ReturnsAsync(new Perfil { Id = 1, Description = "Test" });
 
             _validator = new UpdateProfileCommandValidator(_perfilRepositoryMock.Object);
         }

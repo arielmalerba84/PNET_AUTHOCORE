@@ -33,8 +33,8 @@ namespace PNetauthCoreService.Application.UnitTests.PNetSystems.Queries
             // Arrange
             var deletedSystems = new List<PnetSystem>
             {
-                new PnetSystem { SystemId = 1, Name = "Deleted System", IsDeleted = true },
-                new PnetSystem { SystemId = 2, Name = "Another Deleted", IsDeleted = true }
+                new PnetSystem { Id = 1, Name = "Deleted System", IsDeleted = true },
+                new PnetSystem { Id = 2, Name = "Another Deleted", IsDeleted = true }
             };
 
             _mockRepository.Setup(x => x.GetExistingAsync(true))
@@ -57,8 +57,8 @@ namespace PNetauthCoreService.Application.UnitTests.PNetSystems.Queries
             // Arrange
             var existingSystems = new List<PnetSystem>
             {
-                new PnetSystem { SystemId = 3, Name = "Active System", IsDeleted = false },
-                new PnetSystem { SystemId = 4, Name = "Another Active", IsDeleted = false }
+                new PnetSystem { Id = 3, Name = "Active System", IsDeleted = false },
+                new PnetSystem { Id = 4, Name = "Another Active", IsDeleted = false }
             };
 
             _mockRepository.Setup(x => x.GetExistingAsync(false))

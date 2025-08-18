@@ -37,11 +37,11 @@ namespace PNetAuthCoreService.UnitTests.Controllers
             var perfilId = 1;
             var perfilDto = new PerfilDto
             {
-                ProfileId = perfilId,
+                Id = perfilId,
                 Name = "PerfilAdmin",
                 Description = "Perfil de administración",
                 SystemId = 1,
-                IsEnabled = true,
+                //IsEnabled = true,
                 IsDeleted = false
             };
 
@@ -49,10 +49,10 @@ namespace PNetAuthCoreService.UnitTests.Controllers
                 .Setup(m => m.Send(It.IsAny<GetOnePerfilById>(), It.IsAny<CancellationToken>()))
                 .ReturnsAsync(ResultResponse<PerfilDto>.Ok(perfilDto));
 
-            var result = await _controller.GetPerfilById(_mediatorMock.Object, new GetOnePerfilById { ProfileId = perfilId });
+            var result = await _controller.GetPerfilById(_mediatorMock.Object, new GetOnePerfilById { Id = perfilId });
 
             Assert.IsTrue(result.Success);
-            Assert.AreEqual(perfilDto.ProfileId, result.Data.ProfileId);
+            Assert.AreEqual(perfilDto.Id, result.Data.Id);
         }
 
         [Test]
@@ -60,8 +60,8 @@ namespace PNetAuthCoreService.UnitTests.Controllers
         {
             var perfiles = new List<PerfilDto>
             {
-                new PerfilDto { ProfileId = 1, Name = "Admin", SystemId = 1 },
-                new PerfilDto { ProfileId = 2, Name = "Viewer", SystemId = 1 }
+                new PerfilDto { Id = 1, Name = "Admin", SystemId = 1 },
+                new PerfilDto { Id = 2, Name = "Viewer", SystemId = 1 }
             };
 
             var paginated = new PaginatedList<PerfilDto>(perfiles, perfiles.Count, 1, 10);
@@ -83,8 +83,8 @@ namespace PNetAuthCoreService.UnitTests.Controllers
         {
             var perfiles = new List<PerfilDto>
             {
-                new PerfilDto { ProfileId = 1, Name = "AdminUser" },
-                new PerfilDto { ProfileId = 2, Name = "AdminViewer" }
+                new PerfilDto { Id = 1, Name = "AdminUser" },
+                new PerfilDto { Id = 2, Name = "AdminViewer" }
             };
 
             var paginated = new PaginatedList<PerfilDto>(perfiles, perfiles.Count, 1, 10);
@@ -122,13 +122,13 @@ namespace PNetAuthCoreService.UnitTests.Controllers
 
             var createdPerfil = new PerfilDto
             {
-                ProfileId = 1,
+                Id = 1,
                 Name = command.Name,
                 Description = command.Description,
                 SystemId = command.SystemId,
                 CreatedAt = command.CreatedAt,
                 DateFrom = command.DateFrom,
-                IsEnabled = true,
+                //IsEnabled = true,
                 IsDeleted = false
             };
 
@@ -154,7 +154,7 @@ namespace PNetAuthCoreService.UnitTests.Controllers
 
             var updatedPerfil = new PerfilDto
             {
-                ProfileId = command.ProfileId,
+                Id = command.ProfileId,
                 Description = command.Description,
                 DateTo = command.DateTo
             };
@@ -176,22 +176,22 @@ namespace PNetAuthCoreService.UnitTests.Controllers
 
             var deletedPerfil = new PerfilDto
             {
-                ProfileId = profileId,
+                Id = profileId,
                 IsDeleted = true,
-                IsEnabled = false
+                //IsEnabled = false
             };
 
             _mediatorMock
                 .Setup(m => m.Send(It.IsAny<DeleteProfileCommand>(), It.IsAny<CancellationToken>()))
                 .ReturnsAsync(ResultResponse<PerfilDto>.Ok(deletedPerfil));
 
-            var command = new DeleteProfileCommand { ProfileId = profileId };
+            var command = new DeleteProfileCommand { Id = profileId };
 
             var result = await _controller.Delete(_mediatorMock.Object, command);
 
             Assert.IsTrue(result.Success);
             Assert.IsTrue(result.Data.IsDeleted);
-            Assert.IsFalse(result.Data.IsEnabled);
+            //Assert.IsFalse(result.Data.IsEnabled);
         }
     }
 }

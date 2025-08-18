@@ -35,11 +35,11 @@ namespace PNetAuthCoreService.UnitTests.Controllers
             var rolId = 2;
             var rolDto = new RolDto
             {
-                RoleId = rolId,
+                Id = rolId,
                 Name = "UserAdmin",
                 Description = "Administración de usuarios",
                 SystemId = 1,
-                IsEnabled = true,
+                //IsEnabled = true,
                 IsDeleted = false
             };
 
@@ -52,7 +52,7 @@ namespace PNetAuthCoreService.UnitTests.Controllers
 
             // Assert
             Assert.IsTrue(result.Success);
-            Assert.AreEqual(rolDto.RoleId, result.Data.RoleId);
+            Assert.AreEqual(rolDto.Id, result.Data.Id);
             Assert.AreEqual("UserAdmin", result.Data.Name);
         }
 
@@ -62,8 +62,8 @@ namespace PNetAuthCoreService.UnitTests.Controllers
             // Arrange
             var roles = new List<RolDto>
             {
-                new RolDto { RoleId = 1, Name = "DashboardAccess", SystemId = 1, IsEnabled = true, IsDeleted = false },
-                new RolDto { RoleId = 2, Name = "AdminDashboard", SystemId = 1, IsEnabled = true, IsDeleted = false }
+                new RolDto { Id = 1, Name = "DashboardAccess", SystemId = 1, IsDeleted = false },
+                new RolDto { Id = 2, Name = "AdminDashboard", SystemId = 1, IsDeleted = false }
             };
 
             var paginatedList = new PaginatedList<RolDto>(roles, roles.Count, pageNumber: 1, pageSize: 10);
@@ -94,8 +94,8 @@ namespace PNetAuthCoreService.UnitTests.Controllers
             // Arrange
             var roles = new List<RolDto>
             {
-                new RolDto { RoleId = 1, Name = "DashboardAccess", SystemId = 1, IsEnabled = true, IsDeleted = false },
-                new RolDto { RoleId = 2, Name = "AdminDashboard", SystemId = 1, IsEnabled = true, IsDeleted = false }
+                new RolDto { Id = 1, Name = "DashboardAccess", SystemId = 1, IsDeleted = false },
+                new RolDto { Id = 2, Name = "AdminDashboard", SystemId = 1, IsDeleted = false }
             };
 
             var paginatedList = new PaginatedList<RolDto>(roles, roles.Count, 1, 10);
@@ -136,13 +136,13 @@ namespace PNetAuthCoreService.UnitTests.Controllers
 
             var createdRolDto = new RolDto
             {
-                RoleId = 1,  // Id generado simulado
+                Id = 1,  // Id generado simulado
                 Name = createCommand.Name,
                 Description = createCommand.Description,
                 SystemId = createCommand.SystemId,
                 DateFrom = createCommand.DateFrom,
                 CreatedAt = createCommand.CreatedAt,
-                IsEnabled = createCommand.IsEnabled,
+                //IsEnabled = createCommand.IsEnabled,
                 IsDeleted = createCommand.IsDeleted
             };
 
@@ -157,7 +157,7 @@ namespace PNetAuthCoreService.UnitTests.Controllers
             Assert.IsNotNull(result);
             Assert.IsTrue(result.Success);
             Assert.IsNotNull(result.Data);
-            Assert.AreEqual(1, result.Data.RoleId);
+            Assert.AreEqual(1, result.Data.Id);
             Assert.AreEqual("DashboardAccess", result.Data.Name);
             Assert.AreEqual("Acceso al panel principal", result.Data.Description);
         }
@@ -168,7 +168,7 @@ namespace PNetAuthCoreService.UnitTests.Controllers
             // Arrange
             var updateCommand = new UpdateRolCommand
             {
-                RolId = 1,
+                Id = 1,
                 Name = "DashboardAccess Updated",
                 Description = "Acceso al panel principal actualizado",
                 SystemId = 1,
@@ -182,7 +182,7 @@ namespace PNetAuthCoreService.UnitTests.Controllers
 
             var updatedRolDto = new RolDto
             {
-                RoleId = updateCommand.RolId,
+                Id = updateCommand.Id,
                 Name = updateCommand.Name,
                 Description = updateCommand.Description,
                 SystemId = updateCommand.SystemId,
@@ -205,7 +205,7 @@ namespace PNetAuthCoreService.UnitTests.Controllers
             Assert.IsNotNull(result);
             Assert.IsTrue(result.Success);
             Assert.IsNotNull(result.Data);
-            Assert.AreEqual(updateCommand.RolId, result.Data.RoleId);
+            Assert.AreEqual(updateCommand.Id, result.Data.Id);
             Assert.AreEqual("DashboardAccess Updated", result.Data.Name);
             Assert.AreEqual("Acceso al panel principal actualizado", result.Data.Description);
         }
@@ -218,10 +218,10 @@ namespace PNetAuthCoreService.UnitTests.Controllers
 
             var rolDtoDeleted = new RolDto
             {
-                RoleId = rolIdToDelete,
+                Id = rolIdToDelete,
                 Name = "DashboardAccess",
                 SystemId = 1,
-                IsEnabled = false,   // debe quedar false tras borrado lógico
+                //IsEnabled = false,   // debe quedar false tras borrado lógico
                 IsDeleted = true     // debe quedar true tras borrado lógico
             };
 
@@ -231,7 +231,7 @@ namespace PNetAuthCoreService.UnitTests.Controllers
 
             var deleteCommand = new DeleteRolCommand
             {
-                RolId = rolIdToDelete
+                Id = rolIdToDelete
             };
 
             // Act
@@ -241,9 +241,9 @@ namespace PNetAuthCoreService.UnitTests.Controllers
             Assert.IsNotNull(result);
             Assert.IsTrue(result.Success);
             Assert.IsNotNull(result.Data);
-            Assert.AreEqual(rolIdToDelete, result.Data.RoleId);
+            Assert.AreEqual(rolIdToDelete, result.Data.Id);
             Assert.IsTrue(result.Data.IsDeleted);
-            Assert.IsFalse(result.Data.IsEnabled);
+            //Assert.IsFalse(result.Data.IsEnabled);
         }
 
 

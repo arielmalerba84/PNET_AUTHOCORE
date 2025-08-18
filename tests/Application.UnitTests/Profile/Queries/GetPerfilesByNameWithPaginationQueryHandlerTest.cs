@@ -9,7 +9,7 @@ using System.Linq;
 using System.Threading;
 using System.Threading.Tasks;
 
-namespace PNetauthCoreService.Application.FunctionalTests.Profile.Queries
+namespace PNetauthCoreService.Application.UnitTests.Profile.Queries
 {
     [TestFixture]
     public class GetPerfilesByNameWithPaginationQueryHandlerTest
@@ -30,9 +30,9 @@ namespace PNetauthCoreService.Application.FunctionalTests.Profile.Queries
             var now = DateTime.Now;
             var perfiles = new List<Perfil>
             {
-                new Perfil { ProfileId = 1, Name = "DashboardAccess", Description = "Acceso", DateFrom = now, SystemId = 1, CreatedAt = now, IsEnabled = true, IsDeleted = false },
-                new Perfil { ProfileId = 2, Name = "UserAdmin", Description = "Admin usuarios", DateFrom = now, SystemId = 1, CreatedAt = now, IsEnabled = true, IsDeleted = false },
-                new Perfil { ProfileId = 3, Name = "MonitorReader", Description = "Métricas", DateFrom = now, SystemId = 2, CreatedAt = now, IsEnabled = true, IsDeleted = false }
+                new Perfil { Id = 1, Name = "DashboardAccess", Description = "Acceso", DateFrom = now, SystemId = 1,IsDeleted = false },
+                new Perfil { Id = 2, Name = "UserAdmin", Description = "Admin usuarios", DateFrom = now, SystemId = 1, CreatedAt = now, IsDeleted = false },
+                new Perfil { Id = 3, Name = "MonitorReader", Description = "Métricas", DateFrom = now, SystemId = 2, CreatedAt = now, IsDeleted = false }
             };
 
             _perfilRepositoryMock
