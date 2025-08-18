@@ -6,7 +6,7 @@ using Moq;
 using NUnit.Framework;
 using PNet.Framework.Infrastructure.Data;
 using PNet.Framework.Infrastructure.Repositories;
-using PNetAuthCoreService.Application.AuthCore.Dto;
+using PNetAuthCoreService.Application.AuthCore;
 using PNetAuthCoreService.Application.Interfaces.Repositories;
 using PNetAuthCoreService.Domain.Entities;
 using PNetAuthCoreService.Infrastructure.Data;
