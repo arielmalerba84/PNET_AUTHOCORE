@@ -12,7 +12,6 @@ public class ApplicationDbContext : AppDbContext
     public DbSet<PnetSystem> Systems => Set<PnetSystem>();
     public DbSet<ProcessItem> ProcessItems => Set<ProcessItem>();
     
-   public DbSet<PnetSystem> Systems => Set<PnetSystem>();
     public DbSet<Rol> Roles => Set<Rol>();
     public DbSet<Perfil> Perfiles => Set<Perfil>();
 

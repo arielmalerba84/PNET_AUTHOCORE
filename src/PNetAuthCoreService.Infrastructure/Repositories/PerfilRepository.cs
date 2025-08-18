@@ -22,6 +22,11 @@ namespace PNetAuthCoreService.Infrastructure.Repositories
             _contextDB = context;
         }
 
+        public IQueryable<Perfil> GetAllQueryable()
+        {
+            return _dbSet.AsQueryable();
+        }
+
         public IQueryable<Perfil> GetAllQueryableByName(string name)
         {
             return _dbSet.Where(x => x.Name.Contains(name));

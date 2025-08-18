@@ -8,6 +8,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using static Microsoft.EntityFrameworkCore.DbLoggerCategory;
 
 namespace PNetAuthCoreService.Application.Role.Queries.GetRolesByFilters
 {
@@ -80,12 +81,12 @@ namespace PNetAuthCoreService.Application.Role.Queries.GetRolesByFilters
 
             if (vigenciaDesde.HasValue)
             {
-                query = query.Where(r => r.DateFrom == vigenciaDesde.Value);
+                query = query.Where(r => r.DateFrom.Date == vigenciaDesde.Value.Date);
             }
 
             if (vigenciaHasta.HasValue)
             {
-                query = query.Where(r => r.DateTo != null && r.DateTo <= vigenciaHasta.Value);
+                query = query.Where(r => r.DateTo != null && r.DateTo.Value.Date == vigenciaHasta.Value.Date);
             }
 
             return query;

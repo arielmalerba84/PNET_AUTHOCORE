@@ -8,7 +8,7 @@ using PNetAuthCoreService.Application.Profile.Dto;
 using PNetAuthCoreService.Application.Profile.Queries.GetAllPerfiles;
 using PNetAuthCoreService.Application.Profile.Queries.GetOnePerfil;
 using PNetAuthCoreService.Application.Profile.Queries.GetPerfilesByName;
-
+using PNetAuthCoreService.Application.Profile.Queries.GetPerfilesWithFilters;
 using Swashbuckle.AspNetCore.Annotations;
 
 namespace PNetAuthCoreService.Api.Controllers
@@ -59,6 +59,15 @@ namespace PNetAuthCoreService.Api.Controllers
         public Task<ResultResponse<PerfilDto>> Delete(ISender sender, [FromQuery] DeleteProfileCommand command)
         {
             return sender.Send(command);
+        }
+
+
+        [HttpGet("GetPerfilesByFilters")]
+        [SwaggerOperation("Filtrar perfiles por nombre (mín. 5 caracteres) y vigencia",
+        "Devuelve un paginado con los Perfilesdto filtrados")]
+        public Task<PaginatedList<PerfilDto>> GetPerfilesByFilters(ISender sender, [FromQuery] GetPerfilesByFiltersWithPaginationQuery query)
+        {
+            return sender.Send(query);
         }
 
     }
