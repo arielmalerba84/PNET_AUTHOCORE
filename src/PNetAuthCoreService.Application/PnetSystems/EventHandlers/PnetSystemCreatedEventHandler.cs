@@ -1,5 +1,4 @@
 ﻿using Microsoft.Extensions.Logging;
-
 using PNetAuthCoreService.Domain.Events;
 
 namespace PNetAuthCoreService.Application.PnetSystems.EventHandlers

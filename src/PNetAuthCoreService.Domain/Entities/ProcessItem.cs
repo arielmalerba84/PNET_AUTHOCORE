@@ -5,7 +5,6 @@ namespace PNetAuthCoreService.Domain.Entities;
 
 public class ProcessItem : BaseEntity, ISoftDeletable
 {
-
     public int Id { get; set; }
     public string Origin {get; set; } = string.Empty;
     public string ProcessDescription { get; set; } = string.Empty;
