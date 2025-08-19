@@ -44,7 +44,7 @@ namespace PNetAuthCoreService.Application.Role.Commands.UdpdateRol
             try
             {
                 // 1. Buscar el rol
-                var roldb = await _RolRepository.GetOneAsync(x => x.RoleId == command.RolId);
+                var roldb = await _RolRepository.GetOneAsync(x => x.Id == command.RolId);
 
                 // 3. Mapear los campos del command a rolDb (destino)
                 command.Adapt(roldb);

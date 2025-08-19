@@ -14,8 +14,6 @@ namespace PNetAuthCoreService.Domain.Entities
     public class Rol :  BaseEntity, ISoftDeletable 
     {
     
-        public int RoleId { get; set; }
-
         public string Name { get; set; } = string.Empty;
 
         public string? Description { get; set; }
@@ -27,8 +25,6 @@ namespace PNetAuthCoreService.Domain.Entities
         public DateTime CreatedAt { get; set; }
 
         public DateTime? UpdateAt { get; set; }
-
-        public bool IsEnabled { get; set; }
 
         public bool IsDeleted { get; set; }
 

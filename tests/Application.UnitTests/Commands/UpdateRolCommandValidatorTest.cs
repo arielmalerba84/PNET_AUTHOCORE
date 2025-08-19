@@ -30,12 +30,12 @@ namespace PNetAuthCoreService.Test.Validators
                     var compiled = predicate.Compile();
 
                     // Si la expresión coincide con un Rol con RoleId=1 y Name="Actual", devolvemos ese objeto Rol
-                    if (compiled(new Rol { RoleId = 1, Name = "Actual" }))
-                        return new Rol { RoleId = 1, Name = "Actual" };
+                    if (compiled(new Rol { Id = 1, Name = "Actual" }))
+                        return new Rol { Id = 1, Name = "Actual" };
 
                     // Si la expresión coincide con un Rol con RoleId=2 y Name="Duplicado", devolvemos ese objeto Rol
-                    if (compiled(new Rol { RoleId = 2, Name = "Duplicado" }))
-                        return new Rol { RoleId = 2, Name = "Duplicado" };
+                    if (compiled(new Rol { Id = 2, Name = "Duplicado" }))
+                        return new Rol { Id = 2, Name = "Duplicado" };
 
                     // Si no coincide con ningún caso, devolvemos null (no existe ese rol)
                     return null;
@@ -43,7 +43,7 @@ namespace PNetAuthCoreService.Test.Validators
 
             // Setup para GetByIdAsync cuando se consulta por RoleId=1, devuelve un rol válido
             _rolRepositoryMock.Setup(r => r.GetByIdAsync(1))
-                .ReturnsAsync(new Rol { RoleId = 1, Name = "Actual" });
+                .ReturnsAsync(new Rol { Id = 1, Name = "Actual" });
 
             // Setup para GetByIdAsync con cualquier id distinto de 1, devuelve null (no existe)
             _rolRepositoryMock.Setup(r => r.GetByIdAsync(It.Is<int>(id => id != 1)))
