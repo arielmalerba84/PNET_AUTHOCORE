@@ -20,6 +20,7 @@ public class ApplicationDbContext : AppDbContext
     {
         modelBuilder.ApplyConfiguration(new PerfilConfiguration());
         modelBuilder.ApplyConfiguration(new RolConfiguration());
+        modelBuilder.ApplyConfiguration(new PerfilRolConfiguration());
 
         base.OnModelCreating(modelBuilder);
     }
