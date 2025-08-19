@@ -5,7 +5,6 @@ namespace PNetAuthCoreService.Domain.Entities;
 
 public class ProcessItem : BaseEntity, ISoftDeletable
 {
-    public int Id { get; set; }
     public string Origin {get; set; } = string.Empty;
     public string ProcessDescription { get; set; } = string.Empty;
     public int PGR_Status { get; set; } // 0: Pending, 1: In Progress, 2: Completed, 3: Failed

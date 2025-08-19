@@ -14,8 +14,7 @@ namespace PNetAuthCoreService.Application.PnetSystems.Dto
 
 
         [Key]
-       // [DatabaseGenerated(DatabaseGeneratedOption.Identity)]
-        public int SystemId { get; set; }
+        public int Id { get; set; }
 
 
         public string Name { get; set; } = string.Empty;

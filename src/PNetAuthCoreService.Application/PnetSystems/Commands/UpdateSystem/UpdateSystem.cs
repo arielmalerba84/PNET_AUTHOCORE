@@ -41,28 +41,10 @@ namespace PNetAuthCoreService.Application.PnetSystems.Commands.UpdateSystem
             {
                 var existingSystem = await _pnetRepository.GetByIdAsync(request.SystemId);
 
-                //if (existingSystem == null)
-                //{
-                //    throw new KeyNotFoundException($"Sistema con ID {request.SystemId} no encontrado.");
-                //}
-
-                // Actualizar propiedades
-                // Actualizar solo propiedades proporcionadas
-                //if (request.Name != null)
-                  
-
-                //if (request.Description != null)
-                    existingSystem!.Description = request.Description;
-
-               // if (request.SystemXApiKey != null)
-             
-
-               // if (request.SystemCode != null)
-                   
-
+                existingSystem!.Description = request.Description;  
                 existingSystem!.UpdateAt = DateTime.Now;
                 existingSystem.IsEnabled = request.IsEnabled;
-              //  existingSystem.IsDeleted = request.IsDeleted;
+
 
                 await _pnetRepository.UpdateAsync(existingSystem);
                 await _unitOfWork.SaveChangesAsync();

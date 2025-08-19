@@ -31,8 +31,8 @@ namespace PNetauthCoreService.Application.UnitTests.PNetSystems.Queries
             // Arrange
             var enabledSystems = new List<PnetSystem>
             {
-                new PnetSystem { SystemId = 1, Name = "System A", IsEnabled = true },
-                new PnetSystem { SystemId = 2, Name = "System B", IsEnabled = true }
+                new PnetSystem { Id = 1, Name = "System A", IsEnabled = true },
+                new PnetSystem { Id = 2, Name = "System B", IsEnabled = true }
             };
 
             _mockRepository.Setup(x => x.GetEnabledAsync(true))
@@ -55,7 +55,7 @@ namespace PNetauthCoreService.Application.UnitTests.PNetSystems.Queries
             // Arrange
             var disabledSystems = new List<PnetSystem>
             {
-                new PnetSystem { SystemId = 3, Name = "System C", IsEnabled = false }
+                new PnetSystem { Id = 3, Name = "System C", IsEnabled = false }
             };
 
             _mockRepository.Setup(x => x.GetEnabledAsync(false))

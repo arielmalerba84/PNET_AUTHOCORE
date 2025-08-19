@@ -42,7 +42,6 @@ namespace PNetAuthCoreService.Application.PnetSystems.Commands.CreateSystem
         {
             var entity = new PnetSystem
             {
-                //SystemId = request.SystemId,
                 Name = request.Name,
                 Description = request.Description,
                 SystemXApiKey = request.SystemXApiKey,
@@ -68,7 +67,7 @@ namespace PNetAuthCoreService.Application.PnetSystems.Commands.CreateSystem
                 //
                 // entity.AddDomainEvent(new)
                 entity!.AddDomainEvent(new PnetSystemCreatedEvent(entity));
-                return entity.SystemId;
+                return entity.Id;
 
             }
             catch (Exception)

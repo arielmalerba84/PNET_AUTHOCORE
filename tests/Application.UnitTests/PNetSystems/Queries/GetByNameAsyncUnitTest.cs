@@ -37,7 +37,7 @@ namespace PNetauthCoreService.Application.UnitTests.PNetSystems.Queries
         {
             new PnetSystem
             {
-                SystemId = 1,
+                Id = 1,
                 Name = "Existing System",
                 IsEnabled = true
             }

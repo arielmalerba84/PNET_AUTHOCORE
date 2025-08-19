@@ -35,7 +35,7 @@ namespace PNetauthCoreService.Application.UnitTests.PNetSystems.Commands
             var systemId = 1;
             var existingSystem = new PnetSystem
             {
-                SystemId = systemId,
+                Id = systemId,
                 IsDeleted = false,
                 Name = "Test System"
             };
@@ -58,7 +58,7 @@ namespace PNetauthCoreService.Application.UnitTests.PNetSystems.Commands
             // Assert
             // result.Should().Be(systemId);
             result.Should().NotBeNull();
-            result.Data.SystemId.Should().Be(systemId);
+            result.Data.Id.Should().Be(systemId);
             existingSystem.IsDeleted.Should().BeTrue();
             existingSystem.UpdateAt.Should().BeCloseTo(DateTime.UtcNow, TimeSpan.FromSeconds(1));
 
@@ -93,7 +93,7 @@ namespace PNetauthCoreService.Application.UnitTests.PNetSystems.Commands
         {
             // Arrange
             var systemId = 1;
-            var existingSystem = new PnetSystem { SystemId = systemId };
+            var existingSystem = new PnetSystem { Id = systemId };
 
             _mockRepository.Setup(x => x.GetByIdAsync(systemId))
                 .ReturnsAsync(existingSystem);
@@ -120,7 +120,7 @@ namespace PNetauthCoreService.Application.UnitTests.PNetSystems.Commands
             var systemId = 1;
             var existingSystem = new PnetSystem
             {
-                SystemId = systemId,
+                Id = systemId,
                 IsDeleted = true // Ya estaba borrado
             };
 
@@ -138,7 +138,7 @@ namespace PNetauthCoreService.Application.UnitTests.PNetSystems.Commands
 
             // Assert
             result.Should().NotBeNull();
-            result.Data.SystemId.Should().Be(systemId);
+            result.Data.Id.Should().Be(systemId);
 
             // Verificar que se actualizó con el valor correcto
             _mockRepository.Verify(x => x.UpdateAsync(existingSystem), Times.Once);

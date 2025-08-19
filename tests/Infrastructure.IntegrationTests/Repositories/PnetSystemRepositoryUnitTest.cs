@@ -34,9 +34,9 @@ namespace PNetauthCoreService.Infrastructure.IntegrationTests.Repositories
         {
             _testSystems = new List<PnetSystem>
             {
-                new PnetSystem { SystemId = 1, Name = "System A", IsEnabled = true , IsDeleted = false},
-                new PnetSystem { SystemId = 2, Name = "System B", IsEnabled = false ,IsDeleted = true},
-                new PnetSystem { SystemId = 3, Name = "Another System", IsEnabled = true , IsDeleted = false}
+                new PnetSystem { Id = 1, Name = "System A", IsEnabled = true , IsDeleted = false},
+                new PnetSystem { Id = 2, Name = "System B", IsEnabled = false ,IsDeleted = true},
+                new PnetSystem { Id = 3, Name = "Another System", IsEnabled = true , IsDeleted = false}
             };
 
             // Configurar el mock DbSet
@@ -76,7 +76,7 @@ namespace PNetauthCoreService.Infrastructure.IntegrationTests.Repositories
         public async Task AddAsync_ShouldAddSystem()
         {
             // Arrange
-            var newSystem = new PnetSystem { SystemId = 4, Name = "New System" };
+            var newSystem = new PnetSystem { Id = 4, Name = "New System" };
 
             // Act
             await _repository.AddAsync(newSystem);
@@ -115,7 +115,7 @@ namespace PNetauthCoreService.Infrastructure.IntegrationTests.Repositories
         {
 
             // Arrange
-            var systemToUpdate = new PnetSystem { SystemId = 1, Name = "System A", Description = "System A ", IsEnabled = true };
+            var systemToUpdate = new PnetSystem { Id = 1, Name = "System A", Description = "System A ", IsEnabled = true };
            
          
 

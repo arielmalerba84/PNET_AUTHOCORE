@@ -70,7 +70,7 @@ namespace PNetauthCoreService.Application.UnitTests.PNetSystems.Commands
             };
 
             _mockRepository.Setup(x => x.GetByIdAsync(1))
-                          .ReturnsAsync(new PnetSystem { SystemId = 1 });
+                          .ReturnsAsync(new PnetSystem { Id = 1 });
 
             // Act
             var result = await _validator.TestValidateAsync(command);
