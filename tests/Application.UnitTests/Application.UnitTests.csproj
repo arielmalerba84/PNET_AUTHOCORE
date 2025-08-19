@@ -27,8 +27,4 @@
         <ProjectReference Include="..\..\src\PNetauthCoreService.Infrastructure\PNetauthCoreService.Infrastructure.csproj" />
     </ItemGroup>
 
-    <ItemGroup>
-      <Folder Include="Security\Queries\" />
-    </ItemGroup>
-
 </Project>

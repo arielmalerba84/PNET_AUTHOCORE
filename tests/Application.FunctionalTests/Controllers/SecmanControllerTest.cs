@@ -42,7 +42,7 @@ namespace PNetAuthCoreService.Tests.Controllers
         [Test]
         public async Task Login_ShouldReturnLoginResponse()
         {
-            var command = new LoginCommand { AppName = "TestApp", Email = "user@test.com", Password = "123456" };
+            var command = new LoginCommand { app_name = "TestApp", Email = "user@test.com", Password = "123456" };
             var expected = new LoginResponseDto { Id = 1, Email = command.Email, FullName = "Test User", Token = "jwt-token" };
 
             _mockSender.Setup(s => s.Send(command, It.IsAny<CancellationToken>()))

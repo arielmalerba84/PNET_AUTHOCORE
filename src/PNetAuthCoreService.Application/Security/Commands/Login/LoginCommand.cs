@@ -13,7 +13,7 @@ namespace PNetAuthCoreService.Application.Security.Commands.Login
     public record LoginCommand : IRequest<ResultResponse<LoginResponseDto>>
     {
         [JsonProperty("app_name")]
-        public string AppName { get; init; } = string.Empty;
+        public string app_name { get; init; } = string.Empty;
 
         [JsonProperty("email")]
         public string Email { get; init; } = string.Empty;

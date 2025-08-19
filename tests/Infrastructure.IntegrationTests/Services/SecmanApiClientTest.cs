@@ -252,7 +252,7 @@ namespace PNetAuthCoreService.Tests.Infrastructure
             // Arrange
             var command = new LoginCommand
             {
-                AppName = "TestApp",
+                app_name = "TestApp",
                 Email = "user@test.com",
                 Password = "SecurePass123"
             };

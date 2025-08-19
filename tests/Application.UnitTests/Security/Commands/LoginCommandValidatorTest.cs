@@ -18,7 +18,7 @@ namespace PNetAuthCoreService.Tests.Validators
         [Test]
         public void Should_Have_Error_When_Email_Is_Empty()
         {
-            var command = new LoginCommand { Email = "", Password = "Abc123!@#", AppName = "MyApp" };
+            var command = new LoginCommand { Email = "", Password = "Abc123!@#", app_name = "MyApp" };
             var result = _validator.TestValidate(command);
             result.ShouldHaveValidationErrorFor(x => x.Email);
         }
@@ -26,7 +26,7 @@ namespace PNetAuthCoreService.Tests.Validators
         [Test]
         public void Should_Have_Error_When_Email_Is_Invalid()
         {
-            var command = new LoginCommand { Email = "invalid-email", Password = "Abc123!@#", AppName = "MyApp" };
+            var command = new LoginCommand { Email = "invalid-email", Password = "Abc123!@#", app_name = "MyApp" };
             var result = _validator.TestValidate(command);
             result.ShouldHaveValidationErrorFor(x => x.Email);
         }
@@ -34,7 +34,7 @@ namespace PNetAuthCoreService.Tests.Validators
         [Test]
         public void Should_Have_Error_When_Password_Is_Empty()
         {
-            var command = new LoginCommand { Email = "user@example.com", Password = "", AppName = "MyApp" };
+            var command = new LoginCommand { Email = "user@example.com", Password = "", app_name = "MyApp" };
             var result = _validator.TestValidate(command);
             result.ShouldHaveValidationErrorFor(x => x.Password);
         }
@@ -42,7 +42,7 @@ namespace PNetAuthCoreService.Tests.Validators
         [Test]
         public void Should_Have_Error_When_Password_Is_Too_Short()
         {
-            var command = new LoginCommand { Email = "user@example.com", Password = "Abc123!", AppName = "MyApp" };
+            var command = new LoginCommand { Email = "user@example.com", Password = "Abc123!", app_name = "MyApp" };
             var result = _validator.TestValidate(command);
             result.ShouldHaveValidationErrorFor(x => x.Password);
         }
@@ -54,7 +54,7 @@ namespace PNetAuthCoreService.Tests.Validators
             {
                 Email = "user@example.com",
                 Password = "alllowercasepassword", // no mayúscula, número ni especiales
-                AppName = "MyApp"
+                app_name = "MyApp"
             };
             var result = _validator.TestValidate(command);
             result.ShouldHaveValidationErrorFor(x => x.Password);
@@ -63,9 +63,9 @@ namespace PNetAuthCoreService.Tests.Validators
         [Test]
         public void Should_Have_Error_When_AppName_Is_Empty()
         {
-            var command = new LoginCommand { Email = "user@example.com", Password = "Abc123!@#", AppName = "" };
+            var command = new LoginCommand { Email = "user@example.com", Password = "Abc123!@#", app_name = "" };
             var result = _validator.TestValidate(command);
-            result.ShouldHaveValidationErrorFor(x => x.AppName);
+            result.ShouldHaveValidationErrorFor(x => x.app_name);
         }
 
         [Test]
@@ -75,10 +75,10 @@ namespace PNetAuthCoreService.Tests.Validators
             {
                 Email = "user@example.com",
                 Password = "Abc123!@#",
-                AppName = new string('A', 51) // 51 caracteres
+                app_name = new string('A', 51) // 51 caracteres
             };
             var result = _validator.TestValidate(command);
-            result.ShouldHaveValidationErrorFor(x => x.AppName);
+            result.ShouldHaveValidationErrorFor(x => x.app_name);
         }
 
         [Test]
@@ -88,7 +88,7 @@ namespace PNetAuthCoreService.Tests.Validators
             {
                 Email = "user@example.com",
                 Password = "Abc123!!@@", // cumple todas las reglas
-                AppName = "ValidApp"
+                app_name = "ValidApp"
             };
             var result = _validator.TestValidate(command);
             result.ShouldNotHaveAnyValidationErrors();

@@ -26,7 +26,7 @@ namespace PNetAuthCoreService.Application.Security.Commands.Login
                     .Must(p => CountSpecialCharacters(p) >= 2).WithMessage("La contraseña debe contener al menos 2 caracteres especiales.");
 
             // APP NAME: opcional, pero si se requiere, por ejemplo longitud máxima
-            RuleFor(x => x.AppName)
+            RuleFor(x => x.app_name)
                  .NotEmpty().WithMessage("El appname es obligatorio.")
                 .MaximumLength(50).WithMessage("El nombre de la aplicación no puede exceder los 50 caracteres.");
         }

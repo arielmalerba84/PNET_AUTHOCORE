@@ -62,7 +62,7 @@ namespace PNetAuthCoreService.Tests.Validators
                 Email = "user@example.com",
                 FullName = "John Doe",
                 IsInternal = false,
-                Password = "Abc123!@#X", // ahora 10 caracteres
+                Password = "Abc123!@#X", // 10 caracteres, cumple todas las reglas
                 StatusId = 2,
                 OrganizationId = 1,
                 SendPasswordByEmail = 1,
@@ -72,7 +72,6 @@ namespace PNetAuthCoreService.Tests.Validators
             var result = _validator.TestValidate(command);
             result.ShouldNotHaveAnyValidationErrors();
         }
-
 
         [Test]
         public void Should_Have_Error_When_Roles_Is_Empty()
@@ -88,10 +87,7 @@ namespace PNetAuthCoreService.Tests.Validators
         [Test]
         public void Should_Have_Error_When_StatusId_Is_Not_2()
         {
-            var command = new CreateUserCommand
-            {
-                StatusId = 1
-            };
+            var command = new CreateUserCommand { StatusId = 1 };
             var result = _validator.TestValidate(command);
             result.ShouldHaveValidationErrorFor(x => x.StatusId);
         }
@@ -99,12 +95,21 @@ namespace PNetAuthCoreService.Tests.Validators
         [Test]
         public void Should_Have_Error_When_OrganizationId_Is_Not_1()
         {
-            var command = new CreateUserCommand
-            {
-                OrganizationId = 2
-            };
+            var command = new CreateUserCommand { OrganizationId = 2 };
             var result = _validator.TestValidate(command);
             result.ShouldHaveValidationErrorFor(x => x.OrganizationId);
+        }
+
+        [Test]
+        public void Should_Have_Error_When_Password_DoesNot_Meet_Complexity()
+        {
+            var command = new CreateUserCommand
+            {
+                IsInternal = false,
+                Password = "abcdefg123" // No mayúsculas y solo 1 especial
+            };
+            var result = _validator.TestValidate(command);
+            result.ShouldHaveValidationErrorFor(x => x.Password);
         }
     }
 }
