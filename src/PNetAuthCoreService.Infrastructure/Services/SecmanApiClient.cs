@@ -1,5 +1,6 @@
 ﻿using Microsoft.Extensions.Options;
 using Newtonsoft.Json;
+using PNet.Framework.Aplication.Common.Enums;
 using PNet.Framework.Aplication.Common.Wrappers;
 using PNet.Framework.Aplication.Interfaces.RestApi;
 using PNetAuthCoreService.Application.Interfaces.Services;
@@ -17,6 +18,7 @@ using RestSharp;
 using System.Collections.Generic;
 using System.Threading.Tasks;
 using static System.Runtime.InteropServices.JavaScript.JSType;
+using Error = PNet.Framework.Aplication.Common.Wrappers.Error;
 
 namespace PNetAuthCoreService.Infrastructure.Services
 {
@@ -210,23 +212,39 @@ namespace PNetAuthCoreService.Infrastructure.Services
             return ResultResponse<LoginResponseDto>.Ok(apiResponse);
         }
 
-        public async Task<ResultResponse<ResetPasswordResponseDto>>ResetPasswordAsync(ResetPasswordCommand command)
+        public async Task<ResultResponse<ResetPasswordResponseDto>> ResetPasswordAsync(ResetPasswordCommand command)
         {
-            var url = $"{_settings.BaseUrl}/api/v1/auth/password_reset/reset_password";
+            try
+            {
+                var url = $"{_settings.BaseUrl}/api/v1/auth/password_reset/reset_password";
 
-            var parameters = new Dictionary<string, object>
+                var parameters = new Dictionary<string, object>
                 {
                     { "x-api-key", _settings.ApiKey }
                 };
 
-            var apiResponse = await _clientRestApi.PostAsync<ResetPasswordResponseDto>(
-                  url,
-                  body: command,
-                  parameters: parameters,
-                  urlSegmentType: false
+                var apiResponse = await _clientRestApi.PostAsync<ResetPasswordResponseDto>(
+                    url,
+                    body: command,
+                    parameters: parameters,
+                    urlSegmentType: false
                 );
-            return ResultResponse<ResetPasswordResponseDto>.Ok(apiResponse );
+
+                return ResultResponse<ResetPasswordResponseDto>.Ok(apiResponse);
+            }
+            catch (Exception ex)
+            {
+                var error = new Error(
+                 ErrorCodeResponse.Exception, // o el que corresponda según tu enum
+                 description: $"Error al resetear la contraseña: {ex.Message}"
+              );
+
+                return ResultResponse<ResetPasswordResponseDto>.Failure(error);
+
+
+            }
         }
+    
 
         public async Task<ResultResponse<ValidateTokenResponseDto>> ValidateTokenAsync(ValidateTokenCommand command)
         {

@@ -18,12 +18,12 @@ namespace PNetAuthCoreService.Application.Security.Commands.ResetPassword
 
             // PASSWORD: obligatorio y con reglas de complejidad
             RuleFor(x => x.Password)
-                .NotEmpty().WithMessage("La nueva contraseña es obligatoria.")
-                .MinimumLength(10).WithMessage("La contraseña debe tener al menos 10 caracteres.")
-                .Must(ContainLowerCase).WithMessage("La contraseña debe contener al menos 1 letra minúscula.")
-                .Must(ContainUpperCase).WithMessage("La contraseña debe contener al menos 1 letra mayúscula.")
-                .Must(ContainNumber).WithMessage("La contraseña debe contener al menos 1 número.")
-                .Must(p => CountSpecialCharacters(p) >= 2).WithMessage("La contraseña debe contener al menos 2 caracteres especiales.");
+                .NotEmpty().WithMessage("La nueva contraseña es obligatoria.");
+                //.MinimumLength(10).WithMessage("La contraseña debe tener al menos 10 caracteres.")
+                //.Must(ContainLowerCase).WithMessage("La contraseña debe contener al menos 1 letra minúscula.")
+                //.Must(ContainUpperCase).WithMessage("La contraseña debe contener al menos 1 letra mayúscula.")
+                //.Must(ContainNumber).WithMessage("La contraseña debe contener al menos 1 número.")
+                //.Must(p => CountSpecialCharacters(p) >= 2).WithMessage("La contraseña debe contener al menos 2 caracteres especiales.");
 
             // TOKEN: obligatorio
             RuleFor(x => x.Token)

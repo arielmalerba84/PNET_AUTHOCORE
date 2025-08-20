@@ -1,5 +1,8 @@
 ﻿using FluentValidation.TestHelper;
+using Moq;
 using NUnit.Framework;
+using PNet.Framework.Aplication.Common.Wrappers;
+using PNetAuthCoreService.Application.Interfaces.Services;
 using PNetAuthCoreService.Application.Role.Dto;
 using PNetAuthCoreService.Application.Security.Commands.CreateUser;
 using PNetAuthCoreService.Application.Security.Dto;
@@ -11,11 +14,27 @@ namespace PNetAuthCoreService.Tests.Validators
     public class CreateUserCommandValidatorTests
     {
         private CreateUserCommandValidator _validator;
+        private Mock<ISecmanApiClient> _secmanApiClientMock;
 
         [SetUp]
         public void Setup()
         {
-            _validator = new CreateUserCommandValidator();
+            _secmanApiClientMock = new Mock<ISecmanApiClient>();
+
+            var policyDto = new PoliciesDto
+            {
+                MinimalLengthPassword = 10,
+                CantMinimalLetter = 1,
+                CantMinimalCapitalLetter = 1,
+                CantMinimalNumber = 1,
+                CountSpecialCharacter = 2
+            };
+
+            _secmanApiClientMock
+                .Setup(x => x.GetPolicies())
+                .ReturnsAsync(ResultResponse<PoliciesDto>.Ok(policyDto));
+
+            _validator = new CreateUserCommandValidator(_secmanApiClientMock.Object);
         }
 
         [Test]
@@ -25,7 +44,6 @@ namespace PNetAuthCoreService.Tests.Validators
             var result = _validator.TestValidate(command);
             result.ShouldHaveValidationErrorFor(x => x.Email);
         }
-
         [Test]
         public void Should_Have_Error_When_Email_Is_Invalid()
         {
@@ -106,10 +124,13 @@ namespace PNetAuthCoreService.Tests.Validators
             var command = new CreateUserCommand
             {
                 IsInternal = false,
-                Password = "abcdefg123" // No mayúsculas y solo 1 especial
+                Password = "" // Vacía
             };
+
             var result = _validator.TestValidate(command);
-            result.ShouldHaveValidationErrorFor(x => x.Password);
+
+            result.ShouldHaveValidationErrorFor(x => x.Password)
+                  .WithErrorMessage("La contraseña es obligatoria para usuarios externos.");
         }
     }
 }

@@ -18,5 +18,7 @@ namespace PNetAuthCoreService.Application.Security.Dto
 
         [JsonProperty("token")]
         public string Token { get; set; } = string.Empty;
+
+
     }
 }
