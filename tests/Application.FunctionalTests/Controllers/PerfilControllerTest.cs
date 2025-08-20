@@ -71,7 +71,7 @@ namespace PNetAuthCoreService.UnitTests.Controllers
 
             var query = new GetActivosWithPaginationQuery { PageNumber = 1, PageSize = 10 };
 
-            var result = await _controller.GetAllPerfiles(_mediatorMock.Object, query);
+            var result = await _controller.GetAllWithPagination(_mediatorMock.Object, query);
 
             Assert.IsNotNull(result);
             Assert.AreEqual(2, result.Items.Count);

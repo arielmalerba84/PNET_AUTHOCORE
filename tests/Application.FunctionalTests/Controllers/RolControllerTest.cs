@@ -110,7 +110,7 @@ namespace PNetAuthCoreService.UnitTests.Controllers
             };
 
             // Act
-            var result = await _controller.GetAllRoles(_mediatorMock.Object, query);
+            var result = await _controller.GetAllWithPagination(_mediatorMock.Object, query);
 
             // Assert
             Assert.IsNotNull(result);
