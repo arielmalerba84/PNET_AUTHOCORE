@@ -15,7 +15,7 @@ namespace PNetAuthCoreService.Application.PnetSystems.Commands.CreateSystem
         public string Name { get; set; } = string.Empty;
         public string? Description { get; set; }
         public string SystemXApiKey { get; set; } = string.Empty;
-        public string? SystemCode { get; set; }
+        public string SystemCode { get; set; } = string.Empty;
         public DateTime CreatedAt { get; set; } = DateTime.UtcNow;
         public DateTime? UpdateAt { get; set; }
         public bool IsEnabled { get; set; } = true;

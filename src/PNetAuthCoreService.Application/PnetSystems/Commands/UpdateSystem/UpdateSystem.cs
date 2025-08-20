@@ -15,8 +15,8 @@ namespace PNetAuthCoreService.Application.PnetSystems.Commands.UpdateSystem
 
         public string Name { get; set; } = string.Empty;
         public string? Description { get; set; }
-        //public string SystemXApiKey { get; set; } = string.Empty;
-        //public string? SystemCode { get; set; }
+        public string SystemXApiKey { get; set; } = string.Empty;
+        public string? SystemCode { get; set; }
         public DateTime? UpdateAt { get; set; }
         public bool IsEnabled { get; set; } = true;
        // public bool IsDeleted { get; set; } = false;

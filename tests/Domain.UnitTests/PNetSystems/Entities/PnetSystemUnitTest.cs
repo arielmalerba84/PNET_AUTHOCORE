@@ -29,7 +29,7 @@ namespace PNetauthCoreService.Domain.UnitTests.PnetSystems.Entities
                 system.Name.Should().BeEmpty();
                 system.Description.Should().BeNull();
                 system.SystemXApiKey.Should().BeEmpty();
-                system.SystemCode.Should().BeNull();
+                system.SystemCode.Should().BeEmpty();
                 system.CreatedAt.Should().BeCloseTo(DateTime.UtcNow, TimeSpan.FromSeconds(1));
                 system.UpdateAt.Should().BeNull();
                 system.IsEnabled.Should().BeTrue();
