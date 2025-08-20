@@ -52,7 +52,7 @@ public static class DependencyInjection
         services.AddScoped<IPnetSystemRepository, PNetSystemRepository>();
         services.AddScoped<IRolRepository, RolRepository>();
         services.AddScoped<IPerfilRepository, PerfilRepository>();
-
+        services.AddScoped<IProfileRoleRepository, ProfileRoleRepository>();    
         // Secman & HTTP client REST
 
         // Settings

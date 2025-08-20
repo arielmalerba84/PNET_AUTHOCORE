@@ -1,11 +1,12 @@
 ﻿using FluentValidation;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.ResponseCompression;
+using PNetAuthCoreService.Api.Services;
 using PNetAuthCoreService.Application.Common.Extensions;
 using PNetAuthCoreService.Application.Common.Interfaces;
 using PNetAuthCoreService.Infrastructure.Data;
-using PNetAuthCoreService.Api.Services;
 using System.IO.Compression;
+using System.Text.Json.Serialization;
 
 namespace Microsoft.Extensions.DependencyInjection;
 
@@ -21,6 +22,7 @@ public static class DependencyInjection
                 {
                     NamingStrategy = new Newtonsoft.Json.Serialization.SnakeCaseNamingStrategy()
                 };
+                options.SerializerSettings.ReferenceLoopHandling = Newtonsoft.Json.ReferenceLoopHandling.Ignore;
             });
 
 

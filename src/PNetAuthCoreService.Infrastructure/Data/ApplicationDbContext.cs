@@ -15,6 +15,8 @@ public class ApplicationDbContext : AppDbContext
     public DbSet<Rol> Roles => Set<Rol>();
     public DbSet<Perfil> Perfiles => Set<Perfil>();
 
+    public DbSet<PerfilRol> PerfilRoles => Set<PerfilRol>();
+
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {

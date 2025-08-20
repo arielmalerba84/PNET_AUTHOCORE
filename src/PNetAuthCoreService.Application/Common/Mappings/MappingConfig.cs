@@ -1,5 +1,7 @@
 ﻿using Mapster;
 using PNet.Framework.Aplication.Common.Models;
+using PNetAuthCoreService.Application.Profile.Dto;
+using PNetAuthCoreService.Application.ProfileRol.Dto;
 using PNetAuthCoreService.Application.Role.Dto;
 using PNetAuthCoreService.Domain.Entities;
 
@@ -16,8 +18,14 @@ namespace PNetAuthCoreService.Application.Common.Mappings
             config.NewConfig<ProcessItem, LookupDto>()
                  .Map(dest => dest.Description, src => src.ProcessDescription);
 
+            config.NewConfig<Perfil, PerfilResumenDto>()
+                .Map(dest => dest.Nombre, src => src.Name); 
 
-          
+            config.NewConfig<Rol, RolResumenDto>()
+                .Map(dest => dest.Nombre, src => src.Name); 
+
+
+
         }
     }
 }
