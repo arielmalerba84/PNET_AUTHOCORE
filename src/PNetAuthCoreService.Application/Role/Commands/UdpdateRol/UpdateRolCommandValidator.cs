@@ -72,7 +72,7 @@ namespace PNetAuthCoreService.Application.Role.Commands.UdpdateRol
 
         private async Task<bool> RolExists(int rolId, CancellationToken cancellationToken)
         {
-            var rol = await _rolRepository.GetOneAsync(x => x.RoleId == rolId);
+            var rol = await _rolRepository.GetOneAsync(x => x.Id == rolId);
             return rol != null;
         }
     }

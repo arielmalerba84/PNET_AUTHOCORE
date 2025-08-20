@@ -34,24 +34,22 @@ namespace PNetAuthCoreService.Infrastructure.UnitTests.Repositories
             context.Perfiles.AddRange(
                 new Perfil
                 {
-                    ProfileId = 1,
+                    Id = 1,
                     Name = "AdminProfile",
                     Description = "Perfil de administrador",
                     DateFrom = new DateTime(2025, 7, 29, 16, 14, 8),
-                    SystemId = 1,
+                    PNetSystemId = 1,
                     CreatedAt = new DateTime(2025, 7, 29, 16, 14, 8),
-                    IsEnabled = true,
                     IsDeleted = false
                 },
                 new Perfil
                 {
-                    ProfileId = 2,
+                    Id = 2,
                     Name = "MonitorProfile",
                     Description = "Perfil de monitoreo",
                     DateFrom = new DateTime(2025, 7, 29, 16, 14, 8),
-                    SystemId = 2,
+                    PNetSystemId = 2,
                     CreatedAt = new DateTime(2025, 7, 29, 16, 14, 8),
-                    IsEnabled = true,
                     IsDeleted = false
                 }
             );
@@ -72,13 +70,12 @@ namespace PNetAuthCoreService.Infrastructure.UnitTests.Repositories
 
             var perfil = new Perfil
             {
-                ProfileId = 10,
+                Id = 10,
                 Name = "MetricsProfile",
                 Description = "Acceso a métricas",
                 DateFrom = DateTime.Now,
-                SystemId = 3,
+                PNetSystemId = 3,
                 CreatedAt = DateTime.Now,
-                IsEnabled = true,
                 IsDeleted = false
             };
             context.Perfiles.Add(perfil);
@@ -100,13 +97,12 @@ namespace PNetAuthCoreService.Infrastructure.UnitTests.Repositories
 
             var newPerfil = new Perfil
             {
-                ProfileId = 20,
+                Id = 20,
                 Name = "TestProfile",
                 Description = "Perfil de prueba",
                 DateFrom = DateTime.Now,
-                SystemId = 3,
+                PNetSystemId = 3,
                 CreatedAt = DateTime.Now,
-                IsEnabled = true,
                 IsDeleted = false
             };
 
@@ -125,13 +121,12 @@ namespace PNetAuthCoreService.Infrastructure.UnitTests.Repositories
 
             var perfil = new Perfil
             {
-                ProfileId = 30,
+                Id = 30,
                 Name = "EditableProfile",
                 Description = "Perfil para editar",
                 DateFrom = DateTime.Now,
-                SystemId = 2,
+                PNetSystemId = 2,
                 CreatedAt = DateTime.Now,
-                IsEnabled = true,
                 IsDeleted = false
             };
             context.Perfiles.Add(perfil);
@@ -154,13 +149,12 @@ namespace PNetAuthCoreService.Infrastructure.UnitTests.Repositories
 
             var perfil = new Perfil
             {
-                ProfileId = 100,
+                Id = 100,
                 Name = "SoftDeletableProfile",
                 Description = "Perfil para pruebas de borrado lógico",
                 DateFrom = DateTime.Now,
                 CreatedAt = DateTime.Now,
-                SystemId = 1,
-                IsEnabled = true,
+                PNetSystemId = 1,
                 IsDeleted = false
             };
             context.Perfiles.Add(perfil);

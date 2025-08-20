@@ -43,7 +43,7 @@ namespace PNetAuthCoreService.Application.Profile.Commands.UpdateProfile
             try
             {
                 await _unitOfWork.BeginTransactionAsync();
-               var perfilDb = await _perfilRepository.GetOneAsync( x => x.ProfileId == command.ProfileId );
+               var perfilDb = await _perfilRepository.GetOneAsync( x => x.Id == command.ProfileId );
 
                 command.Adapt(perfilDb);
                 perfilDb!.UpdateAt = DateTime.UtcNow;

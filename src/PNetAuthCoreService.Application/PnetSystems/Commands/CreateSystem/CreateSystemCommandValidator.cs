@@ -28,7 +28,7 @@ namespace PNetAuthCoreService.Application.PnetSystems.Commands.CreateSystem
                 .WithMessage("Ya existe Sistema con ese nombre");
 
             RuleFor(x => x.SystemXApiKey)          
-              .MaximumLength(500).WithMessage("El SystemXApiKey no debe tener mas de 500 caracteres");
+              .MaximumLength(256).WithMessage("El SystemXApiKey no debe tener mas de 256 caracteres");
 
 
             RuleFor(x => x.CreatedAt)
@@ -42,7 +42,8 @@ namespace PNetAuthCoreService.Application.PnetSystems.Commands.CreateSystem
               .MaximumLength(500).WithMessage("Description no debe tener mas de 500 caracteres");
 
             RuleFor(x => x.SystemCode)
-              .MaximumLength(100).WithMessage("El SystemCode no debe tener mas de 100 caracteres");
+                .NotEmpty().WithMessage("El SystemCode es obligatorio")
+              .MaximumLength(10).WithMessage("El SystemCode no debe tener mas de 10 caracteres");
 
             RuleFor(x => x.IsEnabled)
              .NotNull().WithMessage("El estado es obligatorio")

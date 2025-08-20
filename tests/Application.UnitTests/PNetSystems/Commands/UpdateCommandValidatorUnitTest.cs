@@ -34,6 +34,8 @@ namespace PNetauthCoreService.Application.UnitTests.PNetSystems.Commands
                 SystemId = 1,
                 Name = "Valid System Name",
                 Description = "Valid Description",
+                SystemXApiKey ="123456789",
+                SystemCode = "Code1",
                 IsEnabled = true
             };
 

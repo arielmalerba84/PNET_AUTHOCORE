@@ -25,11 +25,11 @@ namespace PNetauthCoreService.Domain.UnitTests.PnetSystems.Entities
 
                 // Assert
                 system.IsDeleted.Should().BeFalse();
-                system.SystemId.Should().Be(0); // Default para int
+                system.Id.Should().Be(0); // Default para int
                 system.Name.Should().BeEmpty();
                 system.Description.Should().BeNull();
                 system.SystemXApiKey.Should().BeEmpty();
-                system.SystemCode.Should().BeNull();
+                system.SystemCode.Should().BeEmpty();
                 system.CreatedAt.Should().BeCloseTo(DateTime.UtcNow, TimeSpan.FromSeconds(1));
                 system.UpdateAt.Should().BeNull();
                 system.IsEnabled.Should().BeTrue();

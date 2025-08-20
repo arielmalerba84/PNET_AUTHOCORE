@@ -26,7 +26,7 @@ namespace PNetauthCoreService.Application.UnitTests.PNetSystems.Commands
         {
             _testSystems = new List<PnetSystem>
         {
-            new PnetSystem { SystemId = 1, Name = "Existing System", IsEnabled = true, IsDeleted = false }
+            new PnetSystem { Id = 1, Name = "Existing System", IsEnabled = true, IsDeleted = false }
         };
 
             _mockRepository = new Mock<IPnetSystemRepository>();
@@ -106,6 +106,7 @@ namespace PNetauthCoreService.Application.UnitTests.PNetSystems.Commands
             var command = new CreateSystemCommand
             {
                 Name = "New Valid System",
+                SystemCode = "Code1",
                 IsEnabled = true,
                 IsDeleted = false
             };

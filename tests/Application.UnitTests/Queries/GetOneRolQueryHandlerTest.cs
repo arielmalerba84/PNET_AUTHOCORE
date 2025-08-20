@@ -23,7 +23,7 @@ public class GetOneRolByIdQueryValidatorTests
         // Arrange
         int existingRolId = 1;
         _rolRepositoryMock.Setup(r => r.GetByIdAsync(existingRolId))
-                          .ReturnsAsync(new Rol { RoleId = existingRolId });
+                          .ReturnsAsync(new Rol { Id = existingRolId });
 
         var query = new GetOneRolById { RolId = existingRolId };
 

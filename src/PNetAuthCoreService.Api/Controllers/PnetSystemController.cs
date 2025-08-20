@@ -36,20 +36,18 @@ namespace PNetAuthCoreService.Api.Controllers
         }
 
         [HttpGet("GetExistingSystems")]
-        [SwaggerOperation("Obtener Areas existentes", "Listado de sistemas existentes")]
+        [SwaggerOperation("Obtener sistemas existentes", "Listado de sistemas existentes")]
         public Task<ResultResponse<IList<PnetSystemsDto>>> GetExistingAreas(ISender sender, [FromQuery] GetExistingSystems query)
         {
             return sender.Send(query);
         }
 
         [HttpGet("GetEnabledSystems")]
-        [SwaggerOperation("Obtener Areas activas", "Listado de sistemas Activos")]
+        [SwaggerOperation("Obtener sistemas activas", "Listado de sistemas Activos")]
         public Task<ResultResponse<IList<PnetSystemsDto>>> GetEnabledAreas(ISender sender, [FromQuery] GetEnabledSystems query)
         {
             return sender.Send(query);
         }
-
-
 
         [HttpPost("CreateSystem")]
         [SwaggerOperation("Crear un sistema", "Datos del sistema")]

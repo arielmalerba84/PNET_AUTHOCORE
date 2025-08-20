@@ -42,10 +42,6 @@ namespace PNetAuthCoreService.Application.PnetSystems.Commands.DeleteSystem
             {
                 var existingSystem = await _pnetRepository.GetByIdAsync(request.SystemId);
 
-                //if (existingSystem == null)
-                //{
-                //    throw new KeyNotFoundException($"Sistema con ID {request.SystemId} no encontrado.");
-                //}
 
                 // Actualizar propiedades
 

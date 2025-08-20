@@ -33,7 +33,7 @@ namespace PNetAuthCoreService.Application.Role.Commands.DeleteRol
         public async Task<ResultResponse<RolDto>> Handle(DeleteRolCommand command, CancellationToken cancellationToken)
         {
             //1 buscar el rol
-          var rolDBtoDelete = await  _rolRepository.GetOneAsync( x => x.RoleId == command.RolId);
+          var rolDBtoDelete = await  _rolRepository.GetOneAsync( x => x.Id == command.RolId);
 
             //rolDBtoDelete!.IsEnabled = false;
             rolDBtoDelete!.DateTo = DateTime.UtcNow;

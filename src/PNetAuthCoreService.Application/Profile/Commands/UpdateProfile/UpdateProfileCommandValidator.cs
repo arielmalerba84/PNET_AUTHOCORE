@@ -31,7 +31,7 @@ namespace PNetAuthCoreService.Application.Profile.Commands.UpdateProfile
                   .MustAsync(async (command, name, cancellation) =>
                   {
                       var existingPerfil = await _perfilRepository.GetOneAsync(r =>
-                          r.Name.ToLower() == name.ToLower() && r.ProfileId != command.ProfileId);
+                          r.Name.ToLower() == name.ToLower() && r.Id != command.ProfileId);
                       return existingPerfil == null;
                   })
                   .WithMessage("Ya existe un perfil con ese nombre.");

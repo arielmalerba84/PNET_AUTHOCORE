@@ -26,7 +26,7 @@ namespace PNetauthCoreService.Application.FunctionalTests.Profile.Commands
 
             // Setup para GetByIdAsNoTrackingAsync con ID 1
             _perfilRepositoryMock.Setup(r => r.GetByIdAsNoTrackingAsync(1))
-                .ReturnsAsync(new Perfil { ProfileId = 1, Description = "Test" });
+                .ReturnsAsync(new Perfil { Id = 1, Description = "Test" });
 
             _validator = new UpdateProfileCommandValidator(_perfilRepositoryMock.Object);
         }
