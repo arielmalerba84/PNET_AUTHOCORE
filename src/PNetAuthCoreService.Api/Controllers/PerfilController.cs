@@ -26,9 +26,9 @@ namespace PNetAuthCoreService.Api.Controllers
             return sender.Send(query);
         }
 
-        [HttpGet("GetActivos")]
-        [SwaggerOperation("Obtener lista de perfiles activos ", "Devuelve paginated list PerfilDto")]
-        public  Task<PaginatedList<PerfilDto>> GetAllPerfiles(ISender sender, [FromQuery] GetActivosWithPaginationQuery query)
+        [HttpGet("GetAllWithPagination")]
+        [SwaggerOperation("Obtener todos los perfiles  ", "Devuelve paginated list PerfilDto")]
+        public  Task<PaginatedList<PerfilDto>> GetAllWithPagination(ISender sender, [FromQuery] GetActivosWithPaginationQuery query)
         {
             return sender.Send(query);
         }

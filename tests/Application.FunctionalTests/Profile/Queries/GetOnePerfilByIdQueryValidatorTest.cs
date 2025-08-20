@@ -29,7 +29,7 @@ namespace PNetauthCoreService.Application.FunctionalTests.Profile.Queries
             // Arrange
             int existingProfileId = 1;
             _perfilRepositoryMock.Setup(r => r.GetByIdAsync(existingProfileId))
-                              .ReturnsAsync(new Perfil { ProfileId = existingProfileId });
+                              .ReturnsAsync(new Perfil { Id = existingProfileId });
 
             var query = new GetOnePerfilById { ProfileId = existingProfileId };
 

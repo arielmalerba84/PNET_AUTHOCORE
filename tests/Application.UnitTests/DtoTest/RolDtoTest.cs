@@ -22,7 +22,7 @@ namespace PNetauthCoreService.Application.UnitTests.DtoTest
             dto.Description = "Administracion de usuarios";
             dto.DateFrom = new DateTime(2025, 7, 30);
             dto.DateTo = new DateTime(2026, 7, 30);
-            dto.SystemId = 1;
+            dto.PNetSystemId = 1;
             dto.CreatedAt = DateTime.UtcNow;
             dto.UpdateAt = DateTime.UtcNow;
             dto.IsDeleted = false;
@@ -33,7 +33,7 @@ namespace PNetauthCoreService.Application.UnitTests.DtoTest
             Assert.AreEqual("Administracion de usuarios", dto.Description);
             Assert.AreEqual(new DateTime(2025, 7, 30), dto.DateFrom);
             Assert.AreEqual(new DateTime(2026, 7, 30), dto.DateTo);
-            Assert.AreEqual(1, dto.SystemId);
+            Assert.AreEqual(1, dto.PNetSystemId);
             Assert.LessOrEqual(dto.CreatedAt, DateTime.UtcNow);
             Assert.LessOrEqual(dto.UpdateAt, DateTime.UtcNow);
             Assert.IsFalse(dto.IsDeleted);

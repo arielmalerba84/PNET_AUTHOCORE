@@ -38,7 +38,7 @@ namespace PNetAuthCoreService.UnitTests.Controllers
                 Id = rolId,
                 Name = "UserAdmin",
                 Description = "Administración de usuarios",
-                SystemId = 1,
+                PNetSystemId = 1,
                 IsDeleted = false
             };
 
@@ -61,8 +61,8 @@ namespace PNetAuthCoreService.UnitTests.Controllers
             // Arrange
             var roles = new List<RolDto>
             {
-                new RolDto { Id = 1, Name = "DashboardAccess", SystemId = 1, IsDeleted = false },
-                new RolDto { Id = 2, Name = "AdminDashboard", SystemId = 1, IsDeleted = false }
+                new RolDto { Id = 1, Name = "DashboardAccess", PNetSystemId = 1, IsDeleted = false },
+                new RolDto { Id = 2, Name = "AdminDashboard", PNetSystemId = 1, IsDeleted = false }
             };
 
             var paginatedList = new PaginatedList<RolDto>(roles, roles.Count, pageNumber: 1, pageSize: 10);
@@ -93,8 +93,8 @@ namespace PNetAuthCoreService.UnitTests.Controllers
             // Arrange
             var roles = new List<RolDto>
             {
-                new RolDto { Id = 1, Name = "DashboardAccess", SystemId = 1, IsDeleted = false },
-                new RolDto { Id = 2, Name = "AdminDashboard", SystemId = 1, IsDeleted = false }
+                new RolDto { Id = 1, Name = "DashboardAccess", PNetSystemId = 1, IsDeleted = false },
+                new RolDto { Id = 2, Name = "AdminDashboard", PNetSystemId = 1, IsDeleted = false }
             };
 
             var paginatedList = new PaginatedList<RolDto>(roles, roles.Count, 1, 10);
@@ -138,7 +138,7 @@ namespace PNetAuthCoreService.UnitTests.Controllers
                 Id = 1,  // Id generado simulado
                 Name = createCommand.Name,
                 Description = createCommand.Description,
-                SystemId = createCommand.SystemId,
+                PNetSystemId = createCommand.SystemId,
                 DateFrom = createCommand.DateFrom,
                 CreatedAt = createCommand.CreatedAt,
                 IsDeleted = createCommand.IsDeleted
@@ -183,7 +183,7 @@ namespace PNetAuthCoreService.UnitTests.Controllers
                 Id = updateCommand.RolId,
                 Name = updateCommand.Name,
                 Description = updateCommand.Description,
-                SystemId = updateCommand.SystemId,
+                PNetSystemId = updateCommand.SystemId,
                // DateFrom = updateCommand.DateFrom,
                 DateTo = updateCommand.DateTo,
                // CreatedAt = updateCommand.CreatedAt,
@@ -218,7 +218,7 @@ namespace PNetAuthCoreService.UnitTests.Controllers
             {
                 Id = rolIdToDelete,
                 Name = "DashboardAccess",
-                SystemId = 1,
+                PNetSystemId = 1,
                 IsDeleted = true     // debe quedar true tras borrado lógico
             };
 

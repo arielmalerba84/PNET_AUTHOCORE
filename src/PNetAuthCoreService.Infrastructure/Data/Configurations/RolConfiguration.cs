@@ -22,8 +22,15 @@ namespace PNetAuthCoreService.Infrastructure.Data.Configurations
                    .HasMaxLength(100)
                    .IsRequired();
 
+            builder.Property(p => p.Code)
+                .HasMaxLength(10)
+               .IsRequired();
+
             builder.Property(r => r.Description)
                    .HasMaxLength(500);
+
+            builder.Property(p => p.PNetSystemId)
+               .IsRequired();
 
             builder.Property(r => r.CreatedAt)
                    .IsRequired();

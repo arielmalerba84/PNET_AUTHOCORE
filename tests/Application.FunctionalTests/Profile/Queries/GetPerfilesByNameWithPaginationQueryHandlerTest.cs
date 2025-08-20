@@ -30,9 +30,9 @@ namespace PNetauthCoreService.Application.FunctionalTests.Profile.Queries
             var now = DateTime.Now;
             var perfiles = new List<Perfil>
             {
-                new Perfil { ProfileId = 1, Name = "DashboardAccess", Description = "Acceso", DateFrom = now, SystemId = 1, CreatedAt = now, IsEnabled = true, IsDeleted = false },
-                new Perfil { ProfileId = 2, Name = "UserAdmin", Description = "Admin usuarios", DateFrom = now, SystemId = 1, CreatedAt = now, IsEnabled = true, IsDeleted = false },
-                new Perfil { ProfileId = 3, Name = "MonitorReader", Description = "Métricas", DateFrom = now, SystemId = 2, CreatedAt = now, IsEnabled = true, IsDeleted = false }
+                new Perfil { Id = 1, Name = "DashboardAccess", Description = "Acceso", DateFrom = now, PNetSystemId = 1, CreatedAt = now, IsDeleted = false },
+                new Perfil { Id = 2, Name = "UserAdmin", Description = "Admin usuarios", DateFrom = now, PNetSystemId = 1, CreatedAt = now, IsDeleted = false },
+                new Perfil { Id = 3, Name = "MonitorReader", Description = "Métricas", DateFrom = now, PNetSystemId = 2, CreatedAt = now, IsDeleted = false }
             };
 
             _perfilRepositoryMock
