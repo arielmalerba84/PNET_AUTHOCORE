@@ -32,7 +32,7 @@ namespace PNetauthCoreService.Application.UnitTests.Users.Queries.GetByNameAsync
         public async Task Validator_WithValidName_ShouldPass()
         {
             // Arrange
-            var validQuery = new GetByNameUser { UserName = "NombreVálido" };
+            var validQuery = new GetByNameUser { UserName = "NombreVálido" ,PageNumber=1,PageSize=10};
 
             // Act & Assert
             var result = await _validator.TestValidateAsync(validQuery);

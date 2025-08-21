@@ -15,15 +15,14 @@ namespace PNetAuthCoreService.Infrastructure.Data.Configurations
         public void Configure(EntityTypeBuilder<User> builder)
         {
             builder.ToTable("Users");
-            builder.HasKey(x => x.UserId);
-            builder.Property(x => x.UserId).ValueGeneratedOnAdd();
+           // builder.HasKey(x => x.UserId);
+            builder.Property(x => x.Id).ValueGeneratedOnAdd();
             builder.Property(t => t.UserName).HasMaxLength(100).IsRequired();
             builder.Property(t => t.FullName).HasMaxLength(250);
             builder.Property(t => t.Email).HasMaxLength(150).IsRequired();
-            builder.Property(t => t.Perfiles).HasMaxLength(500);
             builder.Property(t => t.CreatedAt).IsRequired();
-            builder.Property(t => t.UpdatedAt);
-            builder.Property(t => t.IsEnabled).IsRequired();
+            builder.Property(t => t.UpdateAt);
+            builder.Property(t => t.IsRoot).HasDefaultValue(0);
             builder.Property(t => t.IsDeleted).IsRequired();
 
 

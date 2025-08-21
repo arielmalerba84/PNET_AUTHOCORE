@@ -34,21 +34,21 @@ namespace PNetauthCoreService.Application.UnitTests.Users.Queries.GetOneUser
             // Arrange
             var testUser = new User
             {
-             UserId = 1, UserName = "JSaenz", FullName = "Juan Saenz", Email = "JSaenz@Pnet.com.ar", IsInternal = true, UserStatesId = 1, Perfiles = "Admin", IsEnabled = true, IsDeleted = false 
+             Id = 1, UserName = "JSaenz", FullName = "Juan Saenz", Email = "JSaenz@Pnet.com.ar", IsInternal = true, UserStatesId = 1, IsRoot = false, IsDeleted = false 
               
             };
 
             _mockRepository.Setup(x => x.GetByIdAsync(1))
                 .ReturnsAsync(testUser);
 
-            var query = new GetOneUserQuery { UserId = 1 };
+            var query = new GetOneUserQuery { Id = 1 };
 
             // Act
             var result = await _handler.Handle(query, CancellationToken.None);
 
             // Assert
             Assert.IsTrue(result.Success);
-            Assert.AreEqual(1, result.Data.UserId);
+            Assert.AreEqual(1, result.Data.Id);
             Assert.AreEqual("JSaenz", result.Data.UserName);
             _mockRepository.Verify(x => x.GetByIdAsync(1), Times.Once);
         }
@@ -60,7 +60,7 @@ namespace PNetauthCoreService.Application.UnitTests.Users.Queries.GetOneUser
             _mockRepository.Setup(x => x.GetByIdAsync(It.IsAny<int>()))
                 .ReturnsAsync((User)null!); // Usamos el operador ! para indicar que sabemos que es null
 
-            var query = new GetOneUserQuery { UserId = 999 };
+            var query = new GetOneUserQuery { Id = 999 };
 
             // Act
             var result = await _handler.Handle(query, CancellationToken.None);

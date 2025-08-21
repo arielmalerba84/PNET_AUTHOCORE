@@ -11,14 +11,20 @@ using System.Threading.Tasks;
 
 namespace PNetAuthCoreService.Application.Users.Queries.GetByNameAsync
 {
-    public record GetByNameUser : IRequest<ResultResponse<IList<UserDto>>>
+    public record GetByNameUser : IRequest<PaginatedList<UserDto>>
     {
         [Required]
         public string UserName { get; set; } = string.Empty;
 
+        [Required]
+        public int PageNumber { get; set; } 
+
+             [Required]
+        public int PageSize { get; set; } 
+
     }
 
-    public class GetByNameAsyncQueryHandler : IRequestHandler<GetByNameUser, ResultResponse<IList<UserDto>>>
+    public class GetByNameAsyncQueryHandler : IRequestHandler<GetByNameUser, PaginatedList<UserDto>>
     {
         private readonly IUserRepository _repo;
 
@@ -26,14 +32,28 @@ namespace PNetAuthCoreService.Application.Users.Queries.GetByNameAsync
         {
             _repo = repo;
         }
-        public async Task<ResultResponse<IList<UserDto>>> Handle(GetByNameUser request, CancellationToken cancellationToken)
+        public async Task<PaginatedList<UserDto>> Handle(GetByNameUser request, CancellationToken cancellationToken)
         {
 
             var users = await _repo.GetByNameAsync(request.UserName);
+            
+            var paginatedSystems = await _repo.GetByNameFilterAsync(
+            request.UserName,
+            request.PageNumber,
+            request.PageSize);
 
-            var dtos = users.Adapt<IList<UserDto>>();
+         
+            
+            var userDtos = paginatedSystems.Items.Adapt<List<UserDto>>();
 
-            return ResultResponse<IList<UserDto>>.Ok(dtos);
+          
+            var paginatedResult = new PaginatedList<UserDto>(
+            userDtos,
+            paginatedSystems.TotalCount,
+            paginatedSystems.PageNumber,
+            paginatedSystems.TotalPages);
+            
+                        return paginatedResult;
 
         }
     }

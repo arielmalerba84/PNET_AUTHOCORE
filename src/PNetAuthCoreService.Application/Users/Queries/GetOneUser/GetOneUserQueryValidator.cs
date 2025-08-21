@@ -19,16 +19,16 @@ namespace PNetAuthCoreService.Application.Users.Queries.GetOneUser
 
             _repo = repo;
 
-            RuleFor(x => x.UserId)
+            RuleFor(x => x.Id)
                   .NotEmpty().WithMessage("El campo ID es obligatorio")
-                .MustAsync(ExistId).WithMessage(x => $"El usuario con ID {x.UserId} no existe");
+                .MustAsync(ExistId).WithMessage(x => $"El usuario con ID {x.Id} no existe");
         }
 
 
-        private async Task<bool> ExistId(int UserId, CancellationToken token)
+        private async Task<bool> ExistId(int Id, CancellationToken token)
         {
-            if (UserId <= 0) return false; 
-            var result = await _repo.GetByIdAsync(UserId);
+            if (Id <= 0) return false; 
+            var result = await _repo.GetByIdAsync(Id);
             return result != null;
         }
     }

@@ -7,21 +7,21 @@ using System.Threading.Tasks;
 
 namespace PNetAuthCoreService.Application.Users.Queries.GetEnabledAsync
 {
-    public class GetEnabledAsyncQueryValidator : AbstractValidator<GetEnabledUser>
-    {
+    //public class GetEnabledAsyncQueryValidator : AbstractValidator<GetEnabledUser>
+    //{
 
 
-        private readonly IUserRepository _repo;
-        public GetEnabledAsyncQueryValidator(IUserRepository repo)
+    //    private readonly IUserRepository _repo;
+    //    public GetEnabledAsyncQueryValidator(IUserRepository repo)
 
 
-        {
+    //    {
 
-            _repo = repo;
+    //        _repo = repo;
 
-            RuleFor(x => x.IsEnabled)
+    //        RuleFor(x => x.IsEnabled)
                  
-                .NotNull().WithMessage("El estado es obligatorio");
-        }
-    }
+    //            .NotNull().WithMessage("El estado es obligatorio");
+    //    }
+    //}
 }

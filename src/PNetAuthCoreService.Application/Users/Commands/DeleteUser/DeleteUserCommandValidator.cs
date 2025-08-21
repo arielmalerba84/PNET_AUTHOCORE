@@ -17,7 +17,7 @@ namespace PNetAuthCoreService.Application.Users.Commands.DeleteUser
         {
             _userRepository = userRepository;
 
-            RuleFor(x => x.UserId)
+            RuleFor(x => x.Id)
         .NotEmpty().WithMessage("El campo ID es obligatorio")
        .GreaterThan(0).WithMessage("El ID debe ser mayor a cero.")
        .MustAsync(async (id, cancellation) => await UserExist(id))

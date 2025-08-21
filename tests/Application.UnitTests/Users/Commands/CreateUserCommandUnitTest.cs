@@ -34,7 +34,7 @@ namespace PNetauthCoreService.Application.UnitTests.Users.Commands
         {
             // Arrange
             var command = new CreateUserCommand
-            { UserName = "JPerez", FullName = "Juan Perez", Email = "JPerez@Pnet.com.ar", IsInternal = true, UserStatesId = 1, Perfiles = "Admin" };
+            { UserName = "JPerez", FullName = "Juan Perez", Email = "JPerez@Pnet.com.ar", IsInternal = true, UserStatesId = 1 };
 
 
             _mockRepository.Setup(x => x.AddAsync(It.IsAny<User>()))
@@ -48,7 +48,7 @@ namespace PNetauthCoreService.Application.UnitTests.Users.Commands
 
             // Assert
             _mockRepository.Verify(x => x.AddAsync(It.Is<User>(s =>
-                s.IsEnabled && !s.IsDeleted && s.UpdatedAt == null
+                 !s.IsDeleted && s.UpdateAt == null
             )), Times.Once);
         }
 
@@ -57,7 +57,7 @@ namespace PNetauthCoreService.Application.UnitTests.Users.Commands
         {
             // Arrange
             var command = new CreateUserCommand
-            { UserName = "JPerez", FullName = "Juan Perez", Email = "JPerez@Pnet.com.ar", IsInternal = true, UserStatesId = 1, Perfiles = "Admin" };
+            { UserName = "JPerez", FullName = "Juan Perez", Email = "JPerez@Pnet.com.ar", IsInternal = true, UserStatesId = 1 };
 
             _mockRepository.Setup(x => x.AddAsync(It.IsAny<User>()))
                 .Returns(Task.CompletedTask);

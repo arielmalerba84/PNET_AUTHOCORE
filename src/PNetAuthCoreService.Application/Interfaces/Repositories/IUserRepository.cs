@@ -1,4 +1,5 @@
-﻿using PNet.Framework.Aplication.Interfaces.Repositories.Base;
+﻿using PNet.Framework.Aplication.Common.Wrappers;
+using PNet.Framework.Aplication.Interfaces.Repositories.Base;
 using PNetAuthCoreService.Domain.Entities;
 using System;
 using System.Collections.Generic;
@@ -14,9 +15,11 @@ namespace PNetAuthCoreService.Application.Interfaces.Repositories
         Task<IList<User>> GetByNameAsync(string name);
 
        
-        Task<IList<User>> GetEnabledAsync(bool IsEnabled);
+        //Task<IList<User>> GetEnabledAsync(bool IsEnabled);
 
         Task<IList<User>> GetExistingAsync(bool isDeleted);
+
+        Task<PaginatedList<User>> GetByNameFilterAsync(string nameFilter, int pageNumber , int pageSize, bool asTracking = false);
 
 
     }

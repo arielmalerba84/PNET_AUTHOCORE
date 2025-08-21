@@ -46,9 +46,10 @@ namespace PNetauthCoreService.Application.UnitTests.Users.Dto
             // Arrange
             var dto = new UserDto
 
-            { UserId = 1, UserName = "JPerez", FullName = "Juan Perez", Email = "JPerez@Pnet.com.ar", IsInternal = true, UserStatesId = 1, Perfiles = "Admin", IsEnabled = true, IsDeleted = false };
+            { Id = 1, UserName = "JPerez", FullName = "Juan Perez", Email = "JPerez@Pnet.com.ar", IsInternal = true, UserStatesId = 1,  IsRoot = false, IsDeleted = false };
+         //   var expectedUser = new UserDto { Id = 1, UserName = "JSaenz", FullName = "Juan Saenz", Email = "JSaenz@Pnet.com.ar", IsInternal = true, UserStatesId = 1, IsDeleted = false, IsRoot = false };
 
-            
+
             var context = new ValidationContext(dto);
             var results = new List<ValidationResult>();
 

@@ -34,8 +34,8 @@ namespace PNetauthCoreService.Application.UnitTests.Users.Queries.GetExistingAsy
             {
                 //new User { SystemId = 1, Name = "Deleted System", IsDeleted = true },
                 //new User { SystemId = 2, Name = "Another Deleted", IsDeleted = true }
-                 new User { UserId = 1, UserName = "JSaenz", FullName = "Juan Saenz", Email = "JSaenz@Pnet.com.ar", IsInternal = true, UserStatesId = 1, Perfiles = "Admin", IsEnabled = false, IsDeleted = true },
-                  new User { UserId = 1, UserName = "JGomez", FullName = "Jose Gomez", Email = "JGomez@Pnet.com.ar", IsInternal = true, UserStatesId = 1, Perfiles = "Admin", IsEnabled = false, IsDeleted = true }
+                 new User { Id = 1, UserName = "JSaenz", FullName = "Juan Saenz", Email = "JSaenz@Pnet.com.ar", IsInternal = true, UserStatesId = 1, IsRoot = false, IsDeleted = true },
+                  new User { Id = 1, UserName = "JGomez", FullName = "Jose Gomez", Email = "JGomez@Pnet.com.ar", IsInternal = true, UserStatesId = 1, IsRoot = false, IsDeleted = true }
             };
 
             _mockRepository.Setup(x => x.GetExistingAsync(true))
@@ -58,8 +58,8 @@ namespace PNetauthCoreService.Application.UnitTests.Users.Queries.GetExistingAsy
             // Arrange
             var existingUsers = new List<User>
             {
-                 new User { UserId = 1, UserName = "JSaenz", FullName = "Juan Saenz", Email = "JSaenz@Pnet.com.ar", IsInternal = true, UserStatesId = 1, Perfiles = "Admin", IsEnabled = false, IsDeleted = false },
-                  new User { UserId = 1, UserName = "JGomez", FullName = "Jose Gomez", Email = "JGomez@Pnet.com.ar", IsInternal = true, UserStatesId = 1, Perfiles = "Admin", IsEnabled = false, IsDeleted = false }
+                 new User { Id = 1, UserName = "JSaenz", FullName = "Juan Saenz", Email = "JSaenz@Pnet.com.ar", IsInternal = true, UserStatesId = 1, IsRoot = false, IsDeleted = false },
+                  new User { Id = 1, UserName = "JGomez", FullName = "Jose Gomez", Email = "JGomez@Pnet.com.ar", IsInternal = true, UserStatesId = 1, IsRoot = false, IsDeleted = false }
 
             };
 

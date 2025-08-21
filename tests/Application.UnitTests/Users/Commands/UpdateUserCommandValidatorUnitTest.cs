@@ -33,7 +33,7 @@ namespace PNetauthCoreService.Application.UnitTests.Users.Commands
             var validCommand = new UpdateUserCommand
             {
                 Email = "valid@email.com",
-                IsEnabled = true,
+               
                 IsDeleted = false
             };
 
@@ -54,7 +54,7 @@ namespace PNetauthCoreService.Application.UnitTests.Users.Commands
             var invalidCommand = new UpdateUserCommand
             {
                 Email = "", // Email vacío
-                IsEnabled = true,
+             
                 IsDeleted = false
             };
 
@@ -73,7 +73,7 @@ namespace PNetauthCoreService.Application.UnitTests.Users.Commands
             var invalidCommand = new UpdateUserCommand
             {
                 Email = "existing@email.com",
-                IsEnabled = true,
+              
                 IsDeleted = false
             };
 
@@ -96,7 +96,7 @@ namespace PNetauthCoreService.Application.UnitTests.Users.Commands
             var invalidCommand = new UpdateUserCommand
             {
                 Email = new string('a', 151), // 151 caracteres
-                IsEnabled = true,
+              
                 IsDeleted = false
             };
 

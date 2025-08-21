@@ -1,4 +1,5 @@
 ﻿using Microsoft.EntityFrameworkCore;
+using PNet.Framework.Aplication.Common.Wrappers;
 using PNet.Framework.Infrastructure.Data;
 using PNet.Framework.Infrastructure.Repositories;
 using PNetAuthCoreService.Application.Common.Interfaces;
@@ -29,10 +30,29 @@ namespace PNetAuthCoreService.Infrastructure.Repositories
             return await _dbSet.Where(u => u.UserName.Contains(name)).ToListAsync();
         }
 
-        public async Task<IList<User>> GetEnabledAsync(bool IsEnabled)
+        public async Task<PaginatedList<User>> GetByNameFilterAsync(string nameFilter, int pageNumber, int pageSize, bool asTracking = false)
         {
-            return await _dbSet.Where(s => s.IsEnabled).ToListAsync();
+            var query = _dbSet.Where(s => EF.Functions.Like(s.UserName, $"%{nameFilter}%") && !s.IsDeleted);
+            // Aplicar tracking según parámetro
+            query = asTracking ? query.AsTracking() : query.AsNoTracking();
+
+            // Obtener el total de registros
+            var totalCount = await query.CountAsync();
+
+            // Aplicar paginación y ordenamiento
+            var items = await query
+                .OrderBy(s => s.UserName)
+                .Skip((pageNumber - 1) * pageSize)
+                .Take(pageSize)
+                .ToListAsync();
+
+            return new PaginatedList<User>(items, totalCount, pageNumber, pageSize);
         }
+
+        //public async Task<IList<User>> GetEnabledAsync(bool IsEnabled)
+        //{
+        //    return await _dbSet.Where(s => s.IsEnabled).ToListAsync();
+        //}
 
         public async Task<IList<User>> GetExistingAsync(bool isDeleted)
         {
@@ -47,5 +67,9 @@ namespace PNetAuthCoreService.Infrastructure.Repositories
 
             return asTracking ? query.AsTracking() : query.AsNoTracking();
         }
+
+       
+
+       
     }
 }

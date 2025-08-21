@@ -39,8 +39,8 @@ El resto de los campos no se editarán, ya que no hay un método en el api de se
 
 
 
-            RuleFor(x => x.IsEnabled)
-            .NotNull().WithMessage("El estado es obligatorio");
+            //RuleFor(x => x.IsEnabled)
+            //.NotNull().WithMessage("El estado es obligatorio");
            // .Equal(true).WithMessage("El sistema debe estar habilitado");
 
             RuleFor(x => x.IsDeleted)

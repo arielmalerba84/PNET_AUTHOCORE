@@ -15,7 +15,7 @@ namespace PNetAuthCoreService.Application.Users.Queries.GetOneUser
     {
 
         [Required]
-        public int UserId { get; set; }
+        public int Id { get; set; }
     }
 
     public class GetOneUserQueryHandler : IRequestHandler<GetOneUserQuery, ResultResponse<UserDto>>
@@ -30,7 +30,7 @@ namespace PNetAuthCoreService.Application.Users.Queries.GetOneUser
 
         public async Task<ResultResponse<UserDto>> Handle(GetOneUserQuery request, CancellationToken cancellationToken)
         {
-            var result = await _repo.GetByIdAsync(request.UserId);
+            var result = await _repo.GetByIdAsync(request.Id);
 
             return result.Adapt<UserDto>();
 

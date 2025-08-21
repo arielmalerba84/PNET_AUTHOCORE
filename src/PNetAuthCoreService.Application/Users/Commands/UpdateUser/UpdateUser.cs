@@ -16,19 +16,18 @@ namespace PNetAuthCoreService.Application.Users.Commands.UpdateUser
     {
         
          [Key]
-        public int UserId { get; set; }
+        public int Id { get; set; }
 
         public string Email { get; set; } = string.Empty;
         
 
-        public string? Perfiles { get; set; } = string.Empty;
     
 
         public int UserStatesId { get; set; }
 
       
         //public DateTime? UpdatedAt { get; set; }
-        public bool IsEnabled { get; set; } = true;
+     
         public bool IsDeleted { get; set; } = false;
     }
 
@@ -50,14 +49,13 @@ namespace PNetAuthCoreService.Application.Users.Commands.UpdateUser
             await _unitOfWork.BeginTransactionAsync();
                 try
             {
-                var existingUser = await _userRepository.GetByIdAsync(request.UserId);
+                var existingUser = await _userRepository.GetByIdAsync(request.Id);
                 request.Adapt(existingUser);
-                existingUser!.UpdatedAt = DateTime.Now;
+                existingUser!.UpdateAt = DateTime.Now;
                 existingUser.Email = request.Email;
-                existingUser.Perfiles = request.Perfiles;
                 existingUser.UserStatesId = request.UserStatesId;
                 existingUser.IsDeleted= request.IsDeleted;
-                existingUser.IsEnabled = request.IsEnabled;
+           
 
 
                 await _userRepository.UpdateAsync(existingUser);

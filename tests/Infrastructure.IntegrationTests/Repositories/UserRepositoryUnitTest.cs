@@ -44,9 +44,9 @@ namespace PNetauthCoreService.Infrastructure.IntegrationTests.Repositories
         {
             _testSystems = new List<User>
             {
-                new User { UserId = 1, UserName = "JPerez",FullName="Juan Perez",Email="JPerez@Pnet.com.ar",IsInternal=true,UserStatesId=1,Perfiles="Admin", IsEnabled = true , IsDeleted = false},
-                new User { UserId = 1, UserName = "RGomez",FullName="Roberto Gomez",Email="RGomez@Pnet.com.ar",IsInternal=true,UserStatesId=1,Perfiles="Admin", IsEnabled = true , IsDeleted = false},
-                new User { UserId = 1, UserName = "JMartinez",FullName="Jose Martinez",Email="JMartinez@Pnet.com.ar",IsInternal=false,UserStatesId=1,Perfiles="User", IsEnabled = true , IsDeleted = false }
+                new User { Id = 1, UserName = "JPerez",FullName="Juan Perez",Email="JPerez@Pnet.com.ar",IsInternal=true,UserStatesId=1,IsRoot = false , IsDeleted = false},
+                new User { Id = 1, UserName = "RGomez",FullName="Roberto Gomez",Email="RGomez@Pnet.com.ar",IsInternal=true,UserStatesId=1, IsRoot = false , IsDeleted = false},
+                new User { Id = 1, UserName = "JMartinez",FullName="Jose Martinez",Email="JMartinez@Pnet.com.ar",IsInternal=false,UserStatesId=1, IsRoot = false , IsDeleted = false }
             };
 
             // Configurar el mock DbSet
@@ -81,7 +81,7 @@ namespace PNetauthCoreService.Infrastructure.IntegrationTests.Repositories
         public async Task AddAsync_ShouldAddSystem()
         {
             // Arrange
-            var newSystem = new User { UserId = 1, UserName = "JSaenz", FullName = "Juan Saenz", Email = "JSaenz@Pnet.com.ar", IsInternal = true, UserStatesId = 1, Perfiles = "Admin", IsEnabled = true, IsDeleted = false };
+            var newSystem = new User { Id = 1, UserName = "JSaenz", FullName = "Juan Saenz", Email = "JSaenz@Pnet.com.ar", IsInternal = true, UserStatesId = 1,  IsRoot = false, IsDeleted = false };
 
             // Act
             await _repository.AddAsync(newSystem);
@@ -99,20 +99,20 @@ namespace PNetauthCoreService.Infrastructure.IntegrationTests.Repositories
             // Arrange
             var system = new User
             {
-                IsEnabled = true,
+               
                 IsDeleted = false
             };
 
 
             system.IsDeleted = true;
-            system.IsEnabled = false;
+        
 
             // Act
             await _repository.UpdateAsync(system);
 
             // Assert
             system.IsDeleted.Should().BeTrue();
-            system.IsEnabled.Should().BeFalse();
+        
             _mockContext.Verify(m => m.SaveChangesAsync(It.IsAny<CancellationToken>()), Times.Once);
         }
 
@@ -122,7 +122,7 @@ namespace PNetauthCoreService.Infrastructure.IntegrationTests.Repositories
         {
 
             // Arrange
-            var systemToUpdate = new User { UserId = 1, UserName = "JSaenz", FullName = "Juan Saenz", Email = "JSaenz@Pnet.com.ar", IsInternal = true, UserStatesId = 1, Perfiles = "Admin", IsEnabled = true, IsDeleted = false };
+            var systemToUpdate = new User { Id = 1, UserName = "JSaenz", FullName = "Juan Saenz", Email = "JSaenz@Pnet.com.ar", IsInternal = true, UserStatesId = 1, IsRoot = false, IsDeleted = false };
 
 
 

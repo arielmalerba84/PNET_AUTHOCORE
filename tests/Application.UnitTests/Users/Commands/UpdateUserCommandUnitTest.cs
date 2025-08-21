@@ -36,22 +36,22 @@ namespace PNetauthCoreService.Application.UnitTests.Users.Commands
             var userId = 1;
             var existingUser = new User
             {
-                UserId = userId,
+                Id = userId,
                 Email = "old@email.com",
-                Perfiles = "OldProfile",
+               
                 UserStatesId = 1,
-                IsEnabled = false,
+              
                 IsDeleted = false,
-                UpdatedAt = null
+                UpdateAt = null
             };
 
             var command = new UpdateUserCommand
             {
-                UserId = userId,
+                Id = userId,
                 Email = "new@email.com",
-                Perfiles = "NewProfile",
+              
                 UserStatesId = 2,
-                IsEnabled = true,
+              
                 IsDeleted = false
             };
 
@@ -67,14 +67,14 @@ namespace PNetauthCoreService.Application.UnitTests.Users.Commands
             // Assert
             result.Should().NotBeNull();
            // result.IsSuccess.Should().BeTrue();
-            result.Data.UserId.Should().Be(userId);
+            result.Data.Id.Should().Be(userId);
 
             existingUser.Email.Should().Be(command.Email);
-            existingUser.Perfiles.Should().Be(command.Perfiles);
+            
             existingUser.UserStatesId.Should().Be(command.UserStatesId);
-            existingUser.IsEnabled.Should().Be(command.IsEnabled);
+            
             existingUser.IsDeleted.Should().Be(command.IsDeleted);
-            existingUser.UpdatedAt.Should().BeCloseTo(DateTime.Now, TimeSpan.FromSeconds(1));
+            existingUser.UpdateAt.Should().BeCloseTo(DateTime.Now, TimeSpan.FromSeconds(1));
 
             _mockUserRepository.Verify(x => x.UpdateAsync(existingUser), Times.Once);
             _mockUnitOfWork.Verify(x => x.BeginTransactionAsync(), Times.Once);
@@ -87,7 +87,7 @@ namespace PNetauthCoreService.Application.UnitTests.Users.Commands
         {
             // Arrange
             var userId = 99;
-            var command = new UpdateUserCommand { UserId = userId };
+            var command = new UpdateUserCommand { Id = userId };
 
             _mockUserRepository.Setup(x => x.GetByIdAsync(userId))
                 .ReturnsAsync((User?)null);
@@ -106,8 +106,8 @@ namespace PNetauthCoreService.Application.UnitTests.Users.Commands
         {
             // Arrange
             var userId = 1;
-            var existingUser = new User { UserId = userId };
-            var command = new UpdateUserCommand { UserId = userId };
+            var existingUser = new User { Id = userId };
+            var command = new UpdateUserCommand { Id = userId };
 
             _mockUserRepository.Setup(x => x.GetByIdAsync(userId))
                 .ReturnsAsync(existingUser);

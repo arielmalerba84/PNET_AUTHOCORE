@@ -38,7 +38,7 @@ namespace PNetauthCoreService.Application.UnitTests.Users.Commands
             _mockRepository.Setup(x => x.GetByIdAsync(userId))
                 .ReturnsAsync((User?)null);
 
-            var command = new DeleteUserCommand { UserId = userId };
+            var command = new DeleteUserCommand { Id = userId };
 
             // Act & Assert
             Func<Task> act = async () => await _handler.Handle(command, CancellationToken.None);
@@ -56,15 +56,15 @@ namespace PNetauthCoreService.Application.UnitTests.Users.Commands
             var userId = 1;
             var existingUser = new User
             {
-                UserId = userId,
-                IsDeleted = true, // Ya estaba borrado
-                IsEnabled = false
+                Id = userId,
+                IsDeleted = true// Ya estaba borrado
+              
             };
 
             _mockRepository.Setup(x => x.GetByIdAsync(userId))
                 .ReturnsAsync(existingUser);
 
-            var command = new DeleteUserCommand { UserId = userId };
+            var command = new DeleteUserCommand { Id = userId };
 
             // Act
             var result = await _handler.Handle(command, CancellationToken.None);
@@ -72,7 +72,7 @@ namespace PNetauthCoreService.Application.UnitTests.Users.Commands
             // Assert
             result.Should().NotBeNull();
             existingUser.IsDeleted.Should().BeTrue(); // Sigue estando borrado
-            existingUser.IsEnabled.Should().BeFalse(); // Sigue deshabilitado
+         
 
             _mockRepository.Verify(x => x.UpdateAsync(existingUser), Times.Once);
             _mockUnitOfWork.Verify(x => x.CommitAsync(), Times.Once);

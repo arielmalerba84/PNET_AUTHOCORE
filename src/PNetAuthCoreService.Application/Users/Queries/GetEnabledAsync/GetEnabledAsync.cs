@@ -18,25 +18,25 @@ namespace PNetAuthCoreService.Application.Users.Queries.GetEnabledAsync
         public bool IsEnabled { get; set; }
     }
 
-    public class GetEnabledAsyncQueryHandler : IRequestHandler<GetEnabledUser, ResultResponse<IList<UserDto>>>
-    {
-        private readonly IUserRepository _repo;
+    //public class GetEnabledAsyncQueryHandler : IRequestHandler<GetEnabledUser, ResultResponse<IList<UserDto>>>
+    //{
+    //    private readonly IUserRepository _repo;
 
-        public GetEnabledAsyncQueryHandler(IUserRepository repo)
-        {
-            _repo = repo;
-        }
+    //    public GetEnabledAsyncQueryHandler(IUserRepository repo)
+    //    {
+    //        _repo = repo;
+    //    }
 
 
-        public async Task<ResultResponse<IList<UserDto>>> Handle(GetEnabledUser request, CancellationToken cancellationToken)
-        {
-            var users = await _repo.GetEnabledAsync(request.IsEnabled);
+    //    public ResultResponse<IList<UserDto>> Handle(GetEnabledUser request, CancellationToken cancellationToken)
+    //    {
+    //        //var users = await _repo.GetEnabledAsync(request.IsEnabled);
 
-            var dtos = users.Adapt<IList<UserDto>>();
-
-            return ResultResponse<IList<UserDto>>.Ok(dtos);
-        }
-    }
+    //        //var dtos = users.Adapt<IList<UserDto>>();
+    //        return null;
+    //        //return ResultResponse<IList<UserDto>>.Ok(dtos);
+    //    }
+    //}
 
 
 }

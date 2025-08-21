@@ -36,8 +36,8 @@ namespace PNetauthCoreService.Application.FunctionalTests.Users.Controller
         public async Task GetOneUser_ShouldReturnSystem()
         {
             // Arrange
-            var expectedUser = new UserDto { UserId = 1, UserName = "JSaenz", FullName = "Juan Saenz", Email = "JSaenz@Pnet.com.ar", IsInternal = true, UserStatesId = 1, Perfiles = "Admin", IsEnabled = true, IsDeleted = false };
-            var query = new GetOneUserQuery { UserId = 1 };
+            var expectedUser = new UserDto { Id = 1, UserName = "JSaenz", FullName = "Juan Saenz", Email = "JSaenz@Pnet.com.ar", IsInternal = true, UserStatesId = 1,  IsDeleted = false ,IsRoot = false};
+            var query = new GetOneUserQuery { Id = 1 };
 
             _mockSender.Setup(x => x.Send(query, It.IsAny<CancellationToken>()))
                 .ReturnsAsync(ResultResponse<UserDto>.Ok(expectedUser));
@@ -62,8 +62,8 @@ namespace PNetauthCoreService.Application.FunctionalTests.Users.Controller
             // Arrange
             var systems = new List<UserDto>
             {
-              new UserDto  { UserId = 1, UserName = "JSaenz", FullName = "Juan Saenz", Email = "JSaenz@Pnet.com.ar", IsInternal = true, UserStatesId = 1, Perfiles = "Admin", IsEnabled = true, IsDeleted = false },
-                new UserDto { UserId = 2, UserName = "System 2" }
+              new UserDto  { Id = 1, UserName = "JSaenz", FullName = "Juan Saenz", Email = "JSaenz@Pnet.com.ar", IsInternal = true, UserStatesId = 1,  IsDeleted = false ,IsRoot = false},
+                new UserDto { Id = 2, UserName = "System 2" }
             };
 
             var paginatedList = new PaginatedList<UserDto>(systems, 2, 1, 10);
@@ -91,20 +91,20 @@ namespace PNetauthCoreService.Application.FunctionalTests.Users.Controller
                 FullName = "New User",
                 Email = "newuser@pnet.com",
                 IsInternal = true,
-                UserStatesId = 1,
-                Perfiles = "Standard"
+                UserStatesId = 1
+             
 
             };
 
             var expectedUserDto = new UserDto
             {
-                UserId = 1,  
+                Id = 1,  
                 UserName = command.UserName,
                 FullName = command.FullName,
                 Email = command.Email,
                 IsInternal = command.IsInternal,
-                UserStatesId = command.UserStatesId,
-                Perfiles = command.Perfiles
+                UserStatesId = command.UserStatesId
+               
 
             };
 
@@ -117,7 +117,7 @@ namespace PNetauthCoreService.Application.FunctionalTests.Users.Controller
             // Assert
             result.Should().NotBeNull();
             result.Data.Should().NotBeNull();
-            result.Data.UserId.Should().Be(1);
+            result.Data.Id.Should().Be(1);
             _mockSender.Verify(x => x.Send(command, It.IsAny<CancellationToken>()), Times.Once);
         }
 
@@ -127,8 +127,8 @@ namespace PNetauthCoreService.Application.FunctionalTests.Users.Controller
         public async Task UpdateUser_ShouldReturnSystemId()
         {
             // Arrange
-            var command = new UpdateUserCommand { UserId = 1, Email = "user@pnet.com" };
-            var expectedDto = new UserDto { UserId = 1, Email = "user@pnet.com" };
+            var command = new UpdateUserCommand { Id = 1, Email = "user@pnet.com" };
+            var expectedDto = new UserDto { Id = 1, Email = "user@pnet.com" };
 
             _mockSender.Setup(x => x.Send(command, It.IsAny<CancellationToken>()))
                 .ReturnsAsync(ResultResponse<UserDto>.Ok(expectedDto));
@@ -138,7 +138,7 @@ namespace PNetauthCoreService.Application.FunctionalTests.Users.Controller
 
             // Assert
             result.Should().NotBeNull();
-            result.Data.UserId.Should().Be(expectedDto.UserId);
+            result.Data.Id.Should().Be(expectedDto.Id);
             _mockSender.Verify(x => x.Send(command, It.IsAny<CancellationToken>()), Times.Once);
         }
 
@@ -147,8 +147,8 @@ namespace PNetauthCoreService.Application.FunctionalTests.Users.Controller
         public async Task DeleteSystem_ShouldReturnSystemId()
         {
             // Arrange
-            var command = new DeleteUserCommand { UserId = 1 };
-            var expectedDto = new UserDto { UserId = 1, Email = "user@pnet.com" };
+            var command = new DeleteUserCommand { Id = 1 };
+            var expectedDto = new UserDto { Id = 1, Email = "user@pnet.com" };
 
             _mockSender.Setup(x => x.Send(command, It.IsAny<CancellationToken>()))
                 .ReturnsAsync(ResultResponse<UserDto>.Ok(expectedDto));
@@ -159,7 +159,7 @@ namespace PNetauthCoreService.Application.FunctionalTests.Users.Controller
 
             // Assert
             result.Should().NotBeNull();
-            result.Data.UserId.Should().Be(expectedDto.UserId);
+            result.Data.Id.Should().Be(expectedDto.Id);
             _mockSender.Verify(x => x.Send(command, It.IsAny<CancellationToken>()), Times.Once);
         }
 

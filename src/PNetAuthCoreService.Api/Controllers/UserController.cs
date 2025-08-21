@@ -5,6 +5,7 @@ using PNetAuthCoreService.Application.Users.Commands.CreateUser;
 using PNetAuthCoreService.Application.Users.Commands.DeleteUser;
 using PNetAuthCoreService.Application.Users.Commands.UpdateUser;
 using PNetAuthCoreService.Application.Users.Dto;
+using PNetAuthCoreService.Application.Users.Queries.GetByNameAsync;
 using PNetAuthCoreService.Application.Users.Queries.GetEnabledAsync;
 using PNetAuthCoreService.Application.Users.Queries.GetExistingAsync;
 using PNetAuthCoreService.Application.Users.Queries.GetOneUser;
@@ -35,6 +36,14 @@ namespace PNetAuthCoreService.Api.Controllers
         }
 
 
+        [HttpGet("GetFilteredWithPagination")]
+        [SwaggerOperation("Buscar Sistema por Nombre", "Busca sistemas usando coincidencias parciales en el nombre")]
+        public Task<PaginatedList<UserDto>> GetFilteredWithPagination(ISender sender, [FromQuery] GetByNameUser query)
+        {
+            return sender.Send(query);
+        }
+
+
         [HttpGet("GetExistingUser")]
         [SwaggerOperation("Obtener usuarios existentes", "Listado de usuarios existentes")]
         public Task<ResultResponse<IList<UserDto>>> GetExistingUsers(ISender sender, [FromQuery] GetExistingUser query)
@@ -42,12 +51,14 @@ namespace PNetAuthCoreService.Api.Controllers
             return sender.Send(query);
         }
 
-        [HttpGet("GetEnabledUser")]
-        [SwaggerOperation("Obtener Usuarios activos", "Listado de usuarios Activos")]
-        public Task<ResultResponse<IList<UserDto>>> GetEnabledUsers(ISender sender, [FromQuery] GetEnabledUser query)
-        {
-            return sender.Send(query);
-        }
+        //[HttpGet("GetEnabledUser")]
+        //[SwaggerOperation("Obtener Usuarios activos", "Listado de usuarios Activos")]
+        //public Task<ResultResponse<IList<UserDto>>> GetEnabledUsers(ISender sender, [FromQuery] GetEnabledUser query)
+        //{
+        //    return sender.Send(query);
+        //}
+
+
 
 
 

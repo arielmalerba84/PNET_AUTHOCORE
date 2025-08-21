@@ -28,7 +28,7 @@ namespace PNetauthCoreService.Application.UnitTests.Users.Queries.GetOneUser
         public async Task Validate_WhenSystemIdIsValid_ShouldPassValidation()
         {
             // Arrange
-            var query = new GetOneUserQuery { UserId = 1 };
+            var query = new GetOneUserQuery { Id = 1 };
 
             _mockRepository.Setup(x => x.GetByIdAsync(1))
                      .ReturnsAsync(new User());
@@ -46,13 +46,13 @@ namespace PNetauthCoreService.Application.UnitTests.Users.Queries.GetOneUser
         public async Task Validate_WhenSystemIdIsZero_ShouldFailValidation()
         {
             // Arrange
-            var query = new GetOneUserQuery { UserId = 0 };
+            var query = new GetOneUserQuery { Id = 0 };
 
             // Act
             var result = await _validator.TestValidateAsync(query);
 
             // Assert
-            result.ShouldHaveValidationErrorFor(x => x.UserId)
+            result.ShouldHaveValidationErrorFor(x => x.Id)
                   .WithErrorMessage("El campo ID es obligatorio");
         }
 
@@ -60,13 +60,13 @@ namespace PNetauthCoreService.Application.UnitTests.Users.Queries.GetOneUser
         public async Task Validate_WhenSystemIdIsNegative_ShouldFailValidation()
         {
             // Arrange
-            var query = new GetOneUserQuery { UserId = -1 };
+            var query = new GetOneUserQuery { Id = -1 };
 
             // Act
             var result = await _validator.TestValidateAsync(query);
 
             // Assert
-            result.ShouldHaveValidationErrorFor(x => x.UserId);
+            result.ShouldHaveValidationErrorFor(x => x.Id);
         }
 
 

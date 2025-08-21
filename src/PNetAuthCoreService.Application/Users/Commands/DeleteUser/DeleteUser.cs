@@ -13,7 +13,7 @@ namespace PNetAuthCoreService.Application.Users.Commands.DeleteUser
 {
     public  class DeleteUserCommand : IRequest<ResultResponse<UserDto>>
     {
-        public int UserId { get; set; }
+        public int Id { get; set; }
         public int UserStatesId { get; set; }
 
 
@@ -43,12 +43,12 @@ namespace PNetAuthCoreService.Application.Users.Commands.DeleteUser
             try
             {
 
-                var existingUser = await _userRepository.GetByIdAsync(request.UserId);
+                var existingUser = await _userRepository.GetByIdAsync(request.Id);
                 request.Adapt(existingUser);
 
                 existingUser!.IsDeleted = true;
-                existingUser.IsEnabled = false;
-                existingUser.UpdatedAt = DateTime.Now;
+                existingUser.IsRoot = false;
+                existingUser.UpdateAt = DateTime.Now;
                 existingUser.UserStatesId = request.UserStatesId;
 
                 await _userRepository.UpdateAsync(existingUser);

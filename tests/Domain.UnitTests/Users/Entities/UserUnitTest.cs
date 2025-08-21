@@ -21,19 +21,19 @@ namespace PNetauthCoreService.Domain.UnitTests.Users.Entities
 
             var user  = new User
             {
-                IsEnabled = true,
+                IsRoot = false,
                 CreatedAt = DateTime.UtcNow
             };
 
             user.IsDeleted.Should().BeFalse();
-            user.UserId.Should().Be(0); // Default para int
+            user.Id.Should().Be(0); // Default para int
             user.FullName.Should().BeEmpty();
             user.Email.Should().BeEmpty();
             user.UserName.Should().BeEmpty();
             user.UserStatesId.Should().Be(0);
             user.CreatedAt.Should().BeCloseTo(DateTime.UtcNow, TimeSpan.FromSeconds(1));
-            user.UpdatedAt.Should().BeNull();
-            user.IsEnabled.Should().BeTrue("porque deberia incializrse en true");
+            user.UpdateAt.Should().BeNull();
+            //user.IsEnabled.Should().BeTrue("porque deberia incializrse en true");
            // user.IsInternal.Should().NotBe(null);
 
 

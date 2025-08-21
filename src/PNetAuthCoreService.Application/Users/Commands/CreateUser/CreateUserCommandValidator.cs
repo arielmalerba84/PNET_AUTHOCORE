@@ -61,10 +61,10 @@ namespace PNetAuthCoreService.Application.Users.Commands.CreateUser
             // .Equal(false).WithMessage("El sistema debe estar habilitado");
 
 
-            RuleFor(x => x.CreatedAt)
-                .Cascade(CascadeMode.Stop)
-                .Must(date => date != default(DateTime)) // No puede ser la fecha por defecto 01/01/0001
-                    .WithMessage("El campo CreatedAt es obligatorio y no puede ser la fecha por defecto.");
+            //RuleFor(x => x.CreatedAt)
+            //    .Cascade(CascadeMode.Stop)
+            //    .Must(date => date != default(DateTime)) // No puede ser la fecha por defecto 01/01/0001
+            //        .WithMessage("El campo CreatedAt es obligatorio y no puede ser la fecha por defecto.");
 
             //      RuleFor(x => x.Perfiles)
             //.NotEmpty().WithMessage("El nombre es obligatorio")

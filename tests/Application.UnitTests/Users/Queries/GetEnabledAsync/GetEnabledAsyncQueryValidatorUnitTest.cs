@@ -15,31 +15,31 @@ namespace PNetauthCoreService.Application.UnitTests.Users.Queries.GetEnabledAsyn
     public class GetEnabledAsyncQueryValidatorUnitTest
     {
 
-        private GetEnabledAsyncQueryValidator _validator;
-        private Mock<IUserRepository> _mockRepository;
+        //private GetEnabledAsyncQueryValidator _validator;
+        //private Mock<IUserRepository> _mockRepository;
 
-        [SetUp]
-        public void Setup()
-        {
-            _mockRepository = new Mock<IUserRepository>();
-            _validator = new GetEnabledAsyncQueryValidator(_mockRepository.Object);
-        }
+        //[SetUp]
+        //public void Setup()
+        //{
+        //    _mockRepository = new Mock<IUserRepository>();
+        //    _validator = new GetEnabledAsyncQueryValidator(_mockRepository.Object);
+        //}
 
-        [Test]
-        public void Validate_WhenIsEnabledIsTrue_ShouldBeValid()
-        {
-            var query = new GetEnabledUser { IsEnabled = true };
-            var result = _validator.TestValidate(query);
-            result.ShouldNotHaveAnyValidationErrors();
-        }
+        //[Test]
+        //public void Validate_WhenIsEnabledIsTrue_ShouldBeValid()
+        //{
+        //    var query = new GetEnabledUser { IsEnabled = true };
+        //    var result = _validator.TestValidate(query);
+        //    result.ShouldNotHaveAnyValidationErrors();
+        //}
 
-        [Test]
-        public void Validate_WhenIsEnabledIsFalse_ShouldBeValid()
-        {
-            var query = new GetEnabledUser { IsEnabled = false };
-            var result = _validator.TestValidate(query);
-            result.ShouldNotHaveAnyValidationErrors();
-        }
+        //[Test]
+        //public void Validate_WhenIsEnabledIsFalse_ShouldBeValid()
+        //{
+        //    var query = new GetEnabledUser { IsEnabled = false };
+        //    var result = _validator.TestValidate(query);
+        //    result.ShouldNotHaveAnyValidationErrors();
+        //}
 
 
 
