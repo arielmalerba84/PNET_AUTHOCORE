@@ -103,7 +103,11 @@ namespace PNetauthCoreService.Application.UnitTests.PNetSystems.Commands
             // Arrange
             var systemId = 1;
             var existingSystem = new PnetSystem { Id = systemId , Description = "old description", CreatedAt = DateTime.Now,UpdateAt = null};
+<<<<<<< HEAD
             var command = new UpdateSystemCommand { Id = systemId, Description = "new description" };
+=======
+            var command = new UpdateSystemCommand { SystemId = systemId, Description = "new description" };
+>>>>>>> develop
 
             _mockRepository.Setup(x => x.GetByIdAsync(systemId))
                 .ReturnsAsync(existingSystem);
@@ -150,7 +154,11 @@ namespace PNetauthCoreService.Application.UnitTests.PNetSystems.Commands
             // Arrange
             var systemId = 1;
             var existingSystem = new PnetSystem { Id = systemId };
+<<<<<<< HEAD
             var command = new UpdateSystemCommand { Id = systemId };
+=======
+            var command = new UpdateSystemCommand { SystemId = systemId };
+>>>>>>> develop
 
             _mockRepository.Setup(x => x.GetByIdAsync(systemId))
                 .ReturnsAsync(existingSystem);

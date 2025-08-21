@@ -14,7 +14,10 @@ namespace PNetAuthCoreService.Application.PnetSystems.Dto
 
 
         [Key]
+<<<<<<< HEAD
        // [DatabaseGenerated(DatabaseGeneratedOption.Identity)]
+=======
+>>>>>>> develop
         public int Id { get; set; }
 
 

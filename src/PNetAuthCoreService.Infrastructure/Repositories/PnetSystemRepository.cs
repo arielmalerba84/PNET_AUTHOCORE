@@ -18,7 +18,7 @@ namespace PNetAuthCoreService.Infrastructure.Repositories
         }
         public IQueryable<PnetSystem> GetSystemQuery(bool asTracking = false)
         {
-            var a = _contextDB.Systems.AsNoTracking().ToList(); // Example usage of AsNoTracking
+            var a = _contextDB.PnetSystems.AsNoTracking().ToList(); 
 
             var query = _dbSet.OrderBy(x => x.Name);
 
@@ -32,20 +32,20 @@ namespace PNetAuthCoreService.Infrastructure.Repositories
 
         public async Task<IList<PnetSystem>> GetEnabledAsync(bool IsEnabled )
         {
-            //return await _dbSet.Where(s => s.IsEnabled).ToListAsync();
+
             return await _dbSet
-    .Where(s => s.IsEnabled == IsEnabled)
-    .AsNoTracking()  // Recomendado para operaciones de solo lectura
-    .ToListAsync();
+                            .Where(s => s.IsEnabled == IsEnabled)
+                            .AsNoTracking()  // Recomendado para operaciones de solo lectura
+                            .ToListAsync();
         }
 
         public async Task<IList<PnetSystem>> GetExistingAsync(bool isDeleted)
         {
             
             return await _dbSet
-       .Where(s => s.IsDeleted == isDeleted)
-       .AsNoTracking()  
-       .ToListAsync();
+                       .Where(s => s.IsDeleted == isDeleted)
+                       .AsNoTracking()  
+                       .ToListAsync();
         }
     }
 }

@@ -15,46 +15,22 @@ namespace PNetAuthCoreService.Domain.Entities
     public class PnetSystem : BaseEntity, ISoftDeletable
     {
         public bool IsDeleted { get; set; }
+<<<<<<< HEAD
 
 
         //[Key]
        // public int SystemId { get; set; }
 
 
+=======
+>>>>>>> develop
         public string Name { get; set; } = string.Empty;
-
-
         public string? Description { get; set; }
-
-
         public string SystemXApiKey { get; set; } = string.Empty;
-
-
-        public string? SystemCode { get; set; }
-
-
+        public string SystemCode { get; set; } = string.Empty ;
         public DateTime CreatedAt { get; set; } = DateTime.UtcNow;
-
-
         public DateTime? UpdateAt { get; set; }
-
-
         public bool IsEnabled { get; set; } = true;
-
-        //private bool _done;
-        //public bool Done
-        //{
-        //    get => _done;
-        //    set
-        //    {
-        //        if (value && !_done)
-        //        {
-        //            AddDomainEvent(new PnetSystemCompletedEvent(this));
-        //        }
-
-        //        _done = value;
-        //    }
-        //}
 
     }
 }

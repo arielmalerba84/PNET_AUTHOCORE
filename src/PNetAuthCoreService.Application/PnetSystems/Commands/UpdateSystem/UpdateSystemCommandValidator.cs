@@ -20,15 +20,16 @@ namespace PNetAuthCoreService.Application.PnetSystems.Commands.UpdateSystem
                 .NotEmpty().WithMessage("El nombre es obligatorio")
                 .MaximumLength(100).WithMessage("El nombre no debe tener mas de 100 caracteres");
 
-            //RuleFor(x => x.SystemXApiKey)
-            //  .NotEmpty().WithMessage("El SystemXApiKey es obligatorio")
-            //  .MaximumLength(500).WithMessage("El SystemXApiKey no debe tener mas de 500 caracteres");
+            RuleFor(x => x.SystemXApiKey)
+              .NotEmpty().WithMessage("El SystemXApiKey es obligatorio")
+              .MaximumLength(256).WithMessage("El SystemXApiKey no debe tener mas de 256 caracteres");
 
             RuleFor(x => x.Description)
-              .MaximumLength(100).WithMessage("Description no debe tener mas de 500 caracteres");
+              .MaximumLength(500).WithMessage("Description no debe tener mas de 500 caracteres");
 
-            //RuleFor(x => x.SystemCode)
-            //  .MaximumLength(100).WithMessage("El SystemCode no debe tener mas de 100 caracteres");
+            RuleFor(x => x.SystemCode)
+               .NotEmpty().WithMessage("El SystemCode es obligatorio")
+              .MaximumLength(10).WithMessage("El SystemCode no debe tener mas de 10 caracteres");
 
             RuleFor(x => x.IsEnabled)
              .NotNull().WithMessage("El estado es obligatorio");

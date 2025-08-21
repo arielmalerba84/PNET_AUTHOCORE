@@ -47,8 +47,13 @@ namespace PNetAuthCoreService.Application.Role.Queries.GetAllRoles
         {
 
             // Traer todos los roles desde el repositorio
+<<<<<<< HEAD
             // var result = await _rolRepository.GetAllByAsync(x => x.IsEnabled == true);
             var result = await _rolRepository.GetAllAsync();
+=======
+            var result = await _rolRepository.GetAllAsync();
+
+>>>>>>> develop
             var totalCount = result.Count;
 
 

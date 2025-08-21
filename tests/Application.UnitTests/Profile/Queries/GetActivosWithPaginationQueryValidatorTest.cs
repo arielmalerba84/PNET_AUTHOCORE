@@ -40,6 +40,7 @@ namespace PNetauthCoreService.Application.UnitTests.Profile.Queries
             var baseDate = DateTime.Parse("2025-07-29 16:14:08");
 
             var perfiles = new List<Perfil>
+<<<<<<< HEAD:tests/Application.UnitTests/Profile/Queries/GetActivosWithPaginationQueryValidatorTest.cs
     {
         new Perfil { Id = 1, Name = "AdminProfile", Description = "Perfil administrador", DateFrom = baseDate, SystemId = 1, CreatedAt = baseDate, IsDeleted = false },
         new Perfil { Id = 2, Name = "MonitoreoProfile", Description = "Perfil de monitoreo", DateFrom = baseDate, SystemId = 1, CreatedAt = baseDate , IsDeleted = false },
@@ -50,6 +51,17 @@ namespace PNetauthCoreService.Application.UnitTests.Profile.Queries
                   .Setup(repo => repo.GetAllAsync())
                   .ReturnsAsync(perfiles);
 
+=======
+                {
+                    new Perfil { Id = 1, Name = "AdminProfile", Description = "Perfil administrador", DateFrom = baseDate, PNetSystemId = 1, CreatedAt = baseDate,IsDeleted = false },
+                    new Perfil { Id = 2, Name = "MonitoreoProfile", Description = "Perfil de monitoreo", DateFrom = baseDate, PNetSystemId = 1, CreatedAt = baseDate,  IsDeleted = false },
+                    new Perfil { Id = 3, Name = "prueba", Description = "probando testing", DateFrom = baseDate, PNetSystemId = 2, CreatedAt = baseDate,  IsDeleted = false }
+                };
+
+            _perfilRepositoryMock
+                 .Setup(repo => repo.GetAllAsync())
+                 .ReturnsAsync(perfiles);
+>>>>>>> develop:tests/Application.FunctionalTests/Profile/Queries/GetActivosWithPaginationQueryValidatorTest.cs
 
 
             var query = new PNetAuthCoreService.Application.Profile.Queries.GetAllPerfiles.GetActivosWithPaginationQuery
@@ -74,8 +86,12 @@ namespace PNetauthCoreService.Application.UnitTests.Profile.Queries
                 Assert.That(first.Name, Is.EqualTo("AdminProfile"));
                 Assert.That(first.Description, Is.EqualTo("Perfil administrador"));
                 Assert.That(first.DateFrom, Is.EqualTo(baseDate));
+<<<<<<< HEAD:tests/Application.UnitTests/Profile/Queries/GetActivosWithPaginationQueryValidatorTest.cs
                 Assert.That(first.SystemId, Is.EqualTo(1));
                 Assert.That(first.Id, Is.GreaterThan(0));
+=======
+                Assert.That(first.PNetSystemId, Is.EqualTo(1));
+>>>>>>> develop:tests/Application.FunctionalTests/Profile/Queries/GetActivosWithPaginationQueryValidatorTest.cs
                 Assert.That(first.IsDeleted, Is.False);
             });
 
@@ -86,8 +102,12 @@ namespace PNetauthCoreService.Application.UnitTests.Profile.Queries
                 Assert.That(second.Name, Is.EqualTo("MonitoreoProfile"));
                 Assert.That(second.Description, Is.EqualTo("Perfil de monitoreo"));
                 Assert.That(second.DateFrom, Is.EqualTo(baseDate));
+<<<<<<< HEAD:tests/Application.UnitTests/Profile/Queries/GetActivosWithPaginationQueryValidatorTest.cs
                 Assert.That(second.SystemId, Is.EqualTo(1));
               //  Assert.That(second.IsEnabled, Is.True);
+=======
+                Assert.That(second.PNetSystemId, Is.EqualTo(1));
+>>>>>>> develop:tests/Application.FunctionalTests/Profile/Queries/GetActivosWithPaginationQueryValidatorTest.cs
                 Assert.That(second.IsDeleted, Is.False);
             });
 

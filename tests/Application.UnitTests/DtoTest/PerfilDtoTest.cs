@@ -23,10 +23,13 @@ namespace PNetauthCoreService.Application.UnitTests.DtoTest
             dto.Description = "Perfil del administrador";
             dto.DateFrom = new DateTime(2025, 08, 04);
             dto.DateTo = new DateTime(2026, 08, 04);
-            dto.SystemId = 1;
+            dto.PNetSystemId = 1;
             dto.CreatedAt = DateTime.UtcNow;
             dto.UpdateAt = DateTime.UtcNow;
+<<<<<<< HEAD
             //dto.IsEnabled = true;
+=======
+>>>>>>> develop
             dto.IsDeleted = false;
 
             // Assert: Verificar que las propiedades guardan los valores correctamente
@@ -35,10 +38,13 @@ namespace PNetauthCoreService.Application.UnitTests.DtoTest
             Assert.AreEqual("Perfil del administrador", dto.Description);
             Assert.AreEqual(new DateTime(2025, 08, 04), dto.DateFrom);
             Assert.AreEqual(new DateTime(2026, 08, 04), dto.DateTo);
-            Assert.AreEqual(1, dto.SystemId);
+            Assert.AreEqual(1, dto.PNetSystemId);
             Assert.LessOrEqual(dto.CreatedAt, DateTime.UtcNow);
             Assert.LessOrEqual(dto.UpdateAt, DateTime.UtcNow);
+<<<<<<< HEAD
             //Assert.IsTrue(dto.IsEnabled);
+=======
+>>>>>>> develop
             Assert.IsFalse(dto.IsDeleted);
         }
     }

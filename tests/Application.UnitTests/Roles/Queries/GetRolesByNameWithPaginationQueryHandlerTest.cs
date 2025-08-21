@@ -35,9 +35,15 @@ namespace PNetauthCoreService.Application.UnitTests.Roles.Queries
             var now = DateTime.Now;
             var roles = new List<Rol>
             {
+<<<<<<< HEAD:tests/Application.UnitTests/Roles/Queries/GetRolesByNameWithPaginationQueryHandlerTest.cs
                 new Rol { Id = 1, Name = "DashboardAccess", Description = "Acceso", DateFrom = now, SystemId = 1, CreatedAt = now, IsDeleted = false },
                 new Rol { Id = 2, Name = "UserAdmin", Description = "Admin usuarios", DateFrom = now, SystemId = 1, CreatedAt = now, IsDeleted = false },
                 new Rol { Id = 3, Name = "MonitorReader", Description = "Métricas", DateFrom = now, SystemId = 2, CreatedAt = now, IsDeleted = false }
+=======
+                new Rol { Id = 1, Name = "DashboardAccess", Description = "Acceso", DateFrom = now, PNetSystemId = 1, CreatedAt = now, IsDeleted = false },
+                new Rol { Id = 2, Name = "UserAdmin", Description = "Admin usuarios", DateFrom = now, PNetSystemId = 1, CreatedAt = now, IsDeleted = false },
+                new Rol { Id = 3, Name = "MonitorReader", Description = "Métricas", DateFrom = now, PNetSystemId = 2, CreatedAt = now, IsDeleted = false }
+>>>>>>> develop:tests/Application.UnitTests/Queries/GetRolesByNameWithPaginationQueryHandlerTest.cs
             };
 
             _rolRepositoryMock

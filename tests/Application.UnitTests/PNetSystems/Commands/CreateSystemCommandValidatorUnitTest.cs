@@ -106,6 +106,7 @@ namespace PNetauthCoreService.Application.UnitTests.PNetSystems.Commands
             var command = new CreateSystemCommand
             {
                 Name = "New Valid System",
+                SystemCode = "Code1",
                 IsEnabled = true,
                 IsDeleted = false
             };

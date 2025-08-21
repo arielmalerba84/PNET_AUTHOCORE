@@ -39,7 +39,8 @@ namespace PNetauthCoreService.Application.UnitTests.PNetSystems.Commands
                 var command = new CreateSystemCommand
                 {
                     Name = "Test System",
-                    SystemXApiKey = "test-api-key"
+                    SystemXApiKey = "test-api-key",
+                    SystemCode = "Code1"
                 };
 
                 _mockRepository.Setup(x => x.AddAsync(It.IsAny<PnetSystem>()))
@@ -53,7 +54,7 @@ namespace PNetauthCoreService.Application.UnitTests.PNetSystems.Commands
 
                 // Assert
                 _mockRepository.Verify(x => x.AddAsync(It.Is<PnetSystem>(s =>
-                    s.IsEnabled && !s.IsDeleted && s.Description == null && s.SystemCode == null
+                    s.IsEnabled && !s.IsDeleted && s.Description == null 
                 )), Times.Once);
             }
 
