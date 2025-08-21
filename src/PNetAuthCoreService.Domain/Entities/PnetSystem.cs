@@ -15,15 +15,12 @@ namespace PNetAuthCoreService.Domain.Entities
     public class PnetSystem : BaseEntity, ISoftDeletable
     {
         public bool IsDeleted { get; set; }
-<<<<<<< HEAD
+
 
 
         //[Key]
        // public int SystemId { get; set; }
 
-
-=======
->>>>>>> develop
         public string Name { get; set; } = string.Empty;
         public string? Description { get; set; }
         public string SystemXApiKey { get; set; } = string.Empty;

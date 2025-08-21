@@ -16,10 +16,9 @@ namespace PNetAuthCoreService.Infrastructure.Data.Configurations
             builder.ToTable("Roles");
 
             builder.HasKey(r => r.Id);
-<<<<<<< HEAD
-=======
+
             builder.Property(x => x.Id).ValueGeneratedOnAdd();
->>>>>>> develop
+
 
             builder.Property(r => r.Name)
                    .HasMaxLength(100)
@@ -41,12 +40,6 @@ namespace PNetAuthCoreService.Infrastructure.Data.Configurations
             builder.Property(r => r.UpdateAt)
                    .IsRequired(false);
 
-<<<<<<< HEAD
-            //builder.Property(r => r.IsEnabled)
-            //       .IsRequired();
-
-=======
->>>>>>> develop
             builder.Property(r => r.IsDeleted)
                    .IsRequired();
         }

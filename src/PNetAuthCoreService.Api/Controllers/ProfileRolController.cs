@@ -2,7 +2,8 @@
 using Microsoft.AspNetCore.Mvc;
 using PNet.Framework.Aplication.Common.Wrappers;
 using PNetAuthCoreService.Application.ProfileRol.Dto;
-using PNetAuthCoreService.Application.ProfileRol.Queries;
+using PNetAuthCoreService.Application.ProfileRol.Queries.GetAvaiableRolesbyProfileId;
+using PNetAuthCoreService.Application.ProfileRol.Queries.GetRolesByProfileId;
 using Swashbuckle.AspNetCore.Annotations;
 using System.Collections.Generic;
 
@@ -13,18 +14,27 @@ namespace PNetAuthCoreService.Api.Controllers
     public class ProfileRolController : ControllerBase
     {
 
-   
 
-        [HttpGet("RolesbyProfileId")]
+
+        [HttpGet("{ProfileId}/Roles")]
         [SwaggerOperation(
          Summary = "Obtener los roles que tiene un perfil",
          Description = "Devuelve listado de roles")]
         
-        public async Task<ResultResponse<GetRolesByProfileDto>> GetRolesByProfileId(ISender sender, [FromQuery] GetRolesByProfileIdQuery query)
+        public async Task<ResultResponse<RolesByProfileDto>> GetRolesByProfileId(ISender sender, [FromRoute] GetRolesByProfileIdQuery query)
         {
             return await sender.Send(query);
         }
 
+        [HttpGet("systems/AvaiableRolesByPerfil")]
+        [SwaggerOperation(
+        Summary = "Obtener los roles disponibles que tiene un perfil",
+        Description = "Devuelve listado de roles disponibles para asignar")]
+
+        public async Task<ResultResponse<AvailableRolesByPerfilDto>> GetAvailableRolesByProfileId(ISender sender, [FromQuery] GetAvaibleRolesByProfileIdQuery query)
+        {
+            return await sender.Send(query);
+        }
 
     }
 }

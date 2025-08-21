@@ -1,9 +1,12 @@
 ﻿using FluentValidation;
+using Mapster;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.ResponseCompression;
+using Microsoft.Win32;
 using PNetAuthCoreService.Api.Services;
 using PNetAuthCoreService.Application.Common.Extensions;
 using PNetAuthCoreService.Application.Common.Interfaces;
+using PNetAuthCoreService.Application.Common.Mappings;
 using PNetAuthCoreService.Infrastructure.Data;
 using System.IO.Compression;
 using System.Text.Json.Serialization;
@@ -42,6 +45,9 @@ public static class DependencyInjection
             options.SuppressModelStateInvalidFilter = true);
 
         services.AddMapsterServices();
+
+        //Registrar los mapeos de Mapster
+        MappingConfig.RegisterMappings(TypeAdapterConfig.GlobalSettings);
 
         services.AddEndpointsApiExplorer();
 

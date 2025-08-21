@@ -22,11 +22,6 @@ namespace PNetAuthCoreService.Application.Profile.Dto
 
         public DateTime? UpdateAt { get; set; }
 
-<<<<<<< HEAD
-       // public bool IsEnabled { get; set; }
-
-=======
->>>>>>> develop
         public bool IsDeleted { get; set; }
     }
 }

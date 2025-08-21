@@ -23,6 +23,26 @@ namespace PNetAuthCoreService.Infrastructure.Repositories
             _contextDB = context;
         }
 
+        public async Task<IList<Rol>> GetAvailableRolesbyProfileIdAsync(int systemId, int profileId)
+        {
+            //Roles asignados al perfil
+           var assignedRolesId = await _contextDB.PerfilRoles
+                .Where( pr => pr.ProfileId == profileId && !pr.IsDeleted )
+                .Select( pr => pr.RoleId)
+                .ToListAsync();  
+
+            //roles no asignados al perfil  
+
+            var avaiableRoles =  await _contextDB.Roles
+                                        .Where(r => r.PNetSystemId == systemId && 
+                                               !r.IsDeleted &&
+                                               (r.DateTo == null || r.DateTo > DateTime.UtcNow) &&
+                                               !assignedRolesId.Contains(r.Id))
+                                        .ToListAsync();   
+
+            return avaiableRoles;
+        }
+
         public async Task<IList<PerfilRol>> GetRolesbyProfileIdAsync(int profileId)
         {
             return await  _dbSet

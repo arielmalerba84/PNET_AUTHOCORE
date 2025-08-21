@@ -39,12 +39,6 @@ namespace PNetAuthCoreService.Infrastructure.Data.Configurations
             builder.Property(p => p.UpdateAt)
                    .IsRequired(false);
 
-<<<<<<< HEAD
-           // builder.Property(p => p.IsEnabled)
-              //     .IsRequired();
-
-=======
->>>>>>> develop
             builder.Property(p => p.IsDeleted)
                    .IsRequired();
         }

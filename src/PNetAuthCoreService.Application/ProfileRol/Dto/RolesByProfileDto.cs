@@ -7,7 +7,7 @@ using System.Threading.Tasks;
 
 namespace PNetAuthCoreService.Application.ProfileRol.Dto
 {
-    public class GetRolesByProfileDto
+    public class RolesByProfileDto
     {
         public PerfilResumenDto Perfil { get; set; } = new();
       

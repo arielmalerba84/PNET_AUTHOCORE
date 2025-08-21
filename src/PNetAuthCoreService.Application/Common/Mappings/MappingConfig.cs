@@ -18,13 +18,11 @@ namespace PNetAuthCoreService.Application.Common.Mappings
             config.NewConfig<ProcessItem, LookupDto>()
                  .Map(dest => dest.Description, src => src.ProcessDescription);
 
-            config.NewConfig<Perfil, PerfilResumenDto>()
-                .Map(dest => dest.Nombre, src => src.Name); 
-
-            config.NewConfig<Rol, RolResumenDto>()
-                .Map(dest => dest.Nombre, src => src.Name); 
 
 
+            // Mapping List<Rol> -> AvailableRolesByPerfilDto
+            config.NewConfig<List<Rol>, AvailableRolesByPerfilDto>()
+                .Map(dest => dest.Roles, src => src.Adapt<List<RolResumenDto>>());
 
         }
     }
