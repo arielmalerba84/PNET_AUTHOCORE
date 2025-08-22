@@ -40,8 +40,7 @@ namespace PNetAuthCoreService.UnitTests.Controllers
                 Id = perfilId,
                 Name = "PerfilAdmin",
                 Description = "Perfil de administración",
-                SystemId = 1,
-                //IsEnabled = true,
+                PNetSystemId = 1,
                 IsDeleted = false
             };
 
@@ -60,8 +59,8 @@ namespace PNetAuthCoreService.UnitTests.Controllers
         {
             var perfiles = new List<PerfilDto>
             {
-                new PerfilDto { Id = 1, Name = "Admin", SystemId = 1 },
-                new PerfilDto { Id = 2, Name = "Viewer", SystemId = 1 }
+                new PerfilDto { Id = 1, Name = "Admin", PNetSystemId = 1 },
+                new PerfilDto { Id = 2, Name = "Viewer", PNetSystemId = 1 }
             };
 
             var paginated = new PaginatedList<PerfilDto>(perfiles, perfiles.Count, 1, 10);
@@ -72,7 +71,7 @@ namespace PNetAuthCoreService.UnitTests.Controllers
 
             var query = new GetActivosWithPaginationQuery { PageNumber = 1, PageSize = 10 };
 
-            var result = await _controller.GetAllPerfiles(_mediatorMock.Object, query);
+            var result = await _controller.GetAllWithPagination(_mediatorMock.Object, query);
 
             Assert.IsNotNull(result);
             Assert.AreEqual(2, result.Items.Count);
@@ -116,7 +115,6 @@ namespace PNetAuthCoreService.UnitTests.Controllers
                 DateFrom = DateTime.UtcNow,
                 CreatedAt = DateTime.UtcNow,
                 SystemId = 1,
-                IsEnabled = true,
                 IsDeleted = false
             };
 
@@ -125,10 +123,9 @@ namespace PNetAuthCoreService.UnitTests.Controllers
                 Id = 1,
                 Name = command.Name,
                 Description = command.Description,
-                SystemId = command.SystemId,
+                PNetSystemId = command.SystemId,
                 CreatedAt = command.CreatedAt,
                 DateFrom = command.DateFrom,
-                //IsEnabled = true,
                 IsDeleted = false
             };
 
@@ -178,7 +175,6 @@ namespace PNetAuthCoreService.UnitTests.Controllers
             {
                 Id = profileId,
                 IsDeleted = true,
-                //IsEnabled = false
             };
 
             _mediatorMock
@@ -191,7 +187,6 @@ namespace PNetAuthCoreService.UnitTests.Controllers
 
             Assert.IsTrue(result.Success);
             Assert.IsTrue(result.Data.IsDeleted);
-            //Assert.IsFalse(result.Data.IsEnabled);
         }
     }
 }

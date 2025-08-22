@@ -17,12 +17,10 @@ namespace PNetAuthCoreService.Application.Profile.Dto
         public DateTime DateFrom { get; set; }   
         public DateTime? DateTo { get; set; }    
 
-        public int SystemId { get; set; } 
+        public int PNetSystemId { get; set; } 
         public DateTime CreatedAt { get; set; }
 
         public DateTime? UpdateAt { get; set; }
-
-       // public bool IsEnabled { get; set; }
 
         public bool IsDeleted { get; set; }
     }

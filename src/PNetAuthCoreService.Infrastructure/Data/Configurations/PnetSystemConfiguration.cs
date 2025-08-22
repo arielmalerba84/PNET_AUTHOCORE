@@ -11,16 +11,13 @@ namespace PNetAuthCoreService.Infrastructure.Data.Configurations
 
         public void Configure(EntityTypeBuilder<PnetSystem> builder)
         {
-            builder.ToTable("Systems");
+            builder.ToTable("PNetSystems");
             builder.HasKey(x => x.Id);
             builder.Property(x => x.Id).ValueGeneratedOnAdd();
-            
-            // builder.Property(t => t.SystemId).IsRequired();
-           // builder.Property(x => x.Id).HasColumnName("SystemId");
             builder.Property(t => t.Name).HasMaxLength(100).IsRequired();
             builder.Property(t => t.Description).HasMaxLength(500);
             builder.Property(t => t.SystemXApiKey).HasMaxLength(256).IsRequired();
-            builder.Property(t => t.SystemCode).HasMaxLength(100);
+            builder.Property(t => t.SystemCode).HasMaxLength(10).IsRequired();
             builder.Property(t => t.CreatedAt).IsRequired();
             builder.Property(t => t.UpdateAt);
             builder.Property(t => t.IsEnabled).IsRequired();

@@ -36,9 +36,8 @@ namespace PNetAuthCoreService.Infrastructure.UnitTests.Repositories
                     Name = "UserAdmin",
                     Description = "Administración de usuarios",
                     DateFrom = new DateTime(2025, 7, 29, 16, 14, 8, 623),
-                    SystemId = 1,
+                    PNetSystemId = 1,
                     CreatedAt = new DateTime(2025, 7, 29, 16, 14, 8, 623),
-                    //IsEnabled = true,
                     IsDeleted = false
                 },
                 new Rol
@@ -47,9 +46,8 @@ namespace PNetAuthCoreService.Infrastructure.UnitTests.Repositories
                     Name = "AdminDashboard",
                     Description = "Acceso al panel principal",
                     DateFrom = new DateTime(2025, 7, 29, 16, 14, 8, 623),
-                    SystemId = 1,
+                    PNetSystemId = 1,
                     CreatedAt = new DateTime(2025, 7, 29, 16, 14, 8, 623),
-                    //IsEnabled = true,
                     IsDeleted = false
                 }
             );
@@ -74,9 +72,8 @@ namespace PNetAuthCoreService.Infrastructure.UnitTests.Repositories
                 Name = "MonitorReader",
                 Description = "Lectura de métricas",
                 DateFrom = DateTime.Now,
-                SystemId = 2,
+                PNetSystemId = 2,
                 CreatedAt = DateTime.Now,
-                //IsEnabled = true,
                 IsDeleted = false
             };
             context.Roles.Add(role);
@@ -102,9 +99,8 @@ namespace PNetAuthCoreService.Infrastructure.UnitTests.Repositories
                 Name = "ProcessManager",
                 Description = "Gestión de procesos",
                 DateFrom = DateTime.Now,
-                SystemId = 3,
+                PNetSystemId = 3,
                 CreatedAt = DateTime.Now,
-                //IsEnabled = true,
                 IsDeleted = false
             };
 
@@ -128,9 +124,8 @@ namespace PNetAuthCoreService.Infrastructure.UnitTests.Repositories
                 Name = "SupplierPortalUser",
                 Description = "Usuario de autogestión de proveedores",
                 DateFrom = DateTime.Now,
-                SystemId = 4,
+                PNetSystemId = 4,
                 CreatedAt = DateTime.Now,
-                //IsEnabled = true,
                 IsDeleted = false
             };
             context.Roles.Add(role);
@@ -160,8 +155,7 @@ namespace PNetAuthCoreService.Infrastructure.UnitTests.Repositories
                 Description = "Rol para soft delete",
                 CreatedAt = DateTime.Now,
                 DateFrom = DateTime.Now,
-                SystemId = 1,
-                //IsEnabled = true,
+                PNetSystemId = 1,
                 IsDeleted = false
             };
             context.Roles.Add(rol);

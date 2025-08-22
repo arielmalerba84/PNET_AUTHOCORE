@@ -22,10 +22,9 @@ namespace PNetauthCoreService.Domain.UnitTests.Entities
             perfil.Description = "Perfil de administrador";
             perfil.DateFrom = new DateTime(2025, 1, 1);
             perfil.DateTo = null;
-            perfil.SystemId = 2;
+            perfil.PNetSystemId = 2;
             perfil.CreatedAt = DateTime.UtcNow;
             perfil.UpdateAt = null;
-            //perfil.IsEnabled = true;
             perfil.IsDeleted = false;
 
             // Assert
@@ -34,10 +33,9 @@ namespace PNetauthCoreService.Domain.UnitTests.Entities
             Assert.AreEqual("Perfil de administrador", perfil.Description);
             Assert.AreEqual(new DateTime(2025, 1, 1), perfil.DateFrom);
             Assert.IsNull(perfil.DateTo);
-            Assert.AreEqual(2, perfil.SystemId);
+            Assert.AreEqual(2, perfil.PNetSystemId);
             Assert.LessOrEqual(perfil.CreatedAt, DateTime.UtcNow);
             Assert.IsNull(perfil.UpdateAt);
-            //Assert.IsTrue(perfil.IsEnabled);
             Assert.IsFalse(perfil.IsDeleted);
         }
     }
