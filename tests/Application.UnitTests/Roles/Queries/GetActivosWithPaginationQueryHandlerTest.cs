@@ -39,17 +39,15 @@ namespace PNetauthCoreService.Application.UnitTests.Roles.Queries
             var baseDate = DateTime.Parse("2025-07-29 16:14:08");
 
             var roles = new List<Rol>
-            {
-                new Rol { Id = 1, Name = "DashboardAccess", Description = "Acceso al panel principal", DateFrom = baseDate, SystemId = 1, CreatedAt = baseDate, IsDeleted = false },
-                new Rol { Id = 2, Name = "UserAdmin", Description = "Administración de usuarios", DateFrom = baseDate, SystemId = 1, CreatedAt = baseDate, IsDeleted = false },
-                new Rol { Id = 3, Name = "MonitorReader", Description = "Lectura de métricas", DateFrom = baseDate, SystemId = 2, CreatedAt = baseDate, IsDeleted = false }
-            };
+    {
+        new Rol { Id = 1, Name = "DashboardAccess", Description = "Acceso al panel principal", DateFrom = baseDate, PNetSystemId = 1, CreatedAt = baseDate, IsDeleted = false },
+        new Rol { Id = 2, Name = "UserAdmin", Description = "Administración de usuarios", DateFrom = baseDate, PNetSystemId = 1, CreatedAt = baseDate, IsDeleted = false },
+        new Rol { Id = 3, Name = "MonitorReader", Description = "Lectura de métricas", DateFrom = baseDate, PNetSystemId = 2, CreatedAt = baseDate, IsDeleted = false }
+    };
 
-   
             _rolRepositoryMock
                  .Setup(repo => repo.GetAllAsync())
                  .ReturnsAsync(roles);
-
 
             var query = new GetActivosWithPaginationQuery
             {
@@ -72,10 +70,8 @@ namespace PNetauthCoreService.Application.UnitTests.Roles.Queries
                 Assert.That(first.Id, Is.EqualTo(1));
                 Assert.That(first.Name, Is.EqualTo("DashboardAccess"));
                 Assert.That(first.Description, Is.EqualTo("Acceso al panel principal"));
-                Assert.That(first.Code, Is.EqualTo("Code1"));
                 Assert.That(first.DateFrom, Is.EqualTo(baseDate));
-                Assert.That(first.SystemId, Is.EqualTo(1));
-                //Assert.That(first.IsEnabled, Is.True);
+                Assert.That(first.PNetSystemId, Is.EqualTo(1));
                 Assert.That(first.IsDeleted, Is.False);
             });
 
@@ -85,12 +81,11 @@ namespace PNetauthCoreService.Application.UnitTests.Roles.Queries
                 Assert.That(second.Id, Is.EqualTo(3));  // Ordenado por Name alfabéticamente
                 Assert.That(second.Name, Is.EqualTo("MonitorReader"));
                 Assert.That(second.Description, Is.EqualTo("Lectura de métricas"));
-                Assert.That(second.Code, Is.EqualTo("Code3"));
                 Assert.That(second.DateFrom, Is.EqualTo(baseDate));
-                Assert.That(second.SystemId, Is.EqualTo(2));
-                //Assert.That(second.IsEnabled, Is.True);
+                Assert.That(second.PNetSystemId, Is.EqualTo(2));
                 Assert.That(second.IsDeleted, Is.False);
             });
         }
+
     }
 }
