@@ -1,6 +1,7 @@
 ﻿using Mapster;
 using PNet.Framework.Aplication.Common.Wrappers;
 using PNet.Framework.Aplication.Interfaces.Data;
+using PNet.Framework.Helpers.Utilities;
 using PNetAuthCoreService.Application.Interfaces.Repositories;
 using PNetAuthCoreService.Application.Users.Dto;
 using System;
@@ -51,7 +52,7 @@ namespace PNetAuthCoreService.Application.Users.Commands.UpdateUser
             {
                 var existingUser = await _userRepository.GetByIdAsync(request.Id);
                 request.Adapt(existingUser);
-                existingUser!.UpdateAt = DateTime.Now;
+                existingUser!.UpdateAt = DateTime.UtcNow.ToArgentinaTime();
                 existingUser.Email = request.Email;
                 existingUser.UserStatesId = request.UserStatesId;
                 existingUser.IsDeleted= request.IsDeleted;

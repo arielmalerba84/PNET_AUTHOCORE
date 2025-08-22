@@ -1,6 +1,7 @@
 ﻿using Microsoft.EntityFrameworkCore;
 using PNet.Framework.Infrastructure.Data;
 using PNetAuthCoreService.Domain.Entities;
+using PNetAuthCoreService.Infrastructure.Data.Configurations;
 
 namespace PNetAuthCoreService.Infrastructure.Data;
 
@@ -14,6 +15,7 @@ public class ApplicationDbContext : AppDbContext
     public DbSet<Rol> Roles => Set<Rol>();
     public DbSet<Perfil> Perfiles => Set<Perfil>();
 
+    public DbSet<User> Users => Set<User>();
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {

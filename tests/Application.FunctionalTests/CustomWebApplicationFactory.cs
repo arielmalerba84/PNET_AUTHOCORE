@@ -6,13 +6,13 @@
 //using Microsoft.Extensions.DependencyInjection;
 //using Microsoft.Extensions.DependencyInjection.Extensions;
 //using Microsoft.VisualStudio.TestPlatform.TestHost;
-<<<<<<< HEAD
+
 //using PNetauthCoreService.Application.Common.Interfaces;
 //using PNetauthCoreService.Infrastructure.Data;
-=======
+
 //using PNetAuthCoreService.Application.Common.Interfaces;
 //using PNetAuthCoreService.Infrastructure.Data;
->>>>>>> develop
+
 //using System.Data.Common;
 
 //namespace PNetauthCoreService.Application.FunctionalTests;

@@ -1,15 +1,14 @@
 ﻿using FluentAssertions;
 using NUnit.Framework;
-<<<<<<< HEAD
 
-=======
+
 using PNetAuthCoreService.Domain.Exceptions;
 using PNetAuthCoreService.Domain.ValueObjects;
->>>>>>> develop
+
 
 //namespace PNetauthCoreService.Domain.UnitTests.ValueObjects;
 
-<<<<<<< HEAD
+
 public class ColourTests
 {
     //[Test]
@@ -53,7 +52,7 @@ public class ColourTests
     //        .Should().Throw<UnsupportedColourException>();
     //}
 }
-=======
+
 //public class ColourTests
 //{
 //    [Test]
@@ -97,4 +96,4 @@ public class ColourTests
 //            .Should().Throw<UnsupportedColourException>();
 //    }
 //}
->>>>>>> develop
+

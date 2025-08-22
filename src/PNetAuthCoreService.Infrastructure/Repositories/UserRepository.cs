@@ -49,10 +49,7 @@ namespace PNetAuthCoreService.Infrastructure.Repositories
             return new PaginatedList<User>(items, totalCount, pageNumber, pageSize);
         }
 
-        //public async Task<IList<User>> GetEnabledAsync(bool IsEnabled)
-        //{
-        //    return await _dbSet.Where(s => s.IsEnabled).ToListAsync();
-        //}
+       
 
         public async Task<IList<User>> GetExistingAsync(bool isDeleted)
         {
@@ -61,7 +58,7 @@ namespace PNetAuthCoreService.Infrastructure.Repositories
 
         public IQueryable<User> GetUserQuery(bool asTracking = false)
         {
-            var a = _contextDB.Users.AsNoTracking().ToList(); // Example usage of AsNoTracking
+            var a = _contextDB.Users.AsNoTracking().ToList(); 
 
             var query = _dbSet.OrderBy(x => x.UserName);
 

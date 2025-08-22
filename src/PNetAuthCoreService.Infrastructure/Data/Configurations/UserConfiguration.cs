@@ -15,7 +15,7 @@ namespace PNetAuthCoreService.Infrastructure.Data.Configurations
         public void Configure(EntityTypeBuilder<User> builder)
         {
             builder.ToTable("Users");
-           // builder.HasKey(x => x.UserId);
+            builder.HasKey(x => x.Id);
             builder.Property(x => x.Id).ValueGeneratedOnAdd();
             builder.Property(t => t.UserName).HasMaxLength(100).IsRequired();
             builder.Property(t => t.FullName).HasMaxLength(250);

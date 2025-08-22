@@ -1,5 +1,6 @@
 ﻿using FluentAssertions;
 using NUnit.Framework;
+using PNet.Framework.Helpers.Utilities;
 using PNetAuthCoreService.Domain.Entities;
 using System;
 using System.Collections.Generic;
@@ -22,7 +23,7 @@ namespace PNetauthCoreService.Domain.UnitTests.Users.Entities
             var user  = new User
             {
                 IsRoot = false,
-                CreatedAt = DateTime.UtcNow
+                CreatedAt = DateTime.UtcNow.ToArgentinaTime()
             };
 
             user.IsDeleted.Should().BeFalse();
@@ -31,7 +32,7 @@ namespace PNetauthCoreService.Domain.UnitTests.Users.Entities
             user.Email.Should().BeEmpty();
             user.UserName.Should().BeEmpty();
             user.UserStatesId.Should().Be(0);
-            user.CreatedAt.Should().BeCloseTo(DateTime.UtcNow, TimeSpan.FromSeconds(1));
+            user.CreatedAt.Should().BeCloseTo(DateTime.UtcNow.ToArgentinaTime(), TimeSpan.FromSeconds(1));
             user.UpdateAt.Should().BeNull();
             //user.IsEnabled.Should().BeTrue("porque deberia incializrse en true");
            // user.IsInternal.Should().NotBe(null);

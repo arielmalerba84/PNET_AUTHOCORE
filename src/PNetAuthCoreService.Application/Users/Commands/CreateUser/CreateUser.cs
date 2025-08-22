@@ -4,6 +4,7 @@ using PNet.Framework.Aplication.Interfaces.Data;
 using PNetAuthCoreService.Application.Interfaces.Repositories;
 using PNetAuthCoreService.Application.Users.Dto;
 using PNetAuthCoreService.Domain.Entities;
+using PNet.Framework.Helpers.Utilities;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -26,12 +27,6 @@ namespace PNetAuthCoreService.Application.Users.Commands.CreateUser
 
         public int UserStatesId { get; set; }
 
-       
-
-     
-      //  public DateTime? UpdatedAt { get; set; }
-      //  public bool IsEnabled { get; set; } = true;
-      //  public bool IsDeleted { get; set; } = false;
 
     }
 
@@ -55,7 +50,7 @@ namespace PNetAuthCoreService.Application.Users.Commands.CreateUser
                 UserName = request.UserName,
                 FullName = request.FullName,
                 Email = request.Email,
-                CreatedAt = DateTime.Now,
+                CreatedAt = DateTime.UtcNow.ToArgentinaTime(),
                 UpdateAt = null,
                 IsRoot = false,
                 IsDeleted = false,

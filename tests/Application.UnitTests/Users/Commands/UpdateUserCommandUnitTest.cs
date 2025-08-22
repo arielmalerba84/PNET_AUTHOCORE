@@ -2,6 +2,7 @@
 using Moq;
 using NUnit.Framework;
 using PNet.Framework.Aplication.Interfaces.Data;
+using PNet.Framework.Helpers.Utilities;
 using PNetAuthCoreService.Application.Interfaces.Repositories;
 using PNetAuthCoreService.Application.Users.Commands.UpdateUser;
 using PNetAuthCoreService.Domain.Entities;
@@ -74,7 +75,7 @@ namespace PNetauthCoreService.Application.UnitTests.Users.Commands
             existingUser.UserStatesId.Should().Be(command.UserStatesId);
             
             existingUser.IsDeleted.Should().Be(command.IsDeleted);
-            existingUser.UpdateAt.Should().BeCloseTo(DateTime.Now, TimeSpan.FromSeconds(1));
+            existingUser.UpdateAt.Should().BeCloseTo(DateTime.UtcNow.ToArgentinaTime(), TimeSpan.FromSeconds(1));
 
             _mockUserRepository.Verify(x => x.UpdateAsync(existingUser), Times.Once);
             _mockUnitOfWork.Verify(x => x.BeginTransactionAsync(), Times.Once);
@@ -126,48 +127,6 @@ namespace PNetauthCoreService.Application.UnitTests.Users.Commands
             _mockUnitOfWork.Verify(x => x.CommitAsync(), Times.Never);
         }
 
-        //[Test]
-        //public async Task Handle_WithPartialUpdate_ShouldOnlyUpdateProvidedFields()
-        //{
-        //    // Arrange
-        //    var userId = 1;
-        //    var existingUser = new User
-        //    {
-        //        UserId = userId,
-        //        Email = "original@email.com",
-        //        Perfiles = "OriginalProfile",
-        //        UserStatesId = 1,
-        //        IsEnabled = true,
-        //        IsDeleted = false,
-        //        UpdatedAt = null
-        //    };
-
-        //    var command = new UpdateUserCommand
-        //    {
-        //        UserId = userId,
-        //        Perfiles = "OriginalProfile",
-        //        Email = "updated@email.com" // Solo actualizamos el email
-        //        // Los demás campos quedan con sus valores por defecto
-        //    };
-
-        //    _mockUserRepository.Setup(x => x.GetByIdAsync(userId))
-        //        .ReturnsAsync(existingUser);
-
-        //    _mockUnitOfWork.Setup(x => x.SaveChangesAsync())
-        //        .Returns(Task.CompletedTask);
-
-        //    // Act
-        //    await _handler.Handle(command, CancellationToken.None);
-
-        //    // Assert
-        //    existingUser.Email.Should().Be("updated@email.com");
-        //    existingUser.UpdatedAt.Should().BeCloseTo(DateTime.Now, TimeSpan.FromSeconds(1));
-
-        //    // Campos no actualizados (deben mantenerse igual)
-        //    existingUser.Perfiles.Should().Be("OriginalProfile");
-        //    existingUser.UserStatesId.Should().Be(1);
-        //    existingUser.IsEnabled.Should().BeTrue();
-        //    existingUser.IsDeleted.Should().BeFalse();
-        //}
+     
     }
 }

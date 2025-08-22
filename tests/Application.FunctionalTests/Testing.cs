@@ -1,7 +1,7 @@
 ﻿//using MediatR;
 //using Microsoft.EntityFrameworkCore;
 //using Microsoft.Extensions.DependencyInjection;
-<<<<<<< HEAD
+
 //using PNetauthCoreService.Infrastructure.Data;
 
 //namespace PNetauthCoreService.Application.FunctionalTests;
@@ -135,7 +135,7 @@
 //        return await context.Set<TEntity>().CountAsync();
 //    }
 
-=======
+
 //using PNetAuthCoreService.Infrastructure.Data;
 
 
@@ -270,7 +270,7 @@
 //        return await context.Set<TEntity>().CountAsync();
 //    }
 
->>>>>>> develop
+
 //    [OneTimeTearDown]
 //    public async Task RunAfterAnyTests()
 //    {

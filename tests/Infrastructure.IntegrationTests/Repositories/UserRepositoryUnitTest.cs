@@ -26,16 +26,7 @@ namespace PNetauthCoreService.Infrastructure.IntegrationTests.Repositories
         private UserRepository _repository;
         private List<User> _testSystems;
 
-        /*UserName = request.UserName,
-                FullName = request.FullName,
-                Email = request.Email,
-                CreatedAt = DateTime.Now,
-                UpdatedAt = null,
-                IsEnabled = true,
-                IsDeleted = false,
-                IsInternal=request.IsInternal,
-                UserStatesId = request.UserStatesId,
-                Perfiles = request.Perfiles*/
+       
 
 
 

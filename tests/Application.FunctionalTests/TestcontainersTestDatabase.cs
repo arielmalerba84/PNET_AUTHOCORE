@@ -1,6 +1,6 @@
 ﻿//using Microsoft.Data.SqlClient;
 //using Microsoft.EntityFrameworkCore;
-<<<<<<< HEAD
+
 //using PNetauthCoreService.Infrastructure.Data;
 //using Respawn;
 //using System.Data.Common;
@@ -60,7 +60,7 @@
 //        await _container.DisposeAsync();
 //    }
 
-=======
+
 
 //using Respawn;
 //using System.Data.Common;
@@ -120,7 +120,7 @@
 //        await _container.DisposeAsync();
 //    }
 
->>>>>>> develop
+
 //    public Task InitialiseAsync()
 //    {
 //        throw new NotImplementedException();

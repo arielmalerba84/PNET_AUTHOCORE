@@ -15,7 +15,7 @@ namespace PNetAuthCoreService.Application.Interfaces.Repositories
         Task<IList<User>> GetByNameAsync(string name);
 
        
-        //Task<IList<User>> GetEnabledAsync(bool IsEnabled);
+      
 
         Task<IList<User>> GetExistingAsync(bool isDeleted);
 
