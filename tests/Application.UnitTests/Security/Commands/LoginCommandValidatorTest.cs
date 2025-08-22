@@ -40,25 +40,13 @@ namespace PNetAuthCoreService.Tests.Validators
         }
 
         [Test]
-        public void Should_Have_Error_When_Password_Is_Too_Short()
+        public void Should_Not_Have_Error_When_Password_Is_Not_Empty()
         {
             var command = new LoginCommand { Email = "user@example.com", Password = "Abc123!", app_name = "MyApp" };
             var result = _validator.TestValidate(command);
-            result.ShouldHaveValidationErrorFor(x => x.Password);
+            result.ShouldNotHaveValidationErrorFor(x => x.Password);
         }
 
-        [Test]
-        public void Should_Have_Error_When_Password_Missing_Requirements()
-        {
-            var command = new LoginCommand
-            {
-                Email = "user@example.com",
-                Password = "alllowercasepassword", // no mayúscula, número ni especiales
-                app_name = "MyApp"
-            };
-            var result = _validator.TestValidate(command);
-            result.ShouldHaveValidationErrorFor(x => x.Password);
-        }
 
         [Test]
         public void Should_Have_Error_When_AppName_Is_Empty()

@@ -23,6 +23,14 @@ namespace PNetAuthCoreService.Infrastructure.Repositories
             _contextDB = context;
         }
 
+        public async Task<IList<PerfilRol>> AddManyAsync(IEnumerable<PerfilRol> perfilRoles)
+        {
+            await _contextDB.AddRangeAsync(perfilRoles);
+            await _contextDB.SaveChangesAsync();
+
+            return perfilRoles.ToList();
+        }
+
         public async Task<IList<Rol>> GetAvailableRolesbyProfileIdAsync(int systemId, int profileId)
         {
             //Roles asignados al perfil

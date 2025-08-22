@@ -26,10 +26,7 @@ namespace PNetauthCoreService.Domain.UnitTests.Entities
             rol.PNetSystemId = 2;
             rol.CreatedAt = DateTime.UtcNow;
             rol.UpdateAt = null;
-<<<<<<< HEAD
-           // rol.IsEnabled = true;
-=======
->>>>>>> develop
+
             rol.IsDeleted = false;
 
             // Assert
@@ -41,10 +38,7 @@ namespace PNetauthCoreService.Domain.UnitTests.Entities
             Assert.AreEqual(2, rol.PNetSystemId);
             Assert.LessOrEqual(rol.CreatedAt, DateTime.UtcNow);
             Assert.IsNull(rol.UpdateAt);
-<<<<<<< HEAD
-           // Assert.IsTrue(rol.IsEnabled);
-=======
->>>>>>> develop
+
             Assert.IsFalse(rol.IsDeleted);
         }
     }

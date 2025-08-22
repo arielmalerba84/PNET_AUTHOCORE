@@ -22,8 +22,4 @@
     <ProjectReference Include="..\PNetAuthCoreService.Domain\PNetAuthCoreService.Domain.csproj" />
   </ItemGroup>
 
-  <ItemGroup>
-    <Folder Include="ProfileRol\Commands\" />
-  </ItemGroup>
-
 </Project>

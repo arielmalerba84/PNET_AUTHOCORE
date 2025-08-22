@@ -1,6 +1,7 @@
 ﻿using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using PNet.Framework.Aplication.Common.Wrappers;
+using PNetAuthCoreService.Application.ProfileRol.Commands;
 using PNetAuthCoreService.Application.ProfileRol.Dto;
 using PNetAuthCoreService.Application.ProfileRol.Queries.GetAvaiableRolesbyProfileId;
 using PNetAuthCoreService.Application.ProfileRol.Queries.GetRolesByProfileId;
@@ -36,5 +37,13 @@ namespace PNetAuthCoreService.Api.Controllers
             return await sender.Send(query);
         }
 
+        [HttpPost("AddManyRoles")]
+        [SwaggerOperation(
+        Summary = "Insertar roles a un perfil",
+        Description = "Devuelve listado de los insertados")]
+        public async Task<ResultResponse<List<PerfilRolDto>>> AddManyRolesToProfile(ISender sender, [FromBody] AddManyRolesToProfileCommand command) 
+        {
+           return await  sender.Send(command);
+        }
     }
 }

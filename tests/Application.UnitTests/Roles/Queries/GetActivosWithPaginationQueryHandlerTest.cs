@@ -40,27 +40,18 @@ namespace PNetauthCoreService.Application.UnitTests.Roles.Queries
 
             var roles = new List<Rol>
             {
-<<<<<<< HEAD:tests/Application.UnitTests/Roles/Queries/GetActivosWithPaginationQueryHandlerTest.cs
-                new Rol { Id = 1, Name = "DashboardAccess", Description = "Acceso al panel principal", DateFrom = baseDate, SystemId = 1, CreatedAt = baseDate, IsDeleted = false },
-                new Rol { Id = 2, Name = "UserAdmin", Description = "Administración de usuarios", DateFrom = baseDate, SystemId = 1, CreatedAt = baseDate, IsDeleted = false },
-                new Rol { Id = 3, Name = "MonitorReader", Description = "Lectura de métricas", DateFrom = baseDate, SystemId = 2, CreatedAt = baseDate, IsDeleted = false }
-=======
+
                 new Rol { Id = 1, Name = "DashboardAccess", Description = "Acceso al panel principal", Code = "Code1", DateFrom = baseDate, PNetSystemId = 1, CreatedAt = baseDate, IsDeleted = false },
                 new Rol { Id = 2, Name = "UserAdmin", Description = "Administración de usuarios", Code = "Code2", DateFrom = baseDate, PNetSystemId = 1, CreatedAt = baseDate, IsDeleted = false },
                 new Rol { Id = 3, Name = "MonitorReader", Description = "Lectura de métricas", Code = "Code3", DateFrom = baseDate, PNetSystemId = 2, CreatedAt = baseDate, IsDeleted = false }
->>>>>>> develop:tests/Application.UnitTests/Queries/GetActivosWithPaginationQueryHandlerTest.cs
+
             };
 
    
             _rolRepositoryMock
-<<<<<<< HEAD:tests/Application.UnitTests/Roles/Queries/GetActivosWithPaginationQueryHandlerTest.cs
-                 .Setup(repo => repo.GetAllAsync())
-                 .ReturnsAsync(roles);
 
-=======
                 .Setup(repo => repo.GetAllAsync())
                 .ReturnsAsync(roles);
->>>>>>> develop:tests/Application.UnitTests/Queries/GetActivosWithPaginationQueryHandlerTest.cs
 
             var query = new GetActivosWithPaginationQuery
             {
@@ -85,12 +76,7 @@ namespace PNetauthCoreService.Application.UnitTests.Roles.Queries
                 Assert.That(first.Description, Is.EqualTo("Acceso al panel principal"));
                 Assert.That(first.Code, Is.EqualTo("Code1"));
                 Assert.That(first.DateFrom, Is.EqualTo(baseDate));
-<<<<<<< HEAD:tests/Application.UnitTests/Roles/Queries/GetActivosWithPaginationQueryHandlerTest.cs
-                Assert.That(first.SystemId, Is.EqualTo(1));
-                //Assert.That(first.IsEnabled, Is.True);
-=======
                 Assert.That(first.PNetSystemId, Is.EqualTo(1));
->>>>>>> develop:tests/Application.UnitTests/Queries/GetActivosWithPaginationQueryHandlerTest.cs
                 Assert.That(first.IsDeleted, Is.False);
             });
 
@@ -102,12 +88,9 @@ namespace PNetauthCoreService.Application.UnitTests.Roles.Queries
                 Assert.That(second.Description, Is.EqualTo("Lectura de métricas"));
                 Assert.That(second.Code, Is.EqualTo("Code3"));
                 Assert.That(second.DateFrom, Is.EqualTo(baseDate));
-<<<<<<< HEAD:tests/Application.UnitTests/Roles/Queries/GetActivosWithPaginationQueryHandlerTest.cs
-                Assert.That(second.SystemId, Is.EqualTo(2));
-                //Assert.That(second.IsEnabled, Is.True);
-=======
+
                 Assert.That(second.PNetSystemId, Is.EqualTo(2));
->>>>>>> develop:tests/Application.UnitTests/Queries/GetActivosWithPaginationQueryHandlerTest.cs
+
                 Assert.That(second.IsDeleted, Is.False);
             });
         }

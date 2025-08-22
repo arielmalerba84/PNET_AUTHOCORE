@@ -13,5 +13,9 @@ namespace PNetAuthCoreService.Application.Interfaces.Repositories
         Task<IList<PerfilRol>> GetRolesbyProfileIdAsync(int profileId);
 
         Task<IList<Rol>> GetAvailableRolesbyProfileIdAsync(int systemId, int profileId);
+
+        Task <IList<PerfilRol>> AddManyAsync(IEnumerable<PerfilRol> perfilRoles);    
+
+
     }
 }

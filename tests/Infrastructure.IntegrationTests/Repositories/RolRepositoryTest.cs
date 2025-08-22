@@ -38,10 +38,7 @@ namespace PNetAuthCoreService.Infrastructure.UnitTests.Repositories
                     DateFrom = new DateTime(2025, 7, 29, 16, 14, 8, 623),
                     PNetSystemId = 1,
                     CreatedAt = new DateTime(2025, 7, 29, 16, 14, 8, 623),
-<<<<<<< HEAD
-                    //IsEnabled = true,
-=======
->>>>>>> develop
+
                     IsDeleted = false
                 },
                 new Rol
@@ -52,10 +49,7 @@ namespace PNetAuthCoreService.Infrastructure.UnitTests.Repositories
                     DateFrom = new DateTime(2025, 7, 29, 16, 14, 8, 623),
                     PNetSystemId = 1,
                     CreatedAt = new DateTime(2025, 7, 29, 16, 14, 8, 623),
-<<<<<<< HEAD
-                    //IsEnabled = true,
-=======
->>>>>>> develop
+
                     IsDeleted = false
                 }
             );
@@ -82,10 +76,7 @@ namespace PNetAuthCoreService.Infrastructure.UnitTests.Repositories
                 DateFrom = DateTime.Now,
                 PNetSystemId = 2,
                 CreatedAt = DateTime.Now,
-<<<<<<< HEAD
-                //IsEnabled = true,
-=======
->>>>>>> develop
+
                 IsDeleted = false
             };
             context.Roles.Add(role);
@@ -113,10 +104,7 @@ namespace PNetAuthCoreService.Infrastructure.UnitTests.Repositories
                 DateFrom = DateTime.Now,
                 PNetSystemId = 3,
                 CreatedAt = DateTime.Now,
-<<<<<<< HEAD
-                //IsEnabled = true,
-=======
->>>>>>> develop
+
                 IsDeleted = false
             };
 
@@ -142,10 +130,7 @@ namespace PNetAuthCoreService.Infrastructure.UnitTests.Repositories
                 DateFrom = DateTime.Now,
                 PNetSystemId = 4,
                 CreatedAt = DateTime.Now,
-<<<<<<< HEAD
-                //IsEnabled = true,
-=======
->>>>>>> develop
+
                 IsDeleted = false
             };
             context.Roles.Add(role);
@@ -175,12 +160,9 @@ namespace PNetAuthCoreService.Infrastructure.UnitTests.Repositories
                 Description = "Rol para soft delete",
                 CreatedAt = DateTime.Now,
                 DateFrom = DateTime.Now,
-<<<<<<< HEAD
-                SystemId = 1,
-                //IsEnabled = true,
-=======
+
                 PNetSystemId = 1,
->>>>>>> develop
+
                 IsDeleted = false
             };
             context.Roles.Add(rol);

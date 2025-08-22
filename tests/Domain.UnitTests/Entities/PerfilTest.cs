@@ -25,10 +25,7 @@ namespace PNetauthCoreService.Domain.UnitTests.Entities
             perfil.PNetSystemId = 2;
             perfil.CreatedAt = DateTime.UtcNow;
             perfil.UpdateAt = null;
-<<<<<<< HEAD
-            //perfil.IsEnabled = true;
-=======
->>>>>>> develop
+
             perfil.IsDeleted = false;
 
             // Assert
@@ -40,10 +37,7 @@ namespace PNetauthCoreService.Domain.UnitTests.Entities
             Assert.AreEqual(2, perfil.PNetSystemId);
             Assert.LessOrEqual(perfil.CreatedAt, DateTime.UtcNow);
             Assert.IsNull(perfil.UpdateAt);
-<<<<<<< HEAD
-            //Assert.IsTrue(perfil.IsEnabled);
-=======
->>>>>>> develop
+
             Assert.IsFalse(perfil.IsDeleted);
         }
     }
