@@ -26,39 +26,41 @@ namespace PNetAuthCoreService.Application.AuthCore.Commands.CreateProcess
             this._unitOfWork = _unitOfWork;
         }
 
-        public Task<ResultResponse<int>> Handle(CreateProcessItemCommand request, CancellationToken cancellationToken)
+        public async Task<ResultResponse<int>> Handle(CreateProcessItemCommand request, CancellationToken cancellationToken)
         {
-            throw new NotImplementedException();
-        }
+            var entity = new ProcessItem
+            {
+                Id = request.Id,
+                Done = false
+            };
 
         //public async Task<ResultResponse<int>> Handle(CreateProcessItemCommand request, CancellationToken cancellationToken)
         //{
-        //    var entity = new ProcessItem
-        //    {
-        //        Id = request.Id,
-        //        Done = false
-        //    };
+        //    //var entity = new ProcessItem
+        //    //{
+        //    //    Id = request.Id,
+        //    //    Done = false
+        //    //};
 
-        //    await _unitOfWork.BeginTransactionAsync();
-        //    try
-        //    {
-        //        await _processItemRepository.AddAsync(entity);
-        //        await _unitOfWork.SaveChangesAsync();
-        //        await _unitOfWork.CommitAsync();
+        //    //await _unitOfWork.BeginTransactionAsync();
+        //    //try
+        //    //{
+        //    //    await _processItemRepository.AddAsync(entity);
+        //    //    await _unitOfWork.SaveChangesAsync();
+        //    //    await _unitOfWork.CommitAsync();
 
-        //        //Esto si es necesario enviar a otras apis
-        //        entity.AddDomainEvent(new ProcessItemCreatedEvent(entity));
+        //    //    //Esto si es necesario enviar a otras apis
+        //    //    entity.AddDomainEvent(new ProcessItemCreatedEvent(entity));
 
-        //        return entity.Id;
-        //    }
-        //    catch
-        //    {
-        //        await _unitOfWork.RollbackAsync();
-        //        throw;
-        //    }
+        //    //    return entity.Id;
+        //    //}
+        //    //catch
+        //    //{
+        //    //    await _unitOfWork.RollbackAsync();
+        //    //    throw;
+        //    //}
 
-
-
-        //}
+           
+        }
     }
 }

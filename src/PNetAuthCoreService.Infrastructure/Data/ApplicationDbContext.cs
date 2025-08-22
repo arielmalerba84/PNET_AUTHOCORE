@@ -9,6 +9,17 @@ public class ApplicationDbContext : AppDbContext
     public ApplicationDbContext(DbContextOptions<ApplicationDbContext> options) : base(options) { }
 
     public DbSet<ProcessItem> ProcessItems => Set<ProcessItem>();
+    
+   public DbSet<PnetSystem> PnetSystems => Set<PnetSystem>();
+    public DbSet<Rol> Roles => Set<Rol>();
+    public DbSet<Perfil> Perfiles => Set<Perfil>();
 
-    public DbSet<User> Users => Set<User>();
+
+    protected override void OnModelCreating(ModelBuilder modelBuilder)
+    {
+        modelBuilder.ApplyConfiguration(new PerfilConfiguration());
+        modelBuilder.ApplyConfiguration(new RolConfiguration());
+
+        base.OnModelCreating(modelBuilder);
+    }
 }

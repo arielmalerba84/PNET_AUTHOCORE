@@ -1,6 +1,6 @@
 ﻿using Mapster;
 using PNet.Framework.Aplication.Common.Models;
-using PNetAuthCoreService.Application.AuthCore.Dto;
+using PNetAuthCoreService.Application.Role.Dto;
 using PNetAuthCoreService.Domain.Entities;
 
 namespace PNetAuthCoreService.Application.Common.Mappings
@@ -16,6 +16,8 @@ namespace PNetAuthCoreService.Application.Common.Mappings
             config.NewConfig<ProcessItem, LookupDto>()
                  .Map(dest => dest.Description, src => src.ProcessDescription);
 
+
+          
         }
     }
 }
