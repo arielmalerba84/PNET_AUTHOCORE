@@ -4,6 +4,7 @@ using NUnit.Framework;
 using PNetAuthCoreService.Application.Interfaces.Repositories;
 using PNetAuthCoreService.Application.PnetSystems.Commands.CreateSystem;
 using PNetAuthCoreService.Domain.Entities;
+using PNet.Framework.Helpers.Utilities;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -40,7 +41,7 @@ namespace PNetauthCoreService.Application.UnitTests.PNetSystems.Commands
             var command = new CreateSystemCommand
             {
                 Name = "New System",
-                CreatedAt = DateTime.Now,
+                CreatedAt = DateTime.UtcNow.ToArgentinaTime(),
                 IsEnabled = false,
                 IsDeleted = false
             };

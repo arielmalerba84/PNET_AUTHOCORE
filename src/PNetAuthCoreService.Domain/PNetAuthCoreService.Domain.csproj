@@ -11,6 +11,7 @@
 
   <ItemGroup>
     <ProjectReference Include="..\..\..\pnet-framework-be\ApiBase\PNet.Framework.Domain\PNet.Framework.Domain.csproj" />
+    <ProjectReference Include="..\..\..\pnet-framework-be\Helpers\PNet.Framework.Helpers.Utilities\PNet.Framework.Helpers.Utilities.csproj" />
   </ItemGroup>
 
 </Project>
