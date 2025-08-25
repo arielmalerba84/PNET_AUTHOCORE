@@ -23,6 +23,7 @@
     </ItemGroup>
 
     <ItemGroup>
+        <ProjectReference Include="..\..\..\pnet-framework-be\Helpers\PNet.Framework.Helpers.Utilities\PNet.Framework.Helpers.Utilities.csproj" />
         <ProjectReference Include="..\..\src\PNetauthCoreService.Application\PNetauthCoreService.Application.csproj" />
         <ProjectReference Include="..\..\src\PNetauthCoreService.Infrastructure\PNetauthCoreService.Infrastructure.csproj" />
     </ItemGroup>
