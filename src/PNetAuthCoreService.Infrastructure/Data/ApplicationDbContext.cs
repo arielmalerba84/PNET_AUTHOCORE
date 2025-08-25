@@ -16,6 +16,7 @@ public class ApplicationDbContext : AppDbContext
     public DbSet<Rol> Roles => Set<Rol>();
     public DbSet<Perfil> Perfiles => Set<Perfil>();
 
+    public DbSet<User> Users => Set<User>();
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
@@ -26,5 +27,3 @@ public class ApplicationDbContext : AppDbContext
         base.OnModelCreating(modelBuilder);
     }
 }
-
-

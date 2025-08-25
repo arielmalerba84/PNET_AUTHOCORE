@@ -19,6 +19,7 @@
 
   <ItemGroup>
     <ProjectReference Include="..\..\..\pnet-framework-be\ApiBase\PNet.Framework.Aplication\PNet.Framework.Aplication.csproj" />
+    <ProjectReference Include="..\..\..\pnet-framework-be\Helpers\PNet.Framework.Helpers.Utilities\PNet.Framework.Helpers.Utilities.csproj" />
     <ProjectReference Include="..\PNetAuthCoreService.Domain\PNetAuthCoreService.Domain.csproj" />
   </ItemGroup>
 
