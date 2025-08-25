@@ -31,6 +31,16 @@ namespace PNetAuthCoreService.Infrastructure.Repositories
             return perfilRoles.ToList();
         }
 
+        public Task<PerfilRol> DeleteProfileRolAsync(int ProfileId, int RolId)
+        {
+            throw new NotImplementedException();
+        }
+
+        public async Task<bool> ExistsAsync(int ProfileId, int RolId)
+        {
+          return await _contextDB.PerfilRoles.AnyAsync( pr => pr.ProfileId == ProfileId && pr.RoleId == RolId );
+        }
+
         public async Task<IList<Rol>> GetAvailableRolesbyProfileIdAsync(int systemId, int profileId)
         {
             //Roles asignados al perfil
