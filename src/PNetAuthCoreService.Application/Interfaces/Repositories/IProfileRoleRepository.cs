@@ -3,6 +3,7 @@ using PNetAuthCoreService.Domain.Entities;
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Linq.Expressions;
 using System.Text;
 using System.Threading.Tasks;
 
@@ -16,9 +17,10 @@ namespace PNetAuthCoreService.Application.Interfaces.Repositories
 
         Task <IList<PerfilRol>> AddManyAsync(IEnumerable<PerfilRol> perfilRoles);
 
-        Task<PerfilRol> DeleteProfileRolAsync(int ProfileId, int RolId);
 
         Task<bool> ExistsAsync(int ProfileId, int RolId);
+
+        Task<PerfilRol?> GetOneIncludingDeletedAsync(Expression<Func<PerfilRol, bool>> predicate);
 
 
     }

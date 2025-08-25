@@ -31,14 +31,12 @@ namespace PNetAuthCoreService.Infrastructure.Repositories
             return perfilRoles.ToList();
         }
 
-        public Task<PerfilRol> DeleteProfileRolAsync(int ProfileId, int RolId)
-        {
-            throw new NotImplementedException();
-        }
 
         public async Task<bool> ExistsAsync(int ProfileId, int RolId)
         {
-          return await _contextDB.PerfilRoles.AnyAsync( pr => pr.ProfileId == ProfileId && pr.RoleId == RolId );
+          return await _contextDB.PerfilRoles.AnyAsync( pr => pr.ProfileId == ProfileId 
+                                                       && pr.RoleId == RolId && 
+                                                       !pr.IsDeleted); // solo activos
         }
 
         public async Task<IList<Rol>> GetAvailableRolesbyProfileIdAsync(int systemId, int profileId)
@@ -60,6 +58,12 @@ namespace PNetAuthCoreService.Infrastructure.Repositories
 
             return avaiableRoles;
         }
+
+        public async Task<PerfilRol?> GetOneIncludingDeletedAsync(Expression<Func<PerfilRol, bool>> predicate)
+          => await _dbSet
+                    .IgnoreQueryFilters() // ignora el global filter de borrado lógico
+                    .FirstOrDefaultAsync(predicate);
+
 
         public async Task<IList<PerfilRol>> GetRolesbyProfileIdAsync(int profileId)
         {

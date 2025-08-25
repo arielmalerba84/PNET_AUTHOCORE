@@ -1,10 +1,12 @@
 ﻿using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using PNet.Framework.Aplication.Common.Wrappers;
-using PNetAuthCoreService.Application.ProfileRol.Commands;
+using PNetAuthCoreService.Application.ProfileRol.Commands.AddManyRolesToProfile;
+using PNetAuthCoreService.Application.ProfileRol.Commands.DeleteProfileRole;
 using PNetAuthCoreService.Application.ProfileRol.Dto;
 using PNetAuthCoreService.Application.ProfileRol.Queries.GetAvaiableRolesbyProfileId;
 using PNetAuthCoreService.Application.ProfileRol.Queries.GetRolesByProfileId;
+using PNetAuthCoreService.Application.Role.Commands.DeleteRol;
 using Swashbuckle.AspNetCore.Annotations;
 using System.Collections.Generic;
 
@@ -45,5 +47,15 @@ namespace PNetAuthCoreService.Api.Controllers
         {
            return await  sender.Send(command);
         }
+
+        [HttpDelete("DeleteRolToProfile")]
+        [SwaggerOperation(
+       Summary = "Elimina de manera logica un rol a un perfil",
+       Description = "Devuelve el perfilRol eliminado")]
+        public async Task<ResultResponse<PerfilRolDto>> DeleteRolProfile(ISender sender, [FromBody] DeleteProfileRoleCommand command)
+        {
+            return await sender.Send(command);
+        }
+
     }
 }
