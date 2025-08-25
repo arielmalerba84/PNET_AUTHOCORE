@@ -14,6 +14,15 @@ builder.WebHost.ConfigureKestrel(serverOptions =>
     serverOptions.Limits.MaxRequestHeadersTotalSize = 1048576;
 });
 
+// Para permitir que la API escuche en todas las interfaces
+builder.WebHost.ConfigureKestrel(options =>
+{
+    options.ListenAnyIP(80); // HTTP
+    options.ListenAnyIP(443); // HTTPS si lo necesitás
+});
+
+builder.Services.AddControllers();
+
 builder.Services.AddApplicationServices();
 builder.Services.AddInfrastructureServices(builder.Configuration);
 builder.Services.AddWebServices();
@@ -40,4 +49,5 @@ app.UseMiddleware<ErrorHandlerMiddleware>();
 app.UseSwaggerWithVersion();
 app.MapControllers();
 app.UseSerilogRequestLogging();
-await app.RunAsync();
+
+app.Run();
