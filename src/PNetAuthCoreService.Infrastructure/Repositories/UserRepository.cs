@@ -33,7 +33,7 @@ namespace PNetAuthCoreService.Infrastructure.Repositories
 
         public async Task<IList<User>> GetByNameAsync(string name)
         {
-            return await _dbSet.Where(u => u.UserName.Contains(name)).ToListAsync();
+            return await _dbSet.Where(u => u.UserName.Contains(name)).AsNoTracking().ToListAsync();
         }
 
         public async Task<PaginatedList<User>> GetByNameFilterAsync(string nameFilter, int statusId, int pageNumber, int pageSize, bool asTracking = false)
@@ -74,7 +74,7 @@ namespace PNetAuthCoreService.Infrastructure.Repositories
 
         public async Task<IList<User>> GetExistingAsync(bool isDeleted)
         {
-            return await _dbSet.Where(s => !s.IsDeleted).ToListAsync();
+            return await _dbSet.Where(s => s.IsDeleted == isDeleted).AsNoTracking().ToListAsync();
         }
 
         public Task<PaginatedList<UserDto>> GetPaginatedUsersAsync(string search, int pageNumber, int pageSize, bool asTracking)
