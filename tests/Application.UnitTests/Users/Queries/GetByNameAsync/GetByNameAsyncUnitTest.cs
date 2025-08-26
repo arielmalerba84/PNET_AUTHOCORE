@@ -1,6 +1,7 @@
 ﻿using Moq;
 using NUnit.Framework;
 using PNet.Framework.Aplication.Common.Wrappers;
+using PNet.Framework.Aplication.Interfaces.Data;
 using PNetAuthCoreService.Application.Interfaces.Repositories;
 using PNetAuthCoreService.Application.Users.Queries.GetByNameAsync;
 using PNetAuthCoreService.Domain.Entities;
@@ -17,11 +18,14 @@ namespace PNetauthCoreService.Application.UnitTests.Users.Queries.GetByNameAsync
     {
         private Mock<IUserRepository> _mockRepository;
         private GetByNameAsyncQueryHandler _handler;
+        private Mock<IUnitOfWork> _mockUnitOfWork;
         [SetUp]
         public void Setup()
         {
             _mockRepository = new Mock<IUserRepository>();
-            _handler = new GetByNameAsyncQueryHandler(_mockRepository.Object);
+            _mockUnitOfWork = new Mock<IUnitOfWork>();
+            _handler = new GetByNameAsyncQueryHandler(_mockRepository.Object, _mockUnitOfWork.Object);
+            
         }
 
 
@@ -44,12 +48,13 @@ namespace PNetauthCoreService.Application.UnitTests.Users.Queries.GetByNameAsync
             _mockRepository.Setup(x => x.GetByNameAsync("JSaenz"))
                           .ReturnsAsync(users);
 
-            _mockRepository.Setup(x => x.GetByNameFilterAsync("JSaenz", 1, 10,false))
+            _mockRepository.Setup(x => x.GetByNameFilterAsync("JSaenz", 1,1, 10,false))
                           .ReturnsAsync(paginatedUsers);
 
             var query = new GetByNameUser
             {
                 UserName = "JSaenz",
+                StatusId = 1,
                 PageNumber = 1,
                 PageSize = 10
             };
@@ -65,7 +70,7 @@ namespace PNetauthCoreService.Application.UnitTests.Users.Queries.GetByNameAsync
             Assert.AreEqual(1, result.TotalCount);
             Assert.AreEqual(1, result.PageNumber);
 
-            _mockRepository.Verify(x => x.GetByNameFilterAsync("JSaenz", 1, 10, false), Times.Once);
+            _mockRepository.Verify(x => x.GetByNameFilterAsync("JSaenz", 1, 1, 10, false), Times.Once);
         }
 
 
@@ -82,12 +87,13 @@ namespace PNetauthCoreService.Application.UnitTests.Users.Queries.GetByNameAsync
             _mockRepository.Setup(x => x.GetByNameAsync(nonExistingName))
                           .ReturnsAsync(emptyUsers);
 
-            _mockRepository.Setup(x => x.GetByNameFilterAsync(nonExistingName, 1, 10, false))
+            _mockRepository.Setup(x => x.GetByNameFilterAsync(nonExistingName, 1,1, 10, false))
                           .ReturnsAsync(emptyPaginatedUsers);
 
             var query = new GetByNameUser
             {
                 UserName = nonExistingName,
+                StatusId= 1,
                 PageNumber = 1,
                 PageSize = 10
             };
@@ -102,7 +108,7 @@ namespace PNetauthCoreService.Application.UnitTests.Users.Queries.GetByNameAsync
             Assert.AreEqual(1, result.PageNumber);
             Assert.AreEqual(0, result.TotalPages);
 
-            _mockRepository.Verify(x => x.GetByNameFilterAsync(nonExistingName, 1, 10, false), Times.Once);
+            _mockRepository.Verify(x => x.GetByNameFilterAsync(nonExistingName, 1,1, 10, false), Times.Once);
         }
 
 

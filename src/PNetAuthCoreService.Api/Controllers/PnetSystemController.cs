@@ -9,6 +9,7 @@ using PNetAuthCoreService.Application.PnetSystems.Dto;
 using PNetAuthCoreService.Application.PnetSystems.Queries;
 using PNetAuthCoreService.Application.PnetSystems.Queries.GetEnabledSystems;
 using PNetAuthCoreService.Application.PnetSystems.Queries.GetExistingSystems;
+using PNetAuthCoreService.Application.PnetSystems.Queries.GetFilteredList;
 using PNetAuthCoreService.Application.PnetSystems.Queries.GetOneSystem;
 using PNetAuthCoreService.Application.PnetSystems.Queries.GetSystemsWithPagination;
 using Swashbuckle.AspNetCore.Annotations;
@@ -48,6 +49,15 @@ namespace PNetAuthCoreService.Api.Controllers
         {
             return sender.Send(query);
         }
+
+
+        [HttpGet("GetFilteredList")]
+        [SwaggerOperation("Buscar Sistema por Nombre", "Busca sistemas usando coincidencias parciales en el nombre")]
+        public Task<PaginatedList<PnetSystemsDto>> GetFilteredWithPagination(ISender sender, [FromQuery] GetFilteredList query)
+        {
+            return sender.Send(query);
+        }
+
 
         [HttpPost("CreateSystem")]
         [SwaggerOperation("Crear un sistema", "Datos del sistema")]

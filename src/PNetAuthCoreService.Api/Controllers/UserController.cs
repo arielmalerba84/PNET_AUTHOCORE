@@ -1,6 +1,8 @@
 ﻿using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using PNet.Framework.Aplication.Common.Wrappers;
+using PNetAuthCoreService.Application.Role.Dto;
+using PNetAuthCoreService.Application.Role.Queries.GetRolByName;
 using PNetAuthCoreService.Application.Users.Commands.CreateUser;
 using PNetAuthCoreService.Application.Users.Commands.DeleteUser;
 using PNetAuthCoreService.Application.Users.Commands.UpdateUser;
@@ -9,6 +11,8 @@ using PNetAuthCoreService.Application.Users.Queries.GetByNameAsync;
 using PNetAuthCoreService.Application.Users.Queries.GetExistingAsync;
 using PNetAuthCoreService.Application.Users.Queries.GetOneUser;
 using PNetAuthCoreService.Application.Users.Queries.GetUserWithPagination;
+using PNetAuthCoreService.Application.UserStates.Dto;
+using PNetAuthCoreService.Application.UserStates.Queries.GetUserStates;
 using Swashbuckle.AspNetCore.Annotations;
 
 namespace PNetAuthCoreService.Api.Controllers
@@ -29,15 +33,22 @@ namespace PNetAuthCoreService.Api.Controllers
 
         [HttpGet("GetUserWithPagination")]
         [SwaggerOperation("Obtener todos los usuarios", "Listado de Usuarios Paginadas")]
-        public Task<PaginatedList<UserDto>> GetAllWithPagination(ISender sender, [FromQuery] GetUserWithPagination query)
+        public Task<PaginatedList<UserDto>> GetAllWithPagination(ISender sender, [FromQuery] GetUserWithPaginationQuery query)
         {
             return sender.Send(query);
         }
 
 
         [HttpGet("GetFilteredWithPagination")]
-        [SwaggerOperation("Buscar Sistema por Nombre", "Busca sistemas usando coincidencias parciales en el nombre")]
+        [SwaggerOperation("Buscar Sistema por Nombre", "Busca sistemas usando coincidencias parciales en el nombre y/o estado")]
         public Task<PaginatedList<UserDto>> GetFilteredWithPagination(ISender sender, [FromQuery] GetByNameUser query)
+        {
+            return sender.Send(query);
+        }
+
+        [HttpGet("GetUSerStatesByName")]
+        [SwaggerOperation("Obtener estados de Usuario by Name ", "Devuelve el paginado con los UserStatesDto")]
+        public Task<PaginatedList<UserStatesDto>> GetUserStates(ISender sender, [FromQuery] GetUserStatesQuery query)
         {
             return sender.Send(query);
         }
