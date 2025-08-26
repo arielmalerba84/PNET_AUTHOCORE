@@ -21,7 +21,7 @@ namespace PNetAuthCoreService.Api.Controllers
 {
     [Route("api/[controller]")]
     [ApiController]
-    public class SecmanController : ControllerBase
+    public class LoginController : ControllerBase
     {
         [HttpGet("GeneratePassword")]
         [SwaggerOperation(
