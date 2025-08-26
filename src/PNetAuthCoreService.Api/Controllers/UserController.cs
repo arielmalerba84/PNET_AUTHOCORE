@@ -33,7 +33,7 @@ namespace PNetAuthCoreService.Api.Controllers
 
         [HttpGet("GetUserWithPagination")]
         [SwaggerOperation("Obtener todos los usuarios", "Listado de Usuarios Paginadas")]
-        public Task<PaginatedList<UserDto>> GetAllWithPagination(ISender sender, [FromQuery] GetUserWithPagination query)
+        public Task<PaginatedList<UserDto>> GetAllWithPagination(ISender sender, [FromQuery] GetUserWithPaginationQuery query)
         {
             return sender.Send(query);
         }

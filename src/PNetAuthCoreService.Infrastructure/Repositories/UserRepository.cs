@@ -1,4 +1,5 @@
-﻿using Microsoft.EntityFrameworkCore;
+﻿using Mapster;
+using Microsoft.EntityFrameworkCore;
 using PNet.Framework.Aplication.Common.Wrappers;
 using PNet.Framework.Infrastructure.Data;
 using PNet.Framework.Infrastructure.Repositories;
@@ -74,6 +75,30 @@ namespace PNetAuthCoreService.Infrastructure.Repositories
         public async Task<IList<User>> GetExistingAsync(bool isDeleted)
         {
             return await _dbSet.Where(s => !s.IsDeleted).ToListAsync();
+        }
+
+        public Task<PaginatedList<UserDto>> GetPaginatedUsersAsync(string search, int pageNumber, int pageSize, bool asTracking)
+        {
+            // Obtener la query base de usuarios
+            var query = GetUserQuery(asTracking);
+
+            // Aplicar filtro de búsqueda si se proporciona
+            if (!string.IsNullOrWhiteSpace(search))
+            {
+                query = query.Where(u =>
+                    u.UserName.Contains(search) ||
+                    u.FullName.Contains(search) ||
+                    u.Email.Contains(search));
+            }
+
+            // Proyectar a UserDto usando Mapster
+            var projectedQuery = query.ProjectToType<UserDto>();
+
+            // Ordenar por nombre de usuario
+            var orderedQuery = projectedQuery.OrderBy(u => u.UserName);
+
+            // Crear y retornar la lista paginada
+            return PaginatedList<UserDto>.CreateAsync(orderedQuery, pageNumber, pageSize);
         }
 
         public IQueryable<User> GetUserQuery(bool asTracking = false)

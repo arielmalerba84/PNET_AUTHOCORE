@@ -23,6 +23,6 @@ namespace PNetAuthCoreService.Application.Interfaces.Repositories
         Task<PaginatedList<User>> GetByNameFilterAsync(string nameFilter,int statusId ,int pageNumber , int pageSize, bool asTracking = false);
 
 
-       // IQueryable<UserState> GetUserStates(string name);
+        Task<PaginatedList<UserDto>> GetPaginatedUsersAsync(string search, int pageNumber, int pageSize, bool asTracking);
     }
 }
