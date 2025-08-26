@@ -2,6 +2,15 @@
 # Etapa 1: Build
 # ==========================
 FROM mcr.microsoft.com/dotnet/sdk:8.0 AS build
+
+# Installing ping - telnet
+RUN apt-get update && apt-get install  -y iputils-ping 
+RUN apt update && apt install -y telnet
+
+# Argumento de configuración (con valor por defecto)
+ARG BUILD_CONFIGURATION=Release
+
+
 WORKDIR /src
 
 # Copiamos solución y props compartidos
@@ -35,8 +44,8 @@ RUN ls -la ./src/PNetAuthCoreService.Api
 
 # Build y publish explícito del proyecto API
 WORKDIR /src/pnet-authcore-service-be/src/PNetAuthCoreService.Api
-RUN dotnet build PNetAuthCoreService.Api.csproj -c Release -o /app/build
-RUN dotnet publish PNetAuthCoreService.Api.csproj -c Release -o /app/publish
+RUN dotnet build PNetAuthCoreService.Api.csproj -c $BUILD_CONFIGURATION -o /app/build
+RUN dotnet publish PNetAuthCoreService.Api.csproj -c $BUILD_CONFIGURATION -o /app/publish
 
 # ==========================
 # Etapa 2: Runtime
