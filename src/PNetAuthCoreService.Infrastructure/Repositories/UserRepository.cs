@@ -4,6 +4,7 @@ using PNet.Framework.Infrastructure.Data;
 using PNet.Framework.Infrastructure.Repositories;
 using PNetAuthCoreService.Application.Common.Interfaces;
 using PNetAuthCoreService.Application.Interfaces.Repositories;
+using PNetAuthCoreService.Application.Users.Dto;
 using PNetAuthCoreService.Domain.Entities;
 using PNetAuthCoreService.Infrastructure.Data;
 using System;
@@ -11,6 +12,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using static Microsoft.EntityFrameworkCore.DbLoggerCategory;
 
 namespace PNetAuthCoreService.Infrastructure.Repositories
 {
@@ -23,23 +25,41 @@ namespace PNetAuthCoreService.Infrastructure.Repositories
             _contextDB = context;
         }
 
-       
+        public IQueryable<UserState> GetAllQueryableByName(string name)
+        {
+            throw new NotImplementedException();
+        }
 
         public async Task<IList<User>> GetByNameAsync(string name)
         {
             return await _dbSet.Where(u => u.UserName.Contains(name)).ToListAsync();
         }
 
-        public async Task<PaginatedList<User>> GetByNameFilterAsync(string nameFilter, int pageNumber, int pageSize, bool asTracking = false)
+        public async Task<PaginatedList<User>> GetByNameFilterAsync(string nameFilter, int statusId, int pageNumber, int pageSize, bool asTracking = false)
         {
-            var query = _dbSet.Where(s => EF.Functions.Like(s.UserName, $"%{nameFilter}%") && !s.IsDeleted);
-            // Aplicar tracking según parámetro
+
+         
+            var query = _dbSet.Where(s => !s.IsDeleted);
+
+         
+            if (!string.IsNullOrEmpty(nameFilter))
+            {
+                query = query.Where(s => EF.Functions.Like(s.UserName, $"%{nameFilter}%"));
+            }
+
+         
+            if (statusId != 0)
+            {
+                query = query.Where(s => s.UserStatesId == statusId);
+            }
+
+           
             query = asTracking ? query.AsTracking() : query.AsNoTracking();
 
-            // Obtener el total de registros
+          
             var totalCount = await query.CountAsync();
 
-            // Aplicar paginación y ordenamiento
+           
             var items = await query
                 .OrderBy(s => s.UserName)
                 .Skip((pageNumber - 1) * pageSize)
@@ -65,8 +85,8 @@ namespace PNetAuthCoreService.Infrastructure.Repositories
             return asTracking ? query.AsTracking() : query.AsNoTracking();
         }
 
-       
+     
 
-       
+      
     }
 }

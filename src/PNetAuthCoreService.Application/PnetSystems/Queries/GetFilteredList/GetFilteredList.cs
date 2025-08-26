@@ -35,7 +35,7 @@ namespace PNetAuthCoreService.Application.PnetSystems.Queries.GetFilteredList
         }
 
 
-        async Task<PaginatedList<PnetSystemsDto>> IRequestHandler<GetFilteredList, PaginatedList<PnetSystemsDto>>.Handle(GetFilteredList request, CancellationToken cancellationToken)
+        public async Task<PaginatedList<PnetSystemsDto>> Handle(GetFilteredList request, CancellationToken cancellationToken)
         {
             var systems = await _repo.GetByNameAsync(request.Name);
 
