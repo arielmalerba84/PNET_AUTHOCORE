@@ -19,12 +19,13 @@ namespace PNetAuthCoreService.Application.Role.Commands.UdpdateRol
         public string Name { get; set; } = string.Empty;
         public string? Description { get; set; }
         //public DateTime DateFrom { get; set; } 
-        public DateTime? DateTo { get; set; }  
-        public int SystemId { get; set; } 
+        public DateTime? DateTo { get; set; }
+        public int PNetSystemId { get; init; }
+        //public int SystemId { get; set; } 
         //public DateTime CreatedAt { get; set; }
         // public DateTime? UpdateAt { get; set; } = DateTime.UtcNow;
         //public bool IsEnabled { get; set; }
-       // public bool IsDeleted { get; set; }
+        // public bool IsDeleted { get; set; }
 
     }
     public class UpdateRolCommandHandler : IRequestHandler<UpdateRolCommand, ResultResponse<RolDto>>

@@ -1,15 +1,27 @@
-﻿using Microsoft.EntityFrameworkCore;
+﻿using Microsoft.AspNetCore.Http;
+using Microsoft.EntityFrameworkCore;
+using PNet.Framework.Domain.Common;
 using PNet.Framework.Infrastructure.Data;
 using PNetAuthCoreService.Domain.Entities;
 using PNetAuthCoreService.Infrastructure.Data.Configurations;
+using System.ComponentModel.DataAnnotations;
+using System.Text.Json;
 
 namespace PNetAuthCoreService.Infrastructure.Data;
 
 public class ApplicationDbContext : AppDbContext
 {
-    public ApplicationDbContext(DbContextOptions<ApplicationDbContext> options) : base(options) { }
+    private readonly string _currentUser;
+    private readonly Guid _transactionId = Guid.NewGuid();
 
-    
+    public ApplicationDbContext(DbContextOptions<ApplicationDbContext> options , IHttpContextAccessor accessor)
+        : base(options)
+    {
+        _currentUser = accessor.HttpContext?.User?.Identity?.Name ?? "System";
+    }
+
+
+
     public DbSet<ProcessItem> ProcessItems => Set<ProcessItem>();
 
    public DbSet<PnetSystem> PnetSystems => Set<PnetSystem>();
@@ -21,6 +33,8 @@ public class ApplicationDbContext : AppDbContext
 
     public DbSet<PerfilRol> PerfilRoles => Set<PerfilRol>();
 
+    public DbSet<AuditLog> AuditLogs => Set<AuditLog>();
+
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
@@ -31,4 +45,98 @@ public class ApplicationDbContext : AppDbContext
 
         base.OnModelCreating(modelBuilder);
     }
+
+    public override async Task<int> SaveChangesAsync(CancellationToken cancellationToken = default)
+    {
+
+        ChangeTracker.DetectChanges();
+        var auditEntries = OnBeforeSaveChanges();
+
+        // Guardamos primero la entidad principal
+        var result = await base.SaveChangesAsync(cancellationToken);
+
+        // Actualizar RecordId para las entradas agregadas
+        foreach (var audit in auditEntries.Where(a => a.Operation == "Added"))
+        {
+            var entry = ChangeTracker.Entries()
+                            .FirstOrDefault(e => e.Entity.GetType().Name == audit.Code &&
+                                                 e.State != EntityState.Detached);
+            if (entry != null)
+            {
+                var pk = entry.Properties.First(p => p.Metadata.IsPrimaryKey());
+                audit.RecordId = (int)(pk.CurrentValue ?? 0);
+            }
+        }
+
+        if (auditEntries.Any())
+        {
+            AuditLogs.AddRange(auditEntries);
+            await base.SaveChangesAsync(cancellationToken);
+        }
+
+        return result;
+    }
+
+    private List<AuditLog> OnBeforeSaveChanges()
+    {
+        var auditEntries = new List<AuditLog>();
+
+        foreach (var entry in ChangeTracker.Entries())
+        {
+            var entityType = entry.Entity.GetType();
+
+            if (!Attribute.IsDefined(entityType, typeof(AuditableAttribute)))
+                continue;
+
+            if (entry.Entity is AuditLog ||
+                entry.State == EntityState.Detached ||
+                entry.State == EntityState.Unchanged)
+                continue;
+
+            var audit = new AuditLog
+            {
+                TableName = entry.Metadata.GetTableName()!,
+                UserName = _currentUser,
+                Operation = entry.State.ToString(),
+                OperationDate = DateTime.UtcNow,
+                TransactionID = _transactionId,
+                Code = entityType.Name
+            };
+
+            var pk = entry.Properties.First(p => p.Metadata.IsPrimaryKey());
+            audit.RecordId = (int)(pk.CurrentValue ?? 0);
+
+            switch (entry.State)
+            {
+                case EntityState.Added:
+                    audit.NewValues = JsonSerializer.Serialize(
+                        entry.Properties.ToDictionary(p => p.Metadata.Name, p => p.CurrentValue));
+                    break;
+
+                case EntityState.Deleted:
+                    audit.OldValues = JsonSerializer.Serialize(
+                        entry.Properties.ToDictionary(p => p.Metadata.Name, p => p.OriginalValue));
+                    break;
+
+                case EntityState.Modified:
+                    var oldValues = new Dictionary<string, object?>();
+                    var newValues = new Dictionary<string, object?>();
+
+                    foreach (var property in entry.Properties.Where(p => p.IsModified))
+                    {
+                        oldValues[property.Metadata.Name] = property.OriginalValue;
+                        newValues[property.Metadata.Name] = property.CurrentValue;
+                    }
+
+                    audit.OldValues = JsonSerializer.Serialize(oldValues);
+                    audit.NewValues = JsonSerializer.Serialize(newValues);
+                    break;
+            }
+
+            auditEntries.Add(audit);
+        }
+
+        return auditEntries;
+    }
 }
+

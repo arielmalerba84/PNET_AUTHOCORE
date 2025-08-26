@@ -19,7 +19,7 @@ namespace PNetAuthCoreService.Application.Role.Commands.CreateRol
     {
         public string Name { get; init; } = string.Empty;
         public string Description { get; init; } = string.Empty;
-        public int SystemId { get; init; }
+        public int PNetSystemId { get; init; }
         public DateTime DateFrom { get; init; } = DateTime.UtcNow;
         public DateTime CreatedAt { get; init; } = DateTime.UtcNow;
         public DateTime? DateTo { get; init; } = null;

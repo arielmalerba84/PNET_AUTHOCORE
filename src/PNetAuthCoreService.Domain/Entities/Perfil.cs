@@ -10,7 +10,8 @@ using System.Threading.Tasks;
 
 namespace PNetAuthCoreService.Domain.Entities
 {
-  
+
+    [Auditable]
     public class Perfil : BaseEntity, ISoftDeletable
     {
 

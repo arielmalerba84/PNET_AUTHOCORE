@@ -11,7 +11,8 @@ using System.Threading.Tasks;
 
 namespace PNetAuthCoreService.Domain.Entities
 {
-   
+
+    [Auditable]
     public class PnetSystem : BaseEntity, ISoftDeletable
     {
         public bool IsDeleted { get; set; }

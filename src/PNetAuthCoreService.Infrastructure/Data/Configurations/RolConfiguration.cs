@@ -17,7 +17,7 @@ namespace PNetAuthCoreService.Infrastructure.Data.Configurations
 
             builder.HasKey(r => r.Id);
 
-            builder.Property(x => x.Id).ValueGeneratedOnAdd();
+            //builder.Property(x => x.Id).ValueGeneratedOnAdd();
 
 
             builder.Property(r => r.Name)

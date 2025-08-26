@@ -8,9 +8,9 @@ using System.Threading.Tasks;
 
 namespace PNetAuthCoreService.Domain.Entities
 {
+    [Auditable]
     public class PerfilRol : BaseEntity, ISoftDeletable
     {
-       // public int Id { get; set; }
         public int ProfileId { get; set; }
         public Perfil? Perfil { get; set; }  
         public int RoleId { get; set; } 

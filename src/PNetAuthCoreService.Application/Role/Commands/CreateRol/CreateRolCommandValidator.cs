@@ -32,7 +32,7 @@ public class CreateRolCommandValidator : AbstractValidator<CreateRolCommand>
             .MaximumLength(100).WithMessage("El campo Description no debe superar los 100 caracteres.");
 
         //SytemId
-        RuleFor(x => x.SystemId)
+        RuleFor(x => x.PNetSystemId)
             .GreaterThan(0).WithMessage("El SystemId debe ser mayor a cero.");
 
         //DateFrom

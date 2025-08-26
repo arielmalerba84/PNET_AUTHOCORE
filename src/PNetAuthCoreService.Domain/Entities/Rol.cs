@@ -11,6 +11,7 @@ using System.Threading.Tasks;
 namespace PNetAuthCoreService.Domain.Entities
 {
 
+    [Auditable]
     public class Rol :  BaseEntity, ISoftDeletable 
     {
     
