@@ -44,6 +44,7 @@ public static class DependencyInjection
         services.AddScoped<IProcessItemRepository, ProcessItemRepository>();
         services.AddScoped<IPnetSystemRepository, PNetSystemRepository>();
         services.AddScoped<IUserRepository, UserRepository>();
+        services.AddScoped<IUserStatesRepository, UserStateRepository>();
 
         return services;
     }

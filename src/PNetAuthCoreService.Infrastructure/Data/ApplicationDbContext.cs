@@ -16,6 +16,7 @@ public class ApplicationDbContext : AppDbContext
     public DbSet<Perfil> Perfiles => Set<Perfil>();
 
     public DbSet<User> Users => Set<User>();
+    public DbSet<UserState> UserStates => Set<UserState>();
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
