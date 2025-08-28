@@ -41,6 +41,11 @@ namespace PNetAuthCoreService.Infrastructure.Data.Configurations
 
             builder.Property(p => p.IsDeleted)
                    .IsRequired();
+
+            builder.HasOne(p => p.PNetSystem)
+                    .WithMany(s => s.Perfiles)
+                    .HasForeignKey(p => p.PNetSystemId)
+                    .OnDelete(DeleteBehavior.Restrict);
         }
     }
 }

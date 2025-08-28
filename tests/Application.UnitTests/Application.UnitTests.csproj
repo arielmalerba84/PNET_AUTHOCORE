@@ -28,4 +28,8 @@
         <ProjectReference Include="..\..\src\PNetauthCoreService.Infrastructure\PNetauthCoreService.Infrastructure.csproj" />
     </ItemGroup>
 
+    <ItemGroup>
+      <Folder Include="Users\Queries\GetUserStates\" />
+    </ItemGroup>
+
 </Project>

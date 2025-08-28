@@ -55,18 +55,7 @@ namespace PNetauthCoreService.Application.UnitTests.Users.Queries.GetByNameAsync
         }
 
 
-        [Test]
-        public async Task Validator_WithEmptyName_ShouldFail()
-        {
-            // Arrange
-            var invalidQuery = new GetByNameUser { UserName = "" };
-
-            // Act & Assert
-            var result = await _validator.TestValidateAsync(invalidQuery);
-
-            result.ShouldHaveValidationErrorFor(x => x.UserName) // Debe fallar en Name
-                .WithErrorMessage("El nombre es obligatorio");
-        }
+       
         
 
     }

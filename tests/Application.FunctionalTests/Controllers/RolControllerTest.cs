@@ -132,7 +132,7 @@ namespace PNetAuthCoreService.UnitTests.Controllers
             {
                 Name = "DashboardAccess",
                 Description = "Acceso al panel principal",
-                SystemId = 1,
+                PNetSystemId = 1,
                 DateFrom = DateTime.UtcNow,
                 CreatedAt = DateTime.UtcNow,
                 IsEnabled = true,
@@ -144,7 +144,7 @@ namespace PNetAuthCoreService.UnitTests.Controllers
                 Id = 1,  // Id generado simulado
                 Name = createCommand.Name,
                 Description = createCommand.Description,
-                PNetSystemId = createCommand.SystemId,
+                PNetSystemId = createCommand.PNetSystemId,
                 DateFrom = createCommand.DateFrom,
                 CreatedAt = createCommand.CreatedAt,
 
@@ -176,7 +176,7 @@ namespace PNetAuthCoreService.UnitTests.Controllers
                 Id = 1,
                 Name = "DashboardAccess Updated",
                 Description = "Acceso al panel principal actualizado",
-                SystemId = 1,
+                PNetSystemId = 1,
                 //DateFrom = DateTime.UtcNow.AddDays(-10),
                 DateTo = null,
                // CreatedAt = DateTime.UtcNow.AddMonths(-1),
@@ -192,7 +192,7 @@ namespace PNetAuthCoreService.UnitTests.Controllers
 
                 Name = updateCommand.Name,
                 Description = updateCommand.Description,
-                PNetSystemId = updateCommand.SystemId,
+                PNetSystemId = updateCommand.PNetSystemId,
                // DateFrom = updateCommand.DateFrom,
                 DateTo = updateCommand.DateTo,
                // CreatedAt = updateCommand.CreatedAt,

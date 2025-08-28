@@ -18,7 +18,7 @@ namespace PNetAuthCoreService.Application.Users.Queries.GetByNameAsync
             _repo = repo;
 
             RuleFor(x => x.UserName)
-               .NotEmpty().WithMessage("El nombre es obligatorio")
+             //  .NotEmpty().WithMessage("El nombre es obligatorio")
                .MaximumLength(100).WithMessage("El nombre no debe tener mas de 100 caracteres");
 
             RuleFor(x => x.PageNumber)

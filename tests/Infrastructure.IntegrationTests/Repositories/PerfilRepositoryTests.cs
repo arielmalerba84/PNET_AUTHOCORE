@@ -1,5 +1,9 @@
-﻿using Microsoft.EntityFrameworkCore;
+﻿using Microsoft.AspNetCore.Http;
+using Microsoft.EntityFrameworkCore;
+using Moq;
 using NUnit.Framework;
+using PNet.Framework.Aplication.Interfaces.Data;
+using PNetAuthCoreService.Application.Profile.Commands.DeleteProfile;
 using PNetAuthCoreService.Domain.Entities;
 using PNetAuthCoreService.Infrastructure.Data;
 using PNetAuthCoreService.Infrastructure.Repositories;
@@ -7,9 +11,6 @@ using System;
 using System.Linq;
 using System.Threading;
 using System.Threading.Tasks;
-using Moq;
-using PNet.Framework.Aplication.Interfaces.Data;
-using PNetAuthCoreService.Application.Profile.Commands.DeleteProfile;
 
 
 namespace PNetAuthCoreService.Infrastructure.UnitTests.Repositories
@@ -19,9 +20,13 @@ namespace PNetAuthCoreService.Infrastructure.UnitTests.Repositories
         private ApplicationDbContext GetDbContext()
         {
             var options = new DbContextOptionsBuilder<ApplicationDbContext>()
-                .UseInMemoryDatabase(Guid.NewGuid().ToString())
-                .Options;
-            var context = new ApplicationDbContext(options);
+               .UseInMemoryDatabase(Guid.NewGuid().ToString())
+               .Options;
+
+            var httpContextAccessorMock = new Mock<IHttpContextAccessor>();
+            httpContextAccessorMock.Setup(a => a.HttpContext).Returns((HttpContext)null!);
+
+            var context = new ApplicationDbContext(options, httpContextAccessorMock.Object);
             context.Database.EnsureCreated();
             return context;
         }
