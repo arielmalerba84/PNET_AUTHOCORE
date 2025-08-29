@@ -12,7 +12,7 @@ using System.Threading.Tasks;
 
 namespace PNetAuthCoreService.Application.ProfileRol.Commands.AddManyRolesToProfile
 {
-    // 📌 Comando que recibe el perfil y la lista de roles a asignar
+    
     public class AddManyRolesToProfileCommand : IRequest<ResultResponse<List<PerfilRolDto>>>
     {
         [JsonProperty("profileId")]
@@ -22,7 +22,7 @@ namespace PNetAuthCoreService.Application.ProfileRol.Commands.AddManyRolesToProf
         public List<int> RoleId { get; set; } = new();
     }
 
-    // 📌 Handler que procesa la asignación o reactivación de roles
+  
     public class AddManyRolesToProfileCommandHandler
         : IRequestHandler<AddManyRolesToProfileCommand, ResultResponse<List<PerfilRolDto>>>
     {

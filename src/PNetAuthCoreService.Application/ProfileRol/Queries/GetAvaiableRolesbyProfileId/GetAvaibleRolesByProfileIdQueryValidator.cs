@@ -25,11 +25,12 @@ namespace PNetAuthCoreService.Application.ProfileRol.Queries.GetAvaiableRolesbyP
                 .WithMessage("El perfil seleccionado no existe en nuestros registros.");
 
             RuleFor(x => x.SystemId)
-                .Cascade(CascadeMode.Stop)
-                .NotEmpty().WithMessage("El campo ID es obligatorio")
-                .GreaterThan(0).WithMessage("El ID debe ser mayor a cero.")
-                .MustAsync(async (SystemId, cancellation) => await SystemExists(SystemId))
-                .WithMessage("El sistema seleccionado no existe en nuestros registros.");
+                 .Cascade(CascadeMode.Stop)
+                 .GreaterThan(0).WithMessage("El ID debe ser mayor a cero.")
+                 .NotEmpty().WithMessage("El campo ID es obligatorio")
+                 .MustAsync(async (SystemId, cancellation) => await SystemExists(SystemId))
+                 .WithMessage("El sistema seleccionado no existe en nuestros registros.");
+
         }
 
         private async Task<bool> PerfilExists(int ProfileId)
