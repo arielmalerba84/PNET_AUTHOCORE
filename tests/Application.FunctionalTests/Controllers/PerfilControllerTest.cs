@@ -48,7 +48,7 @@ namespace PNetAuthCoreService.UnitTests.Controllers
                 .Setup(m => m.Send(It.IsAny<GetOnePerfilById>(), It.IsAny<CancellationToken>()))
                 .ReturnsAsync(ResultResponse<PerfilDto>.Ok(perfilDto));
 
-            var result = await _controller.GetPerfilById(_mediatorMock.Object, new GetOnePerfilById { ProfileId = perfilId });
+            var result = await _controller.GetPerfilById(_mediatorMock.Object, new GetOnePerfilById { Id = perfilId });
 
             Assert.IsTrue(result.Success);
             Assert.AreEqual(perfilDto.Id, result.Data.Id);
@@ -181,7 +181,7 @@ namespace PNetAuthCoreService.UnitTests.Controllers
                 .Setup(m => m.Send(It.IsAny<DeleteProfileCommand>(), It.IsAny<CancellationToken>()))
                 .ReturnsAsync(ResultResponse<PerfilDto>.Ok(deletedPerfil));
 
-            var command = new DeleteProfileCommand { ProfileId = profileId };
+            var command = new DeleteProfileCommand { Id = profileId };
 
             var result = await _controller.Delete(_mediatorMock.Object, command);
 

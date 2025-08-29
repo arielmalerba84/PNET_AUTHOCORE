@@ -14,7 +14,7 @@ namespace PNetAuthCoreService.Application.Profile.Queries.GetOnePerfil
         {
             _perfilRepository = perfilRepository;
 
-            RuleFor(x => x.ProfileId)
+            RuleFor(x => x.Id)
                   .NotEmpty().WithMessage("El campo ID es obligatorio")
                   .GreaterThan(0).WithMessage("El ID debe ser mayor a cero.")
                   .MustAsync(async (id, cancellation) => await PerfilExists(id))

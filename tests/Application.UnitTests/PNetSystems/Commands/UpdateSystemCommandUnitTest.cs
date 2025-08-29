@@ -46,7 +46,7 @@ namespace PNetauthCoreService.Application.UnitTests.PNetSystems.Commands
 
             var command = new UpdateSystemCommand
             {
-                SystemId = systemId,
+                Id = systemId,
               //  Name = "New Name",
                Description = "New Description",
              
@@ -83,7 +83,7 @@ namespace PNetauthCoreService.Application.UnitTests.PNetSystems.Commands
         {
             // Arrange
             var systemId = 99;
-            var command = new UpdateSystemCommand { SystemId = systemId };
+            var command = new UpdateSystemCommand { Id = systemId };
 
             _mockRepository.Setup(x => x.GetByIdAsync(systemId))
                 .ReturnsAsync((PnetSystem?)null);
@@ -103,7 +103,7 @@ namespace PNetauthCoreService.Application.UnitTests.PNetSystems.Commands
             // Arrange
             var systemId = 1;
             var existingSystem = new PnetSystem { Id = systemId , Description = "old description", CreatedAt = DateTime.Now,UpdateAt = null};
-            var command = new UpdateSystemCommand { SystemId = systemId, Description = "new description" };
+            var command = new UpdateSystemCommand { Id = systemId, Description = "new description" };
 
             _mockRepository.Setup(x => x.GetByIdAsync(systemId))
                 .ReturnsAsync(existingSystem);
@@ -127,7 +127,7 @@ namespace PNetauthCoreService.Application.UnitTests.PNetSystems.Commands
             var customDate = DateTime.Now;
             var command = new UpdateSystemCommand
             {
-                SystemId = systemId,
+                Id = systemId,
                 UpdateAt = customDate
             };
 
@@ -150,7 +150,7 @@ namespace PNetauthCoreService.Application.UnitTests.PNetSystems.Commands
             // Arrange
             var systemId = 1;
             var existingSystem = new PnetSystem { Id = systemId };
-            var command = new UpdateSystemCommand { SystemId = systemId };
+            var command = new UpdateSystemCommand { Id = systemId };
 
             _mockRepository.Setup(x => x.GetByIdAsync(systemId))
                 .ReturnsAsync(existingSystem);
@@ -188,7 +188,7 @@ namespace PNetauthCoreService.Application.UnitTests.PNetSystems.Commands
 
             var command = new UpdateSystemCommand
             {
-                SystemId = systemId,
+                Id = systemId,
                 Description = "Updated Description", // Solo actualizamos descripción
                 IsEnabled = false // Y el estado
                                   // Name, SystemXApiKey y SystemCode quedan como null/no proporcionados

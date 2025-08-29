@@ -164,7 +164,7 @@ namespace PNetAuthCoreService.Infrastructure.UnitTests.Repositories
             var unitOfWorkMock = new Mock<IUnitOfWork>();
 
             var handler = new DeleteProfileCommandHandler(perfilRepository, unitOfWorkMock.Object);
-            var command = new DeleteProfileCommand { ProfileId = 100 };
+            var command = new DeleteProfileCommand { Id = 100 };
 
             // Act
             var result = await handler.Handle(command, CancellationToken.None);

@@ -6,7 +6,7 @@ using System.Threading.Tasks;
 
 namespace PNetAuthCoreService.Application.Users.Queries.GetUserWithPagination
 {
-    public class GetUserWithPaginationQueryValidator : AbstractValidator<GetUserWithPagination>
+    public class GetUserWithPaginationQueryValidator : AbstractValidator<GetUserWithPaginationQuery>
     {
         public GetUserWithPaginationQueryValidator()
         {

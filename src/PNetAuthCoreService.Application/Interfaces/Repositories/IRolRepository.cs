@@ -13,5 +13,7 @@ namespace PNetAuthCoreService.Application.Interfaces.Repositories
         //Task<List<Rol>> GetByNameAsync(string name);
         IQueryable<Rol> GetAllQueryableByName(string name);
 
+        IQueryable<Rol> GetAllQueryable();
+
     }
 }

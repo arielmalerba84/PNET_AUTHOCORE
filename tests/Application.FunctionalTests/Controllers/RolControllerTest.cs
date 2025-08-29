@@ -166,7 +166,7 @@ namespace PNetAuthCoreService.UnitTests.Controllers
             // Arrange
             var updateCommand = new UpdateRolCommand
             {
-                RolId = 1,
+                Id = 1,
                 Name = "DashboardAccess Updated",
                 Description = "Acceso al panel principal actualizado",
                 SystemId = 1,
@@ -180,7 +180,7 @@ namespace PNetAuthCoreService.UnitTests.Controllers
 
             var updatedRolDto = new RolDto
             {
-                Id = updateCommand.RolId,
+                Id = updateCommand.Id,
                 Name = updateCommand.Name,
                 Description = updateCommand.Description,
                 PNetSystemId = updateCommand.SystemId,
@@ -203,7 +203,7 @@ namespace PNetAuthCoreService.UnitTests.Controllers
             Assert.IsNotNull(result);
             Assert.IsTrue(result.Success);
             Assert.IsNotNull(result.Data);
-            Assert.AreEqual(updateCommand.RolId, result.Data.Id);
+            Assert.AreEqual(updateCommand.Id, result.Data.Id);
             Assert.AreEqual("DashboardAccess Updated", result.Data.Name);
             Assert.AreEqual("Acceso al panel principal actualizado", result.Data.Description);
         }
@@ -228,7 +228,7 @@ namespace PNetAuthCoreService.UnitTests.Controllers
 
             var deleteCommand = new DeleteRolCommand
             {
-                RolId = rolIdToDelete
+                Id = rolIdToDelete
             };
 
             // Act

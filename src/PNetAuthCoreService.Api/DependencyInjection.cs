@@ -13,8 +13,16 @@ public static class DependencyInjection
 {
     public static IServiceCollection AddWebServices(this IServiceCollection services)
     {
+        //AGREGADO DE SNAKE CASE PARA QUE SERIALICE CORRECTAMENTE LA PROPIEDAD DE LA DATA QUE VENGA CON FORMATO GUION BAJO: --> {"count_special_character": 2 }
+        services.AddControllers()
+            .AddNewtonsoftJson(options =>
+            {
+                options.SerializerSettings.ContractResolver = new Newtonsoft.Json.Serialization.DefaultContractResolver
+                {
+                    NamingStrategy = new Newtonsoft.Json.Serialization.SnakeCaseNamingStrategy()
+                };
+            });
 
-        services.AddControllers();
 
         services.AddDatabaseDeveloperPageExceptionFilter();
 

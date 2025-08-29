@@ -17,7 +17,7 @@ namespace PNetAuthCoreService.Application.Profile.Commands.DeleteProfile
         {
             _perfilRepository = perfilRepository;
 
-           RuleFor(x => x.ProfileId)
+           RuleFor(x => x.Id)
           .Cascade(CascadeMode.Stop)
           .NotEmpty().WithMessage("El campo ID es obligatorio")
           .GreaterThan(0).WithMessage("El ID debe ser mayor a cero.")

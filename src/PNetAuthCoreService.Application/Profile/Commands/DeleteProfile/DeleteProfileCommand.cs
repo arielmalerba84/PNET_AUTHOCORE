@@ -14,7 +14,7 @@ namespace PNetAuthCoreService.Application.Profile.Commands.DeleteProfile
 {
     public class DeleteProfileCommand : IRequest<ResultResponse<PerfilDto>>
     {
-        public int ProfileId { get; set; }
+        public int Id { get; set; }
     }
 
     public class DeleteProfileCommandHandler : IRequestHandler<DeleteProfileCommand, ResultResponse<PerfilDto>>
@@ -31,7 +31,7 @@ namespace PNetAuthCoreService.Application.Profile.Commands.DeleteProfile
         public async Task<ResultResponse<PerfilDto>> Handle(DeleteProfileCommand command, CancellationToken cancellationToken)
         {
            await _unitOfWork.BeginTransactionAsync();
-           var perfilToDelete = await _perfilRepository.GetOneAsync(x => x.Id == command.ProfileId);
+           var perfilToDelete = await _perfilRepository.GetOneAsync(x => x.Id== command.Id);
             //perfilToDelete!.IsEnabled = false;
             perfilToDelete!.DateTo = DateTime.UtcNow;  
            await _perfilRepository.DeleteAsync(perfilToDelete!);

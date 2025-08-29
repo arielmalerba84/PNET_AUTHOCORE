@@ -1,14 +1,21 @@
 ﻿using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Diagnostics;
 using Microsoft.Extensions.Configuration;
+using Microsoft.Win32;
 using PNet.Framework.Aplication.Interfaces.Data;
 using PNet.Framework.Aplication.Interfaces.Repositories.Base;
+using PNet.Framework.Aplication.Interfaces.RestApi;
 using PNet.Framework.Infrastructure.Data;
 using PNet.Framework.Infrastructure.Repositories;
+using PNet.Framework.Infrastructure.RestApi;
 using PNetAuthCoreService.Application.Common.Interfaces;
 using PNetAuthCoreService.Application.Interfaces.Repositories;
+using PNetAuthCoreService.Application.Interfaces.Services;
 using PNetAuthCoreService.Infrastructure.Data;
+using PNetAuthCoreService.Infrastructure.Data.Configurations;
 using PNetAuthCoreService.Infrastructure.Repositories;
+using PNetAuthCoreService.Infrastructure.Services;
+using RestSharp;
 
 namespace Microsoft.Extensions.DependencyInjection;
 
@@ -34,16 +41,48 @@ public static class DependencyInjection
         ////services.AddScoped<ISaveChangesInterceptor, AuditableEntityInterceptor>();
         ////services.AddScoped<ISaveChangesInterceptor, DispatchDomainEventsInterceptor>();
 
+        // Base framework 
         services.AddSingleton(TimeProvider.System);
         services.AddScoped<AppDbContext, ApplicationDbContext>();
         services.AddScoped<IUnitOfWork, UnitOfWork>();
         services.AddScoped(typeof(IBaseRepository<>), typeof(BaseRepository<>));
 
-        services.AddScoped<IRolRepository, RolRepository>();
-        services.AddScoped<IPerfilRepository, PerfilRepository>();
+        // Repositories
         services.AddScoped<IProcessItemRepository, ProcessItemRepository>();
         services.AddScoped<IPnetSystemRepository, PNetSystemRepository>();
-        services.AddScoped<IUserRepository, UserRepository>();
+         services.AddScoped<IUserRepository, UserRepository>();
+        services.AddScoped<IRolRepository, RolRepository>();
+        services.AddScoped<IPerfilRepository, PerfilRepository>();
+        services.AddScoped<IUserStatesRepository, UserStateRepository>();
+
+
+
+
+
+        // Secman & HTTP client REST
+
+        // Settings
+        services.Configure<SecmanSettings>(
+            configuration.GetSection("Secman"));
+
+        //REGISTRO NECESARIO PARA RESOLVER EL ERROR
+        services.AddScoped<IRestClient>(provider =>
+        {
+            var configuration = provider.GetRequiredService<IConfiguration>();
+            var baseUrl = configuration["Secman:BaseUrl"]; 
+            var options = new RestClientOptions(baseUrl ?? "")
+            {
+                ThrowOnAnyError = false
+            };
+            return new RestClient(options);
+        });
+
+        services.AddScoped<IClientRestApi, ClientRestApi>();
+        services.AddScoped<ISecmanApiClient,SecmanApiClient>();
+      
+
+
+
 
         return services;
     }

@@ -9,6 +9,7 @@ public class ApplicationDbContext : AppDbContext
 {
     public ApplicationDbContext(DbContextOptions<ApplicationDbContext> options) : base(options) { }
 
+    public DbSet<PnetSystem> Systems => Set<PnetSystem>();
     public DbSet<ProcessItem> ProcessItems => Set<ProcessItem>();
     
    public DbSet<PnetSystem> PnetSystems => Set<PnetSystem>();
@@ -16,11 +17,13 @@ public class ApplicationDbContext : AppDbContext
     public DbSet<Perfil> Perfiles => Set<Perfil>();
 
     public DbSet<User> Users => Set<User>();
+    public DbSet<UserState> UserStates => Set<UserState>();
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
         modelBuilder.ApplyConfiguration(new PerfilConfiguration());
         modelBuilder.ApplyConfiguration(new RolConfiguration());
+        modelBuilder.ApplyConfiguration(new PerfilRolConfiguration());
 
         base.OnModelCreating(modelBuilder);
     }
