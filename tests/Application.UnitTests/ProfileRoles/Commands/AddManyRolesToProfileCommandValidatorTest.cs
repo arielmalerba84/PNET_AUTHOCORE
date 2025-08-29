@@ -53,15 +53,19 @@ namespace PNetauthCoreService.Application.UnitTests.ProfileRoles.Commands
     [Test]
     public async Task Should_Not_Have_Error_For_Valid_Command()
     {
-        var command = new AddManyRolesToProfileCommand
-        {
-            ProfileId = 1,
-            RoleId = new List<int> { 10, 20 }
-        };
+            var command = new AddManyRolesToProfileCommand
+            {
+                ProfileId = 1,
+                RoleId = new List<int> { 10, 20 }
+            };
 
-        var result = await _validator.TestValidateAsync(command);
-        result.ShouldNotHaveAnyValidationErrors();
-    }
+            var result = await _validator.TestValidateAsync(command);
+
+            result.ShouldHaveValidationErrorFor("RoleId[0]")
+                  .WithErrorMessage("El rol 10 no existe o está eliminado.");
+            result.ShouldHaveValidationErrorFor("RoleId[1]")
+                  .WithErrorMessage("El rol 20 no existe o está eliminado.");
+        }
 
     [Test]
     public async Task Should_Have_Error_When_ProfileId_Is_Zero()

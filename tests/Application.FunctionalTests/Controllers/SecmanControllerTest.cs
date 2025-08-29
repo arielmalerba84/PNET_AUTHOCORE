@@ -29,13 +29,13 @@ namespace PNetAuthCoreService.Tests.Controllers
     public class SecmanControllerTests
     {
         private Mock<ISender> _mockSender = null!;
-        private SecmanController _controller = null!;
+        private LoginController _controller = null!;
 
         [SetUp]
         public void Setup()
         {
             _mockSender = new Mock<ISender>();
-            _controller = new SecmanController();
+            _controller = new LoginController();
         }
 
         #region Login

@@ -14,7 +14,6 @@ namespace PNetAuthCoreService.Application.PnetSystems.Dto
 
 
         [Key]
-
         public int Id { get; set; }
 
 

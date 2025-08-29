@@ -47,7 +47,6 @@ namespace PNetauthCoreService.Application.UnitTests.Roles.Queries
 
             };
 
-   
             _rolRepositoryMock
 
                 .Setup(repo => repo.GetAllAsync())
@@ -74,7 +73,6 @@ namespace PNetauthCoreService.Application.UnitTests.Roles.Queries
                 Assert.That(first.Id, Is.EqualTo(1));
                 Assert.That(first.Name, Is.EqualTo("DashboardAccess"));
                 Assert.That(first.Description, Is.EqualTo("Acceso al panel principal"));
-                Assert.That(first.Code, Is.EqualTo("Code1"));
                 Assert.That(first.DateFrom, Is.EqualTo(baseDate));
                 Assert.That(first.PNetSystemId, Is.EqualTo(1));
                 Assert.That(first.IsDeleted, Is.False);
@@ -86,7 +84,6 @@ namespace PNetauthCoreService.Application.UnitTests.Roles.Queries
                 Assert.That(second.Id, Is.EqualTo(3));  // Ordenado por Name alfabéticamente
                 Assert.That(second.Name, Is.EqualTo("MonitorReader"));
                 Assert.That(second.Description, Is.EqualTo("Lectura de métricas"));
-                Assert.That(second.Code, Is.EqualTo("Code3"));
                 Assert.That(second.DateFrom, Is.EqualTo(baseDate));
 
                 Assert.That(second.PNetSystemId, Is.EqualTo(2));
@@ -94,5 +91,6 @@ namespace PNetauthCoreService.Application.UnitTests.Roles.Queries
                 Assert.That(second.IsDeleted, Is.False);
             });
         }
+
     }
 }

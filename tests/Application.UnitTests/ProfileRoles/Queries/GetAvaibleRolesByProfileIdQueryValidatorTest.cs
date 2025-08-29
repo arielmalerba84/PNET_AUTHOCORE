@@ -114,13 +114,13 @@ namespace PNetauthCoreService.Application.UnitTests.ProfileRoles.Queries
             var query = new GetAvaibleRolesByProfileIdQuery
             {
                 ProfileId = 1,
-                SystemId = 0 // 0 se interpreta como "vacío" si no es nullable
+                SystemId = 0
             };
 
             var result = await _validator.TestValidateAsync(query);
 
             result.ShouldHaveValidationErrorFor(x => x.SystemId)
-                  .WithErrorMessage("El campo ID es obligatorio");
+                  .WithErrorMessage("El ID debe ser mayor a cero.");
         }
 
         [Test]

@@ -153,11 +153,12 @@ namespace PNetauthCoreService.Application.UnitTests.Profile.Commands
 
         var result = await _validator.TestValidateAsync(command);
 
-        result.ShouldHaveValidationErrorFor(x => x.PNetSystemId)
-              .WithErrorMessage("El SystemId debe ser mayor a cero.");
-    }
+            result.ShouldHaveValidationErrorFor(x => x.PNetSystemId)
+          .WithErrorMessage("El PNetSystemId debe ser mayor a cero.");
 
-    [Test]
+        }
+
+        [Test]
     public async Task Should_Have_Error_When_DateFrom_Is_Default()
     {
         var command = new CreateProfileCommand
@@ -277,30 +278,36 @@ namespace PNetauthCoreService.Application.UnitTests.Profile.Commands
               .WithErrorMessage("El campo IsDeleted debe ser false.");
     }
 
-    [Test]
-    public async Task Should_Not_Have_Error_When_Command_Is_Valid()
-    {
-        _perfilRepositoryMock.Setup(r => r.GetOneAsync(It.IsAny<Expression<Func<Perfil, bool>>>()))
-            .ReturnsAsync((Perfil)null!); // No hay duplicado
-
-        var now = DateTime.UtcNow;
-
-        var command = new CreateProfileCommand
+        [Test]
+        public async Task Should_Not_Have_Error_When_Command_Is_Valid()
         {
-            Name = "Nuevo Rol",
-            Description = "Descripción válida",
-            PNetSystemId = 1,
-            DateFrom = now.AddSeconds(-1),  // un segundo antes
-            CreatedAt = now.AddSeconds(-1), // un segundo antes
-            IsEnabled = true,
-            IsDeleted = false
-        };
+            _perfilRepositoryMock
+                .Setup(r => r.GetOneAsync(It.IsAny<Expression<Func<Perfil, bool>>>()))
+                .ReturnsAsync((Perfil)null!); // No hay duplicado
 
-        var result = await _validator.TestValidateAsync(command);
+            _pnetSystemRepositoryMock
+                .Setup(r => r.ExistsAsync(It.IsAny<int>()))
+                .ReturnsAsync(true); // El SystemId existe
 
-        result.ShouldNotHaveAnyValidationErrors();
+            var now = DateTime.UtcNow;
+
+            var command = new CreateProfileCommand
+            {
+                Name = "Nuevo Rol",
+                Description = "Descripción válida",
+                PNetSystemId = 1,
+                DateFrom = now.AddSeconds(-1),
+                CreatedAt = now.AddSeconds(-1),
+                IsEnabled = true,
+                IsDeleted = false
+            };
+
+            var result = await _validator.TestValidateAsync(command);
+
+            result.ShouldNotHaveAnyValidationErrors();
+        }
+
+
+
     }
-
-
-}
 }
