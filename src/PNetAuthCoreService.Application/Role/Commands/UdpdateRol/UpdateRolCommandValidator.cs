@@ -15,16 +15,24 @@ namespace PNetAuthCoreService.Application.Role.Commands.UdpdateRol
             _rolRepository = rolRepository;
 
             //ID
-            RuleFor(x => x.RolId)
+            RuleFor(x => x.Id)
            .NotEmpty().WithMessage("El campo ID es obligatorio.")
            .GreaterThan(0).WithMessage("El ID debe ser mayor a cero.")
-           .MustAsync(RolExists).WithMessage(x => $"No se encontró un rol con ID {x.RolId}");
+           .MustAsync(RolExists).WithMessage(x => $"No se encontró un rol con ID {x.Id}");
 
             //Name
+            //Valido que no se repita el nombre, excluyendo el id que estoy editando 
             RuleFor(x => x.Name)
                 .NotEmpty().WithMessage("El campo Name es obligatorio.")
-                .MaximumLength(100).WithMessage("El campo Name no debe superar los 100 caracteres.");
-             
+                .MaximumLength(100).WithMessage("El campo Name no debe superar los 100 caracteres.")
+                  .MustAsync(async (command, name, cancellation) =>
+                  {
+                      var existingPerfil = await _rolRepository.GetOneAsync(r =>
+                          r.Name.ToLower() == name.ToLower() && r.Id != command.Id);
+                      return existingPerfil == null;
+                  })
+                  .WithMessage("Ya existe un perfil con ese nombre.");
+
 
 
             //Descripcion

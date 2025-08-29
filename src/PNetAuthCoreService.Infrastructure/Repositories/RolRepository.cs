@@ -27,5 +27,11 @@ namespace PNetAuthCoreService.Infrastructure.Repositories
         {
             return _dbSet.Where(x => x.Name.Contains(name));
         }
+
+        public IQueryable<Rol> GetAllQueryable()
+        {
+            return _dbSet.AsQueryable();
+        }
+
     }
 }

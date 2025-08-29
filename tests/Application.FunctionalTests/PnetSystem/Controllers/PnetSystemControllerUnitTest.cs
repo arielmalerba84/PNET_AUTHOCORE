@@ -96,8 +96,8 @@ namespace PNetauthCoreService.Application.FunctionalTests.PnetSystem.Controllers
         public async Task UpdateSystem_ShouldReturnSystemId()
         {
             // Arrange
-            var command = new UpdateSystemCommand { SystemId = 1, Name = "Updated System" };
-            var expectedDto = new PnetSystemsDto {  Id = 1, Name = "Updated System" };
+            var command = new UpdateSystemCommand { Id = 1, Name = "Updated System" };
+            var expectedDto = new PnetSystemsDto { Id = 1, Name = "Updated System" };
 
             _mockSender.Setup(x => x.Send(command, It.IsAny<CancellationToken>()))
                 .ReturnsAsync(ResultResponse<PnetSystemsDto>.Ok(expectedDto));

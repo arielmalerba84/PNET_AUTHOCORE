@@ -14,5 +14,7 @@ namespace PNetAuthCoreService.Application.Interfaces.Repositories
 
         Task<Perfil?> GetByIdAsNoTrackingAsync(int profileId);
 
+        IQueryable<Perfil> GetAllQueryable();
+
     }
 }

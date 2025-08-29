@@ -9,6 +9,7 @@ public class ApplicationDbContext : AppDbContext
 {
     public ApplicationDbContext(DbContextOptions<ApplicationDbContext> options) : base(options) { }
 
+    public DbSet<PnetSystem> Systems => Set<PnetSystem>();
     public DbSet<ProcessItem> ProcessItems => Set<ProcessItem>();
     
    public DbSet<PnetSystem> PnetSystems => Set<PnetSystem>();
@@ -22,6 +23,7 @@ public class ApplicationDbContext : AppDbContext
     {
         modelBuilder.ApplyConfiguration(new PerfilConfiguration());
         modelBuilder.ApplyConfiguration(new RolConfiguration());
+        modelBuilder.ApplyConfiguration(new PerfilRolConfiguration());
 
         base.OnModelCreating(modelBuilder);
     }
