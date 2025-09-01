@@ -24,6 +24,13 @@ public class ApplicationDbContext : AppDbContext
         modelBuilder.ApplyConfiguration(new PerfilConfiguration());
         modelBuilder.ApplyConfiguration(new RolConfiguration());
         modelBuilder.ApplyConfiguration(new PerfilRolConfiguration());
+        modelBuilder.ApplyConfiguration(new AuditLogConfiguration());
+        modelBuilder.ApplyConfiguration(new PnetSystemConfiguration());
+        modelBuilder.ApplyConfiguration(new UserConfiguration());
+        modelBuilder.ApplyConfiguration(new UserPNetSystemConfiguration());
+        modelBuilder.ApplyConfiguration(new UserPNetSystemProfileConfiguration());
+        modelBuilder.ApplyConfiguration(new UserStateConfiguration());
+        modelBuilder.ApplyConfiguration(new UserStatusHistoryConfiguration());
 
         base.OnModelCreating(modelBuilder);
     }

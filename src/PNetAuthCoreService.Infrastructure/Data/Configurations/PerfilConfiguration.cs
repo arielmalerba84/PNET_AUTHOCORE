@@ -19,9 +19,11 @@ namespace PNetAuthCoreService.Infrastructure.Data.Configurations
 
             builder.Property(p => p.Name)
                    .HasMaxLength(100)
+                   .IsUnicode(false)
                    .IsRequired();
 
             builder.Property(p => p.Description)
+                .IsUnicode(false)
                    .HasMaxLength(500);
 
             builder.Property(p => p.DateFrom)
