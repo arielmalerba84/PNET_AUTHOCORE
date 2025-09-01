@@ -1,4 +1,4 @@
-﻿using Microsoft.EntityFrameworkCore;
+﻿using Microsoft.Data.SqlClient;
 using PNet.Framework.Aplication.Common.Middleware;
 using PNetAuthCoreService.Application.Common.Extensions;
 using PNetAuthCoreService.Infrastructure.Data;
@@ -6,33 +6,54 @@ using Serilog;
 
 var builder = WebApplication.CreateBuilder(args);
 
-builder.Host.UseSerilog((context, configuration) =>
-    configuration.ReadFrom.Configuration(context.Configuration));
+// Carga de configuración por entorno
+builder.Configuration
+    .AddJsonFile("appsettings.json", optional: false)
+    .AddJsonFile($"appsettings.{builder.Environment.EnvironmentName}.json", optional: true)
+    .AddEnvironmentVariables();
 
-builder.WebHost.ConfigureKestrel(serverOptions =>
-{
-    serverOptions.Limits.MaxRequestHeadersTotalSize = 1048576;
-});
+// Logging con Serilog
+builder.Host.UseSerilog((context, config) =>
+    config.ReadFrom.Configuration(context.Configuration));
 
-// Para permitir que la API escuche en todas las interfaces
+// Configuración de Kestrel para Docker
 builder.WebHost.ConfigureKestrel(options =>
 {
     options.ListenAnyIP(80); // HTTP
-    options.ListenAnyIP(443); // HTTPS si lo necesitás
 });
 
 builder.Services.AddControllers();
-
 builder.Services.AddApplicationServices();
 builder.Services.AddInfrastructureServices(builder.Configuration);
 builder.Services.AddWebServices();
 
+// HealthCheck básico
+builder.Services.AddHealthChecks();
+
+// Logger estático
+Log.Logger = new LoggerConfiguration()
+    .ReadFrom.Configuration(builder.Configuration)
+    .CreateLogger();
+
+// Validación manual de conexión a SQL Server
+var connectionString = builder.Configuration.GetConnectionString("PrimaryDbConnection");
+
+try
+{
+    using var connection = new SqlConnection(connectionString);
+    connection.Open();
+    Log.Information("✅ Conexión a SQL Server exitosa: {ConnectionString}", connectionString);
+}
+catch (Exception ex)
+{
+    Log.Error(ex, "❌ Error al conectar con SQL Server usando: {ConnectionString}", connectionString);
+}
+
 var app = builder.Build();
 
-// Configure the HTTP request pipeline.
+// Pipeline HTTP
 if (app.Environment.IsDevelopment())
 {
-    ////await app.InitialiseDatabaseAsync();
     app.UseDeveloperExceptionPage();
 }
 else

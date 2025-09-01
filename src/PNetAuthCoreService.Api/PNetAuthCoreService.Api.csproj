@@ -31,8 +31,13 @@
     <Folder Include="wwwroot\api\" />
   </ItemGroup>
 
+	<ItemGroup>
+		<None Update="appsettings.Docker.json">
+			<CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+		</None>
+	</ItemGroup>
 
-  <!-- Auto-generated Open API specification -->
+	<!-- Auto-generated Open API specification -->
   <PropertyGroup>
     <RunPostBuildEvent>OnBuildSuccess</RunPostBuildEvent>
   </PropertyGroup>
