@@ -344,9 +344,9 @@ namespace PNetAuthCoreService.Infrastructure.Data.Migrations
 
                     b.Property<string>("UserName")
                         .IsRequired()
-                        .HasMaxLength(100)
+                        .HasMaxLength(150)
                         .IsUnicode(false)
-                        .HasColumnType("varchar(100)");
+                        .HasColumnType("varchar(150)");
 
                     b.Property<int>("UserStatesId")
                         .HasColumnType("int");

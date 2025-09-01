@@ -36,24 +36,6 @@ CREATE TABLE [PNetSystems] (
     CONSTRAINT [PK_PNetSystems] PRIMARY KEY ([Id])
 );
 
-CREATE TABLE [ProcessItems] (
-    [Id] int NOT NULL IDENTITY,
-    [Origin] nvarchar(max) NOT NULL,
-    [ProcessDescription] nvarchar(max) NOT NULL,
-    [PGR_Status] int NOT NULL,
-    [Centralized_Status] int NOT NULL,
-    [StartTime] time NOT NULL,
-    [EndTime] time NULL,
-    [PGR_TRX_Amount] int NOT NULL,
-    [Centralized_TRX_Amount] int NOT NULL,
-    [Note] nvarchar(max) NOT NULL,
-    [Priority] int NOT NULL,
-    [CreatedDate] datetime2 NOT NULL,
-    [ModifiedDate] datetime2 NULL,
-    [Done] bit NOT NULL,
-    [IsDeleted] bit NOT NULL,
-    CONSTRAINT [PK_ProcessItems] PRIMARY KEY ([Id])
-);
 
 CREATE TABLE [UserStates] (
     [Id] int NOT NULL IDENTITY,
@@ -98,7 +80,7 @@ CREATE TABLE [Roles] (
 
 CREATE TABLE [Users] (
     [Id] int NOT NULL IDENTITY,
-    [UserName] varchar(100) NOT NULL,
+    [UserName] varchar(150) NOT NULL,
     [Email] varchar(150) NOT NULL,
     [FullName] varchar(250) NOT NULL,
     [IsInternal] bit NOT NULL,
@@ -181,7 +163,7 @@ CREATE INDEX [IX_UserStatusHistory_UserId] ON [UserStatusHistory] ([UserId]);
 CREATE INDEX [IX_UserStatusHistory_UserStateId] ON [UserStatusHistory] ([UserStateId]);
 
 INSERT INTO [__EFMigrationsHistory] ([MigrationId], [ProductVersion])
-VALUES (N'20250901175245_InitialCreate', N'9.0.5');
+VALUES (N'20250901185912_InitialCreate', N'9.0.5');
 
 COMMIT;
 GO
