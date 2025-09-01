@@ -10,7 +10,6 @@ using PNetAuthCoreService.Infrastructure.Repositories;
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using System.Text;
 using System.Threading.Tasks;
 
 namespace PNetauthCoreService.Infrastructure.IntegrationTests.Repositories
@@ -18,16 +17,23 @@ namespace PNetauthCoreService.Infrastructure.IntegrationTests.Repositories
     [TestFixture]
     public class ProfileRoleRepositoryTest
     {
+        // Método base para tests normales
         private ApplicationDbContext GetDbContext()
         {
+            return GetDbContext(Guid.NewGuid().ToString());
+        }
+
+        // Sobrecarga para tests que comparten base (como el de concurrencia)
+        private ApplicationDbContext GetDbContext(string dbName)
+        {
             var options = new DbContextOptionsBuilder<ApplicationDbContext>()
-                .UseInMemoryDatabase(Guid.NewGuid().ToString())
+                .UseInMemoryDatabase(dbName)
                 .Options;
 
-            var httpContextAccesorMock = new Mock<IHttpContextAccessor>();
-            httpContextAccesorMock.Setup(a => a.HttpContext).Returns((HttpContext)null!);
+            var httpContextAccessorMock = new Mock<IHttpContextAccessor>();
+            httpContextAccessorMock.Setup(a => a.HttpContext).Returns((HttpContext)null!);
 
-            var context = new ApplicationDbContext(options, httpContextAccesorMock.Object);
+            var context = new ApplicationDbContext(options, httpContextAccessorMock.Object);
             context.Database.EnsureCreated();
             return context;
         }
@@ -40,8 +46,8 @@ namespace PNetauthCoreService.Infrastructure.IntegrationTests.Repositories
 
             var perfilRoles = new List<PerfilRol>
             {
-                new PerfilRol { ProfileId = 1, RoleId = 5,CreatedAt = DateTime.UtcNow.ToArgentinaTime(), IsDeleted =false },
-                new PerfilRol { ProfileId = 2, RoleId = 10,CreatedAt = DateTime.UtcNow.ToArgentinaTime(), IsDeleted =false }
+                new PerfilRol { ProfileId = 1, RoleId = 5, CreatedAt = DateTime.UtcNow.ToArgentinaTime(), IsDeleted = false },
+                new PerfilRol { ProfileId = 2, RoleId = 10, CreatedAt = DateTime.UtcNow.ToArgentinaTime(), IsDeleted = false }
             };
 
             var result = await repo.AddManyAsync(perfilRoles);
@@ -66,13 +72,12 @@ namespace PNetauthCoreService.Infrastructure.IntegrationTests.Repositories
         public async Task ExistsAsync_ShouldReturnFalse_WhenRoleIsDeleted()
         {
             var context = GetDbContext();
-            context.PerfilRoles.Update(new PerfilRol { ProfileId = 1, RoleId = 12, CreatedAt = DateTime.UtcNow.ToArgentinaTime().AddDays(-14), IsDeleted = true });
+            context.PerfilRoles.Add(new PerfilRol { ProfileId = 1, RoleId = 12, CreatedAt = DateTime.UtcNow.ToArgentinaTime().AddDays(-14), IsDeleted = true });
             await context.SaveChangesAsync();
 
-            var rep = new ProfileRoleRepository(context);
-            var exist = await rep.ExistsAsync(1, 12);
-            exist.Should().BeFalse();
-
+            var repo = new ProfileRoleRepository(context);
+            var exists = await repo.ExistsAsync(1, 12);
+            exists.Should().BeFalse();
         }
 
         [Test]
@@ -80,19 +85,17 @@ namespace PNetauthCoreService.Infrastructure.IntegrationTests.Repositories
         {
             var context = GetDbContext();
             context.Roles.AddRange(
-                 new Rol { Id = 20, PNetSystemId = 1, Name = "Role A", Code = "TEST", CreatedAt = DateTime.UtcNow.ToArgentinaTime().AddDays(-14), Description = "Testing", IsDeleted = false },
-                 new Rol { Id = 21, PNetSystemId = 1, Name = "Role B", Code = "PRUEBA", CreatedAt = DateTime.UtcNow.ToArgentinaTime().AddDays(-14), Description = "Testing", IsDeleted = false }
-                );
+                new Rol { Id = 20, PNetSystemId = 1, Name = "Role A", Code = "TEST", CreatedAt = DateTime.UtcNow.ToArgentinaTime().AddDays(-14), Description = "Testing", IsDeleted = false },
+                new Rol { Id = 21, PNetSystemId = 1, Name = "Role B", Code = "PRUEBA", CreatedAt = DateTime.UtcNow.ToArgentinaTime().AddDays(-14), Description = "Testing", IsDeleted = false }
+            );
 
             context.PerfilRoles.Add(new PerfilRol { ProfileId = 5, RoleId = 20, IsDeleted = false });
-           
             await context.SaveChangesAsync();
 
             var repo = new ProfileRoleRepository(context);
             var result = await repo.GetAvailableRolesbyProfileIdAsync(1, 5);
             result.Should().HaveCount(1);
             result.First().Id.Should().Be(21);
-
         }
 
         [Test]
@@ -133,22 +136,65 @@ namespace PNetauthCoreService.Infrastructure.IntegrationTests.Repositories
             result.Should().HaveCount(1);
             result.First().Rol.Should().NotBeNull();
             result.First().Perfil.Should().NotBeNull();
-
         }
 
         [Test]
         public async Task GetOneIncludingDeletedAsync_ShouldReturnDeletedRole()
         {
             var context = GetDbContext();
-            var pefilRol = new PerfilRol { ProfileId = 99, RoleId = 300, IsDeleted = true };
-            context.PerfilRoles.Add(pefilRol);
+            var perfilRol = new PerfilRol { ProfileId = 99, RoleId = 300, IsDeleted = true };
+            context.PerfilRoles.Add(perfilRol);
             await context.SaveChangesAsync();
 
             var repo = new ProfileRoleRepository(context);
             var result = await repo.GetOneIncludingDeletedAsync(_ => _.ProfileId == 99 && _.RoleId == 300);
 
             result.Should().NotBeNull();
-            result.IsDeleted.Should().BeTrue();     
+            result.IsDeleted.Should().BeTrue();
         }
+
+        [Test]
+        public async Task AddManyAsync_ShouldThrow_WhenDuplicateAssignmentOccurs()
+        {
+            var dbName = "TestDb_Concurrencia";
+
+            var perfilRol = new PerfilRol
+            {
+                ProfileId = 100,
+                RoleId = 200,
+                CreatedAt = DateTime.UtcNow.ToArgentinaTime(),
+                IsDeleted = false
+            };
+
+            Exception? caughtException = null;
+
+            var task1 = Task.Run(async () =>
+            {
+                var context1 = GetDbContext(dbName);
+                var repo1 = new ProfileRoleRepository(context1);
+                await repo1.AddManyAsync(new[] { perfilRol });
+            });
+
+            var task2 = Task.Run(async () =>
+            {
+                try
+                {
+                    var context2 = GetDbContext(dbName);
+                    var repo2 = new ProfileRoleRepository(context2);
+                    await repo2.AddManyAsync(new[] { perfilRol });
+                }
+                catch (Exception ex)
+                {
+                    caughtException = ex;
+                }
+            });
+
+            await Task.WhenAll(task1, task2);
+
+            caughtException.Should().NotBeNull();
+            caughtException.Should().BeOfType<ArgumentException>();
+            caughtException!.Message.Should().Contain("already been added");
+        }
+
     }
 }

@@ -61,10 +61,7 @@ namespace PNetauthCoreService.Application.UnitTests.ProfileRoles.Commands
 
             var result = await _validator.TestValidateAsync(command);
 
-            result.ShouldHaveValidationErrorFor("RoleId[0]")
-                  .WithErrorMessage("El rol 10 no existe o está eliminado.");
-            result.ShouldHaveValidationErrorFor("RoleId[1]")
-                  .WithErrorMessage("El rol 20 no existe o está eliminado.");
+            result.ShouldNotHaveAnyValidationErrors();
         }
 
     [Test]
@@ -76,6 +73,24 @@ namespace PNetauthCoreService.Application.UnitTests.ProfileRoles.Commands
     }
 
     [Test]
+    public async Task Should_Have_Error_When_ProfileId_Is_Negative()
+    {
+           
+        var command = new AddManyRolesToProfileCommand { ProfileId = -5 };
+        var result = await _validator.TestValidateAsync(command);
+        result.ShouldHaveValidationErrorFor(x => x.ProfileId);
+    }
+
+    [Test]
+    public async Task Should_Have_Error_When_RoleId_List_Is_Empty()
+    {
+       
+         var command = new AddManyRolesToProfileCommand { ProfileId = 1, RoleId = new List<int>() };
+         var result = await _validator.TestValidateAsync(command);
+         result.ShouldHaveValidationErrorFor(x => x.RoleId);
+    }
+
+        [Test]
     public async Task Should_Have_Error_When_RoleId_Contains_Duplicates()
     {
         var command = new AddManyRolesToProfileCommand

@@ -4,6 +4,7 @@ using PNetAuthCoreService.Domain.Entities;
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Reflection.Emit;
 using System.Text;
 using System.Threading.Tasks;
 
@@ -32,10 +33,11 @@ namespace PNetAuthCoreService.Infrastructure.Data.Configurations
             builder.HasOne(pr => pr.Rol)
                 .WithMany(r => r.PerfilRoles)
                 .HasForeignKey(pr => pr.RoleId)
-                .OnDelete(DeleteBehavior.Restrict); 
-            
+                .OnDelete(DeleteBehavior.Restrict);
+
             //Control de duplicados
-            builder.HasIndex(pr => new {pr.ProfileId, pr.RoleId});
+            builder.HasIndex(pr => new { pr.ProfileId, pr.RoleId }).IsUnique();
+
         }
     }
 }

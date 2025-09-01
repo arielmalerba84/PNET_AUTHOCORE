@@ -17,6 +17,8 @@ namespace PNetAuthCoreService.Application.Role.Commands.UdpdateRol
     {
         public int Id { get; set; }
         public string Name { get; set; } = string.Empty;
+
+        public string Code { get; set; } = string.Empty;
         public string? Description { get; set; }
         //public DateTime DateFrom { get; set; } 
         public DateTime? DateTo { get; set; }

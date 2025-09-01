@@ -34,10 +34,11 @@ namespace PNetAuthCoreService.Application.ProfileRol.Commands.AddManyRolesToProf
                 .GreaterThan(0).WithMessage("RoleId debe ser mayor que 0.");
 
             RuleFor(x => x.RoleId)
-                .Must(list => list.Distinct().Count() == list.Count)
-                .WithMessage("No se permiten RoleId duplicados dentro del mismo request.");
+             .NotEmpty().WithMessage("La lista de roles no puede estar vacía.")
+             .Must(list => list.Distinct().Count() == list.Count)
+             .WithMessage("No se permiten RoleId duplicados dentro del mismo request.");
 
-            // CAMBIO CLAVE: usamos CustomAsync en RuleForEach para asociar errores directamente a cada RoleId
+
             RuleForEach(x => x.RoleId)
                 .CustomAsync(async (roleId, context, cancellation) =>
                 {
