@@ -115,6 +115,8 @@ namespace PNetAuthCoreService.Infrastructure.Data.Migrations
 
                     b.HasKey("Id");
 
+                    b.HasIndex("PNetSystemId");
+
                     b.ToTable("Profiles", (string)null);
                 });
 
@@ -297,6 +299,8 @@ namespace PNetAuthCoreService.Infrastructure.Data.Migrations
                         .HasColumnType("datetime2");
 
                     b.HasKey("Id");
+
+                    b.HasIndex("PNetSystemId");
 
                     b.ToTable("Roles", (string)null);
                 });
@@ -495,6 +499,17 @@ namespace PNetAuthCoreService.Infrastructure.Data.Migrations
                     b.ToTable("UserStatusHistory", (string)null);
                 });
 
+            modelBuilder.Entity("PNetAuthCoreService.Domain.Entities.Perfil", b =>
+                {
+                    b.HasOne("PNetAuthCoreService.Domain.Entities.PnetSystem", "PNetSystem")
+                        .WithMany()
+                        .HasForeignKey("PNetSystemId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("PNetSystem");
+                });
+
             modelBuilder.Entity("PNetAuthCoreService.Domain.Entities.PerfilRol", b =>
                 {
                     b.HasOne("PNetAuthCoreService.Domain.Entities.Perfil", "Perfil")
@@ -512,6 +527,17 @@ namespace PNetAuthCoreService.Infrastructure.Data.Migrations
                     b.Navigation("Perfil");
 
                     b.Navigation("Rol");
+                });
+
+            modelBuilder.Entity("PNetAuthCoreService.Domain.Entities.Rol", b =>
+                {
+                    b.HasOne("PNetAuthCoreService.Domain.Entities.PnetSystem", "PNetSystem")
+                        .WithMany()
+                        .HasForeignKey("PNetSystemId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("PNetSystem");
                 });
 
             modelBuilder.Entity("PNetAuthCoreService.Domain.Entities.User", b =>

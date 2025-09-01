@@ -36,32 +36,23 @@ CREATE TABLE [PNetSystems] (
     CONSTRAINT [PK_PNetSystems] PRIMARY KEY ([Id])
 );
 
-
-CREATE TABLE [Profiles] (
+CREATE TABLE [ProcessItems] (
     [Id] int NOT NULL IDENTITY,
-    [Name] varchar(100) NOT NULL,
-    [Description] varchar(500) NULL,
-    [DateFrom] datetime2 NOT NULL,
-    [DateTo] datetime2 NULL,
-    [PNetSystemId] int NOT NULL,
-    [CreatedAt] datetime2 NOT NULL,
-    [UpdateAt] datetime2 NULL,
+    [Origin] nvarchar(max) NOT NULL,
+    [ProcessDescription] nvarchar(max) NOT NULL,
+    [PGR_Status] int NOT NULL,
+    [Centralized_Status] int NOT NULL,
+    [StartTime] time NOT NULL,
+    [EndTime] time NULL,
+    [PGR_TRX_Amount] int NOT NULL,
+    [Centralized_TRX_Amount] int NOT NULL,
+    [Note] nvarchar(max) NOT NULL,
+    [Priority] int NOT NULL,
+    [CreatedDate] datetime2 NOT NULL,
+    [ModifiedDate] datetime2 NULL,
+    [Done] bit NOT NULL,
     [IsDeleted] bit NOT NULL,
-    CONSTRAINT [PK_Profiles] PRIMARY KEY ([Id])
-);
-
-CREATE TABLE [Roles] (
-    [Id] int NOT NULL IDENTITY,
-    [Name] varchar(100) NOT NULL,
-    [Code] varchar(10) NOT NULL,
-    [Description] varchar(500) NULL,
-    [DateFrom] datetime2 NOT NULL,
-    [DateTo] datetime2 NULL,
-    [PNetSystemId] int NOT NULL,
-    [CreatedAt] datetime2 NOT NULL,
-    [UpdateAt] datetime2 NULL,
-    [IsDeleted] bit NOT NULL,
-    CONSTRAINT [PK_Roles] PRIMARY KEY ([Id])
+    CONSTRAINT [PK_ProcessItems] PRIMARY KEY ([Id])
 );
 
 CREATE TABLE [UserStates] (
@@ -76,15 +67,33 @@ CREATE TABLE [UserStates] (
     CONSTRAINT [PK_UserStates] PRIMARY KEY ([Id])
 );
 
-CREATE TABLE [ProfilesRoles] (
+CREATE TABLE [Profiles] (
     [Id] int NOT NULL IDENTITY,
-    [ProfileId] int NOT NULL,
-    [RoleId] int NOT NULL,
+    [Name] varchar(100) NOT NULL,
+    [Description] varchar(500) NULL,
+    [DateFrom] datetime2 NOT NULL,
+    [DateTo] datetime2 NULL,
+    [PNetSystemId] int NOT NULL,
     [CreatedAt] datetime2 NOT NULL,
+    [UpdateAt] datetime2 NULL,
     [IsDeleted] bit NOT NULL,
-    CONSTRAINT [PK_ProfilesRoles] PRIMARY KEY ([Id]),
-    CONSTRAINT [FK_ProfilesRoles_Profiles_ProfileId] FOREIGN KEY ([ProfileId]) REFERENCES [Profiles] ([Id]) ON DELETE CASCADE,
-    CONSTRAINT [FK_ProfilesRoles_Roles_RoleId] FOREIGN KEY ([RoleId]) REFERENCES [Roles] ([Id]) ON DELETE NO ACTION
+    CONSTRAINT [PK_Profiles] PRIMARY KEY ([Id]),
+    CONSTRAINT [FK_Profiles_PNetSystems_PNetSystemId] FOREIGN KEY ([PNetSystemId]) REFERENCES [PNetSystems] ([Id]) ON DELETE NO ACTION
+);
+
+CREATE TABLE [Roles] (
+    [Id] int NOT NULL IDENTITY,
+    [Name] varchar(100) NOT NULL,
+    [Code] varchar(10) NOT NULL,
+    [Description] varchar(500) NULL,
+    [DateFrom] datetime2 NOT NULL,
+    [DateTo] datetime2 NULL,
+    [PNetSystemId] int NOT NULL,
+    [CreatedAt] datetime2 NOT NULL,
+    [UpdateAt] datetime2 NULL,
+    [IsDeleted] bit NOT NULL,
+    CONSTRAINT [PK_Roles] PRIMARY KEY ([Id]),
+    CONSTRAINT [FK_Roles_PNetSystems_PNetSystemId] FOREIGN KEY ([PNetSystemId]) REFERENCES [PNetSystems] ([Id]) ON DELETE NO ACTION
 );
 
 CREATE TABLE [Users] (
@@ -100,6 +109,17 @@ CREATE TABLE [Users] (
     [IsDeleted] bit NOT NULL,
     CONSTRAINT [PK_Users] PRIMARY KEY ([Id]),
     CONSTRAINT [FK_Users_UserStates_UserStatesId] FOREIGN KEY ([UserStatesId]) REFERENCES [UserStates] ([Id]) ON DELETE NO ACTION
+);
+
+CREATE TABLE [ProfilesRoles] (
+    [Id] int NOT NULL IDENTITY,
+    [ProfileId] int NOT NULL,
+    [RoleId] int NOT NULL,
+    [CreatedAt] datetime2 NOT NULL,
+    [IsDeleted] bit NOT NULL,
+    CONSTRAINT [PK_ProfilesRoles] PRIMARY KEY ([Id]),
+    CONSTRAINT [FK_ProfilesRoles_Profiles_ProfileId] FOREIGN KEY ([ProfileId]) REFERENCES [Profiles] ([Id]) ON DELETE CASCADE,
+    CONSTRAINT [FK_ProfilesRoles_Roles_RoleId] FOREIGN KEY ([RoleId]) REFERENCES [Roles] ([Id]) ON DELETE NO ACTION
 );
 
 CREATE TABLE [UsersPNetSystems] (
@@ -138,9 +158,13 @@ CREATE TABLE [UsersPNetSystemsProfiles] (
     CONSTRAINT [FK_UsersPNetSystemsProfiles_UsersPNetSystems_UserPNetSystemId] FOREIGN KEY ([UserPNetSystemId]) REFERENCES [UsersPNetSystems] ([Id]) ON DELETE CASCADE
 );
 
+CREATE INDEX [IX_Profiles_PNetSystemId] ON [Profiles] ([PNetSystemId]);
+
 CREATE INDEX [IX_ProfilesRoles_ProfileId_RoleId] ON [ProfilesRoles] ([ProfileId], [RoleId]);
 
 CREATE INDEX [IX_ProfilesRoles_RoleId] ON [ProfilesRoles] ([RoleId]);
+
+CREATE INDEX [IX_Roles_PNetSystemId] ON [Roles] ([PNetSystemId]);
 
 CREATE INDEX [IX_Users_UserStatesId] ON [Users] ([UserStatesId]);
 
@@ -157,7 +181,7 @@ CREATE INDEX [IX_UserStatusHistory_UserId] ON [UserStatusHistory] ([UserId]);
 CREATE INDEX [IX_UserStatusHistory_UserStateId] ON [UserStatusHistory] ([UserStateId]);
 
 INSERT INTO [__EFMigrationsHistory] ([MigrationId], [ProductVersion])
-VALUES (N'20250901170023_InitialCreate', N'9.0.5');
+VALUES (N'20250901175245_InitialCreate', N'9.0.5');
 
 COMMIT;
 GO

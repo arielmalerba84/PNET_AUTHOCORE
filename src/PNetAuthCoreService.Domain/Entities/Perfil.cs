@@ -24,6 +24,7 @@ namespace PNetAuthCoreService.Domain.Entities
         public DateTime? DateTo { get; set; }
 
         public int PNetSystemId { get; set; }
+        public PnetSystem PNetSystem { get; set; } = new PnetSystem();
         public DateTime CreatedAt { get; set; }
 
         public DateTime? UpdateAt { get; set; }
