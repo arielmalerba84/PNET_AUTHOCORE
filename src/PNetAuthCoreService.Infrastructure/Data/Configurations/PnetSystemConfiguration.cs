@@ -14,10 +14,10 @@ namespace PNetAuthCoreService.Infrastructure.Data.Configurations
             builder.ToTable("PNetSystems");
             builder.HasKey(x => x.Id);
             builder.Property(x => x.Id).ValueGeneratedOnAdd();
-            builder.Property(t => t.Name).HasMaxLength(100).IsRequired();
-            builder.Property(t => t.Description).HasMaxLength(500);
-            builder.Property(t => t.SystemXApiKey).HasMaxLength(256).IsRequired();
-            builder.Property(t => t.SystemCode).HasMaxLength(10).IsRequired();
+            builder.Property(t => t.Name).HasMaxLength(100).IsUnicode(false).IsRequired();
+            builder.Property(t => t.Description).HasMaxLength(500).IsUnicode(false);
+            builder.Property(t => t.SystemXApiKey).HasMaxLength(256).IsUnicode(false).IsRequired();
+            builder.Property(t => t.SystemCode).HasMaxLength(10).IsUnicode(false).IsRequired();
             builder.Property(t => t.CreatedAt).IsRequired();
             builder.Property(t => t.UpdateAt);
             builder.Property(t => t.IsEnabled).IsRequired();
