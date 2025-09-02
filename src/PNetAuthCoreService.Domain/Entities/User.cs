@@ -10,19 +10,19 @@ using System.Threading.Tasks;
 
 namespace PNetAuthCoreService.Domain.Entities
 {
+    [Auditable]
     public class User : BaseEntity,ISoftDeletable
     {
-        
-
-
+       
         public string UserName { get; set; }=string.Empty;
 
         public string Email { get; set; } = string.Empty;
         public string FullName { get; set; } = string.Empty;
 
         public bool IsInternal  { get; set; }
-        
-        public int UserStatesId {  get; set; }
+
+        public int UserStatesId { get; set; }
+        public UserState UserState { get; set; } = new UserState();
 
         public DateTime CreatedAt { get; set; }
         public DateTime? UpdateAt { get; set; }

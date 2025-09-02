@@ -30,7 +30,7 @@ namespace PNetauthCoreService.Application.UnitTests.Roles.Commands
             {
                 Name = "",
                 Description = "Test",
-                SystemId = 1,
+                PNetSystemId = 1,
                 DateFrom = DateTime.UtcNow,
                 CreatedAt = DateTime.UtcNow,
                 IsEnabled = true,
@@ -50,7 +50,7 @@ namespace PNetauthCoreService.Application.UnitTests.Roles.Commands
             {
                 Name = new string('a', 101), // más de 100 caracteres
                 Description = "Test",
-                SystemId = 1,
+                PNetSystemId = 1,
                 DateFrom = DateTime.UtcNow,
                 CreatedAt = DateTime.UtcNow,
                 IsEnabled = true,
@@ -70,7 +70,7 @@ namespace PNetauthCoreService.Application.UnitTests.Roles.Commands
             {
                 Name = "Nombre válido",
                 Description = "",
-                SystemId = 1,
+                PNetSystemId = 1,
                 DateFrom = DateTime.UtcNow,
                 CreatedAt = DateTime.UtcNow,
                 IsEnabled = true,
@@ -90,7 +90,7 @@ namespace PNetauthCoreService.Application.UnitTests.Roles.Commands
             {
                 Name = "Nombre válido",
                 Description = new string('b', 101),
-                SystemId = 1,
+                PNetSystemId = 1,
                 DateFrom = DateTime.UtcNow,
                 CreatedAt = DateTime.UtcNow,
                 IsEnabled = true,
@@ -115,7 +115,7 @@ namespace PNetauthCoreService.Application.UnitTests.Roles.Commands
             {
                 Name = duplicateName,
                 Description = "desc",
-                SystemId = 1,
+                PNetSystemId = 1,
                 DateFrom = DateTime.UtcNow,
                 CreatedAt = DateTime.UtcNow,
                 IsEnabled = true,
@@ -135,7 +135,7 @@ namespace PNetauthCoreService.Application.UnitTests.Roles.Commands
             {
                 Name = "Nombre válido",
                 Description = "Descripción válida",
-                SystemId = 0,
+                PNetSystemId = 0,
                 DateFrom = DateTime.UtcNow,
                 CreatedAt = DateTime.UtcNow,
                 IsEnabled = true,
@@ -144,7 +144,7 @@ namespace PNetauthCoreService.Application.UnitTests.Roles.Commands
 
             var result = await _validator.TestValidateAsync(command);
 
-            result.ShouldHaveValidationErrorFor(x => x.SystemId)
+            result.ShouldHaveValidationErrorFor(x => x.PNetSystemId)
                   .WithErrorMessage("El SystemId debe ser mayor a cero.");
         }
 
@@ -155,7 +155,7 @@ namespace PNetauthCoreService.Application.UnitTests.Roles.Commands
             {
                 Name = "Nombre válido",
                 Description = "Descripción válida",
-                SystemId = 1,
+                PNetSystemId = 1,
                 DateFrom = default,
                 CreatedAt = DateTime.UtcNow,
                 IsEnabled = true,
@@ -175,7 +175,7 @@ namespace PNetauthCoreService.Application.UnitTests.Roles.Commands
             {
                 Name = "Nombre válido",
                 Description = "Descripción válida",
-                SystemId = 1,
+                PNetSystemId = 1,
                 DateFrom = DateTime.UtcNow.AddMinutes(5), // fecha en el futuro
                 CreatedAt = DateTime.UtcNow,
                 IsEnabled = true,
@@ -195,7 +195,7 @@ namespace PNetauthCoreService.Application.UnitTests.Roles.Commands
             {
                 Name = "Nombre válido",
                 Description = "Descripción válida",
-                SystemId = 1,
+                PNetSystemId = 1,
                 DateFrom = DateTime.UtcNow,
                 CreatedAt = default,
                 IsEnabled = true,
@@ -215,7 +215,7 @@ namespace PNetauthCoreService.Application.UnitTests.Roles.Commands
             {
                 Name = "Nombre válido",
                 Description = "Descripción válida",
-                SystemId = 1,
+                PNetSystemId = 1,
                 DateFrom = DateTime.UtcNow,
                 CreatedAt = DateTime.UtcNow.AddMinutes(10), // fecha futura
                 IsEnabled = true,
@@ -235,7 +235,7 @@ namespace PNetauthCoreService.Application.UnitTests.Roles.Commands
             {
                 Name = "Nombre válido",
                 Description = "Descripción válida",
-                SystemId = 1,
+                PNetSystemId = 1,
                 DateFrom = DateTime.UtcNow,
                 CreatedAt = DateTime.UtcNow,
                 IsEnabled = false,
@@ -255,7 +255,7 @@ namespace PNetauthCoreService.Application.UnitTests.Roles.Commands
             {
                 Name = "Nombre válido",
                 Description = "Descripción válida",
-                SystemId = 1,
+                PNetSystemId = 1,
                 DateFrom = DateTime.UtcNow,
                 CreatedAt = DateTime.UtcNow,
                 IsEnabled = true,
@@ -280,7 +280,7 @@ namespace PNetauthCoreService.Application.UnitTests.Roles.Commands
             {
                 Name = "Nuevo Rol",
                 Description = "Descripción válida",
-                SystemId = 1,
+                PNetSystemId = 1,
                 DateFrom = now.AddSeconds(-1),  // un segundo antes
                 CreatedAt = now.AddSeconds(-1), // un segundo antes
                 IsEnabled = true,

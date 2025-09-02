@@ -68,5 +68,10 @@ namespace PNetAuthCoreService.Infrastructure.Repositories
 
             return new PaginatedList<PnetSystem>(items, totalCount, pageNumber, pageSize);
         }
+
+        public async Task<bool> ExistsAsync(int id)
+        {
+            return await _dbSet.AnyAsync(s => s.Id == id && !s.IsDeleted);
+        }
     }
 }

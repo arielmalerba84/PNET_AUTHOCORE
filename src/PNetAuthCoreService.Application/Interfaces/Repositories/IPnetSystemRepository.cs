@@ -16,5 +16,7 @@ namespace PNetAuthCoreService.Application.Interfaces.Repositories
 
         Task<PaginatedList<PnetSystem>> GetFilteredList(string Name, int pageNumber , int pageSize, bool asTracking = false);
 
+        Task<bool> ExistsAsync(int id);
+
     }
 }

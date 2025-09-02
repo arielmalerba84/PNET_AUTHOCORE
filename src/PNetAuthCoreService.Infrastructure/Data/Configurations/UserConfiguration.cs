@@ -17,15 +17,18 @@ namespace PNetAuthCoreService.Infrastructure.Data.Configurations
             builder.ToTable("Users");
             builder.HasKey(x => x.Id);
             builder.Property(x => x.Id).ValueGeneratedOnAdd();
-            builder.Property(t => t.UserName).HasMaxLength(100).IsRequired();
-            builder.Property(t => t.FullName).HasMaxLength(250);
-            builder.Property(t => t.Email).HasMaxLength(150).IsRequired();
+            builder.Property(t => t.UserName).HasMaxLength(150).IsUnicode(false).IsRequired();
+            builder.Property(t => t.FullName).HasMaxLength(250).IsUnicode(false).IsRequired();
+            builder.Property(t => t.Email).HasMaxLength(150).IsUnicode(false).IsRequired();
             builder.Property(t => t.CreatedAt).IsRequired();
             builder.Property(t => t.UpdateAt);
             builder.Property(t => t.IsRoot).HasDefaultValue(0);
             builder.Property(t => t.IsDeleted).IsRequired();
 
-
+            builder.HasOne(u => u.UserState)
+                .WithMany()
+                .HasForeignKey(u => u.UserStatesId)
+                .OnDelete(DeleteBehavior.Restrict);
         }
        
     }

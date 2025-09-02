@@ -34,6 +34,12 @@ namespace PNetAuthCoreService.Application.Role.Commands.UdpdateRol
                   .WithMessage("Ya existe un perfil con ese nombre.");
 
 
+            //Code
+            RuleFor(x => x.Code)
+
+            .NotEmpty().WithMessage("El campo Code es obligatorio.")
+
+            .MaximumLength(6).WithMessage("El campo Code no debe superar los 6 caracteres.");
 
             //Descripcion
             RuleFor(x => x.Description)

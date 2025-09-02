@@ -11,10 +11,17 @@ using System.Threading.Tasks;
 
 namespace PNetAuthCoreService.Domain.Entities
 {
-   
+
+    [Auditable]
     public class PnetSystem : BaseEntity, ISoftDeletable
     {
         public bool IsDeleted { get; set; }
+
+
+
+        //[Key]
+       // public int SystemId { get; set; }
+
         public string Name { get; set; } = string.Empty;
         public string? Description { get; set; }
         public string SystemXApiKey { get; set; } = string.Empty;
@@ -22,6 +29,7 @@ namespace PNetAuthCoreService.Domain.Entities
         public DateTime CreatedAt { get; set; } = DateTime.UtcNow;
         public DateTime? UpdateAt { get; set; }
         public bool IsEnabled { get; set; } = true;
+        public ICollection<Perfil> Perfiles { get; set; } = new List<Perfil>();
 
     }
 }

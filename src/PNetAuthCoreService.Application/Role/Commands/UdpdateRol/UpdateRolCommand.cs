@@ -17,14 +17,17 @@ namespace PNetAuthCoreService.Application.Role.Commands.UdpdateRol
     {
         public int Id { get; set; }
         public string Name { get; set; } = string.Empty;
+
+        public string Code { get; set; } = string.Empty;
         public string? Description { get; set; }
         //public DateTime DateFrom { get; set; } 
-        public DateTime? DateTo { get; set; }  
-        public int SystemId { get; set; } 
+        public DateTime? DateTo { get; set; }
+        public int PNetSystemId { get; init; }
+        //public int SystemId { get; set; } 
         //public DateTime CreatedAt { get; set; }
         // public DateTime? UpdateAt { get; set; } = DateTime.UtcNow;
         //public bool IsEnabled { get; set; }
-       // public bool IsDeleted { get; set; }
+        // public bool IsDeleted { get; set; }
 
     }
     public class UpdateRolCommandHandler : IRequestHandler<UpdateRolCommand, ResultResponse<RolDto>>
@@ -43,8 +46,9 @@ namespace PNetAuthCoreService.Application.Role.Commands.UdpdateRol
 
             try
             {
-                // 1. Buscar el rol
+
                 var roldb = await _RolRepository.GetOneAsync(x => x.Id == command.Id);
+
 
                 // 3. Mapear los campos del command a rolDb (destino)
                 command.Adapt(roldb);

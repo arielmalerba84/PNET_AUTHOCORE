@@ -12,9 +12,9 @@ using System.Threading.Tasks;
 
 namespace PNetAuthCoreService.Infrastructure.Repositories
 {
-    public class RolRepository :  BaseRepository<Rol>, IRolRepository
+    public class RolRepository : BaseRepository<Rol>, IRolRepository
     {
-    
+
         protected readonly ApplicationDbContext _contextDB;
         public RolRepository(ApplicationDbContext context) : base(context)
         {
@@ -33,5 +33,11 @@ namespace PNetAuthCoreService.Infrastructure.Repositories
             return _dbSet.AsQueryable();
         }
 
+        public async Task<List<Rol>> GetByIdsAsync(List<int> roleIds)
+        {
+            return await _dbSet
+                .Where(r => roleIds.Contains(r.Id) && !r.IsDeleted)
+                .ToListAsync();
+        }
     }
 }
