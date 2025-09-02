@@ -41,6 +41,11 @@ namespace PNetAuthCoreService.Infrastructure.Data.Configurations
 
             builder.Property(p => p.IsDeleted)
                    .IsRequired();
+
+            builder.Property(p => p.Code)
+               .HasMaxLength(10)
+               .IsUnicode(false)
+              .IsRequired();
         }
     }
 }

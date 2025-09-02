@@ -32,6 +32,8 @@ namespace PNetAuthCoreService.Domain.Entities
 
         public bool IsDeleted { get; set; }
 
-        public List<PerfilRol> PerfilRoles { get; set; }    = new List<PerfilRol>();  
+        public List<PerfilRol> PerfilRoles { get; set; }    = new List<PerfilRol>();
+
+        public string Code { get; set; } = string.Empty;
     }
 }
