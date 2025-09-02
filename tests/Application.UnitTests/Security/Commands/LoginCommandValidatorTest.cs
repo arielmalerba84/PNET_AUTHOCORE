@@ -47,6 +47,7 @@ namespace PNetAuthCoreService.Tests.Validators
             result.ShouldNotHaveValidationErrorFor(x => x.Password);
         }
 
+
         [Test]
         public void Should_Have_Error_When_AppName_Is_Empty()
         {

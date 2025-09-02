@@ -1,4 +1,5 @@
-﻿using Microsoft.EntityFrameworkCore;
+﻿using Microsoft.AspNetCore.Http;
+using Microsoft.EntityFrameworkCore;
 using Moq;
 using NUnit.Framework;
 using PNet.Framework.Aplication.Interfaces.Data;
@@ -17,9 +18,13 @@ namespace PNetAuthCoreService.Infrastructure.UnitTests.Repositories
         private ApplicationDbContext GetDbContext()
         {
             var options = new DbContextOptionsBuilder<ApplicationDbContext>()
-                .UseInMemoryDatabase(Guid.NewGuid().ToString())
-                .Options;
-            var context = new ApplicationDbContext(options);
+              .UseInMemoryDatabase(Guid.NewGuid().ToString())
+              .Options;
+
+            var httpContextAccessorMock = new Mock<IHttpContextAccessor>();
+            httpContextAccessorMock.Setup(a => a.HttpContext).Returns((HttpContext)null!);
+
+            var context = new ApplicationDbContext(options, httpContextAccessorMock.Object);
             context.Database.EnsureCreated();
             return context;
         }
@@ -38,6 +43,7 @@ namespace PNetAuthCoreService.Infrastructure.UnitTests.Repositories
                     DateFrom = new DateTime(2025, 7, 29, 16, 14, 8, 623),
                     PNetSystemId = 1,
                     CreatedAt = new DateTime(2025, 7, 29, 16, 14, 8, 623),
+
                     IsDeleted = false
                 },
                 new Rol
@@ -48,6 +54,7 @@ namespace PNetAuthCoreService.Infrastructure.UnitTests.Repositories
                     DateFrom = new DateTime(2025, 7, 29, 16, 14, 8, 623),
                     PNetSystemId = 1,
                     CreatedAt = new DateTime(2025, 7, 29, 16, 14, 8, 623),
+
                     IsDeleted = false
                 }
             );
@@ -74,6 +81,7 @@ namespace PNetAuthCoreService.Infrastructure.UnitTests.Repositories
                 DateFrom = DateTime.Now,
                 PNetSystemId = 2,
                 CreatedAt = DateTime.Now,
+
                 IsDeleted = false
             };
             context.Roles.Add(role);
@@ -101,6 +109,7 @@ namespace PNetAuthCoreService.Infrastructure.UnitTests.Repositories
                 DateFrom = DateTime.Now,
                 PNetSystemId = 3,
                 CreatedAt = DateTime.Now,
+
                 IsDeleted = false
             };
 
@@ -126,6 +135,7 @@ namespace PNetAuthCoreService.Infrastructure.UnitTests.Repositories
                 DateFrom = DateTime.Now,
                 PNetSystemId = 4,
                 CreatedAt = DateTime.Now,
+
                 IsDeleted = false
             };
             context.Roles.Add(role);
@@ -155,7 +165,9 @@ namespace PNetAuthCoreService.Infrastructure.UnitTests.Repositories
                 Description = "Rol para soft delete",
                 CreatedAt = DateTime.Now,
                 DateFrom = DateTime.Now,
+
                 PNetSystemId = 1,
+
                 IsDeleted = false
             };
             context.Roles.Add(rol);

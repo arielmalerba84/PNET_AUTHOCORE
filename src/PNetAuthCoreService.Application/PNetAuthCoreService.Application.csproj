@@ -24,4 +24,9 @@
     <ProjectReference Include="..\PNetAuthCoreService.Domain\PNetAuthCoreService.Domain.csproj" />
   </ItemGroup>
 
+  <ItemGroup>
+    <Folder Include="UsersPNetSystems\Commands\" />
+    <Folder Include="UsersPNetSystems\Queries\" />
+  </ItemGroup>
+
 </Project>

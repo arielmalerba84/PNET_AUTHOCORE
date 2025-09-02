@@ -33,7 +33,10 @@ namespace PNetAuthCoreService.Application.Profile.Queries.GetAllPerfiles
 
         public async Task<PaginatedList<PerfilDto>> Handle(GetActivosWithPaginationQuery request, CancellationToken cancellationToken)
         {
-            var allPefiles = await _perfilRepository.GetAllAsync();
+
+
+           var allPefiles = await _perfilRepository.GetAllAsync();
+
 
             return MapAndPaginatedlist(allPefiles, request.PageNumber, request.PageSize);
         }

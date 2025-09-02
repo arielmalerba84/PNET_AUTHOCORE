@@ -22,7 +22,7 @@ namespace PNetAuthCoreService.Application.Profile.Commands.CreateProfile
         public DateTime DateFrom { get; init; }
         public DateTime? DateTo { get; init; }
 
-        public int SystemId { get; init; }
+        public int PNetSystemId { get; init; }
         public DateTime CreatedAt { get; init; }
 
         public DateTime? UpdateAt { get; init; }

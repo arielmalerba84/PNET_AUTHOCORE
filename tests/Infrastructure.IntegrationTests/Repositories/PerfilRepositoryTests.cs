@@ -1,5 +1,9 @@
-﻿using Microsoft.EntityFrameworkCore;
+﻿using Microsoft.AspNetCore.Http;
+using Microsoft.EntityFrameworkCore;
+using Moq;
 using NUnit.Framework;
+using PNet.Framework.Aplication.Interfaces.Data;
+using PNetAuthCoreService.Application.Profile.Commands.DeleteProfile;
 using PNetAuthCoreService.Domain.Entities;
 using PNetAuthCoreService.Infrastructure.Data;
 using PNetAuthCoreService.Infrastructure.Repositories;
@@ -7,9 +11,6 @@ using System;
 using System.Linq;
 using System.Threading;
 using System.Threading.Tasks;
-using Moq;
-using PNet.Framework.Aplication.Interfaces.Data;
-using PNetAuthCoreService.Application.Profile.Commands.DeleteProfile;
 
 
 namespace PNetAuthCoreService.Infrastructure.UnitTests.Repositories
@@ -19,9 +20,13 @@ namespace PNetAuthCoreService.Infrastructure.UnitTests.Repositories
         private ApplicationDbContext GetDbContext()
         {
             var options = new DbContextOptionsBuilder<ApplicationDbContext>()
-                .UseInMemoryDatabase(Guid.NewGuid().ToString())
-                .Options;
-            var context = new ApplicationDbContext(options);
+               .UseInMemoryDatabase(Guid.NewGuid().ToString())
+               .Options;
+
+            var httpContextAccessorMock = new Mock<IHttpContextAccessor>();
+            httpContextAccessorMock.Setup(a => a.HttpContext).Returns((HttpContext)null!);
+
+            var context = new ApplicationDbContext(options, httpContextAccessorMock.Object);
             context.Database.EnsureCreated();
             return context;
         }
@@ -40,6 +45,7 @@ namespace PNetAuthCoreService.Infrastructure.UnitTests.Repositories
                     DateFrom = new DateTime(2025, 7, 29, 16, 14, 8),
                     PNetSystemId = 1,
                     CreatedAt = new DateTime(2025, 7, 29, 16, 14, 8),
+
                     IsDeleted = false
                 },
                 new Perfil
@@ -50,6 +56,7 @@ namespace PNetAuthCoreService.Infrastructure.UnitTests.Repositories
                     DateFrom = new DateTime(2025, 7, 29, 16, 14, 8),
                     PNetSystemId = 2,
                     CreatedAt = new DateTime(2025, 7, 29, 16, 14, 8),
+
                     IsDeleted = false
                 }
             );
@@ -76,6 +83,7 @@ namespace PNetAuthCoreService.Infrastructure.UnitTests.Repositories
                 DateFrom = DateTime.Now,
                 PNetSystemId = 3,
                 CreatedAt = DateTime.Now,
+
                 IsDeleted = false
             };
             context.Perfiles.Add(perfil);
@@ -103,6 +111,7 @@ namespace PNetAuthCoreService.Infrastructure.UnitTests.Repositories
                 DateFrom = DateTime.Now,
                 PNetSystemId = 3,
                 CreatedAt = DateTime.Now,
+
                 IsDeleted = false
             };
 
@@ -127,6 +136,7 @@ namespace PNetAuthCoreService.Infrastructure.UnitTests.Repositories
                 DateFrom = DateTime.Now,
                 PNetSystemId = 2,
                 CreatedAt = DateTime.Now,
+
                 IsDeleted = false
             };
             context.Perfiles.Add(perfil);
@@ -154,7 +164,9 @@ namespace PNetAuthCoreService.Infrastructure.UnitTests.Repositories
                 Description = "Perfil para pruebas de borrado lógico",
                 DateFrom = DateTime.Now,
                 CreatedAt = DateTime.Now,
+
                 PNetSystemId = 1,
+
                 IsDeleted = false
             };
             context.Perfiles.Add(perfil);

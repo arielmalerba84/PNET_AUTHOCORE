@@ -10,10 +10,12 @@ namespace PNetAuthCoreService.Application.Profile.Commands.CreateProfile
     public class CreateProfileCommandValidator : AbstractValidator<CreateProfileCommand>    
     {
         private readonly IPerfilRepository _perfilRepository;
+        private readonly IPnetSystemRepository _pnetSystemRepository;
 
-        public CreateProfileCommandValidator(IPerfilRepository perfilRepository)
+        public CreateProfileCommandValidator(IPerfilRepository perfilRepository, IPnetSystemRepository pnetSystemRepository)
         {
             _perfilRepository = perfilRepository;
+            _pnetSystemRepository = pnetSystemRepository;
 
             //Name
             RuleFor(x => x.Name)
@@ -33,8 +35,14 @@ namespace PNetAuthCoreService.Application.Profile.Commands.CreateProfile
                 .MaximumLength(100).WithMessage("El campo Description no debe superar los 100 caracteres.");
 
             //SytemId
-            RuleFor(x => x.SystemId)
-                .GreaterThan(0).WithMessage("El SystemId debe ser mayor a cero.");
+            RuleFor(x => x.PNetSystemId)
+                 .GreaterThan(0).WithMessage("El PNetSystemId debe ser mayor a cero.")
+                 .MustAsync(async (systemId, cancellation) =>
+                 {
+                     return await _pnetSystemRepository.ExistsAsync(systemId);
+                 })
+                 .WithMessage("El SystemId proporcionado no existe en la base de datos.");
+
 
             //DateFrom
             RuleFor(x => x.DateFrom)

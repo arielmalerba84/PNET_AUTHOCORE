@@ -8,12 +8,14 @@ using System.Threading.Tasks;
 
 namespace PNetAuthCoreService.Application.Interfaces.Repositories
 {
-    public interface IRolRepository: IBaseRepository<Rol>
+    public interface IRolRepository : IBaseRepository<Rol>
     {
         //Task<List<Rol>> GetByNameAsync(string name);
         IQueryable<Rol> GetAllQueryableByName(string name);
-
         IQueryable<Rol> GetAllQueryable();
 
+        Task<List<Rol>> GetByIdsAsync(List<int> roleIds);
+
     }
+
 }
