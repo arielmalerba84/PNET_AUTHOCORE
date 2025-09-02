@@ -1,5 +1,6 @@
 ﻿using FluentAssertions;
 using Mapster;
+using Microsoft.AspNetCore.Http;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.ChangeTracking;
 using Moq;
@@ -14,6 +15,7 @@ using PNetAuthCoreService.Infrastructure.Repositories;
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Security.Claims;
 using System.Text;
 using System.Threading.Tasks;
 
@@ -32,6 +34,14 @@ namespace PNetauthCoreService.Infrastructure.IntegrationTests.Repositories
         [SetUp]
         public void Setup()
         {
+            var mockAccessor = new Mock<IHttpContextAccessor>();
+            mockAccessor.Setup(a => a.HttpContext).Returns(new DefaultHttpContext
+            {
+                User = new ClaimsPrincipal(new ClaimsIdentity(new[] {
+        new Claim(ClaimTypes.Name, "TestUser")
+            }))
+                    });
+
             _testSystems = new List<PnetSystem>
             {
                 new PnetSystem { Id = 1, Name = "System A", IsEnabled = true , IsDeleted = false},
@@ -47,7 +57,7 @@ namespace PNetauthCoreService.Infrastructure.IntegrationTests.Repositories
             _mockDbSet.As<IQueryable<PnetSystem>>().Setup(m => m.GetEnumerator()).Returns(_testSystems.AsQueryable().GetEnumerator());
 
             // Configurar el mock Context
-            _mockContext = new Mock<ApplicationDbContext>(new DbContextOptions<ApplicationDbContext>());
+            _mockContext = new Mock<ApplicationDbContext>(new DbContextOptions<ApplicationDbContext>(), mockAccessor.Object);
             _mockContext.Setup(c => c.Set<PnetSystem>()).Returns(_mockDbSet.Object);
 
             //_mockContext.Setup(c => c.Systems).Returns(_mockDbSet.Object);

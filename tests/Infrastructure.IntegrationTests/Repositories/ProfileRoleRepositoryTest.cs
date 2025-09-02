@@ -1,5 +1,6 @@
 ﻿using FluentAssertions;
 using Microsoft.AspNetCore.Http;
+using Microsoft.AspNetCore.Http.HttpResults;
 using Microsoft.EntityFrameworkCore;
 using Moq;
 using NUnit.Framework;
@@ -27,7 +28,7 @@ namespace PNetauthCoreService.Infrastructure.IntegrationTests.Repositories
         private ApplicationDbContext GetDbContext(string dbName)
         {
             var options = new DbContextOptionsBuilder<ApplicationDbContext>()
-                .UseInMemoryDatabase(dbName)
+                .UseInMemoryDatabase(databaseName: Guid.NewGuid().ToString())
                 .Options;
 
             var httpContextAccessorMock = new Mock<IHttpContextAccessor>();
@@ -84,9 +85,29 @@ namespace PNetauthCoreService.Infrastructure.IntegrationTests.Repositories
         public async Task GetAvailableRolesbyProfileIdAsync_ShouldReturnUnassignedRoles()
         {
             var context = GetDbContext();
+
+            context.PnetSystems.Add(new PnetSystem { Name = "System A", IsEnabled = true, IsDeleted = false });
+
             context.Roles.AddRange(
-                new Rol { Id = 20, PNetSystemId = 1, Name = "Role A", Code = "TEST", CreatedAt = DateTime.UtcNow.ToArgentinaTime().AddDays(-14), Description = "Testing", IsDeleted = false },
-                new Rol { Id = 21, PNetSystemId = 1, Name = "Role B", Code = "PRUEBA", CreatedAt = DateTime.UtcNow.ToArgentinaTime().AddDays(-14), Description = "Testing", IsDeleted = false }
+                new Rol { 
+                        Id = 20, 
+                        PNetSystemId = 1, 
+                        Name = "Role A", 
+                        Code = "TEST", 
+                        CreatedAt = DateTime.UtcNow.ToArgentinaTime().AddDays(-14), 
+                        //PNetSystem = new PnetSystem { Id = 1, Name = "System A", IsEnabled = true, IsDeleted = false },
+                        Description = "Testing", 
+                        IsDeleted = false },
+
+                new Rol { 
+                        Id = 21, 
+                        PNetSystemId = 1, 
+                        Name = "Role B", 
+                        Code = "PRUEBA", 
+                        CreatedAt = DateTime.UtcNow.ToArgentinaTime().AddDays(-14),
+                        //PNetSystem = new PnetSystem { Id = 1, Name = "System A", IsEnabled = true, IsDeleted = false },
+                        Description = "Testing", 
+                        IsDeleted = false }
             );
 
             context.PerfilRoles.Add(new PerfilRol { ProfileId = 5, RoleId = 20, IsDeleted = false });
