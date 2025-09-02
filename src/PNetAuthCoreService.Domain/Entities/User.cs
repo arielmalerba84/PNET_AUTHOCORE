@@ -10,11 +10,10 @@ using System.Threading.Tasks;
 
 namespace PNetAuthCoreService.Domain.Entities
 {
+    [Auditable]
     public class User : BaseEntity,ISoftDeletable
     {
-        
-
-
+       
         public string UserName { get; set; }=string.Empty;
 
         public string Email { get; set; } = string.Empty;

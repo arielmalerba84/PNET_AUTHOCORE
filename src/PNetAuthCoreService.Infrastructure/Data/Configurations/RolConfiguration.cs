@@ -16,7 +16,9 @@ namespace PNetAuthCoreService.Infrastructure.Data.Configurations
             builder.ToTable("Roles");
 
             builder.HasKey(r => r.Id);
-            builder.Property(x => x.Id).ValueGeneratedOnAdd();
+
+            //builder.Property(x => x.Id).ValueGeneratedOnAdd();
+
 
             builder.Property(r => r.Name)
                    .HasMaxLength(100)

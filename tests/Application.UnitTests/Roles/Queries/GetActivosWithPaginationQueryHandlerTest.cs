@@ -39,15 +39,18 @@ namespace PNetauthCoreService.Application.UnitTests.Roles.Queries
             var baseDate = DateTime.Parse("2025-07-29 16:14:08");
 
             var roles = new List<Rol>
-    {
-        new Rol { Id = 1, Name = "DashboardAccess", Description = "Acceso al panel principal", DateFrom = baseDate, PNetSystemId = 1, CreatedAt = baseDate, IsDeleted = false },
-        new Rol { Id = 2, Name = "UserAdmin", Description = "Administración de usuarios", DateFrom = baseDate, PNetSystemId = 1, CreatedAt = baseDate, IsDeleted = false },
-        new Rol { Id = 3, Name = "MonitorReader", Description = "Lectura de métricas", DateFrom = baseDate, PNetSystemId = 2, CreatedAt = baseDate, IsDeleted = false }
-    };
+            {
+
+                new Rol { Id = 1, Name = "DashboardAccess", Description = "Acceso al panel principal", Code = "Code1", DateFrom = baseDate, PNetSystemId = 1, CreatedAt = baseDate, IsDeleted = false },
+                new Rol { Id = 2, Name = "UserAdmin", Description = "Administración de usuarios", Code = "Code2", DateFrom = baseDate, PNetSystemId = 1, CreatedAt = baseDate, IsDeleted = false },
+                new Rol { Id = 3, Name = "MonitorReader", Description = "Lectura de métricas", Code = "Code3", DateFrom = baseDate, PNetSystemId = 2, CreatedAt = baseDate, IsDeleted = false }
+
+            };
 
             _rolRepositoryMock
-                 .Setup(repo => repo.GetAllAsync())
-                 .ReturnsAsync(roles);
+
+                .Setup(repo => repo.GetAllAsync())
+                .ReturnsAsync(roles);
 
             var query = new GetActivosWithPaginationQuery
             {
@@ -82,7 +85,9 @@ namespace PNetauthCoreService.Application.UnitTests.Roles.Queries
                 Assert.That(second.Name, Is.EqualTo("MonitorReader"));
                 Assert.That(second.Description, Is.EqualTo("Lectura de métricas"));
                 Assert.That(second.DateFrom, Is.EqualTo(baseDate));
+
                 Assert.That(second.PNetSystemId, Is.EqualTo(2));
+
                 Assert.That(second.IsDeleted, Is.False);
             });
         }

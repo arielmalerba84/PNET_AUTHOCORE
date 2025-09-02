@@ -10,6 +10,7 @@ namespace PNetAuthCoreService.Domain.Entities
 {
     public class UserPnetSystem : BaseEntity, ISoftDeletable
     {
+        //public int Id { get; set; }
         public int UserId { get; set; }
 
         public User User { get; set; } = new User();
@@ -17,5 +18,6 @@ namespace PNetAuthCoreService.Domain.Entities
         public PnetSystem PNetSystem { get; set; } = new PnetSystem();
         public DateTime CreatedAt { get; set; }
         public bool IsDeleted { get; set; }
+
     }
 }

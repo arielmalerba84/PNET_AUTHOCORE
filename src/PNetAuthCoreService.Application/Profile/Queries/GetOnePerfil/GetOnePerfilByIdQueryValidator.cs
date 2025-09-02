@@ -10,11 +10,13 @@ namespace PNetAuthCoreService.Application.Profile.Queries.GetOnePerfil
     public class GetOnePerfilByIdQueryValidator : AbstractValidator<GetOnePerfilById>
     {
         private readonly IPerfilRepository _perfilRepository;
+       
         public GetOnePerfilByIdQueryValidator(IPerfilRepository perfilRepository)
         {
             _perfilRepository = perfilRepository;
 
             RuleFor(x => x.Id)
+                  .Cascade(CascadeMode.Stop)
                   .NotEmpty().WithMessage("El campo ID es obligatorio")
                   .GreaterThan(0).WithMessage("El ID debe ser mayor a cero.")
                   .MustAsync(async (id, cancellation) => await PerfilExists(id))

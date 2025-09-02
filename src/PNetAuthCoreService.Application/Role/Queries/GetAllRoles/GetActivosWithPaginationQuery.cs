@@ -46,7 +46,6 @@ namespace PNetAuthCoreService.Application.Role.Queries.GetAllRoles
         public async Task<PaginatedList<RolDto>> Handle(GetActivosWithPaginationQuery request, CancellationToken cancellationToken)
         {
 
-            // Traer todos los roles desde el repositorio
             var result = await _rolRepository.GetAllAsync();
 
             var totalCount = result.Count;

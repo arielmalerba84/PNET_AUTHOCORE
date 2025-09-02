@@ -38,7 +38,9 @@ namespace PNetAuthCoreService.UnitTests.Controllers
                 Id = rolId,
                 Name = "UserAdmin",
                 Description = "Administración de usuarios",
+
                 PNetSystemId = 1,
+
                 IsDeleted = false
             };
 
@@ -61,8 +63,10 @@ namespace PNetAuthCoreService.UnitTests.Controllers
             // Arrange
             var roles = new List<RolDto>
             {
+
                 new RolDto { Id = 1, Name = "DashboardAccess", PNetSystemId = 1, IsDeleted = false },
                 new RolDto { Id = 2, Name = "AdminDashboard", PNetSystemId = 1, IsDeleted = false }
+
             };
 
             var paginatedList = new PaginatedList<RolDto>(roles, roles.Count, pageNumber: 1, pageSize: 10);
@@ -93,8 +97,10 @@ namespace PNetAuthCoreService.UnitTests.Controllers
             // Arrange
             var roles = new List<RolDto>
             {
+
                 new RolDto { Id = 1, Name = "DashboardAccess", PNetSystemId = 1, IsDeleted = false },
                 new RolDto { Id = 2, Name = "AdminDashboard", PNetSystemId = 1, IsDeleted = false }
+
             };
 
             var paginatedList = new PaginatedList<RolDto>(roles, roles.Count, 1, 10);
@@ -126,7 +132,7 @@ namespace PNetAuthCoreService.UnitTests.Controllers
             {
                 Name = "DashboardAccess",
                 Description = "Acceso al panel principal",
-                SystemId = 1,
+                PNetSystemId = 1,
                 DateFrom = DateTime.UtcNow,
                 CreatedAt = DateTime.UtcNow,
                 IsEnabled = true,
@@ -138,9 +144,10 @@ namespace PNetAuthCoreService.UnitTests.Controllers
                 Id = 1,  // Id generado simulado
                 Name = createCommand.Name,
                 Description = createCommand.Description,
-                PNetSystemId = createCommand.SystemId,
+                PNetSystemId = createCommand.PNetSystemId,
                 DateFrom = createCommand.DateFrom,
                 CreatedAt = createCommand.CreatedAt,
+
                 IsDeleted = createCommand.IsDeleted
             };
 
@@ -169,7 +176,7 @@ namespace PNetAuthCoreService.UnitTests.Controllers
                 Id = 1,
                 Name = "DashboardAccess Updated",
                 Description = "Acceso al panel principal actualizado",
-                SystemId = 1,
+                PNetSystemId = 1,
                 //DateFrom = DateTime.UtcNow.AddDays(-10),
                 DateTo = null,
                // CreatedAt = DateTime.UtcNow.AddMonths(-1),
@@ -180,10 +187,12 @@ namespace PNetAuthCoreService.UnitTests.Controllers
 
             var updatedRolDto = new RolDto
             {
+
                 Id = updateCommand.Id,
+
                 Name = updateCommand.Name,
                 Description = updateCommand.Description,
-                PNetSystemId = updateCommand.SystemId,
+                PNetSystemId = updateCommand.PNetSystemId,
                // DateFrom = updateCommand.DateFrom,
                 DateTo = updateCommand.DateTo,
                // CreatedAt = updateCommand.CreatedAt,
@@ -203,7 +212,9 @@ namespace PNetAuthCoreService.UnitTests.Controllers
             Assert.IsNotNull(result);
             Assert.IsTrue(result.Success);
             Assert.IsNotNull(result.Data);
+
             Assert.AreEqual(updateCommand.Id, result.Data.Id);
+
             Assert.AreEqual("DashboardAccess Updated", result.Data.Name);
             Assert.AreEqual("Acceso al panel principal actualizado", result.Data.Description);
         }
@@ -218,7 +229,9 @@ namespace PNetAuthCoreService.UnitTests.Controllers
             {
                 Id = rolIdToDelete,
                 Name = "DashboardAccess",
+
                 PNetSystemId = 1,
+
                 IsDeleted = true     // debe quedar true tras borrado lógico
             };
 
@@ -240,6 +253,7 @@ namespace PNetAuthCoreService.UnitTests.Controllers
             Assert.IsNotNull(result.Data);
             Assert.AreEqual(rolIdToDelete, result.Data.Id);
             Assert.IsTrue(result.Data.IsDeleted);
+
         }
 
 
