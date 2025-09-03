@@ -1,5 +1,6 @@
 ﻿using FluentAssertions;
 using FluentValidation.TestHelper;
+using Microsoft.AspNetCore.Http;
 using Microsoft.EntityFrameworkCore;
 using Moq;
 using NUnit.Framework;
@@ -12,6 +13,7 @@ using PNetAuthCoreService.Infrastructure.Repositories;
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Security.Claims;
 using System.Text;
 using System.Threading.Tasks;
 
@@ -33,6 +35,14 @@ namespace PNetauthCoreService.Infrastructure.IntegrationTests.Repositories
         [SetUp]
         public void Setup()
         {
+            var mockAccessor = new Mock<IHttpContextAccessor>();
+            mockAccessor.Setup(a => a.HttpContext).Returns(new DefaultHttpContext
+            {
+                User = new ClaimsPrincipal(new ClaimsIdentity(new[] {
+                    new Claim(ClaimTypes.Name, "TestUser")
+                        }))
+                        });
+
             _testSystems = new List<User>
             {
                 new User { Id = 1, UserName = "JPerez",FullName="Juan Perez",Email="JPerez@Pnet.com.ar",IsInternal=true,UserStatesId=1,IsRoot = false , IsDeleted = false},
@@ -48,10 +58,8 @@ namespace PNetauthCoreService.Infrastructure.IntegrationTests.Repositories
             _mockDbSet.As<IQueryable<User>>().Setup(m => m.GetEnumerator()).Returns(_testSystems.AsQueryable().GetEnumerator());
 
             // Configurar el mock Context
-            _mockContext = new Mock<ApplicationDbContext>(new DbContextOptions<ApplicationDbContext>());
+            _mockContext = new Mock<ApplicationDbContext>(new DbContextOptions<ApplicationDbContext>(), mockAccessor.Object);
             _mockContext.Setup(c => c.Set<User>()).Returns(_mockDbSet.Object);
-
-            //_mockContext.Setup(c => c.Systems).Returns(_mockDbSet.Object);
 
             _repository = new UserRepository(_mockContext.Object);
         }

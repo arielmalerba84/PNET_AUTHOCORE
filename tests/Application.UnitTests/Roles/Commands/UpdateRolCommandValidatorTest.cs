@@ -22,6 +22,7 @@ namespace PNetauthCoreService.Application.UnitTests.Roles.Commands
         {
             _rolRepositoryMock = new Mock<IRolRepository>();
 
+
             // Setup del mock para el método GetOneAsync, que recibe una expresión y devuelve un Rol
             _rolRepositoryMock.Setup(r => r.GetOneAsync(It.IsAny<Expression<Func<Rol, bool>>>()))
                 .ReturnsAsync((Expression<Func<Rol, bool>> predicate) =>
@@ -60,6 +61,8 @@ namespace PNetauthCoreService.Application.UnitTests.Roles.Commands
                 Id = 1,
                 Name = "Nombre válido",
                 Description = "Descripción válida",
+                PNetSystemId = 1,
+                Code = "Code01",
                 //IsEnabled = true,
                 //IsDeleted = false,
                 //DateFrom = DateTime.UtcNow.AddDays(-1),   // Fecha válida pasada
