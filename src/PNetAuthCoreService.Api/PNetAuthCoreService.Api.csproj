@@ -8,6 +8,13 @@
   </PropertyGroup>
 
   <ItemGroup>
+    <Compile Remove="wwwroot\api\**" />
+    <Content Remove="wwwroot\api\**" />
+    <EmbeddedResource Remove="wwwroot\api\**" />
+    <None Remove="wwwroot\api\**" />
+  </ItemGroup>
+
+  <ItemGroup>
     <ProjectReference Include="..\PNetAuthCoreService.Application\PNetAuthCoreService.Application.csproj" />
     <ProjectReference Include="..\PNetAuthCoreService.Infrastructure\PNetAuthCoreService.Infrastructure.csproj" />
   </ItemGroup>
@@ -28,7 +35,7 @@
   </ItemGroup>
 
   <ItemGroup>
-    <Folder Include="wwwroot\api\" />
+    <Folder Include="wwwroot\" />
   </ItemGroup>
 
 
