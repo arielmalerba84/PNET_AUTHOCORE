@@ -24,8 +24,7 @@
   </ItemGroup>
 
   <ItemGroup>
-    <Folder Include="UsersPNetSystems\Commands\" />
-    <Folder Include="UsersPNetSystems\Queries\" />
+    <Folder Include="UserPNetSystems\Commands\" />
   </ItemGroup>
 
 </Project>

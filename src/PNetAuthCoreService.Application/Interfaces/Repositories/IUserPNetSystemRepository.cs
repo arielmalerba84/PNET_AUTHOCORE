@@ -1,4 +1,5 @@
 ﻿
+using PNet.Framework.Aplication.Interfaces.Repositories.Base;
 using PNetAuthCoreService.Domain.Entities;
 using System;
 using System.Collections.Generic;
@@ -8,7 +9,7 @@ using System.Threading.Tasks;
 
 namespace PNetAuthCoreService.Application.Interfaces.Repositories
 {
-    public interface IUserPNetSystemRepository
+    public interface IUserPNetSystemRepository :IBaseRepository<UserPNetSystemProfile>
     {
         Task<IList<PnetSystem>> GetActiveSystemsByUserIdAsync(int userId);
     }

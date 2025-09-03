@@ -127,7 +127,7 @@ namespace PNetAuthCoreService.Tests.Controllers
         [Test]
         public async Task CreateUser_ShouldReturnCreatedUser()
         {
-            var command = new CreateUserCommand { Email = "new@user.com", FullName = "New User" };
+            var command = new CreateUserCommand { Email = "new@user.com", fullname = "New User" };
             var expected = new SecmanCreateUserResponseDto { Email = command.Email };
 
             _mockSender.Setup(s => s.Send(command, It.IsAny<CancellationToken>()))

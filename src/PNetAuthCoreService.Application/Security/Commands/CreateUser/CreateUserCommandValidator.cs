@@ -16,20 +16,20 @@ namespace PNetAuthCoreService.Application.Security.Commands.CreateUser
                 .NotEmpty().WithMessage("El email es obligatorio.")
                 .EmailAddress().WithMessage("El email no tiene un formato válido.");
 
-            When(x => x.IsInternal, () =>
+            When(x => x.is_internal, () =>
             {
                 RuleFor(x => x.Email)
                     .Matches(@"^[^@]+@provinciaNet\.com\.ar$")
                     .WithMessage("El correo de usuario interno debe ser @provinciaNet.com.ar");
             });
 
-            RuleFor(x => x.FullName)
+            RuleFor(x => x.fullname)
                 .NotEmpty().WithMessage("El nombre completo es obligatorio.")
                 .MaximumLength(100).WithMessage("El nombre completo no puede exceder los 100 caracteres.");
 
-            When(x => !x.IsInternal, () =>
+            When(x => !x.is_internal, () =>
             {
-                RuleFor(x => x.Password)
+                RuleFor(x => x.password)
                     .NotEmpty().WithMessage("La contraseña es obligatoria para usuarios externos.")
                     .MinimumLength(policies.MinimalLengthPassword).WithMessage($"La contraseña debe tener al menos {policies.MinimalLengthPassword} caracteres.")
                     .Must(p => CountChar(p, char.IsLower) >= policies.CantMinimalLetter).WithMessage($"Debe contener al menos {policies.CantMinimalLetter} letra(s) minúscula(s).")
@@ -38,19 +38,19 @@ namespace PNetAuthCoreService.Application.Security.Commands.CreateUser
                     .Must(p => CountSpecialCharacters(p) >= policies.CountSpecialCharacter).WithMessage($"Debe contener al menos {policies.CountSpecialCharacter} caracter(es) especial(es).");
             });
 
-            RuleFor(x => x.StatusId)
+            RuleFor(x => x.status_id)
                 .Equal(2).WithMessage("El estado debe ser 2 (Activo).");
 
-            RuleFor(x => x.OrganizationId)
+            RuleFor(x => x.organization_id)
                 .Equal(1).WithMessage("La organización debe ser 1 (ProvinciaNet).");
 
-            RuleFor(x => x.Comment)
+            RuleFor(x => x.comment)
                 .MaximumLength(255).WithMessage("El comentario no puede exceder los 255 caracteres.");
 
             RuleFor(x => x.SendPasswordByEmail)
                 .NotNull().WithMessage("El campo send_password_by_email es obligatorio.");
 
-            RuleFor(x => x.IsInternal)
+            RuleFor(x => x.is_internal)
                 .NotNull().WithMessage("El campo is_internal es obligatorio.");
 
             RuleFor(x => x.Roles)

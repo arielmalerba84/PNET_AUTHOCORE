@@ -16,7 +16,8 @@
 
         <PackageReference Include="Microsoft.AspNetCore.Mvc.Testing" />
 
-        <PackageReference Include="Microsoft.EntityFrameworkCore.InMemory" />
+		<PackageReference Include="Microsoft.EntityFrameworkCore.InMemory" />
+		<PackageReference Include="Microsoft.EntityFrameworkCore.Relational" />
 
         <PackageReference Include="Microsoft.NET.Test.Sdk" />
         <PackageReference Include="Moq" />
@@ -52,10 +53,7 @@
 
 		<Message Text="Copiando archivo .deps.json desde: $(_DepsSourcePath) hacia: $(_DepsTargetPath)" Importance="High" />
 
-		<Copy SourceFiles="$(_DepsSourcePath)"
-			  DestinationFiles="$(_DepsTargetPath)"
-			  SkipUnchangedFiles="true"
-			  Condition="Exists('$(_DepsSourcePath)')" />
+		<Copy SourceFiles="$(_DepsSourcePath)" DestinationFiles="$(_DepsTargetPath)" SkipUnchangedFiles="true" Condition="Exists('$(_DepsSourcePath)')" />
 	</Target>
 
 

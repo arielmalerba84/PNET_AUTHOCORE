@@ -156,13 +156,13 @@ namespace PNetAuthCoreService.Tests.Infrastructure
             var command = new CreateUserCommand
             {
                 Email = "user@test.com",
-                FullName = "Test User",
-                Password = "Pass123!",
-                StatusId = 1,
-                OrganizationId = 10,
-                Comment = "Test comment",
+                fullname = "Test User",
+                password = "Pass123!",
+                status_id = 1,
+                organization_id = 10,
+                comment = "Test comment",
                 SendPasswordByEmail = 1,
-                IsInternal = true,
+                is_internal = true,
                 Roles = new List<SecmanRol> { new SecmanRol { Id = 1, Name = "Admin" } }
             };
 
@@ -170,9 +170,9 @@ namespace PNetAuthCoreService.Tests.Infrastructure
             {
                 Id = 123,
                 Email = command.Email,
-                FullName = command.FullName,
-                StatusId = command.StatusId,
-                Comment = command.Comment,
+                FullName = command.fullname,
+                StatusId = command.status_id,
+                Comment = command.comment,
                 Created = DateTime.UtcNow.AddMinutes(-10),
                 Updated = DateTime.UtcNow,
                 NumberOfRetries = 0,
