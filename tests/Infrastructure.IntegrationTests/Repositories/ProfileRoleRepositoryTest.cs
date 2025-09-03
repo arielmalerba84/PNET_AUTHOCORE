@@ -86,7 +86,14 @@ namespace PNetauthCoreService.Infrastructure.IntegrationTests.Repositories
         {
             var context = GetDbContext();
 
-            context.PnetSystems.Add(new PnetSystem { Name = "System A", IsEnabled = true, IsDeleted = false });
+            var pnet = new PnetSystem
+            {
+                Name = "System A",
+                IsEnabled = true,
+                IsDeleted = false
+            };
+
+            context.PnetSystems.Add(pnet);
 
             context.Roles.AddRange(
                 new Rol { 
@@ -94,8 +101,8 @@ namespace PNetauthCoreService.Infrastructure.IntegrationTests.Repositories
                         PNetSystemId = 1, 
                         Name = "Role A", 
                         Code = "TEST", 
-                        CreatedAt = DateTime.UtcNow.ToArgentinaTime().AddDays(-14), 
-                        //PNetSystem = new PnetSystem { Id = 1, Name = "System A", IsEnabled = true, IsDeleted = false },
+                        CreatedAt = DateTime.UtcNow.ToArgentinaTime().AddDays(-14),
+                        PNetSystem = pnet,
                         Description = "Testing", 
                         IsDeleted = false },
 
@@ -105,7 +112,7 @@ namespace PNetauthCoreService.Infrastructure.IntegrationTests.Repositories
                         Name = "Role B", 
                         Code = "PRUEBA", 
                         CreatedAt = DateTime.UtcNow.ToArgentinaTime().AddDays(-14),
-                        //PNetSystem = new PnetSystem { Id = 1, Name = "System A", IsEnabled = true, IsDeleted = false },
+                        PNetSystem = pnet,
                         Description = "Testing", 
                         IsDeleted = false }
             );
