@@ -15,5 +15,5 @@ services:
       - "8080:80"    # HTTP local
       - "443:443"    # HTTPS local
     volumes:
-      - ./pnet-authcore-service-be:/app   # monta el código fuente local
+      - .:/app                            # monta el código fuente local
       - ./logs:/app/logs                  # opcional: logs en carpeta local

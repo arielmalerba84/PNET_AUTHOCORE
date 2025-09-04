@@ -9,19 +9,19 @@ Este repositorio contiene la configuración y las instrucciones para levantar lo
 ### Ambiente STG
 
 | Nombre | Zona | URL | Tipo | Nombre o IP |
-|--------|------|------|------|-------------|
+|--------|------|-----|------|-------------|
 | stg-gestorautenticacion-backend | provincianet.com.ar | stg-gestorautenticacion-backend.provincianet.com.ar | CNAME | stg-lbbe-mit.provincianet.com.ar |
 
 ### Ambiente TST
 
-| Nombre | Zona | Tipo | Nombre o IP |
-|--------|------|------|-------------|
+| Nombre | Zona | URL | Tipo | Nombre o IP |
+|--------|------|-----|------|-------------|
 | tst-gestorautenticacion-backend | provincianet.com.ar | tst-gestorautenticacion-backend.provincianet.com.ar | CNAME | tst-lbbe-mit.provincianet.com.ar |
 
 ### Ambiente DEV
 
-| Nombre | Zona | Tipo | Nombre o IP |
-|--------|------|------|-------------|
+| Nombre | Zona | URL | Tipo | Nombre o IP |
+|--------|------|-----|------|-------------|
 | dev-gestorautenticacion-backend | provincianet.com.ar | dev-gestorautenticacion-backend.provincianet.com.ar | CNAME | dev-lbbe-mit.provincianet.com.ar |
 
 ---
@@ -70,7 +70,7 @@ docker build -t apiauthocore -f pnet-authcore-service-be/src/PNetAuthCoreService
 ### Utilizando YML local
 
 Levantar en local
-docker compose -f docker-compose.yml -f docker-compose.local.yml up --build
+docker compose -f pnet-authcore-service-be/docker-compose.yml -f pnet-authcore-service-be/docker-compose.local.yml up --build
 
 
 👉 La regla es que docker-compose.local.yml sobrescribe valores del docker-compose.yml base.
