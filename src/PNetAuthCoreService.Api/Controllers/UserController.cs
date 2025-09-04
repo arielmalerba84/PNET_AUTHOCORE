@@ -80,7 +80,17 @@ namespace PNetAuthCoreService.Api.Controllers
             return Ok(result);
         }
 
+        [HttpPost("Usuario Externo")]
+        public async Task<IActionResult> CreateExternalUser([FromBody] ExternalUserDto request)
+        {
+            var command = new CreateExternalUserCommand(request);
+            var result = await _mediator.Send(command);
 
+            if (!result.Success)
+                return BadRequest(result);
+
+            return Ok(result);
+        }
 
 
 

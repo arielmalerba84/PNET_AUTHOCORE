@@ -10,12 +10,12 @@ namespace PNetAuthCoreService.Application.Security.Dto
     public class SecmanRol
     {
         [JsonProperty("id")]
-        public int Id { get; set; }
+        public int id { get; set; }
 
         [JsonProperty("name")]
-        public string Name { get; set; } = string.Empty ;
+        public string name { get; set; } = string.Empty ;
 
         [JsonProperty("is_default")]
-        public bool IsDefault { get; set; }
+        public bool is_default { get; set; }
     }
 }

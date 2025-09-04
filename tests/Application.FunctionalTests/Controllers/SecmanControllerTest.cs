@@ -127,8 +127,8 @@ namespace PNetAuthCoreService.Tests.Controllers
         [Test]
         public async Task CreateUser_ShouldReturnCreatedUser()
         {
-            var command = new CreateUserCommand { Email = "new@user.com", FullName = "New User" };
-            var expected = new SecmanCreateUserResponseDto { Email = command.Email };
+            var command = new CreateUserCommand { email = "new@user.com", fullname = "New User" };
+            var expected = new SecmanCreateUserResponseDto { email = command.email };
 
             _mockSender.Setup(s => s.Send(command, It.IsAny<CancellationToken>()))
                        .ReturnsAsync(ResultResponse<SecmanCreateUserResponseDto>.Ok(expected));
@@ -136,7 +136,7 @@ namespace PNetAuthCoreService.Tests.Controllers
             var result = await _controller.CreateUser(_mockSender.Object, command);
 
             Assert.IsTrue(result.Success);
-            Assert.AreEqual("new@user.com", result.Data.Email);
+            Assert.AreEqual("new@user.com", result.Data.email);
         }
         #endregion
 

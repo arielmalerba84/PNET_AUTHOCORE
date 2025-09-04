@@ -34,6 +34,7 @@ namespace PNetAuthCoreService.Application.Users.Commands.CreateUser
     {
 
         private readonly IUserRepository _userRepository;
+        private readonly IPnetSystemRepository _netSystemRepository;
         private readonly IUnitOfWork _unitOfWork;
 
         private readonly ILogger<CreateInternalUserCommandHandler> _logger;
@@ -41,7 +42,7 @@ namespace PNetAuthCoreService.Application.Users.Commands.CreateUser
 
 
         public CreateInternalUserCommandHandler(IUserRepository userRepository, IUnitOfWork unitOfWork, ISecmanApiClient secmanApiClient,
-            ILogger<CreateInternalUserCommandHandler> logger)
+            ILogger<CreateInternalUserCommandHandler> logger, IPnetSystemRepository netSystemRepository)
 
 
         {
@@ -50,6 +51,7 @@ namespace PNetAuthCoreService.Application.Users.Commands.CreateUser
             _unitOfWork = unitOfWork;
             _secmanApiClient = secmanApiClient;
             _logger = logger;
+              _netSystemRepository = netSystemRepository;
 
         }
         public async Task<ResultResponse<CreateUserResponseDto>> Handle(CreateInternalUserCommand request, CancellationToken cancellationToken)
@@ -71,6 +73,15 @@ namespace PNetAuthCoreService.Application.Users.Commands.CreateUser
                     _logger.LogWarning("El usuario {Email} ya existe en AuthCore", request.Request.Email);
                     return ResultResponse<CreateUserResponseDto>.Failure(
                         new Error(ErrorCodeResponse.FieldDataInvalid, "El usuario ya existe en el sistema"));
+                }
+
+
+                var existingSystem = await _netSystemRepository.GetOneAsync(s => s.SystemCode.ToLower() != request.Request.SystemCode.ToLower());
+                if (existingSystem != null)
+                {
+                    _logger.LogWarning("El sistema {SystemCode} no existe en AuthCore", request.Request.SystemCode);
+                    return ResultResponse<CreateUserResponseDto>.Failure(
+                        new Error(ErrorCodeResponse.FieldDataInvalid, "Verifiqe codigo de sistema"));
                 }
 
                 // 2. Verificar en Secman
@@ -129,15 +140,15 @@ namespace PNetAuthCoreService.Application.Users.Commands.CreateUser
             // Crear en Secman primero
             var secmanCommand = new PNetAuthCoreService.Application.Security.Commands.CreateUser.CreateUserCommand
             {
-                Email = command.Request.Email,
-                FullName = command.Request.Email, // Para internos usar email como fullname
-                Password = _secmanApiClient.GeneratePasswordAsync().Result.Data.Password,
-                StatusId = 2, // Activo
-                OrganizationId = 1, // ProvincialNET (valor por defecto)
-                Comment = "Usuario interno creado automáticamente",
-                SendPasswordByEmail = 0, // No enviar por email
-                IsInternal = true,
-                Roles = _secmanApiClient.GetSecmanRoles().Result.Data.Roles
+                email = command.Request.Email,
+                fullname = command.Request.Email, // Para internos usar email como fullname
+                password = _secmanApiClient.GeneratePasswordAsync().Result.Data.Password,
+                status_id = 2, // Activo
+                organization_id = 1, // ProvincialNET (valor por defecto)
+                comment = "Usuario interno creado automáticamente",
+                send_password_by_email = 0, // No enviar por email
+                is_internal = true,
+                roles = _secmanApiClient.GetSecmanRoles().Result.Data.Roles
                 //new List<PNetAuthCoreService.Application.Role.Dto.RolDto>
                 //{
                 //    new PNetAuthCoreService.Application.Role.Dto.RolDto
@@ -149,14 +160,14 @@ namespace PNetAuthCoreService.Application.Users.Commands.CreateUser
                 //}
             };
 
-            var secmanResult = await _secmanApiClient.CreateUser(secmanCommand);
+            //var secmanResult = await _secmanApiClient.CreateUser(secmanCommand);
 
-            if (!secmanResult.Success)
-            {
-                _logger.LogError("Error al crear usuario en Secman: {Message}", "error");
-                return ResultResponse<CreateUserResponseDto>.Failure(
-                    new Error(ErrorCodeResponse.FieldDataInvalid, "Error al crear usuario en Secman"));
-            }
+            //if (!secmanResult.Success)
+            //{
+            //    _logger.LogError("Error al crear usuario en Secman: {Message}", "error");
+            //    return ResultResponse<CreateUserResponseDto>.Failure(
+            //        new Error(ErrorCodeResponse.FieldDataInvalid, "Error al crear usuario en Secman"));
+            //}
 
             // Crear en AuthCore
             return await CreateUserInAuthCore(command, true, cancellationToken);
