@@ -110,8 +110,11 @@ namespace PNetAuthCoreService.Infrastructure.Repositories
             return asTracking ? query.AsTracking() : query.AsNoTracking();
         }
 
-     
+        public async Task<bool> ExistsAsync(int userId)
+        {
+            return await _dbSet.AnyAsync(u => u.Id == userId && !u.IsDeleted);
+        }
 
-      
+
     }
 }

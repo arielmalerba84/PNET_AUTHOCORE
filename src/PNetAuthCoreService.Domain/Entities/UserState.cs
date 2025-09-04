@@ -8,6 +8,9 @@ using System.Threading.Tasks;
 
 namespace PNetAuthCoreService.Domain.Entities
 {
+
+    [Auditable]
+
     public class UserState : BaseEntity,ISoftDeletable
     {
       //  public int Id { get; set; }

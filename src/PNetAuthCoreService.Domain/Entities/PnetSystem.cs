@@ -1,35 +1,20 @@
 ﻿using PNet.Framework.Domain.Common;
 using PNet.Framework.Domain.Interfaces;
-using System;
-using System.Collections.Generic;
-using System.ComponentModel.DataAnnotations;
-using System.ComponentModel.DataAnnotations.Schema;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
 
-namespace PNetAuthCoreService.Domain.Entities
+[Auditable]
+
+public class PnetSystem : BaseEntity, ISoftDeletable
 {
+    public bool IsDeleted { get; set; }
+    public string Name { get; set; } = string.Empty;
+    public string? Description { get; set; }
+    public string SystemXApiKey { get; set; } = string.Empty;
+    public string SystemCode { get; set; } = string.Empty;
+    public DateTime CreatedAt { get; set; } = DateTime.UtcNow;
+    public DateTime? UpdateAt { get; set; }
+    public bool IsEnabled { get; set; } = true;
 
-    [Auditable]
-    public class PnetSystem : BaseEntity, ISoftDeletable
-    {
-        public bool IsDeleted { get; set; }
-
-
-
-        //[Key]
-       // public int SystemId { get; set; }
-
-        public string Name { get; set; } = string.Empty;
-        public string? Description { get; set; }
-        public string SystemXApiKey { get; set; } = string.Empty;
-        public string SystemCode { get; set; } = string.Empty ;
-        public DateTime CreatedAt { get; set; } = DateTime.UtcNow;
-        public DateTime? UpdateAt { get; set; }
-        public bool IsEnabled { get; set; } = true;
-        public ICollection<Perfil> Perfiles { get; set; } = new List<Perfil>();
-
-    }
+    public ICollection<Perfil> Perfiles { get; set; } = new List<Perfil>();
+    public ICollection<UserPnetSystem> UserSystems { get; set; } = new List<UserPnetSystem>();
 }

@@ -13,13 +13,13 @@ namespace PNetauthCoreService.Domain.UnitTests.UserPNETSystems.Entities
     [TestFixture]
     public class UserPnetSystemTest
     {
+    
         [Test]
         public void CreateUserPnetSystem_ShouldAssignPropertiesCorrectly()
         {
-            //Arrange
-
-            var createdAt = DateTime.UtcNow.ToArgentinaTime();
-            var UserPnetSystem = new UserPnetSystem
+            // Arrange
+            var createdAt = DateTime.UtcNow;
+            var userPnetSystem = new UserPnetSystem
             {
                 UserId = 1,
                 PNetSystemId = 10,
@@ -27,17 +27,15 @@ namespace PNetauthCoreService.Domain.UnitTests.UserPNETSystems.Entities
                 IsDeleted = false,
             };
 
-            //Act & Assert
-            Assert.AreEqual(1, UserPnetSystem.UserId);
-            Assert.AreEqual(10, UserPnetSystem.PNetSystemId);
-            Assert.AreEqual(createdAt, UserPnetSystem.CreatedAt);
-            Assert.IsFalse(UserPnetSystem.IsDeleted);
+            // Act & Assert
+            Assert.AreEqual(1, userPnetSystem.UserId);
+            Assert.AreEqual(10, userPnetSystem.PNetSystemId);
+            Assert.AreEqual(createdAt, userPnetSystem.CreatedAt);
+            Assert.IsFalse(userPnetSystem.IsDeleted);
 
-            // Inicialización por defecto
-            Assert.IsNotNull(UserPnetSystem.PNetSystem);
-            Assert.IsNotNull((UserPnetSystem.User));
-
-
+            // Propiedades de navegación pueden ser null al crear el objeto vacío
+            Assert.That(userPnetSystem.User, Is.Null);
+            Assert.That(userPnetSystem.PNetSystem, Is.Null);
         }
 
         [Test]
@@ -52,20 +50,21 @@ namespace PNetauthCoreService.Domain.UnitTests.UserPNETSystems.Entities
             //Assert
             Assert.IsTrue(userPnetSystem.IsDeleted);
         }
-
         [Test]
         public void Should_Create_UserPnetSystem_With_DefaultValues()
         {
-            //Act
+            // Act
             var userPnetSystem = new UserPnetSystem();
 
-            //Assert
+            // Assert valores primitivos
             Assert.That(userPnetSystem.UserId, Is.EqualTo(0));
             Assert.That(userPnetSystem.PNetSystemId, Is.EqualTo(0));
-            Assert.That(userPnetSystem.UserId, Is.EqualTo(0));
-            Assert.IsNotNull(userPnetSystem.User);
-            Assert.IsNotNull(userPnetSystem.PNetSystem);
             Assert.That(userPnetSystem.CreatedAt, Is.EqualTo(default(DateTime)));
+            Assert.IsFalse(userPnetSystem.IsDeleted);
+
+            // Propiedades de navegación pueden ser null
+            Assert.That(userPnetSystem.User, Is.Null);
+            Assert.That(userPnetSystem.PNetSystem, Is.Null);
         }
     }
 }

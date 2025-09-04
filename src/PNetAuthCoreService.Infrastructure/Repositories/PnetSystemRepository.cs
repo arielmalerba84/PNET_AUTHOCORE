@@ -20,7 +20,7 @@ namespace PNetAuthCoreService.Infrastructure.Repositories
         }
         public IQueryable<PnetSystem> GetSystemQuery(bool asTracking = false)
         {
-            var a = _contextDB.PnetSystems.AsNoTracking().ToList(); 
+            var a = _contextDB.UsersPNetSystems.AsNoTracking().ToList(); 
 
             var query = _dbSet.OrderBy(x => x.Name);
 

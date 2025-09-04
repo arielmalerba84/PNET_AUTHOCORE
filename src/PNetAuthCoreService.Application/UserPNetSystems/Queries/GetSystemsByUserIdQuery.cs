@@ -13,7 +13,8 @@ namespace PNetAuthCoreService.Application.UserPNetSystems.Queries
 {
     public record GetSystemsByUserIdQuery : IRequest<ResultResponse<List<PnetSystemResumeDto>>> 
     {
-        public int UserId { get; set; } 
+        public int UserId { get; set; }
+
     }
 
     public class GetSystemsByUserIdQueryHandler : IRequestHandler<GetSystemsByUserIdQuery, ResultResponse<List<PnetSystemResumeDto>>>

@@ -23,34 +23,44 @@ namespace PNetAuthCoreService.Infrastructure.Repositories
 
 
 
-        public async Task<IList<PnetSystem>> GetActiveSystemsByUserIdAsync(int userId)
+      
+           public async Task<IList<PnetSystem>> GetActiveSystemsByUserIdAsync(int userId)
         {
+            //Solucion parcial harcodeada hasta que este esten los nombres validos confirmados
+          
+            var validProfiles = new[] { "Admin", "Root", "Perfil Admin", "Root" };
 
-            // Lista de nombres válidos de perfil
-            var validProfiles = new[] { "Admin", "admin","ADMIN" ,"Root","root", "ROOT" };
 
-            // Carga completa con relaciones necesarias
-            var systems = await _contextDB.userPNetSystemProfiles
-                .Include(usp => usp.UserPnetSystem)
-                    .ThenInclude(us => us.PNetSystem)
-                .Include(usp => usp.Perfil)
+            // Obtener los perfiles activos del usuario
+            var systems = await _contextDB.UsersPNetSystemProfiles
+                .Include(usp => usp.UserPnetSystem)       // Incluye la relación UserPnetSystem
+                    .ThenInclude(us => us!.PNetSystem)    // Incluye la relación PNetSystem
+                .Include(usp => usp.Perfil)               // Incluye la relación Perfil
                 .Where(usp =>
                     !usp.IsDeleted &&
+                    usp.UserPnetSystem != null &&
                     !usp.UserPnetSystem.IsDeleted &&
+                    usp.UserPnetSystem.PNetSystem != null &&
                     !usp.UserPnetSystem.PNetSystem.IsDeleted &&
                     usp.UserPnetSystem.PNetSystem.IsEnabled &&
                     usp.UserPnetSystem.UserId == userId &&
+                    usp.Perfil != null &&
                     validProfiles.Contains(usp.Perfil.Name)
                 )
-                .Select(usp => usp.UserPnetSystem.PNetSystem)
-                .Distinct()
+                .Select(usp => usp.UserPnetSystem!.PNetSystem!)
                 .ToListAsync();
 
             return systems;
+
         }
 
 
-       
-
     }
+
 }
+
+
+
+
+
+
