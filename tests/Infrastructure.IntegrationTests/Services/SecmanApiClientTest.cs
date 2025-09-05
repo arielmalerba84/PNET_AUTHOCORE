@@ -11,7 +11,7 @@ using PNetAuthCoreService.Application.Security.Commands.Logout;
 using PNetAuthCoreService.Application.Security.Commands.ResetPassword;
 using PNetAuthCoreService.Application.Security.Commands.ValidateToken;
 using PNetAuthCoreService.Application.Security.Dto;
-using PNetAuthCoreService.Infrastructure.Data.Configurations;
+using PNetAuthCoreService.Infrastructure.Data.Configurations.Settings;
 using PNetAuthCoreService.Infrastructure.Services;
 using System;
 using System.Collections.Generic;

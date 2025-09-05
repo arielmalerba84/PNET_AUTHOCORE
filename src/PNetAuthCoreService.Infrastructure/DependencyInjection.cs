@@ -12,7 +12,7 @@ using PNetAuthCoreService.Application.Common.Interfaces;
 using PNetAuthCoreService.Application.Interfaces.Repositories;
 using PNetAuthCoreService.Application.Interfaces.Services;
 using PNetAuthCoreService.Infrastructure.Data;
-using PNetAuthCoreService.Infrastructure.Data.Configurations;
+using PNetAuthCoreService.Infrastructure.Data.Configurations.Settings;
 using PNetAuthCoreService.Infrastructure.Repositories;
 using PNetAuthCoreService.Infrastructure.Services;
 using RestSharp;

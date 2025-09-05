@@ -4,7 +4,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace PNetAuthCoreService.Infrastructure.Data.Configurations
+namespace PNetAuthCoreService.Infrastructure.Data.Configurations.Settings
 {
     public class SecmanSettings
     {
