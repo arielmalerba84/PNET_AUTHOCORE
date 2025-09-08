@@ -1,4 +1,6 @@
-﻿using Mapster;
+﻿using Ardalis.GuardClauses;
+using Mapster;
+using Microsoft.EntityFrameworkCore;
 using PNet.Framework.Aplication.Common.Exceptions;
 using PNet.Framework.Aplication.Common.Wrappers;
 using PNet.Framework.Aplication.Interfaces.Data;
@@ -47,13 +49,16 @@ namespace PNetAuthCoreService.Application.Profile.Commands.UpdateProfile
                 await _unitOfWork.BeginTransactionAsync();
                var perfilDb = await _perfilRepository.GetOneAsync( x => x.Id == command.Id );
 
-                command.Adapt(perfilDb);
-                perfilDb!.UpdateAt = DateTime.UtcNow.ToArgentinaTime();
-                perfilDb!.DateTo = command.DateTo;
-                perfilDb!.DateFrom = command.DateFrom;
+                if(perfilDb == null)
+                    throw new CommandException($"Perfil con Id {command.Id} no encontrado");
+
+                perfilDb.Name = command.Name;
                 perfilDb.Description = command.Description;
-                perfilDb!.Name = command.Name;
-               
+                perfilDb.DateFrom = command.DateFrom;
+                perfilDb.DateTo = command.DateTo;
+                perfilDb.PNetSystemId = command.PNetSystemId; 
+                perfilDb.UpdateAt = DateTime.UtcNow.ToArgentinaTime();
+
 
                 await _perfilRepository.UpdateAsync(perfilDb!);
                 await _unitOfWork.SaveChangesAsync();

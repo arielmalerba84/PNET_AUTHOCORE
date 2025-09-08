@@ -1,5 +1,6 @@
 ﻿using Mapster;
 using PNet.Framework.Aplication.Common.Models;
+using PNetAuthCoreService.Application.Profile.Commands.UpdateProfile;
 using PNetAuthCoreService.Application.Profile.Dto;
 using PNetAuthCoreService.Application.ProfileRol.Dto;
 using PNetAuthCoreService.Application.Role.Dto;
@@ -23,6 +24,13 @@ namespace PNetAuthCoreService.Application.Common.Mappings
             // Mapping List<Rol> -> AvailableRolesByPerfilDto
             config.NewConfig<List<Rol>, AvailableRolesByPerfilDto>()
                 .Map(dest => dest.Roles, src => src.Adapt<List<RolResumenDto>>());
+
+            // UpdateProfileCommand → Perfil
+            TypeAdapterConfig<UpdateProfileCommand, Perfil>
+                .NewConfig()
+                .Ignore(dest => dest.PNetSystem) // ignoramos la navegación
+                .Ignore(dest => dest.PerfilRoles) // opcional, para evitar problemas con listas
+                .IgnoreNonMapped(true); // ignora cualquier otra propiedad sin match exacto
 
         }
     }
