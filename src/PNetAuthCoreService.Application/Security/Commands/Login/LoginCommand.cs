@@ -30,6 +30,7 @@ namespace PNetAuthCoreService.Application.Security.Commands.Login
 
         public async Task<ResultResponse<LoginResponseDto>> Handle(LoginCommand request, CancellationToken cancellationToken)
         {
+
            return await _secmanApiClient.LoginAsync(request);
         }
     }
