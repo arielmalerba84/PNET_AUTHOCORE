@@ -1,6 +1,8 @@
 ﻿using Mapster;
+using PNet.Framework.Aplication.Common.Exceptions;
 using PNet.Framework.Aplication.Common.Wrappers;
 using PNet.Framework.Aplication.Interfaces.Data;
+using PNet.Framework.Helpers.Utilities;
 using PNetAuthCoreService.Application.Interfaces.Repositories;
 using PNetAuthCoreService.Application.Profile.Dto;
 using PNetAuthCoreService.Domain.Entities;
@@ -14,12 +16,12 @@ namespace PNetAuthCoreService.Application.Profile.Commands.UpdateProfile
 {
     public record class UpdateProfileCommand :  IRequest<ResultResponse<PerfilDto>>
     {
-        public int ProfileId { get; set; }
+        public int Id { get; set; }
         public string Name { get; set; } = string.Empty;
         public string? Description { get; set; }
-        //public DateTime DateFrom { get; set; } 
+        public DateTime DateFrom { get; set; } 
         public DateTime? DateTo { get; set; }  
-        public int SystemId { get; set; } 
+        public int PNetSystemId { get; set; } 
         
        // public DateTime CreatedAt { get; set; }
         //public DateTime? UpdateAt { get; set; } = DateTime.UtcNow;
@@ -43,23 +45,26 @@ namespace PNetAuthCoreService.Application.Profile.Commands.UpdateProfile
             try
             {
                 await _unitOfWork.BeginTransactionAsync();
-               var perfilDb = await _perfilRepository.GetOneAsync( x => x.Id == command.ProfileId );
+               var perfilDb = await _perfilRepository.GetOneAsync( x => x.Id == command.Id );
 
                 command.Adapt(perfilDb);
-                perfilDb!.UpdateAt = DateTime.UtcNow;
-                //perfilDb!.DateTo = command.DateTo;
-                //perfilDb.Description = command.Description;
-                
+                perfilDb!.UpdateAt = DateTime.UtcNow.ToArgentinaTime();
+                perfilDb!.DateTo = command.DateTo;
+                perfilDb!.DateFrom = command.DateFrom;
+                perfilDb.Description = command.Description;
+                perfilDb!.Name = command.Name;
+               
+
                 await _perfilRepository.UpdateAsync(perfilDb!);
                 await _unitOfWork.SaveChangesAsync();
                 await _unitOfWork.CommitAsync();
 
                 return perfilDb.Adapt<PerfilDto>();
             }
-            catch (Exception)
+            catch (Exception ex)
             {
                 await _unitOfWork.RollbackAsync();
-                throw;
+                throw new CommandException("Error al Guardar los datos", ex);
             }
 
          

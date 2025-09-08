@@ -1,6 +1,7 @@
 ﻿using Mapster;
 using PNet.Framework.Aplication.Common.Wrappers;
 using PNet.Framework.Aplication.Interfaces.Data;
+using PNet.Framework.Helpers.Utilities;
 using PNetAuthCoreService.Application.Interfaces.Repositories;
 using PNetAuthCoreService.Application.PnetSystems.Dto;
 using PNetAuthCoreService.Domain.Entities;
@@ -41,8 +42,11 @@ namespace PNetAuthCoreService.Application.PnetSystems.Commands.UpdateSystem
             {
                 var existingSystem = await _pnetRepository.GetByIdAsync(request.Id);
 
+                existingSystem!.Name = request.Name;
                 existingSystem!.Description = request.Description;  
-                existingSystem!.UpdateAt = DateTime.Now;
+                existingSystem!.UpdateAt = DateTime.UtcNow.ToArgentinaTime();
+                existingSystem!.SystemXApiKey = request.SystemXApiKey;
+                existingSystem!.SystemCode = request.SystemCode ?? string.Empty;
                 existingSystem.IsEnabled = request.IsEnabled;
 
 

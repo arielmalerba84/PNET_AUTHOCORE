@@ -43,7 +43,7 @@ namespace PNetAuthCoreService.Api.Controllers
         [SwaggerOperation(
         Summary = "Insertar roles a un perfil",
         Description = "Devuelve listado de los insertados")]
-        public async Task<ResultResponse<List<PerfilRolDto>>> AddManyRolesToProfile(ISender sender, [FromBody] AddManyRolesToProfileCommand command) 
+        public async Task<ResultResponse<List<PerfilRolDto>>> AddManyRolesToProfile(ISender sender,  AddManyRolesToProfileCommand command) 
         {
            return await  sender.Send(command);
         }
@@ -52,7 +52,7 @@ namespace PNetAuthCoreService.Api.Controllers
         [SwaggerOperation(
        Summary = "Elimina de manera logica un rol a un perfil",
        Description = "Devuelve el perfilRol eliminado")]
-        public async Task<ResultResponse<PerfilRolDto>> DeleteRolProfile(ISender sender, [FromBody] DeleteProfileRoleCommand command)
+        public async Task<ResultResponse<PerfilRolDto>> DeleteRolProfile(ISender sender,  DeleteProfileRoleCommand command)
         {
             return await sender.Send(command);
         }

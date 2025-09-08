@@ -24,12 +24,12 @@ namespace PNetAuthCoreService.Domain.Entities
         public DateTime? DateTo { get; set; }
 
         public int PNetSystemId { get; set; }
-        public PnetSystem PNetSystem { get; set; } = new PnetSystem();
+        public PnetSystem? PNetSystem { get; set; }
         public DateTime CreatedAt { get; set; }
 
         public DateTime? UpdateAt { get; set; }
         public bool IsDeleted { get; set; }
 
-           public List<PerfilRol> PerfilRoles { get; set; }    = new List<PerfilRol>();  
+        public List<PerfilRol> PerfilRoles { get; set; }    = new List<PerfilRol>();  
     }
 }
