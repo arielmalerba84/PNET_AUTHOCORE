@@ -10,6 +10,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using PNet.Framework.Helpers.Utilities;
 
 namespace PNetAuthCoreService.Application.Role.Commands.DeleteRol
 {
@@ -39,7 +40,7 @@ namespace PNetAuthCoreService.Application.Role.Commands.DeleteRol
 
                
                 //rolDBtoDelete!.IsEnabled = false;
-                rolDBtoDelete!.DateTo = DateTime.UtcNow;
+                rolDBtoDelete!.DateTo = DateTime.UtcNow.ToArgentinaTime();
                 await _rolRepository.DeleteAsync(rolDBtoDelete!);
                 await _unitOfWork.SaveChangesAsync();
                 await _unitOfWork.CommitAsync();

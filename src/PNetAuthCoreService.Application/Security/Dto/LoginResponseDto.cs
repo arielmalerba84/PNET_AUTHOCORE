@@ -9,25 +9,13 @@ namespace PNetAuthCoreService.Application.Security.Dto
 {
     public class LoginResponseDto
     {
-        [JsonProperty("id")]
-        public int Id { get; set; }
-
-        [JsonProperty("email")]
-        public string Email { get; set; } = string.Empty;
-
-        [JsonProperty("fullname")]
-        public string FullName { get; set; } = string.Empty;
-
-        [JsonProperty("is_internal")]
-        public int IsInternal { get; set; }
-
-        [JsonProperty("file_number")]
-        public string? FileNumber { get; set; }
-
-        [JsonProperty("roles")]
-        public List<string> Roles { get; set; } = new();
-
-        [JsonProperty("token")]
-        public string Token { get; set; } = string.Empty;
+  
+        public int id { get; set; }
+        public string email { get; set; } = string.Empty;
+        public string fullname { get; set; } = string.Empty;
+        public int is_internal { get; set; }
+        public string? file_number { get; set; }
+        public List<string> roles { get; set; } = new();
+        public string token { get; set; } = string.Empty;
     }
 }

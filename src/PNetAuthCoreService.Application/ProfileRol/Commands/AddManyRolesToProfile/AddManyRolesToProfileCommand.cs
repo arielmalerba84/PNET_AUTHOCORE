@@ -1,6 +1,7 @@
 ﻿using Mapster;
 using Newtonsoft.Json;
 using PNet.Framework.Aplication.Common.Wrappers;
+using PNet.Framework.Helpers.Utilities;
 using PNetAuthCoreService.Application.Interfaces.Repositories;
 using PNetAuthCoreService.Application.ProfileRol.Dto;
 using PNetAuthCoreService.Domain.Entities;
@@ -94,7 +95,7 @@ namespace PNetAuthCoreService.Application.ProfileRol.Commands.AddManyRolesToProf
             {
                 ProfileId = profileId,
                 RoleId = roleId,
-                CreatedAt = DateTime.UtcNow,
+                CreatedAt = DateTime.UtcNow.ToArgentinaTime(),
                 IsDeleted = false
             };
 

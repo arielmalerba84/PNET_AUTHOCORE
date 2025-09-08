@@ -4,9 +4,7 @@ using NUnit.Framework;
 using PNetAuthCoreService.Application.Interfaces.Repositories;
 using PNetAuthCoreService.Application.UserPNetSystems.Queries;
 using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
+using System.Threading;
 using System.Threading.Tasks;
 
 namespace PNetauthCoreService.Application.UnitTests.UsersPNetSystems.Queries
@@ -14,27 +12,31 @@ namespace PNetauthCoreService.Application.UnitTests.UsersPNetSystems.Queries
     [TestFixture]
     public class GetSystemsByUserIdQueryValidatorTest
     {
-        private Mock<IPnetSystemRepository> _mockRepo;
+        private Mock<IUserRepository> _mockUserRepo;
         private GetSystemsByUserIdQueryValidator _validator;
 
         [SetUp]
         public void Setup()
         {
-            _mockRepo = new Mock<IPnetSystemRepository>();
-            _validator = new GetSystemsByUserIdQueryValidator(_mockRepo.Object);
+            // Primero instanciamos los mocks
+            _mockUserRepo = new Mock<IUserRepository>();
+
+            // Luego creamos el validator con el mock ya inicializado
+            _validator = new GetSystemsByUserIdQueryValidator(_mockUserRepo.Object);
         }
 
         [Test]
         public async Task Should_Pass_When_UserId_Is_Valid_And_Exists()
         {
-            var query = new GetSystemsByUserIdQuery() { UserId = 10 };
-            _mockRepo.Setup(r => r.ExistsAsync(10)).ReturnsAsync(true);
+            var query = new GetSystemsByUserIdQuery { UserId = 10 };
+
+            // Configuramos el mock correcto
+            _mockUserRepo.Setup(r => r.ExistsAsync(10)).ReturnsAsync(true);
 
             var result = await _validator.TestValidateAsync(query);
 
             result.ShouldNotHaveAnyValidationErrors();
         }
-
 
         [TestCase(-1)]
         public async Task Should_Fail_When_UserId_Is_Negative(int userId)
@@ -44,7 +46,7 @@ namespace PNetauthCoreService.Application.UnitTests.UsersPNetSystems.Queries
             var result = await _validator.TestValidateAsync(query);
 
             result.ShouldHaveValidationErrorFor(q => q.UserId)
-                 .WithErrorMessage("El UserId debe ser mayor a cero");
+                  .WithErrorMessage("El UserId debe ser mayor a cero");
         }
 
         [TestCase(0)]
@@ -55,38 +57,36 @@ namespace PNetauthCoreService.Application.UnitTests.UsersPNetSystems.Queries
             var result = await _validator.TestValidateAsync(query);
 
             result.ShouldHaveValidationErrorFor(q => q.UserId)
-                 .WithErrorMessage("El campo UserId es obligatorio");
+                  .WithErrorMessage("El campo UserId es obligatorio");
         }
 
         [Test]
         public async Task Should_Fail_When_UserId_Does_Not_Exist()
         {
             var query = new GetSystemsByUserIdQuery { UserId = 999 };
-            _mockRepo.Setup(r => r.ExistsAsync(999)).ReturnsAsync(false);
+
+            _mockUserRepo.Setup(r => r.ExistsAsync(999)).ReturnsAsync(false);
 
             var result = await _validator.TestValidateAsync(query);
 
             result.ShouldHaveValidationErrorFor(q => q.UserId)
-                .WithErrorMessage("El usuario no existe en nuestros registros.");
+                  .WithErrorMessage("El usuario no existe en nuestros registros.");
         }
 
         [Test]
         public void Should_Respect_CancellationToken()
         {
             var query = new GetSystemsByUserIdQuery { UserId = 123 };
-            CancellationTokenSource cts = new CancellationTokenSource();
+            var cts = new CancellationTokenSource();
             cts.Cancel();
 
-            _mockRepo.Setup(r => r.ExistsAsync(It.IsAny<int>()))
-                    .Returns(Task.FromCanceled<bool>(cts.Token));
-
+            _mockUserRepo.Setup(r => r.ExistsAsync(It.IsAny<int>()))
+                         .Returns(Task.FromCanceled<bool>(cts.Token));
 
             Assert.ThrowsAsync<OperationCanceledException>(async () =>
             {
                 await _validator.ValidateAsync(query, cts.Token);
             });
-
         }
     }
-
 }

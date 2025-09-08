@@ -12,6 +12,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using PNetAuthCoreService.Application.Profile.Commands.CreateProfile;
+using PNet.Framework.Helpers.Utilities;
 
 namespace PNetAuthCoreService.Application.Role.Commands.CreateRol
 {
@@ -21,8 +22,8 @@ namespace PNetAuthCoreService.Application.Role.Commands.CreateRol
         public string Description { get; init; } = string.Empty;
         public int PNetSystemId { get; init; }
         public string Code { get; set; } = string.Empty;    
-        public DateTime DateFrom { get; init; } = DateTime.UtcNow;
-        public DateTime CreatedAt { get; init; } = DateTime.UtcNow;
+        public DateTime DateFrom { get; init; } = DateTime.UtcNow.ToArgentinaTime();
+        public DateTime CreatedAt { get; init; } = DateTime.UtcNow.ToArgentinaTime();
         public DateTime? DateTo { get; init; } = null;
         public DateTime? UpdateAt { get; init; } = null;
         public bool IsEnabled { get; init; } = true;

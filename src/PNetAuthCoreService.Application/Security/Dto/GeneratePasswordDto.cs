@@ -8,8 +8,8 @@ namespace PNetAuthCoreService.Application.Security.Dto
 {
     public class GeneratePasswordDto
     {
-        //public int Code { get; set; }
+
         public string Password { get; set; } = string.Empty;
-        //public string Message { get; set; } = string.Empty;
+      
     }
 }

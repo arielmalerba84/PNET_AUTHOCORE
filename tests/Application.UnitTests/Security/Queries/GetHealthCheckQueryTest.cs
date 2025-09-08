@@ -1,6 +1,7 @@
 ﻿using Moq;
 using NUnit.Framework;
 using PNet.Framework.Aplication.Common.Wrappers;
+using PNet.Framework.Helpers.Utilities;
 using PNetAuthCoreService.Application.Interfaces.Services;
 using PNetAuthCoreService.Application.Role.Dto;
 using PNetAuthCoreService.Application.Security.Queries.HealthCheck;
@@ -31,9 +32,9 @@ namespace PNetauthCoreService.Application.UnitTests.Security.Queries
             // Arrange
             var expectedDto = new HealthCheckDto
             {
-                Service_name = "AuthService",
+                service_name = "AuthService",
                 status = true,
-                Date = DateTime.UtcNow
+                date = DateTime.UtcNow.ToArgentinaTime(),
             };
 
             var expectedResponse = ResultResponse<HealthCheckDto>.Ok(expectedDto);
@@ -50,7 +51,7 @@ namespace PNetauthCoreService.Application.UnitTests.Security.Queries
             // Assert
             Assert.IsTrue(result.Success);
             Assert.IsNotNull(result.Data);
-            Assert.AreEqual(expectedDto.Service_name, result.Data.Service_name);
+            Assert.AreEqual(expectedDto.service_name, result.Data.service_name);
             Assert.AreEqual(expectedDto.status, result.Data.status);
 
             _secmanApiClientMock.Verify(c => c.GetHealthCheck(), Times.Once);

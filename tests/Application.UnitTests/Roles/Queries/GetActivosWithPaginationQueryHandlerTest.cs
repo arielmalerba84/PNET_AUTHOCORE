@@ -49,7 +49,7 @@ namespace PNetauthCoreService.Application.UnitTests.Roles.Queries
 
             _rolRepositoryMock
 
-                .Setup(repo => repo.GetAllAsync())
+                .Setup(repo => repo.GetActivosAsync())
                 .ReturnsAsync(roles);
 
             var query = new GetActivosWithPaginationQuery

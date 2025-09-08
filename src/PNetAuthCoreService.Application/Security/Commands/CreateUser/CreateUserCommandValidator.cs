@@ -12,13 +12,13 @@ namespace PNetAuthCoreService.Application.Security.Commands.CreateUser
         {
             var policies = secmanApiClient.GetPolicies().Result.Data;
 
-            RuleFor(x => x.Email)
+            RuleFor(x => x.email)
                 .NotEmpty().WithMessage("El email es obligatorio.")
                 .EmailAddress().WithMessage("El email no tiene un formato válido.");
 
             When(x => x.is_internal, () =>
             {
-                RuleFor(x => x.Email)
+                RuleFor(x => x.email)
                     .Matches(@"^[^@]+@provinciaNet\.com\.ar$")
                     .WithMessage("El correo de usuario interno debe ser @provinciaNet.com.ar");
             });
@@ -31,11 +31,11 @@ namespace PNetAuthCoreService.Application.Security.Commands.CreateUser
             {
                 RuleFor(x => x.password)
                     .NotEmpty().WithMessage("La contraseña es obligatoria para usuarios externos.")
-                    .MinimumLength(policies.MinimalLengthPassword).WithMessage($"La contraseña debe tener al menos {policies.MinimalLengthPassword} caracteres.")
-                    .Must(p => CountChar(p, char.IsLower) >= policies.CantMinimalLetter).WithMessage($"Debe contener al menos {policies.CantMinimalLetter} letra(s) minúscula(s).")
-                    .Must(p => CountChar(p, char.IsUpper) >= policies.CantMinimalCapitalLetter).WithMessage($"Debe contener al menos {policies.CantMinimalCapitalLetter} letra(s) mayúscula(s).")
-                    .Must(p => CountChar(p, char.IsDigit) >= policies.CantMinimalNumber).WithMessage($"Debe contener al menos {policies.CantMinimalNumber} número(s).")
-                    .Must(p => CountSpecialCharacters(p) >= policies.CountSpecialCharacter).WithMessage($"Debe contener al menos {policies.CountSpecialCharacter} caracter(es) especial(es).");
+                    .MinimumLength(policies.minimal_length_password).WithMessage($"La contraseña debe tener al menos {policies.minimal_length_password} caracteres.")
+                    .Must(p => CountChar(p, char.IsLower) >= policies.cant_minimal_letter).WithMessage($"Debe contener al menos {policies.cant_minimal_letter} letra(s) minúscula(s).")
+                    .Must(p => CountChar(p, char.IsUpper) >= policies.cant_minimal_capital_letter).WithMessage($"Debe contener al menos {policies.cant_minimal_capital_letter} letra(s) mayúscula(s).")
+                    .Must(p => CountChar(p, char.IsDigit) >= policies.cant_minimal_number).WithMessage($"Debe contener al menos {policies.cant_minimal_number} número(s).")
+                    .Must(p => CountSpecialCharacters(p) >= policies.count_special_character).WithMessage($"Debe contener al menos {policies.count_special_character} caracter(es) especial(es).");
             });
 
             RuleFor(x => x.status_id)
@@ -47,13 +47,13 @@ namespace PNetAuthCoreService.Application.Security.Commands.CreateUser
             RuleFor(x => x.comment)
                 .MaximumLength(255).WithMessage("El comentario no puede exceder los 255 caracteres.");
 
-            RuleFor(x => x.SendPasswordByEmail)
+            RuleFor(x => x.sendPasswordByEmail)
                 .NotNull().WithMessage("El campo send_password_by_email es obligatorio.");
 
             RuleFor(x => x.is_internal)
                 .NotNull().WithMessage("El campo is_internal es obligatorio.");
 
-            RuleFor(x => x.Roles)
+            RuleFor(x => x.roles)
                 .NotEmpty().WithMessage("Debe asignar al menos un rol al usuario.");
         }
 

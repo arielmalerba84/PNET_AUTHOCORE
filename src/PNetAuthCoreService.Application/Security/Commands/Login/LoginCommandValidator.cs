@@ -12,12 +12,12 @@ namespace PNetAuthCoreService.Application.Security.Commands.Login
         public LoginCommandValidator()
         {
             // EMAIL: obligatorio y formato válido
-            RuleFor(x => x.Email)
+            RuleFor(x => x.email)
                 .NotEmpty().WithMessage("El email es obligatorio.")
                 .EmailAddress().WithMessage("El email no tiene un formato válido.");
 
             // PASSWORD: obligatorio
-            RuleFor(x => x.Password)
+            RuleFor(x => x.password)
                 .NotEmpty().WithMessage("La contraseña es obligatoria.");
                  
 

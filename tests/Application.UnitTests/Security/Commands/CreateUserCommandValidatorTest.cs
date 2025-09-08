@@ -23,11 +23,11 @@ namespace PNetAuthCoreService.Tests.Validators
 
             var policyDto = new PoliciesDto
             {
-                MinimalLengthPassword = 10,
-                CantMinimalLetter = 1,
-                CantMinimalCapitalLetter = 1,
-                CantMinimalNumber = 1,
-                CountSpecialCharacter = 2
+                minimal_length_password = 10,
+                cant_minimal_letter = 1,
+                cant_minimal_capital_letter = 1,
+                cant_minimal_number = 1,
+                count_special_character = 2
             };
 
             _secmanApiClientMock
@@ -40,16 +40,16 @@ namespace PNetAuthCoreService.Tests.Validators
         [Test]
         public void Should_Have_Error_When_Email_Is_Empty()
         {
-            var command = new CreateUserCommand { Email = "" };
+            var command = new CreateUserCommand { email = "" };
             var result = _validator.TestValidate(command);
-            result.ShouldHaveValidationErrorFor(x => x.Email);
+            result.ShouldHaveValidationErrorFor(x => x.email);
         }
         [Test]
         public void Should_Have_Error_When_Email_Is_Invalid()
         {
-            var command = new CreateUserCommand { Email = "invalid-email" };
+            var command = new CreateUserCommand { email = "invalid-email" };
             var result = _validator.TestValidate(command);
-            result.ShouldHaveValidationErrorFor(x => x.Email);
+            result.ShouldHaveValidationErrorFor(x => x.email);
         }
 
         [Test]
@@ -77,14 +77,14 @@ namespace PNetAuthCoreService.Tests.Validators
         {
             var command = new CreateUserCommand
             {
-                Email = "user@example.com",
+                email = "user@example.com",
                 fullname = "John Doe",
                 is_internal = false,
                 password = "Abc123!@#X", // 10 caracteres, cumple todas las reglas
                 status_id = 2,
                 organization_id = 1,
-                SendPasswordByEmail = 1,
-                Roles = new List<SecmanRol> { new SecmanRol { Id = 1, Name = "Admin" } }
+                sendPasswordByEmail = 1,
+                roles = new List<SecmanRol> { new SecmanRol { Id = 1, Name = "Admin" } }
             };
 
             var result = _validator.TestValidate(command);
@@ -96,10 +96,10 @@ namespace PNetAuthCoreService.Tests.Validators
         {
             var command = new CreateUserCommand
             {
-                Roles = new List<SecmanRol>()
+                roles = new List<SecmanRol>()
             };
             var result = _validator.TestValidate(command);
-            result.ShouldHaveValidationErrorFor(x => x.Roles);
+            result.ShouldHaveValidationErrorFor(x => x.roles);
         }
 
         [Test]

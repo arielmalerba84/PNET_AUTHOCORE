@@ -1,5 +1,6 @@
 ﻿using Microsoft.EntityFrameworkCore;
 using PNet.Framework.Aplication.Interfaces.Repositories.Base;
+using PNet.Framework.Helpers.Utilities;
 using PNet.Framework.Infrastructure.Repositories;
 using PNetAuthCoreService.Application.Interfaces.Repositories;
 using PNetAuthCoreService.Domain.Entities;
@@ -20,6 +21,16 @@ namespace PNetAuthCoreService.Infrastructure.Repositories
         public PerfilRepository(ApplicationDbContext context) : base(context)
         {
             _contextDB = context;
+        }
+
+        public async Task<IList<Perfil>> GetActivosAsync()
+        {
+            var now = DateTime.UtcNow.ToArgentinaTime();
+            return await _dbSet
+             .Where(r => !r.IsDeleted
+                         && r.DateFrom <= now
+                         && (r.DateTo == null || r.DateTo > now))
+             .ToListAsync();
         }
 
         public IQueryable<Perfil> GetAllQueryable()

@@ -1,5 +1,6 @@
 ﻿using PNet.Framework.Aplication.Common.Wrappers;
 using PNet.Framework.Aplication.Interfaces.Data;
+using PNet.Framework.Helpers.Utilities;
 using PNetAuthCoreService.Application.Interfaces.Repositories;
 using PNetAuthCoreService.Domain.Entities;
 using PNetAuthCoreService.Domain.Events;
@@ -16,7 +17,7 @@ namespace PNetAuthCoreService.Application.PnetSystems.Commands.CreateSystem
         public string? Description { get; set; }
         public string SystemXApiKey { get; set; } = string.Empty;
         public string SystemCode { get; set; } = string.Empty;
-        public DateTime CreatedAt { get; set; } = DateTime.UtcNow;
+        public DateTime CreatedAt { get; set; } = DateTime.UtcNow.ToArgentinaTime();
         public DateTime? UpdateAt { get; set; }
         public bool IsEnabled { get; set; } = true;
 

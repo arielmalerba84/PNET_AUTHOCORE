@@ -10,7 +10,7 @@ namespace PNetAuthCoreService.Application.Interfaces.Repositories
 {
     public interface IRolRepository : IBaseRepository<Rol>
     {
-        //Task<List<Rol>> GetByNameAsync(string name);
+        Task<IList<Rol>> GetActivosAsync();
         IQueryable<Rol> GetAllQueryableByName(string name);
         IQueryable<Rol> GetAllQueryable();
 

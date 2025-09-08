@@ -13,10 +13,10 @@ namespace PNetAuthCoreService.Application.Security.Commands.CreateUser
 {
     public record CreateUserCommand() : IRequest<ResultResponse<SecmanCreateUserResponseDto>>
     {
-        [JsonProperty("email")]
-        public string Email { get; init; } = string.Empty;
+       [JsonProperty("email")]
+        public string email { get; init; } = string.Empty;
 
-        [JsonProperty("fullname")]
+       [JsonProperty("fullname")]
         public string fullname { get; init; } = string.Empty;
 
         [JsonProperty("password")]
@@ -32,13 +32,13 @@ namespace PNetAuthCoreService.Application.Security.Commands.CreateUser
         public string comment { get; init; } = string.Empty;
 
         [JsonProperty("send_password_by_email")]
-        public int SendPasswordByEmail { get; init; }
+        public int sendPasswordByEmail { get; init; }
 
         [JsonProperty("is_internal")]
         public bool is_internal { get; init; }
 
         [JsonProperty("roles")]
-        public List<SecmanRol> Roles { get; init; } = new();
+        public List<SecmanRol> roles { get; init; } = new();
     }
 
     public class CreateUserCommandHandler : IRequestHandler<CreateUserCommand, ResultResponse<SecmanCreateUserResponseDto>>

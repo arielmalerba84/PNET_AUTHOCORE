@@ -1,6 +1,7 @@
 ﻿using Mapster;
 using PNet.Framework.Aplication.Common.Wrappers;
 using PNet.Framework.Aplication.Interfaces.Data;
+using PNet.Framework.Helpers.Utilities;
 using PNetAuthCoreService.Application.Interfaces.Repositories;
 using PNetAuthCoreService.Application.Profile.Dto;
 using PNetAuthCoreService.Application.Role.Dto;
@@ -37,7 +38,7 @@ namespace PNetAuthCoreService.Application.Profile.Commands.DeleteProfile
                 var perfilToDelete = await _perfilRepository.GetOneAsync(x => x.Id == command.Id);
 
                 //perfilToDelete!.IsEnabled = false;
-                perfilToDelete!.DateTo = DateTime.UtcNow;
+                perfilToDelete!.DateTo = DateTime.UtcNow.ToArgentinaTime();
                 await _perfilRepository.DeleteAsync(perfilToDelete!);
                 await _unitOfWork.SaveChangesAsync();
                 return perfilToDelete.Adapt<PerfilDto>();

@@ -69,9 +69,9 @@ namespace PNetAuthCoreService.Tests.Infrastructure
         {
             var expectedDto = new HealthCheckDto
             {
-                Service_name = "Secman",
+                service_name = "Secman",
                 status = true,
-                Date = DateTime.UtcNow
+                date = DateTime.UtcNow
             };
 
             _mockClientRestApi
@@ -85,7 +85,7 @@ namespace PNetAuthCoreService.Tests.Infrastructure
             var result = await _secmanApiClient.GetHealthCheck();
 
             Assert.IsTrue(result.Success);
-            Assert.AreEqual("Secman", result.Data.Service_name);
+            Assert.AreEqual("Secman", result.Data.service_name);
             Assert.IsTrue(result.Data.status);
         }
 
@@ -95,17 +95,17 @@ namespace PNetAuthCoreService.Tests.Infrastructure
         {
             var expectedPolicies = new PoliciesDto
             {
-                CountSpecialCharacter = 1,
-                SpecialCharacter = 1,
-                MinimalLengthPassword = 8,
-                CantMinimalLetter = 2,
-                CantMinimalCapitalLetter = 1,
-                CantMinimalNumber = 1,
-                Created = DateTime.UtcNow.AddDays(-1),
-                Updated = DateTime.UtcNow
+                count_special_character = 1,
+                special_character = 1,
+                minimal_length_password = 8,
+                cant_minimal_letter = 2,
+                cant_minimal_capital_letter = 1,
+                cant_minimal_number = 1,
+                created = DateTime.UtcNow.AddDays(-1),
+                updated = DateTime.UtcNow
             };
 
-            var fakeResponse = new SecmanApiResponse<PoliciesDto> { Data = expectedPolicies };
+            var fakeResponse = new SecmanApiResponse<PoliciesDto> { data = expectedPolicies };
 
             _mockClientRestApi
                 .Setup(m => m.GetAsync<SecmanApiResponse<PoliciesDto>>(
@@ -118,7 +118,7 @@ namespace PNetAuthCoreService.Tests.Infrastructure
             var result = await _secmanApiClient.GetPolicies();
 
             Assert.IsTrue(result.Success);
-            Assert.AreEqual(expectedPolicies.MinimalLengthPassword, result.Data.MinimalLengthPassword);
+            Assert.AreEqual(expectedPolicies.minimal_length_password, result.Data.minimal_length_password);
         }
 
 
@@ -127,11 +127,11 @@ namespace PNetAuthCoreService.Tests.Infrastructure
         {
             var expectedUsers = new List<SecmanUserDto>
     {
-        new SecmanUserDto { Id = 1, Email = "user1@test.com", FullName = "User One", Status = "Active" },
-        new SecmanUserDto { Id = 2, Email = "user2@test.com", FullName = "User Two", Status = "Inactive" }
+        new SecmanUserDto { id = 1, email = "user1@test.com", fullname = "User One", status = "Active" },
+        new SecmanUserDto { id = 2, email = "user2@test.com", fullname = "User Two", status = "Inactive" }
     };
 
-            var fakeResponse = new SecmanApiResponse<List<SecmanUserDto>> { Data = expectedUsers };
+            var fakeResponse = new SecmanApiResponse<List<SecmanUserDto>> { data = expectedUsers };
 
             _mockClientRestApi
                 .Setup(m => m.GetAsync<SecmanApiResponse<List<SecmanUserDto>>>(
@@ -145,7 +145,7 @@ namespace PNetAuthCoreService.Tests.Infrastructure
 
             Assert.IsTrue(result.Success);
             Assert.AreEqual(2, result.Data.Count);
-            Assert.AreEqual("user1@test.com", result.Data[0].Email);
+            Assert.AreEqual("user1@test.com", result.Data[0].email);
         }
 
 
@@ -155,35 +155,35 @@ namespace PNetAuthCoreService.Tests.Infrastructure
             // Arrange
             var command = new CreateUserCommand
             {
-                Email = "user@test.com",
+                email = "user@test.com",
                 fullname = "Test User",
                 password = "Pass123!",
                 status_id = 1,
                 organization_id = 10,
                 comment = "Test comment",
-                SendPasswordByEmail = 1,
+                sendPasswordByEmail = 1,
                 is_internal = true,
-                Roles = new List<SecmanRol> { new SecmanRol { Id = 1, Name = "Admin" } }
+                roles = new List<SecmanRol> { new SecmanRol { Id = 1, Name = "Admin" } }
             };
 
             var expectedResponse = new SecmanCreateUserResponseDto
             {
-                Id = 123,
-                Email = command.Email,
-                FullName = command.fullname,
-                StatusId = command.status_id,
-                Comment = command.comment,
-                Created = DateTime.UtcNow.AddMinutes(-10),
-                Updated = DateTime.UtcNow,
-                NumberOfRetries = 0,
-                LastLogin = null
+                id = 123,
+                email = command.email,
+                fullname = command.fullname,
+                status_id = command.status_id,
+                comment = command.comment,
+                created = DateTime.UtcNow.AddMinutes(-10),
+                updated = DateTime.UtcNow,
+                number_of_retries = 0,
+                last_login = null
             };
 
             var apiResponse = new SecmanApiResponse<SecmanCreateUserResponseDto>
             {
-                Code = 200,
-                Message = "User created",
-                Data = expectedResponse
+                code = 200,
+                message = "User created",
+                data = expectedResponse
             };
 
             var expectedUrl = $"{_settings.BaseUrl}/api/v1/application/users/new";
@@ -204,8 +204,8 @@ namespace PNetAuthCoreService.Tests.Infrastructure
 
             // Assert
             Assert.IsTrue(result.Success);
-            Assert.AreEqual(expectedResponse.Id, result.Data.Id);
-            Assert.AreEqual(expectedResponse.Email, result.Data.Email);
+            Assert.AreEqual(expectedResponse.id, result.Data.id);
+            Assert.AreEqual(expectedResponse.email, result.Data.email);
         }
 
         [Test]
@@ -253,19 +253,19 @@ namespace PNetAuthCoreService.Tests.Infrastructure
             var command = new LoginCommand
             {
                 app_name = "TestApp",
-                Email = "user@test.com",
-                Password = "SecurePass123"
+                email = "user@test.com",
+                password = "SecurePass123"
             };
 
             var expectedResponse = new LoginResponseDto
             {
-                Id = 1,
-                Email = command.Email,
-                FullName = "Test User",
-                IsInternal = 1,
-                FileNumber = "12345",
-                Roles = new List<string> { "Admin", "User" },
-                Token = "jwt-token-abc"
+                id = 1,
+                email = command.email,
+                fullname = "Test User",
+                is_internal = 1,
+                file_number = "12345",
+                roles = new List<string> { "Admin", "User" },
+                token = "jwt-token-abc"
             };
 
             var url = $"{_settings.BaseUrl}/api/v1/auth/login";
@@ -286,9 +286,9 @@ namespace PNetAuthCoreService.Tests.Infrastructure
 
             // Assert
             Assert.IsTrue(result.Success);
-            Assert.AreEqual(expectedResponse.Email, result.Data.Email);
-            Assert.AreEqual(expectedResponse.Token, result.Data.Token);
-            Assert.AreEqual(expectedResponse.Roles.Count, result.Data.Roles.Count);
+            Assert.AreEqual(expectedResponse.email, result.Data.email);
+            Assert.AreEqual(expectedResponse.token, result.Data.token);
+            Assert.AreEqual(expectedResponse.roles.Count, result.Data.roles.Count);
         }
 
         [Test]
@@ -378,19 +378,19 @@ namespace PNetAuthCoreService.Tests.Infrastructure
         public async Task LogoutAsync_ShouldReturnApiResponse_WhenCodeIsNot200()
         {
             // Arrange
-            var command = new LogoutCommand { Token = "expired-token-xyz" };
+            var command = new LogoutCommand { token = "expired-token-xyz" };
 
             var apiResponse = new LogoutResponseDto
             {
-                Code = 401,
-                Message = "Unauthorized"
+                code = 401,
+                message = "Unauthorized"
             };
 
             var url = $"{_settings.BaseUrl}/api/v1/auth/logout";
             var headers = new Dictionary<string, object>
                 {
                     { "x-api-key", _settings.ApiKey },
-                    { "bearerToken", command.Token }
+                    { "bearerToken", command.token }
                 };
 
             _mockClientRestApi
@@ -408,15 +408,15 @@ namespace PNetAuthCoreService.Tests.Infrastructure
 
             // Assert
             Assert.IsTrue(result.Success);
-            Assert.AreEqual(401, result.Data.Code);
-            Assert.AreEqual("Unauthorized", result.Data.Message);
+            Assert.AreEqual(401, result.Data.code);
+            Assert.AreEqual("Unauthorized", result.Data.message);
         }
 
         [Test]
         public async Task LogoutAsync_ShouldReturnDefaultSuccessResponse_WhenCodeIs200OrNull()
         {
             // Arrange
-            var command = new LogoutCommand { Token = "valid-token-abc" };
+            var command = new LogoutCommand { token = "valid-token-abc" };
 
             var apiResponse = new LogoutResponseDto(); // Simula respuesta vacía o sin código
 
@@ -424,7 +424,7 @@ namespace PNetAuthCoreService.Tests.Infrastructure
             var headers = new Dictionary<string, object>
             {
                 { "x-api-key", _settings.ApiKey },
-                { "bearerToken", command.Token }
+                { "bearerToken", command.token }
             };
 
             _mockClientRestApi
@@ -442,8 +442,8 @@ namespace PNetAuthCoreService.Tests.Infrastructure
 
             // Assert
             Assert.IsTrue(result.Success);
-            Assert.AreEqual(200, result.Data.Code);
-            Assert.AreEqual("Logout successful", result.Data.Message);
+            Assert.AreEqual(200, result.Data.code);
+            Assert.AreEqual("Logout successful", result.Data.message);
         }
 
 

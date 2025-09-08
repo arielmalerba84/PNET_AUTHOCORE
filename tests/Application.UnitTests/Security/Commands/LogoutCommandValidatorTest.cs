@@ -30,11 +30,11 @@ namespace PNetAuthCoreService.Tests.Application.Security.Commands
         public void Validator_Should_Fail_When_Token_Is_Empty()
         {
             var validator = new LogoutCommandValidator();
-            var command = new LogoutCommand { Token = "" };
+            var command = new LogoutCommand { token = "" };
 
             var result = validator.TestValidate(command);
 
-            result.ShouldHaveValidationErrorFor(c => c.Token)
+            result.ShouldHaveValidationErrorFor(c => c.token)
                 .WithErrorMessage("El token es obligatorio para cerrar sesión.");
         }
 
@@ -42,11 +42,11 @@ namespace PNetAuthCoreService.Tests.Application.Security.Commands
         public void Validator_Should_Pass_When_Token_Is_Provided()
         {
             var validator = new LogoutCommandValidator();
-            var command = new LogoutCommand { Token = "fake-token" };
+            var command = new LogoutCommand { token = "fake-token" };
 
             var result = validator.TestValidate(command);
 
-            result.ShouldNotHaveValidationErrorFor(c => c.Token);
+            result.ShouldNotHaveValidationErrorFor(c => c.token);
         }
 
         // ----------------------------
@@ -56,11 +56,11 @@ namespace PNetAuthCoreService.Tests.Application.Security.Commands
         public async Task Handle_Should_Call_LogoutAsync_And_Return_Result()
         {
             // Arrange
-            var command = new LogoutCommand { Token = "fake-token" };
+            var command = new LogoutCommand { token = "fake-token" };
 
             var expectedResponse = ResultResponse<LogoutResponseDto>.Ok(new LogoutResponseDto
             {
-                Message = "Logout exitoso"
+                message = "Logout exitoso"
             });
 
             _secmanApiClientMock
@@ -72,7 +72,7 @@ namespace PNetAuthCoreService.Tests.Application.Security.Commands
 
             // Assert
             Assert.IsTrue(result.Success); // propiedad correcta
-            Assert.AreEqual("Logout exitoso", result.Data.Message);
+            Assert.AreEqual("Logout exitoso", result.Data.message);
 
             _secmanApiClientMock.Verify(c => c.LogoutAsync(command), Times.Once);
         }

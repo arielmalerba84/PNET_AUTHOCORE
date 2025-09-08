@@ -1,6 +1,7 @@
 ﻿using Microsoft.AspNetCore.Http;
 using Microsoft.EntityFrameworkCore;
 using PNet.Framework.Domain.Common;
+using PNet.Framework.Helpers.Utilities;
 using PNet.Framework.Infrastructure.Data;
 using PNetAuthCoreService.Domain.Entities;
 using PNetAuthCoreService.Infrastructure.Data.Configurations;
@@ -103,7 +104,7 @@ namespace PNetAuthCoreService.Infrastructure.Data
                     TableName = entry.Metadata.GetTableName()!,
                     UserName = _currentUser,
                     Operation = entry.State.ToString(),
-                    OperationDate = DateTime.UtcNow,
+                    OperationDate = DateTime.UtcNow.ToArgentinaTime(),
                     TransactionID = _transactionId,
                     Code = entityType.Name
                 };

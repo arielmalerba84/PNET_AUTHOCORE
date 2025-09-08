@@ -1,6 +1,7 @@
 ﻿using FluentValidation.TestHelper;
 using Moq;
 using NUnit.Framework;
+using PNet.Framework.Helpers.Utilities;
 using PNetAuthCoreService.Application.Interfaces.Repositories;
 using PNetAuthCoreService.Application.Profile.Commands.CreateProfile;
 using PNetAuthCoreService.Domain.Entities;
@@ -40,8 +41,8 @@ namespace PNetauthCoreService.Application.UnitTests.Profile.Commands
             Name = "",
             Description = "Test",
             PNetSystemId = 1,
-            DateFrom = DateTime.UtcNow,
-            CreatedAt = DateTime.UtcNow,
+            DateFrom = DateTime.UtcNow.ToArgentinaTime(),
+            CreatedAt = DateTime.UtcNow.ToArgentinaTime(),
             IsEnabled = true,
             IsDeleted = false
         };
@@ -60,8 +61,8 @@ namespace PNetauthCoreService.Application.UnitTests.Profile.Commands
             Name = new string('a', 101), // más de 100 caracteres
             Description = "Test",
             PNetSystemId = 1,
-            DateFrom = DateTime.UtcNow,
-            CreatedAt = DateTime.UtcNow,
+            DateFrom = DateTime.UtcNow.ToArgentinaTime(),
+            CreatedAt = DateTime.UtcNow.ToArgentinaTime(),
             IsEnabled = true,
             IsDeleted = false
         };
@@ -80,8 +81,8 @@ namespace PNetauthCoreService.Application.UnitTests.Profile.Commands
             Name = "Nombre válido",
             Description = "",
             PNetSystemId = 1,
-            DateFrom = DateTime.UtcNow,
-            CreatedAt = DateTime.UtcNow,
+            DateFrom = DateTime.UtcNow.ToArgentinaTime(),
+            CreatedAt = DateTime.UtcNow.ToArgentinaTime(),
             IsEnabled = true,
             IsDeleted = false
         };
@@ -100,8 +101,8 @@ namespace PNetauthCoreService.Application.UnitTests.Profile.Commands
             Name = "Nombre válido",
             Description = new string('b', 101),
             PNetSystemId = 1,
-            DateFrom = DateTime.UtcNow,
-            CreatedAt = DateTime.UtcNow,
+            DateFrom = DateTime.UtcNow.ToArgentinaTime(),
+            CreatedAt = DateTime.UtcNow.ToArgentinaTime(),
             IsEnabled = true,
             IsDeleted = false
         };
@@ -125,8 +126,8 @@ namespace PNetauthCoreService.Application.UnitTests.Profile.Commands
             Name = duplicateName,
             Description = "desc",
             PNetSystemId = 1,
-            DateFrom = DateTime.UtcNow,
-            CreatedAt = DateTime.UtcNow,
+            DateFrom = DateTime.UtcNow.ToArgentinaTime(),
+            CreatedAt = DateTime.UtcNow.ToArgentinaTime(),
             IsEnabled = true,
             IsDeleted = false
         };
@@ -145,8 +146,8 @@ namespace PNetauthCoreService.Application.UnitTests.Profile.Commands
             Name = "Nombre válido",
             Description = "Descripción válida",
             PNetSystemId = 0,
-            DateFrom = DateTime.UtcNow,
-            CreatedAt = DateTime.UtcNow,
+            DateFrom = DateTime.UtcNow.ToArgentinaTime(),
+            CreatedAt = DateTime.UtcNow.ToArgentinaTime(),
             IsEnabled = true,
             IsDeleted = false
         };
@@ -167,7 +168,7 @@ namespace PNetauthCoreService.Application.UnitTests.Profile.Commands
             Description = "Descripción válida",
             PNetSystemId = 1,
             DateFrom = default,
-            CreatedAt = DateTime.UtcNow,
+            CreatedAt = DateTime.UtcNow.ToArgentinaTime(),
             IsEnabled = true,
             IsDeleted = false
         };
@@ -186,8 +187,8 @@ namespace PNetauthCoreService.Application.UnitTests.Profile.Commands
             Name = "Nombre válido",
             Description = "Descripción válida",
             PNetSystemId = 1,
-            DateFrom = DateTime.UtcNow.AddMinutes(5), // fecha en el futuro
-            CreatedAt = DateTime.UtcNow,
+            DateFrom = DateTime.UtcNow.ToArgentinaTime().AddMinutes(5), // fecha en el futuro
+            CreatedAt = DateTime.UtcNow.ToArgentinaTime(),
             IsEnabled = true,
             IsDeleted = false
         };
@@ -195,7 +196,7 @@ namespace PNetauthCoreService.Application.UnitTests.Profile.Commands
         var result = await _validator.TestValidateAsync(command);
 
         result.ShouldHaveValidationErrorFor(x => x.DateFrom)
-              .WithErrorMessage($"El campo DateFrom no puede ser una fecha posterior a la fecha actual {DateTime.UtcNow:dd/MM/yyyy}");
+              .WithErrorMessage($"El campo DateFrom no puede ser una fecha posterior a la fecha actual {DateTime.UtcNow.ToArgentinaTime():dd/MM/yyyy}");
     }
 
     [Test]
@@ -206,7 +207,7 @@ namespace PNetauthCoreService.Application.UnitTests.Profile.Commands
             Name = "Nombre válido",
             Description = "Descripción válida",
             PNetSystemId = 1,
-            DateFrom = DateTime.UtcNow,
+            DateFrom = DateTime.UtcNow.ToArgentinaTime(),
             CreatedAt = default,
             IsEnabled = true,
             IsDeleted = false
@@ -226,8 +227,8 @@ namespace PNetauthCoreService.Application.UnitTests.Profile.Commands
             Name = "Nombre válido",
             Description = "Descripción válida",
             PNetSystemId = 1,
-            DateFrom = DateTime.UtcNow,
-            CreatedAt = DateTime.UtcNow.AddMinutes(10), // fecha futura
+            DateFrom = DateTime.UtcNow.ToArgentinaTime(),
+            CreatedAt = DateTime.UtcNow.ToArgentinaTime().AddMinutes(10), // fecha futura
             IsEnabled = true,
             IsDeleted = false
         };
@@ -235,7 +236,7 @@ namespace PNetauthCoreService.Application.UnitTests.Profile.Commands
         var result = await _validator.TestValidateAsync(command);
 
         result.ShouldHaveValidationErrorFor(x => x.CreatedAt)
-              .WithErrorMessage($"El campo CreatedAt no puede ser una fecha posterior a la fecha actual {DateTime.UtcNow:dd/MM/yyyy}");
+              .WithErrorMessage($"El campo CreatedAt no puede ser una fecha posterior a la fecha actual {DateTime.UtcNow.ToArgentinaTime():dd/MM/yyyy}");
     }
 
     [Test]
@@ -246,8 +247,8 @@ namespace PNetauthCoreService.Application.UnitTests.Profile.Commands
             Name = "Nombre válido",
             Description = "Descripción válida",
             PNetSystemId = 1,
-            DateFrom = DateTime.UtcNow,
-            CreatedAt = DateTime.UtcNow,
+            DateFrom = DateTime.UtcNow.ToArgentinaTime(),
+            CreatedAt = DateTime.UtcNow.ToArgentinaTime(),
             IsEnabled = false,
             IsDeleted = false
         };
@@ -266,8 +267,8 @@ namespace PNetauthCoreService.Application.UnitTests.Profile.Commands
             Name = "Nombre válido",
             Description = "Descripción válida",
             PNetSystemId = 1,
-            DateFrom = DateTime.UtcNow,
-            CreatedAt = DateTime.UtcNow,
+            DateFrom = DateTime.UtcNow.ToArgentinaTime(),
+            CreatedAt = DateTime.UtcNow.ToArgentinaTime(),
             IsEnabled = true,
             IsDeleted = true
         };
@@ -289,7 +290,7 @@ namespace PNetauthCoreService.Application.UnitTests.Profile.Commands
                 .Setup(r => r.ExistsAsync(It.IsAny<int>()))
                 .ReturnsAsync(true); // El SystemId existe
 
-            var now = DateTime.UtcNow;
+            var now = DateTime.UtcNow.ToArgentinaTime();
 
             var command = new CreateProfileCommand
             {

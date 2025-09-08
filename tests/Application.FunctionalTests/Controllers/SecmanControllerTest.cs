@@ -42,8 +42,8 @@ namespace PNetAuthCoreService.Tests.Controllers
         [Test]
         public async Task Login_ShouldReturnLoginResponse()
         {
-            var command = new LoginCommand { app_name = "TestApp", Email = "user@test.com", Password = "123456" };
-            var expected = new LoginResponseDto { Id = 1, Email = command.Email, FullName = "Test User", Token = "jwt-token" };
+            var command = new LoginCommand { app_name = "TestApp", email = "user@test.com", password = "123456" };
+            var expected = new LoginResponseDto { id = 1, email = command.email, fullname = "Test User", token = "jwt-token" };
 
             _mockSender.Setup(s => s.Send(command, It.IsAny<CancellationToken>()))
                        .ReturnsAsync(ResultResponse<LoginResponseDto>.Ok(expected));
@@ -51,7 +51,7 @@ namespace PNetAuthCoreService.Tests.Controllers
             var result = await _controller.Login(_mockSender.Object, command);
 
             Assert.IsTrue(result.Success);
-            Assert.AreEqual("jwt-token", result.Data.Token);
+            Assert.AreEqual("jwt-token", result.Data.token);
         }
         #endregion
 
@@ -76,8 +76,8 @@ namespace PNetAuthCoreService.Tests.Controllers
         [Test]
         public async Task Logout_ShouldReturnLogoutResponse()
         {
-            var command = new LogoutCommand { Token = "logout-token" };
-            var expected = new LogoutResponseDto { Code = 200, Message = "Logout successful" };
+            var command = new LogoutCommand { token = "logout-token" };
+            var expected = new LogoutResponseDto { code = 200, message = "Logout successful" };
 
             _mockSender.Setup(s => s.Send(command, It.IsAny<CancellationToken>()))
                        .ReturnsAsync(ResultResponse<LogoutResponseDto>.Ok(expected));
@@ -85,7 +85,7 @@ namespace PNetAuthCoreService.Tests.Controllers
             var result = await _controller.Logout(_mockSender.Object, command);
 
             Assert.IsTrue(result.Success);
-            Assert.AreEqual("Logout successful", result.Data.Message);
+            Assert.AreEqual("Logout successful", result.Data.message);
         }
         #endregion
 
@@ -127,8 +127,8 @@ namespace PNetAuthCoreService.Tests.Controllers
         [Test]
         public async Task CreateUser_ShouldReturnCreatedUser()
         {
-            var command = new CreateUserCommand { Email = "new@user.com", fullname = "New User" };
-            var expected = new SecmanCreateUserResponseDto { Email = command.Email };
+            var command = new CreateUserCommand { email = "new@user.com", fullname = "New User" };
+            var expected = new SecmanCreateUserResponseDto { email = command.email };
 
             _mockSender.Setup(s => s.Send(command, It.IsAny<CancellationToken>()))
                        .ReturnsAsync(ResultResponse<SecmanCreateUserResponseDto>.Ok(expected));
@@ -136,7 +136,7 @@ namespace PNetAuthCoreService.Tests.Controllers
             var result = await _controller.CreateUser(_mockSender.Object, command);
 
             Assert.IsTrue(result.Success);
-            Assert.AreEqual("new@user.com", result.Data.Email);
+            Assert.AreEqual("new@user.com", result.Data.email);
         }
         #endregion
 
@@ -179,9 +179,9 @@ namespace PNetAuthCoreService.Tests.Controllers
         {
             var expected = new HealthCheckDto
             {
-                Service_name = "SecmanService",
+                service_name = "SecmanService",
                 status = true,
-                Date = DateTime.UtcNow
+                date = DateTime.UtcNow
             };
 
             _mockSender.Setup(s => s.Send(It.IsAny<GetHealthCheckQuery>(), It.IsAny<CancellationToken>()))
@@ -191,7 +191,7 @@ namespace PNetAuthCoreService.Tests.Controllers
 
             Assert.IsTrue(result.Success);
             Assert.IsTrue(result.Data.status);
-            Assert.AreEqual("SecmanService", result.Data.Service_name);
+            Assert.AreEqual("SecmanService", result.Data.service_name);
         }
         #endregion
 
@@ -201,9 +201,9 @@ namespace PNetAuthCoreService.Tests.Controllers
         {
             var expected = new PoliciesDto
             {
-                CountSpecialCharacter = 2,
-                MinimalLengthPassword = 8,
-                Message = "Política actualizada"
+                count_special_character = 2,
+                minimal_length_password = 8,
+                message = "Política actualizada"
             };
 
             _mockSender.Setup(s => s.Send(It.IsAny<GetPoliciesQuery>(), It.IsAny<CancellationToken>()))
@@ -212,9 +212,9 @@ namespace PNetAuthCoreService.Tests.Controllers
             var result = await _controller.GetPolicies(_mockSender.Object);
 
             Assert.IsTrue(result.Success);
-            Assert.AreEqual(8, result.Data.MinimalLengthPassword);
-            Assert.AreEqual(2, result.Data.CountSpecialCharacter);
-            Assert.AreEqual("Política actualizada", result.Data.Message);
+            Assert.AreEqual(8, result.Data.minimal_length_password);
+            Assert.AreEqual(2, result.Data.count_special_character);
+            Assert.AreEqual("Política actualizada", result.Data.message);
         }
         #endregion
 
@@ -222,7 +222,7 @@ namespace PNetAuthCoreService.Tests.Controllers
         [Test]
         public async Task GetUsers_ShouldReturnUserList()
         {
-            var expected = new List<SecmanUserDto> { new() { Email = "user@test.com" } };
+            var expected = new List<SecmanUserDto> { new() { email = "user@test.com" } };
 
             _mockSender.Setup(s => s.Send(It.IsAny<GetSecmanUsersQuery>(), It.IsAny<CancellationToken>()))
                        .ReturnsAsync(ResultResponse<List<SecmanUserDto>>.Ok(expected));
@@ -231,7 +231,7 @@ namespace PNetAuthCoreService.Tests.Controllers
 
             Assert.IsTrue(result.Success);
             Assert.AreEqual(1, result.Data.Count);
-            Assert.AreEqual("user@test.com", result.Data[0].Email);
+            Assert.AreEqual("user@test.com", result.Data[0].email);
         }
         #endregion
 

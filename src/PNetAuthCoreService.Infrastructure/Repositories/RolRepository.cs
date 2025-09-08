@@ -1,4 +1,5 @@
 ﻿using Microsoft.EntityFrameworkCore;
+using PNet.Framework.Helpers.Utilities;
 using PNet.Framework.Infrastructure.Repositories;
 using PNetAuthCoreService.Application.Interfaces.Repositories;
 using PNetAuthCoreService.Domain.Entities;
@@ -37,6 +38,16 @@ namespace PNetAuthCoreService.Infrastructure.Repositories
         {
             return await _dbSet
                 .Where(r => roleIds.Contains(r.Id) && !r.IsDeleted)
+                .ToListAsync();
+        }
+
+        public async Task<IList<Rol>> GetActivosAsync()
+        {
+            var now = DateTime.UtcNow.ToArgentinaTime();
+            return await _dbSet
+                .Where(r => !r.IsDeleted
+                            && r.DateFrom <= now
+                            && (r.DateTo == null || r.DateTo > now))
                 .ToListAsync();
         }
     }

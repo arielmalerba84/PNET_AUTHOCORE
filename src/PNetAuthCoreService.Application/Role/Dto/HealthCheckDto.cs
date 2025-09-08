@@ -8,11 +8,11 @@ namespace PNetAuthCoreService.Application.Role.Dto
 {
     public class HealthCheckDto
     {
-       public string Service_name { get; set; } = string.Empty; 
+       public string service_name { get; set; } = string.Empty; 
        
        public bool status { get; set; } 
 
-       public DateTime Date { get; set; }
+       public DateTime date { get; set; }
 
     }
 }
