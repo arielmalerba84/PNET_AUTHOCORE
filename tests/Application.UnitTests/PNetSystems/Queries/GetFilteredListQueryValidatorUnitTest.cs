@@ -58,7 +58,7 @@ namespace PNetauthCoreService.Application.UnitTests.PNetSystems.Queries
 
             // Assert
             result.ShouldHaveValidationErrorFor(x => x.Name)
-                .WithErrorMessage("El nombre no debe tener mas de 100 caracteres");
+                .WithErrorMessage("El nombre no debe tener mas de 100 caracteres.");
         }
 
         [Test]
@@ -77,7 +77,7 @@ namespace PNetauthCoreService.Application.UnitTests.PNetSystems.Queries
 
             // Assert
             result.ShouldHaveValidationErrorFor(x => x.Name)
-                .WithErrorMessage("El nombre es obligatorio");
+                .WithErrorMessage("El nombre es obligatorio.");
         }
 
         [Test]
@@ -96,7 +96,7 @@ namespace PNetauthCoreService.Application.UnitTests.PNetSystems.Queries
 
             // Assert
             result.ShouldHaveValidationErrorFor(x => x.PageNumber)
-                .WithErrorMessage("PageNumber at least greater than or equal to 1.");
+                .WithErrorMessage("PageNumber debe ser mayor igual a 1.");
         }
 
         [Test]
@@ -115,7 +115,7 @@ namespace PNetauthCoreService.Application.UnitTests.PNetSystems.Queries
 
             // Assert
             result.ShouldHaveValidationErrorFor(x => x.PageSize)
-                .WithErrorMessage("PageSize at least greater than or equal to 1.");
+                .WithErrorMessage("PageSize debe ser mayor igual a 1.");
         }
 
         [Test]
@@ -134,7 +134,7 @@ namespace PNetauthCoreService.Application.UnitTests.PNetSystems.Queries
 
             // Assert
             result.ShouldHaveValidationErrorFor(x => x.PageNumber)
-                .WithErrorMessage("PageNumber at least greater than or equal to 1.");
+                .WithErrorMessage("PageNumber debe ser mayor igual a 1.");
         }
 
         [Test]
@@ -153,7 +153,7 @@ namespace PNetauthCoreService.Application.UnitTests.PNetSystems.Queries
 
             // Assert
             result.ShouldHaveValidationErrorFor(x => x.PageSize)
-                .WithErrorMessage("PageSize at least greater than or equal to 1.");
+                .WithErrorMessage("PageSize debe ser mayor igual a 1.");
         }
     }
 }

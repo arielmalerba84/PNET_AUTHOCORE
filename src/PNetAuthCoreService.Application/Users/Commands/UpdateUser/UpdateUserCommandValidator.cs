@@ -20,13 +20,14 @@ namespace PNetAuthCoreService.Application.Users.Commands.UpdateUser
 
 
             RuleFor(x => x.Email)
-      .NotEmpty().WithMessage("El Email es obligatorio")
+            .NotEmpty().WithMessage("El Email es obligatorio")
+            .EmailAddress().WithMessage("El formato del email no es válido.")
             .MaximumLength(100).WithMessage("El Email no debe tener mas de 150 caracteres")
-          .MustAsync(async (command, Email, cancellation) =>
-          {
-              var existingUser = await _userRepository.GetOneAsync(r => r.Email.ToLower() == Email.ToLower());
-              return existingUser == null;
-          }).WithMessage("Ya existe un Usuario con ese Email.");
+              .MustAsync(async (command, Email, cancellation) =>
+              {
+                  var existingUser = await _userRepository.GetOneAsync(r => r.Email.ToLower() == Email.ToLower());
+                  return existingUser == null;
+              }).WithMessage("Ya existe un Usuario con ese Email.");
 
 
 
