@@ -17,6 +17,7 @@ builder.WebHost.ConfigureKestrel(serverOptions =>
 builder.Services.AddApplicationServices();
 builder.Services.AddInfrastructureServices(builder.Configuration);
 builder.Services.AddWebServices();
+//builder.Services.AddSwaggerServices();
 
 var app = builder.Build();
 

@@ -11,9 +11,9 @@ namespace PNetAuthCoreService.Domain.Entities
     public class UserPNetSystemProfile : BaseEntity, ISoftDeletable
     {
         public int UserPNetSystemId { get; set; }
-        public UserPnetSystem UserPnetSystem { get; set; } = new UserPnetSystem();
+        public virtual UserPnetSystem? UserPnetSystem { get; set; } 
         public int ProfileId { get; set; }
-        public Perfil Perfil { get; set; } = new Perfil();
+        public virtual Perfil? Perfil { get; set; }
         public DateTime DateFrom { get; set; }
         public DateTime? DateTo { get; set; }
         public DateTime AssignmentDate { get; set; }

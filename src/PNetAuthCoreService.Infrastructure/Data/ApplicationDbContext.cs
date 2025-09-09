@@ -28,6 +28,10 @@ namespace PNetAuthCoreService.Infrastructure.Data
         public DbSet<PerfilRol> PerfilRoles => Set<PerfilRol>();
         public DbSet<AuditLog> AuditLogs => Set<AuditLog>();
 
+        public DbSet<UserPnetSystem> UserPnetSystems => Set<UserPnetSystem>();
+
+        public DbSet<UserPNetSystemProfile> UserPNetSystemProfiles => Set<UserPNetSystemProfile>();
+
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
         modelBuilder.ApplyConfiguration(new PerfilConfiguration());

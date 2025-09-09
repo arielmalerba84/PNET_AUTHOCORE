@@ -68,29 +68,7 @@ namespace PNetAuthCoreService.Api.Controllers
             return sender.Send(query);
         }
 
-        [HttpPost("internal")]
-        public async Task<IActionResult> CreateInternalUser([FromBody] InternalUserDto request)
-        {
-            var command = new CreateInternalUserCommand(request);
-            var result = await _mediator.Send(command);
-
-            if (!result.Success)
-                return BadRequest(result);
-
-            return Ok(result);
-        }
-
-        [HttpPost("Usuario Externo")]
-        public async Task<IActionResult> CreateExternalUser([FromBody] ExternalUserDto request)
-        {
-            var command = new CreateExternalUserCommand(request);
-            var result = await _mediator.Send(command);
-
-            if (!result.Success)
-                return BadRequest(result);
-
-            return Ok(result);
-        }
+       
 
 
 

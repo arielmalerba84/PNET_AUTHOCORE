@@ -19,9 +19,7 @@ namespace PNetAuthCoreService.Domain.Entities
 
 
 
-        //[Key]
-       // public int SystemId { get; set; }
-
+    
         public string Name { get; set; } = string.Empty;
         public string? Description { get; set; }
         public string SystemXApiKey { get; set; } = string.Empty;
@@ -30,6 +28,6 @@ namespace PNetAuthCoreService.Domain.Entities
         public DateTime? UpdateAt { get; set; }
         public bool IsEnabled { get; set; } = true;
         public ICollection<Perfil> Perfiles { get; set; } = new List<Perfil>();
-
+      
     }
 }

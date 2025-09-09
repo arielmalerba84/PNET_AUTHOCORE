@@ -18,6 +18,7 @@ namespace PNetAuthCoreService.Infrastructure.Data.Configurations
             builder.HasKey(p => p.Id);
 
             builder.Property(p => p.Name)
+                .IsUnicode(false)
                    .HasMaxLength(100)
                    .IsRequired();
 
@@ -46,6 +47,11 @@ namespace PNetAuthCoreService.Infrastructure.Data.Configurations
                  .WithMany() 
                  .HasForeignKey(p => p.PNetSystemId)
                  .OnDelete(DeleteBehavior.Restrict);
+
+            builder.Property(p => p.ProfileCode)
+                .IsUnicode(false)
+                   .HasMaxLength(20)
+                   .IsRequired();
         }
     }
 }

@@ -30,7 +30,8 @@ namespace PNetAuthCoreService.Infrastructure.Data.Configurations
             builder.HasOne(ups => ups.PNetSystem)
                 .WithMany()
                 .HasForeignKey(ups => ups.PNetSystemId)
-                .OnDelete(DeleteBehavior.Cascade);
+                .OnDelete(DeleteBehavior.Cascade)
+                .IsRequired();
         }
     }
 }

@@ -60,7 +60,8 @@ public static class DependencyInjection
         services.AddScoped<IPerfilRepository, PerfilRepository>();
         services.AddScoped<IProfileRoleRepository, ProfileRoleRepository>();
         services.AddScoped<IUserStatesRepository, UserStateRepository>();
-
+        services.AddScoped<IUserPnetSystemProfileRepository, UserPnetSystemProfileRepository>();
+        services.AddScoped<IUserPnetSystemRepository, UserPnetSystemRepository>();
 
         // Secman & HTTP client REST
 
@@ -81,7 +82,8 @@ public static class DependencyInjection
         });
 
         services.AddScoped<IClientRestApi, ClientRestApi>();
-        services.AddScoped<ISecmanApiClient,SecmanApiClient>();
+        services.AddScoped<ISecmanApiClient, SecmanApiClient>();
+        services.AddScoped<IApiKeyService, ApiKeyService>();
 
         services.AddScoped<IRequestHandler<CreateInternalUserCommand, ResultResponse<CreateUserResponseDto>>,
                 CreateInternalUserCommandHandler>();

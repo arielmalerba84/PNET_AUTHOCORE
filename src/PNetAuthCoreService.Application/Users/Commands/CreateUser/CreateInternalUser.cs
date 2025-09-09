@@ -11,6 +11,7 @@ using PNetAuthCoreService.Domain.Entities;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
+using System.Globalization;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
@@ -35,6 +36,9 @@ namespace PNetAuthCoreService.Application.Users.Commands.CreateUser
 
         private readonly IUserRepository _userRepository;
         private readonly IPnetSystemRepository _netSystemRepository;
+        private readonly IPerfilRepository _perfilRepository;
+        private readonly IUserPnetSystemRepository _userPnetSystemRepository;
+        private readonly IUserPnetSystemProfileRepository _userPNetSystemProfileRepository;
         private readonly IUnitOfWork _unitOfWork;
 
         private readonly ILogger<CreateInternalUserCommandHandler> _logger;
@@ -42,7 +46,9 @@ namespace PNetAuthCoreService.Application.Users.Commands.CreateUser
 
 
         public CreateInternalUserCommandHandler(IUserRepository userRepository, IUnitOfWork unitOfWork, ISecmanApiClient secmanApiClient,
-            ILogger<CreateInternalUserCommandHandler> logger, IPnetSystemRepository netSystemRepository)
+            ILogger<CreateInternalUserCommandHandler> logger, IPnetSystemRepository netSystemRepository, IPerfilRepository perfilRepository,
+              IUserPnetSystemRepository userPnetSystemRepository,
+           IUserPnetSystemProfileRepository userPNetSystemProfileRepository)
 
 
         {
@@ -52,6 +58,9 @@ namespace PNetAuthCoreService.Application.Users.Commands.CreateUser
             _secmanApiClient = secmanApiClient;
             _logger = logger;
               _netSystemRepository = netSystemRepository;
+            _perfilRepository = perfilRepository;
+            _userPnetSystemRepository = userPnetSystemRepository;
+            _userPNetSystemProfileRepository = userPNetSystemProfileRepository;
 
         }
         public async Task<ResultResponse<CreateUserResponseDto>> Handle(CreateInternalUserCommand request, CancellationToken cancellationToken)
@@ -64,24 +73,41 @@ namespace PNetAuthCoreService.Application.Users.Commands.CreateUser
             {
                 _logger.LogInformation("Iniciando proceso de alta de usuario interno: {Email}", request.Request.Email);
 
-
+                var username = request.Request.Email.Split('@')[0];
+                
 
                 // 1. Verificar si el usuario ya existe en AuthCore
-                var existingUser = await _userRepository.GetOneAsync(r => r.Email.ToLower() == request.Request.Email.ToLower());
-                if (existingUser != null)
+                var existingUserEmail = await _userRepository.GetOneAsync(r => r.Email.ToLower() == request.Request.Email.ToLower());
+                if (existingUserEmail != null)
                 {
                     _logger.LogWarning("El usuario {Email} ya existe en AuthCore", request.Request.Email);
                     return ResultResponse<CreateUserResponseDto>.Failure(
-                        new Error(ErrorCodeResponse.FieldDataInvalid, "El usuario ya existe en el sistema"));
+                        new Error(ErrorCodeResponse.FieldDataInvalid, "El email ya se encuentra registrado en el sistema"));
+                }
+
+                var existingUserName = await _userRepository.GetOneAsync(r => r.UserName.ToLower() == username.ToLower());
+                if (existingUserName != null)
+                {
+                    _logger.LogWarning("El username {username} ya existe en AuthCore", username);
+                    return ResultResponse<CreateUserResponseDto>.Failure(
+                        new Error(ErrorCodeResponse.FieldDataInvalid, "El username ya se encuentra registrado en el sistema"));
                 }
 
 
-                var existingSystem = await _netSystemRepository.GetOneAsync(s => s.SystemCode.ToLower() != request.Request.SystemCode.ToLower());
-                if (existingSystem != null)
+                var existingSystem = await _netSystemRepository.GetOneAsync(s => s.SystemCode.ToLower() == request.Request.SystemCode.ToLower());
+                if (existingSystem == null)
                 {
                     _logger.LogWarning("El sistema {SystemCode} no existe en AuthCore", request.Request.SystemCode);
                     return ResultResponse<CreateUserResponseDto>.Failure(
                         new Error(ErrorCodeResponse.FieldDataInvalid, "Verifiqe codigo de sistema"));
+                }
+
+                var existingProfile = await _perfilRepository.GetOneAsync(s => s.ProfileCode.ToLower() == request.Request.ProfileCode.ToLower());
+                if (existingProfile == null)
+                {
+                    _logger.LogWarning("El perfil {ProfileCode} no existe en AuthCore", request.Request.ProfileCode);
+                    return ResultResponse<CreateUserResponseDto>.Failure(
+                        new Error(ErrorCodeResponse.FieldDataInvalid, "Verifiqe codigo de perfil"));
                 }
 
                 // 2. Verificar en Secman
@@ -113,14 +139,14 @@ namespace PNetAuthCoreService.Application.Users.Commands.CreateUser
                     // Caso 2: Usuario existe en Secman con estado 2 (activo)
                     if (secmanUser.Status == "2")
                     {
-                        var result = await CreateUserInAuthCore(request, true, cancellationToken);
+                        var result = await CreateUserInAuthCore(request, existingSystem, existingProfile, false, cancellationToken);
                         await _unitOfWork.CommitAsync();
                         return result;
                     }
                 }
 
                 // Caso 3: Usuario no existe en Secman - crear en ambos sistemas
-                var createResult = await CreateUserInBothSystems(request, cancellationToken);
+                var createResult = await CreateUserInBothSystems(request, existingSystem, existingProfile, cancellationToken);
                 await _unitOfWork.CommitAsync();
                 return createResult;
             }
@@ -135,13 +161,15 @@ namespace PNetAuthCoreService.Application.Users.Commands.CreateUser
         }
 
         private async Task<ResultResponse<CreateUserResponseDto>> CreateUserInBothSystems(
-           CreateInternalUserCommand command, CancellationToken cancellationToken)
+           CreateInternalUserCommand command, PnetSystem system, Perfil profile, CancellationToken cancellationToken)
         {
+           
             // Crear en Secman primero
             var secmanCommand = new PNetAuthCoreService.Application.Security.Commands.CreateUser.CreateUserCommand
             {
                 email = command.Request.Email,
-                fullname = command.Request.Email, // Para internos usar email como fullname
+                fullname = CultureInfo.CurrentCulture.TextInfo.ToTitleCase(
+    command.Request.Email.Split('@')[0].Replace('.', ' ').ToLower()), 
                 password = _secmanApiClient.GeneratePasswordAsync().Result.Data.Password,
                 status_id = 2, // Activo
                 organization_id = 1, // ProvincialNET (valor por defecto)
@@ -170,11 +198,12 @@ namespace PNetAuthCoreService.Application.Users.Commands.CreateUser
             //}
 
             // Crear en AuthCore
-            return await CreateUserInAuthCore(command, true, cancellationToken);
+            return await CreateUserInAuthCore(command, system, profile, false, cancellationToken);
+        
         }
 
         private async Task<ResultResponse<CreateUserResponseDto>> CreateUserInAuthCore(
-            CreateInternalUserCommand command, bool isInternal, CancellationToken cancellationToken)
+            CreateInternalUserCommand command, PnetSystem system, Perfil profile, bool isInternal, CancellationToken cancellationToken)
         {
             // Lógica para crear usuario en AuthCore
             var user = new User
