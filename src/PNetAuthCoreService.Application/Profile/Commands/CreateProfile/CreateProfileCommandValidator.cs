@@ -1,4 +1,5 @@
-﻿using PNetAuthCoreService.Application.Interfaces.Repositories;
+﻿using PNet.Framework.Helpers.Utilities;
+using PNetAuthCoreService.Application.Interfaces.Repositories;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -50,7 +51,7 @@ namespace PNetAuthCoreService.Application.Profile.Commands.CreateProfile
                  .Must(date => date != default(DateTime)) // Valida que no sea la fecha por defecto 01/01/0001
                      .WithMessage("El campo DateFrom es obligatorio y no puede ser la fecha por defecto.")
                  .LessThanOrEqualTo(DateTime.UtcNow) // Valida que no sea posterior a la fecha actual UTC
-                     .WithMessage($"El campo DateFrom no puede ser una fecha posterior a la fecha actual {DateTime.UtcNow:dd/MM/yyyy}");
+                     .WithMessage($"El campo DateFrom no puede ser una fecha posterior a la fecha actual {DateTime.UtcNow.ToArgentinaTime():dd/MM/yyyy}");
 
             //CreatedAt
             RuleFor(x => x.CreatedAt)
@@ -58,7 +59,7 @@ namespace PNetAuthCoreService.Application.Profile.Commands.CreateProfile
                 .Must(date => date != default(DateTime)) // No puede ser la fecha por defecto 01/01/0001
                     .WithMessage("El campo CreatedAt es obligatorio y no puede ser la fecha por defecto.")
                 .LessThanOrEqualTo(DateTime.UtcNow) // No puede ser posterior a la fecha actual UTC
-                    .WithMessage($"El campo CreatedAt no puede ser una fecha posterior a la fecha actual {DateTime.UtcNow:dd/MM/yyyy}");
+                    .WithMessage($"El campo CreatedAt no puede ser una fecha posterior a la fecha actual {DateTime.UtcNow.ToArgentinaTime():dd/MM/yyyy}");
 
             //IsEnabled
             RuleFor(x => x.IsEnabled)

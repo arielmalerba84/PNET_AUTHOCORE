@@ -66,7 +66,7 @@ namespace PNetauthCoreService.Application.UnitTests.Users.Commands
 
             // Assert
             result.IsValid.Should().BeFalse();
-            result.Errors.Should().Contain(e => e.ErrorMessage == "El nombre es obligatorio");
+            result.Errors.Should().Contain(e => e.ErrorMessage == "El nombre es obligatorio.");
         }
 
         [Test]
@@ -107,7 +107,7 @@ namespace PNetauthCoreService.Application.UnitTests.Users.Commands
 
             // Assert
             result.IsValid.Should().BeFalse();
-            result.Errors.Should().Contain(e => e.ErrorMessage == "El Email es obligatorio");
+            result.Errors.Should().Contain(e => e.ErrorMessage == "El Email es obligatorio.");
         }
 
         [Test]
@@ -149,7 +149,7 @@ namespace PNetauthCoreService.Application.UnitTests.Users.Commands
 
             // Assert
             result.IsValid.Should().BeFalse();
-            result.Errors.Should().Contain(e => e.ErrorMessage == "El FullName es obligatorio");
+            result.Errors.Should().Contain(e => e.ErrorMessage == "El FullName es obligatorio.");
         }
 
     }

@@ -95,7 +95,7 @@ namespace PNetauthCoreService.Application.UnitTests.UserStates.Queries.GetUserSt
 
             // Assert
             result.ShouldHaveValidationErrorFor(x => x.PageNumber)
-                .WithErrorMessage("PageNumber at least greater than or equal to 1.");
+                .WithErrorMessage("PageNumber debe ser mayor o igual a uno.");
         }
 
         [Test]
@@ -114,7 +114,7 @@ namespace PNetauthCoreService.Application.UnitTests.UserStates.Queries.GetUserSt
 
             // Assert
             result.ShouldHaveValidationErrorFor(x => x.PageSize)
-                .WithErrorMessage("PageSize at least greater than or equal to 1.");
+                .WithErrorMessage("PageSize debe ser mayor o igual a uno.");
         }
 
         [Test]
@@ -133,7 +133,7 @@ namespace PNetauthCoreService.Application.UnitTests.UserStates.Queries.GetUserSt
 
             // Assert
             result.ShouldHaveValidationErrorFor(x => x.PageNumber)
-                .WithErrorMessage("PageNumber at least greater than or equal to 1.");
+                .WithErrorMessage("PageNumber debe ser mayor o igual a uno.");
         }
 
         [Test]
@@ -152,7 +152,7 @@ namespace PNetauthCoreService.Application.UnitTests.UserStates.Queries.GetUserSt
 
             // Assert
             result.ShouldHaveValidationErrorFor(x => x.PageSize)
-                .WithErrorMessage("PageSize at least greater than or equal to 1.");
+                .WithErrorMessage("PageSize debe ser mayor o igual a uno.");
         }
     }
 }

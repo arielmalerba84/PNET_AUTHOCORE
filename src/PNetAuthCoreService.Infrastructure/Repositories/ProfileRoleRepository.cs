@@ -1,5 +1,6 @@
 ﻿using Microsoft.EntityFrameworkCore;
 using PNet.Framework.Aplication.Interfaces.Repositories.Base;
+using PNet.Framework.Helpers.Utilities;
 using PNet.Framework.Infrastructure.Data;
 using PNet.Framework.Infrastructure.Repositories;
 using PNetAuthCoreService.Application.Interfaces.Repositories;
@@ -52,7 +53,7 @@ namespace PNetAuthCoreService.Infrastructure.Repositories
             var avaiableRoles =  await _contextDB.Roles
                                         .Where(r => r.PNetSystemId == systemId && 
                                                !r.IsDeleted &&
-                                               (r.DateTo == null || r.DateTo > DateTime.UtcNow) &&
+                                               (r.DateTo == null || r.DateTo > DateTime.UtcNow.ToArgentinaTime()) &&
                                                !assignedRolesId.Contains(r.Id))
                                         .ToListAsync();   
 

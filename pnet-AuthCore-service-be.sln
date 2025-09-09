@@ -34,6 +34,9 @@ EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Solution Items", "Solution Items", "{3BC11CC9-F098-45A7-92CB-1E9FA5380843}"
 	ProjectSection(SolutionItems) = preProject
 		.editorconfig = .editorconfig
+		docker-compose.develop.yml = docker-compose.develop.yml
+		docker-compose.local.yml = docker-compose.local.yml
+		docker-compose.override.yml = docker-compose.override.yml
 	EndProjectSection
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "PNet.Framework.Domain", "..\pnet-framework-be\ApiBase\PNet.Framework.Domain\PNet.Framework.Domain.csproj", "{D48B71FC-9715-7071-5FFA-6B695C1302AE}"

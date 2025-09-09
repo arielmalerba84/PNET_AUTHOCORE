@@ -14,13 +14,13 @@ namespace PNetAuthCoreService.Application.ProfileRol.Commands.DeleteProfileRole
 
             RuleFor(x => x.ProfileId)
                 .Cascade(CascadeMode.Stop)
-                .NotEmpty().WithMessage("El campo ProfileId es obligatorio")
-                .GreaterThan(0).WithMessage("ProfileId debe ser mayor que 0");
+                .NotEmpty().WithMessage("El campo ProfileId es obligatorio.")
+                .GreaterThan(0).WithMessage("ProfileId debe ser mayor que 0.");
 
             RuleFor(x => x.RoleId)
                 .Cascade(CascadeMode.Stop)
-                .NotEmpty().WithMessage("El campo RoleId es obligatorio")
-                .GreaterThan(0).WithMessage("RoleId debe ser mayor que 0");
+                .NotEmpty().WithMessage("El campo RoleId es obligatorio.")
+                .GreaterThan(0).WithMessage("RoleId debe ser mayor que 0.");
 
             // Validación de combinación ProfileId + RoleId
             RuleFor(x => x)
