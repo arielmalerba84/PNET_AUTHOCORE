@@ -32,9 +32,6 @@ namespace PNetAuthCoreService.Infrastructure.Data.Configurations
             builder.Property(p => p.DateTo)
                    .IsRequired(false);
 
-            builder.Property(p => p.PNetSystemId)
-                   .IsRequired();
-
             builder.Property(p => p.CreatedAt)
                    .IsRequired();
 

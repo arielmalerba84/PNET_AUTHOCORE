@@ -14,22 +14,15 @@ namespace PNetAuthCoreService.Domain.Entities
     [Auditable]
     public class Perfil : BaseEntity, ISoftDeletable
     {
-
-
         public string Name { get; set; } = string.Empty;
-
         public string? Description { get; set; }
-
         public DateTime DateFrom { get; set; }
         public DateTime? DateTo { get; set; }
-
         public int PNetSystemId { get; set; }
-        public PnetSystem PNetSystem { get; set; } = new PnetSystem();
+        public virtual PnetSystem? PNetSystem { get; set; }
         public DateTime CreatedAt { get; set; }
-
         public DateTime? UpdateAt { get; set; }
         public bool IsDeleted { get; set; }
-
-           public List<PerfilRol> PerfilRoles { get; set; }    = new List<PerfilRol>();  
+        public List<PerfilRol> PerfilRoles { get; set; } = []; 
     }
 }

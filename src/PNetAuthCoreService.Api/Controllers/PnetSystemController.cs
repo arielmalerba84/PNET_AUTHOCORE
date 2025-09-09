@@ -61,14 +61,14 @@ namespace PNetAuthCoreService.Api.Controllers
 
         [HttpPost("CreateSystem")]
         [SwaggerOperation("Crear un sistema", "Datos del sistema")]
-        public Task<ResultResponse<int>> CreateSystem(ISender sender, [FromQuery] CreateSystemCommand command)
+        public Task<ResultResponse<int>> CreateSystem(ISender sender,  CreateSystemCommand command)
         {
             return sender.Send(command);
         }
 
         [HttpPut("UpdateSystem")]
         [SwaggerOperation("Actualizar un sistema", "Formulario Sistemas")]
-        public Task<ResultResponse<PnetSystemsDto>> UpdateSystem(ISender sender, [FromQuery] UpdateSystemCommand command)
+        public Task<ResultResponse<PnetSystemsDto>> UpdateSystem(ISender sender, UpdateSystemCommand command)
         {
             return sender.Send(command);
         }
@@ -76,7 +76,7 @@ namespace PNetAuthCoreService.Api.Controllers
 
         [HttpDelete("DeleteSystem")]
         [SwaggerOperation("Eliminar un sistema", "Sistema a eliminar")]
-        public Task<ResultResponse<PnetSystemsDto>> UpdateSystem(ISender sender, [FromQuery] DeleteSystemCommand command)
+        public Task<ResultResponse<PnetSystemsDto>> UpdateSystem(ISender sender, DeleteSystemCommand command)
         {
             return sender.Send(command);
         }
