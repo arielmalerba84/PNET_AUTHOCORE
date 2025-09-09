@@ -86,14 +86,14 @@ namespace PNetauthCoreService.Infrastructure.IntegrationTests.Repositories
         {
             var context = GetDbContext();
 
-            var pnet = new PnetSystem
+            var pnet = new PNetSystem
             {
                 Name = "System A",
                 IsEnabled = true,
                 IsDeleted = false
             };
 
-            context.PnetSystems.Add(pnet);
+            context.PNetSystems.Add(pnet);
 
             context.Roles.AddRange(
                 new Rol { 

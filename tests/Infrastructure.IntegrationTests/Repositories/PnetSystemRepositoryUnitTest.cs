@@ -26,9 +26,9 @@ namespace PNetauthCoreService.Infrastructure.IntegrationTests.Repositories
     {
 
         private Mock<ApplicationDbContext> _mockContext;
-        private Mock<DbSet<PnetSystem>> _mockDbSet;
+        private Mock<DbSet<PNetSystem>> _mockDbSet;
         private PNetSystemRepository _repository;
-        private List<PnetSystem> _testSystems;
+        private List<PNetSystem> _testSystems;
 
        
         [SetUp]
@@ -42,23 +42,23 @@ namespace PNetauthCoreService.Infrastructure.IntegrationTests.Repositories
             }))
                     });
 
-            _testSystems = new List<PnetSystem>
+            _testSystems = new List<PNetSystem>
             {
-                new PnetSystem { Id = 1, Name = "System A", IsEnabled = true , IsDeleted = false},
-                new PnetSystem { Id = 2, Name = "System B", IsEnabled = false ,IsDeleted = true},
-                new PnetSystem { Id = 3, Name = "Another System", IsEnabled = true , IsDeleted = false}
+                new PNetSystem { Id = 1, Name = "System A", IsEnabled = true , IsDeleted = false},
+                new PNetSystem { Id = 2, Name = "System B", IsEnabled = false ,IsDeleted = true},
+                new PNetSystem { Id = 3, Name = "Another System", IsEnabled = true , IsDeleted = false}
             };
 
             // Configurar el mock DbSet
-            _mockDbSet = new Mock<DbSet<PnetSystem>>();
-            _mockDbSet.As<IQueryable<PnetSystem>>().Setup(m => m.Provider).Returns(_testSystems.AsQueryable().Provider);
-            _mockDbSet.As<IQueryable<PnetSystem>>().Setup(m => m.Expression).Returns(_testSystems.AsQueryable().Expression);
-            _mockDbSet.As<IQueryable<PnetSystem>>().Setup(m => m.ElementType).Returns(_testSystems.AsQueryable().ElementType);
-            _mockDbSet.As<IQueryable<PnetSystem>>().Setup(m => m.GetEnumerator()).Returns(_testSystems.AsQueryable().GetEnumerator());
+            _mockDbSet = new Mock<DbSet<PNetSystem>>();
+            _mockDbSet.As<IQueryable<PNetSystem>>().Setup(m => m.Provider).Returns(_testSystems.AsQueryable().Provider);
+            _mockDbSet.As<IQueryable<PNetSystem>>().Setup(m => m.Expression).Returns(_testSystems.AsQueryable().Expression);
+            _mockDbSet.As<IQueryable<PNetSystem>>().Setup(m => m.ElementType).Returns(_testSystems.AsQueryable().ElementType);
+            _mockDbSet.As<IQueryable<PNetSystem>>().Setup(m => m.GetEnumerator()).Returns(_testSystems.AsQueryable().GetEnumerator());
 
             // Configurar el mock Context
             _mockContext = new Mock<ApplicationDbContext>(new DbContextOptions<ApplicationDbContext>(), mockAccessor.Object);
-            _mockContext.Setup(c => c.Set<PnetSystem>()).Returns(_mockDbSet.Object);
+            _mockContext.Setup(c => c.Set<PNetSystem>()).Returns(_mockDbSet.Object);
 
             //_mockContext.Setup(c => c.Systems).Returns(_mockDbSet.Object);
 
@@ -73,7 +73,7 @@ namespace PNetauthCoreService.Infrastructure.IntegrationTests.Repositories
 
             // Assert
             result.Should().NotBeNull();
-            result.Should().BeAssignableTo<IQueryable<PnetSystem>>();
+            result.Should().BeAssignableTo<IQueryable<PNetSystem>>();
             result.Count().Should().Be(3);
         }
 
@@ -86,7 +86,7 @@ namespace PNetauthCoreService.Infrastructure.IntegrationTests.Repositories
         public async Task AddAsync_ShouldAddSystem()
         {
             // Arrange
-            var newSystem = new PnetSystem { Id = 4, Name = "New System" };
+            var newSystem = new PNetSystem { Id = 4, Name = "New System" };
 
             // Act
             await _repository.AddAsync(newSystem);
@@ -100,7 +100,7 @@ namespace PNetauthCoreService.Infrastructure.IntegrationTests.Repositories
         public async Task DeleteAsync_SetsIsDeletedTrue()
         {
             // Arrange
-            var system = new PnetSystem
+            var system = new PNetSystem
             {
                 IsEnabled = true,
                 IsDeleted = false
@@ -125,7 +125,7 @@ namespace PNetauthCoreService.Infrastructure.IntegrationTests.Repositories
         {
 
             // Arrange
-            var systemToUpdate = new PnetSystem { Id = 1, Name = "System A", Description = "System A ", IsEnabled = true };
+            var systemToUpdate = new PNetSystem { Id = 1, Name = "System A", Description = "System A ", IsEnabled = true };
            
          
 

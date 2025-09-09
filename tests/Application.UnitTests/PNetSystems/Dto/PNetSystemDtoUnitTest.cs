@@ -1,7 +1,7 @@
 ﻿using FluentAssertions;
 using NUnit.Framework;
 using PNet.Framework.Domain.Interfaces;
-using PNetAuthCoreService.Application.PnetSystems.Dto;
+using PNetAuthCoreService.Application.PNetSystems.Dto;
 using PNetAuthCoreService.Domain.Entities;
 using System;
 using System.Collections.Generic;
@@ -17,10 +17,10 @@ namespace PNetauthCoreService.Application.UnitTests.PNetSystems.Dto
     {
 
         [Test]
-        public void PnetSystemsDto_DefaultValues_ShouldBeCorrect()
+        public void PNetSystemsDto_DefaultValues_ShouldBeCorrect()
         {
             // Arrange
-            var dto = new PnetSystemsDto();
+            var dto = new PNetSystemsDto();
             var expectedCreatedAt = DateTime.UtcNow;
 
             // Assert
@@ -38,10 +38,10 @@ namespace PNetauthCoreService.Application.UnitTests.PNetSystems.Dto
         }
 
         [Test]
-        public void PnetSystemsDto_DataAnnotations_ShouldValidateCorrectly()
+        public void PNetSystemsDto_DataAnnotations_ShouldValidateCorrectly()
         {
             // Arrange
-            var dto = new PnetSystemsDto
+            var dto = new PNetSystemsDto
             {
                 Name = "Test", // Requerido
                 SystemXApiKey = "valid-key" // Requerido

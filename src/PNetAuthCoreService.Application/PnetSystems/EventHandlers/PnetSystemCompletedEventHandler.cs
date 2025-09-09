@@ -6,7 +6,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace PNetAuthCoreService.Application.PnetSystems.EventHandlers
+namespace PNetAuthCoreService.Application.PNetSystems.EventHandlers
 {
     public class PnetSystemCompletedEventHandler : INotificationHandler<PnetSystemCreatedEvent>
     {

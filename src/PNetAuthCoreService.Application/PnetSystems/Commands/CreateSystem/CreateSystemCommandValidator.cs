@@ -5,13 +5,13 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace PNetAuthCoreService.Application.PnetSystems.Commands.CreateSystem
+namespace PNetAuthCoreService.Application.PNetSystems.Commands.CreateSystem
 {
     public class CreateSystemCommandValidator : AbstractValidator<CreateSystemCommand>
     {
 
-        private readonly IPnetSystemRepository _repo;
-        public CreateSystemCommandValidator(IPnetSystemRepository repo)
+        private readonly IPNetSystemRepository _repo;
+        public CreateSystemCommandValidator(IPNetSystemRepository repo)
         {
 
             _repo = repo;

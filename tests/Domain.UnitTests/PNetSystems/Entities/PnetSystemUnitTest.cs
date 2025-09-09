@@ -10,7 +10,7 @@ using System.Text;
 using System.Threading.Tasks;
 
 
-namespace PNetauthCoreService.Domain.UnitTests.PnetSystems.Entities
+namespace PNetauthCoreService.Domain.UnitTests.PNetSystems.Entities
 {
     public class PnetSystemUnitTest
     {
@@ -21,7 +21,7 @@ namespace PNetauthCoreService.Domain.UnitTests.PnetSystems.Entities
             public void PnetSystem_DefaultValues_ShouldBeCorrect()
             {
                 // Arrange
-                var system = new PnetSystem();
+                var system = new PNetSystem();
 
                 // Assert
                 system.IsDeleted.Should().BeFalse();
@@ -46,7 +46,7 @@ namespace PNetauthCoreService.Domain.UnitTests.PnetSystems.Entities
             public void PnetSystem_SystemCode_WhenValid_ShouldNotThrow()
             {
                 // Arrange
-                var system = new PnetSystem();
+                var system = new PNetSystem();
                 const string validCode = "SYS-001";
 
                 // Act

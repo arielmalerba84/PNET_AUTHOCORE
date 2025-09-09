@@ -11,9 +11,9 @@ namespace PNetAuthCoreService.Application.Profile.Commands.CreateProfile
     public class CreateProfileCommandValidator : AbstractValidator<CreateProfileCommand>    
     {
         private readonly IPerfilRepository _perfilRepository;
-        private readonly IPnetSystemRepository _pnetSystemRepository;
+        private readonly IPNetSystemRepository _pnetSystemRepository;
 
-        public CreateProfileCommandValidator(IPerfilRepository perfilRepository, IPnetSystemRepository pnetSystemRepository)
+        public CreateProfileCommandValidator(IPerfilRepository perfilRepository, IPNetSystemRepository pnetSystemRepository)
         {
             _perfilRepository = perfilRepository;
             _pnetSystemRepository = pnetSystemRepository;

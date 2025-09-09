@@ -1,8 +1,8 @@
 ﻿using Moq;
 using NUnit.Framework;
 using PNetAuthCoreService.Application.Interfaces.Repositories;
-using PNetAuthCoreService.Application.PnetSystems.Queries.GetExistingSystems;
-using PNetAuthCoreService.Application.PnetSystems.Queries;
+using PNetAuthCoreService.Application.PNetSystems.Queries.GetExistingSystems;
+using PNetAuthCoreService.Application.PNetSystems.Queries;
 using PNetAuthCoreService.Domain.Entities;
 using System;
 using System.Collections.Generic;
@@ -15,14 +15,14 @@ namespace PNetauthCoreService.Application.UnitTests.PNetSystems.Queries
     [TestFixture]
     public class GetExistingSystemUnitTest
     {
-        private Mock<IPnetSystemRepository> _mockRepository;
+        private Mock<IPNetSystemRepository> _mockRepository;
         private GetExistingSystemQueryHandler _handler;
    
 
         [SetUp]
         public void Setup()
         {
-            _mockRepository = new Mock<IPnetSystemRepository>();
+            _mockRepository = new Mock<IPNetSystemRepository>();
             _handler = new GetExistingSystemQueryHandler(_mockRepository.Object);
           
         }
@@ -31,10 +31,10 @@ namespace PNetauthCoreService.Application.UnitTests.PNetSystems.Queries
         public async Task Handle_WithIsDeletedTrue_ShouldReturnDeletedSystems()
         {
             // Arrange
-            var deletedSystems = new List<PnetSystem>
+            var deletedSystems = new List<PNetSystem>
             {
-                new PnetSystem { Id = 1, Name = "Deleted System", IsDeleted = true },
-                new PnetSystem { Id = 2, Name = "Another Deleted", IsDeleted = true }
+                new PNetSystem { Id = 1, Name = "Deleted System", IsDeleted = true },
+                new PNetSystem { Id = 2, Name = "Another Deleted", IsDeleted = true }
             };
 
             _mockRepository.Setup(x => x.GetExistingAsync(true))
@@ -55,10 +55,10 @@ namespace PNetauthCoreService.Application.UnitTests.PNetSystems.Queries
         public async Task Handle_WithIsDeletedFalse_ShouldReturnExistingSystems()
         {
             // Arrange
-            var existingSystems = new List<PnetSystem>
+            var existingSystems = new List<PNetSystem>
             {
-                new PnetSystem { Id = 3, Name = "Active System", IsDeleted = false },
-                new PnetSystem { Id = 4, Name = "Another Active", IsDeleted = false }
+                new PNetSystem { Id = 3, Name = "Active System", IsDeleted = false },
+                new PNetSystem { Id = 4, Name = "Another Active", IsDeleted = false }
             };
 
             _mockRepository.Setup(x => x.GetExistingAsync(false))

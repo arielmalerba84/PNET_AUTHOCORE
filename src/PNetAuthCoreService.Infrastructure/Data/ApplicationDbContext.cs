@@ -20,7 +20,7 @@ namespace PNetAuthCoreService.Infrastructure.Data
         }
 
         public DbSet<ProcessItem> ProcessItems => Set<ProcessItem>();
-        public DbSet<PnetSystem> PnetSystems => Set<PnetSystem>();
+        public DbSet<PNetSystem> PNetSystems => Set<PNetSystem>();
         public DbSet<Rol> Roles => Set<Rol>();
         public DbSet<Perfil> Perfiles => Set<Perfil>();
         public DbSet<User> Users => Set<User>();
@@ -34,7 +34,7 @@ namespace PNetAuthCoreService.Infrastructure.Data
         modelBuilder.ApplyConfiguration(new RolConfiguration());
         modelBuilder.ApplyConfiguration(new PerfilRolConfiguration());
         modelBuilder.ApplyConfiguration(new AuditLogConfiguration());
-        modelBuilder.ApplyConfiguration(new PnetSystemConfiguration());
+        modelBuilder.ApplyConfiguration(new PNetSystemConfiguration());
         modelBuilder.ApplyConfiguration(new UserConfiguration());
         modelBuilder.ApplyConfiguration(new UserPNetSystemConfiguration());
         modelBuilder.ApplyConfiguration(new UserPNetSystemProfileConfiguration());

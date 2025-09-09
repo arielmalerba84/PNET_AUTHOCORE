@@ -5,7 +5,7 @@ using PNet.Framework.Aplication.Common.Enums;
 using PNet.Framework.Aplication.Common.Wrappers;
 using PNet.Framework.Aplication.Interfaces.Data;
 using PNetAuthCoreService.Application.Interfaces.Repositories;
-using PNetAuthCoreService.Application.PnetSystems.Commands.DeleteSystem;
+using PNetAuthCoreService.Application.PNetSystems.Commands.DeleteSystem;
 using PNetAuthCoreService.Domain.Entities;
 using System;
 using System.Threading;
@@ -16,14 +16,14 @@ namespace PNetauthCoreService.Application.UnitTests.PNetSystems.Commands
     [TestFixture]
     public class DeleteSystemCommandUnitTest
     {
-        private Mock<IPnetSystemRepository> _mockRepository;
+        private Mock<IPNetSystemRepository> _mockRepository;
         private Mock<IUnitOfWork> _mockUnitOfWork;
         private DeleteSystemCommandHandler _handler;
 
         [SetUp]
         public void Setup()
         {
-            _mockRepository = new Mock<IPnetSystemRepository>();
+            _mockRepository = new Mock<IPNetSystemRepository>();
             _mockUnitOfWork = new Mock<IUnitOfWork>();
             _handler = new DeleteSystemCommandHandler(_mockRepository.Object, _mockUnitOfWork.Object);
         }
@@ -33,7 +33,7 @@ namespace PNetauthCoreService.Application.UnitTests.PNetSystems.Commands
         {
             // Arrange
             var systemId = 1;
-            var existingSystem = new PnetSystem
+            var existingSystem = new PNetSystem
             {
                 Id = systemId,
                 IsDeleted = false,
@@ -75,7 +75,7 @@ namespace PNetauthCoreService.Application.UnitTests.PNetSystems.Commands
             var systemId = 99;
 
             _mockRepository.Setup(x => x.GetByIdAsync(systemId))
-                .ReturnsAsync((PnetSystem?)null);
+                .ReturnsAsync((PNetSystem?)null);
 
             var command = new DeleteSystemCommand { SystemId = systemId };
 
@@ -93,7 +93,7 @@ namespace PNetauthCoreService.Application.UnitTests.PNetSystems.Commands
         {
             // Arrange
             var systemId = 1;
-            var existingSystem = new PnetSystem { Id = systemId };
+            var existingSystem = new PNetSystem { Id = systemId };
 
             _mockRepository.Setup(x => x.GetByIdAsync(systemId))
                 .ReturnsAsync(existingSystem);
@@ -118,7 +118,7 @@ namespace PNetauthCoreService.Application.UnitTests.PNetSystems.Commands
         {
             // Arrange
             var systemId = 1;
-            var existingSystem = new PnetSystem
+            var existingSystem = new PNetSystem
             {
                 Id = systemId,
                 IsDeleted = true // Ya estaba borrado

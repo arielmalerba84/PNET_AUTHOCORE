@@ -1,20 +1,20 @@
 ﻿using FluentValidation;
 using PNetAuthCoreService.Application.Interfaces.Repositories;
-using PNetAuthCoreService.Application.PnetSystems.Dto;
+using PNetAuthCoreService.Application.PNetSystems.Dto;
 using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace PNetAuthCoreService.Application.PnetSystems.Queries.GetOneSystem
+namespace PNetAuthCoreService.Application.PNetSystems.Queries.GetOneSystem
 {
     public class GetOneSystemQueryValidator : AbstractValidator<GetOneSystem>
     {
-        private readonly IPnetSystemRepository _pnetrepository;
+        private readonly IPNetSystemRepository _pnetrepository;
 
 
-        public GetOneSystemQueryValidator(IPnetSystemRepository repository)
+        public GetOneSystemQueryValidator(IPNetSystemRepository repository)
         {
             _pnetrepository = repository;
 

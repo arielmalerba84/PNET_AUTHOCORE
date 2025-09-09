@@ -19,7 +19,7 @@ namespace PNetAuthCoreService.Domain.Entities
         public DateTime DateFrom { get; set; }
         public DateTime? DateTo { get; set; }
         public int PNetSystemId { get; set; }
-        public virtual PnetSystem? PNetSystem { get; set; }
+        public  PNetSystem? PNetSystem { get; set; }
         public DateTime CreatedAt { get; set; }
         public DateTime? UpdateAt { get; set; }
         public bool IsDeleted { get; set; }

@@ -2,7 +2,7 @@
 using Moq;
 using NUnit.Framework;
 using PNetAuthCoreService.Application.Interfaces.Repositories;
-using PNetAuthCoreService.Application.PnetSystems.Queries.GetEnabledSystems;
+using PNetAuthCoreService.Application.PNetSystems.Queries.GetEnabledSystems;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -15,12 +15,12 @@ namespace PNetauthCoreService.Application.UnitTests.PNetSystems.Queries
     {
 
         private GetEnabledSystemQueryValidator _validator;
-        private Mock<IPnetSystemRepository> _mockRepository;
+        private Mock<IPNetSystemRepository> _mockRepository;
 
         [SetUp]
         public void Setup()
         {
-            _mockRepository = new Mock<IPnetSystemRepository>();
+            _mockRepository = new Mock<IPNetSystemRepository>();
             _validator = new GetEnabledSystemQueryValidator(_mockRepository.Object);
         }
 

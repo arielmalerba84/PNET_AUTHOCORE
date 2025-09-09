@@ -2,12 +2,12 @@
 using Moq;
 using PNet.Framework.Aplication.Common.Wrappers;
 using PNetAuthCoreService.Api.Controllers;
-using PNetAuthCoreService.Application.PnetSystems.Commands.CreateSystem;
-using PNetAuthCoreService.Application.PnetSystems.Commands.DeleteSystem;
-using PNetAuthCoreService.Application.PnetSystems.Commands.UpdateSystem;
-using PNetAuthCoreService.Application.PnetSystems.Dto;
-using PNetAuthCoreService.Application.PnetSystems.Queries.GetOneSystem;
-using PNetAuthCoreService.Application.PnetSystems.Queries.GetSystemsWithPagination;
+using PNetAuthCoreService.Application.PNetSystems.Commands.CreateSystem;
+using PNetAuthCoreService.Application.PNetSystems.Commands.DeleteSystem;
+using PNetAuthCoreService.Application.PNetSystems.Commands.UpdateSystem;
+using PNetAuthCoreService.Application.PNetSystems.Dto;
+using PNetAuthCoreService.Application.PNetSystems.Queries.GetOneSystem;
+using PNetAuthCoreService.Application.PNetSystems.Queries.GetSystemsWithPagination;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -19,25 +19,25 @@ namespace PNetauthCoreService.Application.FunctionalTests.PnetSystem.Controllers
     [TestFixture]
     public class PnetSystemControllerUnitTest
     {
-        private PnetSystemController _controller;
+        private PNetSystemController _controller;
         private Mock<ISender> _mockSender;
 
         [SetUp]
         public void Setup()
         {
             _mockSender = new Mock<ISender>();
-            _controller = new PnetSystemController();
+            _controller = new PNetSystemController();
         }
 
         [Test]
         public async Task GetOneSystem_ShouldReturnSystem()
         {
             // Arrange
-            var expectedSystem = new PnetSystemsDto { Id = 1, Name = "Test System" };
+            var expectedSystem = new PNetSystemsDto { Id = 1, Name = "Test System" };
             var query = new GetOneSystem { SystemId = 1 };
 
             _mockSender.Setup(x => x.Send(query, It.IsAny<CancellationToken>()))
-                .ReturnsAsync(ResultResponse<PnetSystemsDto>.Ok(expectedSystem));
+                .ReturnsAsync(ResultResponse<PNetSystemsDto>.Ok(expectedSystem));
 
             // Act
             var result = await _controller.Getsystems(_mockSender.Object, query);
@@ -52,13 +52,13 @@ namespace PNetauthCoreService.Application.FunctionalTests.PnetSystem.Controllers
         public async Task GetAllWithPagination_ShouldReturnPaginatedList()
         {
             // Arrange
-            var systems = new List<PnetSystemsDto>
+            var systems = new List<PNetSystemsDto>
             {
-                new PnetSystemsDto { Id = 1, Name = "System 1" },
-                new PnetSystemsDto { Id = 2, Name = "System 2" }
+                new PNetSystemsDto { Id = 1, Name = "System 1" },
+                new PNetSystemsDto { Id = 2, Name = "System 2" }
             };
 
-            var paginatedList = new PaginatedList<PnetSystemsDto>(systems, 2, 1, 10);
+            var paginatedList = new PaginatedList<PNetSystemsDto>(systems, 2, 1, 10);
             var query = new GetSystemsWithPagination { PageNumber = 1, PageSize = 10 };
 
             _mockSender.Setup(x => x.Send(query, It.IsAny<CancellationToken>()))
@@ -98,11 +98,11 @@ namespace PNetauthCoreService.Application.FunctionalTests.PnetSystem.Controllers
             // Arrange
 
             var command = new UpdateSystemCommand { Id = 1, Name = "Updated System" };
-            var expectedDto = new PnetSystemsDto { Id = 1, Name = "Updated System" };
+            var expectedDto = new PNetSystemsDto { Id = 1, Name = "Updated System" };
 
 
             _mockSender.Setup(x => x.Send(command, It.IsAny<CancellationToken>()))
-                .ReturnsAsync(ResultResponse<PnetSystemsDto>.Ok(expectedDto));
+                .ReturnsAsync(ResultResponse<PNetSystemsDto>.Ok(expectedDto));
 
             // Act
             var result = await _controller.UpdateSystem(_mockSender.Object, command);
@@ -118,10 +118,10 @@ namespace PNetauthCoreService.Application.FunctionalTests.PnetSystem.Controllers
         {
             // Arrange
             var command = new DeleteSystemCommand { SystemId = 1 };
-            var expectedDto = new PnetSystemsDto { Id = 1, Name = "Delete System" };
+            var expectedDto = new PNetSystemsDto { Id = 1, Name = "Delete System" };
 
             _mockSender.Setup(x => x.Send(command, It.IsAny<CancellationToken>()))
-                .ReturnsAsync(ResultResponse<PnetSystemsDto>.Ok(expectedDto));
+                .ReturnsAsync(ResultResponse<PNetSystemsDto>.Ok(expectedDto));
 
 
             // Act

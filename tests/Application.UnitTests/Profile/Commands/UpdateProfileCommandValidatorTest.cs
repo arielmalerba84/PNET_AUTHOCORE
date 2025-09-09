@@ -43,6 +43,7 @@ namespace PNetauthCoreService.Application.UnitTests.Profile.Commands
 
                 Description = "Descripción válida",
                 PNetSystemId = 1,
+                DateFrom = DateTime.UtcNow.AddDays(-10), // Fecha válida en el pasado
                 DateTo = DateTime.UtcNow.AddDays(-1),   // Fecha válida pasada
                
             };
