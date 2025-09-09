@@ -4,7 +4,7 @@ using NUnit.Framework;
 using PNet.Framework.Aplication.Common.Wrappers;
 using PNet.Framework.Aplication.Interfaces.Data;
 using PNetAuthCoreService.Application.Interfaces.Repositories;
-using PNetAuthCoreService.Application.PnetSystems.Commands.CreateSystem;
+using PNetAuthCoreService.Application.PNetSystems.Commands.CreateSystem;
 using PNetAuthCoreService.Domain.Entities;
 using PNetAuthCoreService.Domain.Events;
 using System;
@@ -17,14 +17,14 @@ namespace PNetauthCoreService.Application.UnitTests.PNetSystems.Commands
     {
       
    
-            private Mock<IPnetSystemRepository> _mockRepository;
+            private Mock<IPNetSystemRepository> _mockRepository;
             private Mock<IUnitOfWork> _mockUnitOfWork;
             private CreateSystemCommandHandler _handler;
 
             [SetUp]
             public void Setup()
             {
-                _mockRepository = new Mock<IPnetSystemRepository>();
+                _mockRepository = new Mock<IPNetSystemRepository>();
                 _mockUnitOfWork = new Mock<IUnitOfWork>();
                 _handler = new CreateSystemCommandHandler(_mockRepository.Object, _mockUnitOfWork.Object);
             }
@@ -43,7 +43,7 @@ namespace PNetauthCoreService.Application.UnitTests.PNetSystems.Commands
                     SystemCode = "Code1"
                 };
 
-                _mockRepository.Setup(x => x.AddAsync(It.IsAny<PnetSystem>()))
+                _mockRepository.Setup(x => x.AddAsync(It.IsAny<PNetSystem>()))
                     .Returns(Task.CompletedTask);
 
                 _mockUnitOfWork.Setup(x => x.SaveChangesAsync())
@@ -53,7 +53,7 @@ namespace PNetauthCoreService.Application.UnitTests.PNetSystems.Commands
                 var result = await _handler.Handle(command, CancellationToken.None);
 
                 // Assert
-                _mockRepository.Verify(x => x.AddAsync(It.Is<PnetSystem>(s =>
+                _mockRepository.Verify(x => x.AddAsync(It.Is<PNetSystem>(s =>
                     s.IsEnabled && !s.IsDeleted && s.Description == null 
                 )), Times.Once);
             }
@@ -68,7 +68,7 @@ namespace PNetauthCoreService.Application.UnitTests.PNetSystems.Commands
                     SystemXApiKey = "test-api-key"
                 };
 
-                _mockRepository.Setup(x => x.AddAsync(It.IsAny<PnetSystem>()))
+                _mockRepository.Setup(x => x.AddAsync(It.IsAny<PNetSystem>()))
                     .Returns(Task.CompletedTask);
 
                 _mockUnitOfWork.Setup(x => x.SaveChangesAsync())
@@ -97,9 +97,9 @@ namespace PNetauthCoreService.Application.UnitTests.PNetSystems.Commands
                     CreatedAt = customDate
                 };
 
-                PnetSystem? createdSystem = null;
-                _mockRepository.Setup(x => x.AddAsync(It.IsAny<PnetSystem>()))
-                    .Callback<PnetSystem>(system => createdSystem = system)
+                PNetSystem? createdSystem = null;
+                _mockRepository.Setup(x => x.AddAsync(It.IsAny<PNetSystem>()))
+                    .Callback<PNetSystem>(system => createdSystem = system)
                     .Returns(Task.CompletedTask);
 
                 _mockUnitOfWork.Setup(x => x.SaveChangesAsync())
@@ -124,9 +124,9 @@ namespace PNetauthCoreService.Application.UnitTests.PNetSystems.Commands
                     UpdateAt = null
                 };
 
-                PnetSystem? createdSystem = null;
-                _mockRepository.Setup(x => x.AddAsync(It.IsAny<PnetSystem>()))
-                    .Callback<PnetSystem>(system => createdSystem = system)
+                PNetSystem? createdSystem = null;
+                _mockRepository.Setup(x => x.AddAsync(It.IsAny<PNetSystem>()))
+                    .Callback<PNetSystem>(system => createdSystem = system)
                     .Returns(Task.CompletedTask);
 
                 _mockUnitOfWork.Setup(x => x.SaveChangesAsync())

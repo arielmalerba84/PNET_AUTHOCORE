@@ -18,13 +18,13 @@ namespace PNetauthCoreService.Application.UnitTests.Profile.Commands
     {
     private CreateProfileCommandValidator _validator;
         private Mock<IPerfilRepository> _perfilRepositoryMock;
-        private Mock<IPnetSystemRepository> _pnetSystemRepositoryMock;
+        private Mock<IPNetSystemRepository> _pnetSystemRepositoryMock;
 
         [SetUp]
     public void Setup()
     {
             _perfilRepositoryMock = new Mock<IPerfilRepository>();
-            _pnetSystemRepositoryMock = new Mock<IPnetSystemRepository>();
+            _pnetSystemRepositoryMock = new Mock<IPNetSystemRepository>();
 
             _validator = new CreateProfileCommandValidator(
                 _perfilRepositoryMock.Object,

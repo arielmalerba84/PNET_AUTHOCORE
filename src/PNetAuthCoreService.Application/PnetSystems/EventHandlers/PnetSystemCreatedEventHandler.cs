@@ -1,7 +1,7 @@
 ﻿using Microsoft.Extensions.Logging;
 using PNetAuthCoreService.Domain.Events;
 
-namespace PNetAuthCoreService.Application.PnetSystems.EventHandlers
+namespace PNetAuthCoreService.Application.PNetSystems.EventHandlers
 {
     public class PnetSystemCreatedEventHandler : INotificationHandler<PnetSystemCreatedEvent>
     {

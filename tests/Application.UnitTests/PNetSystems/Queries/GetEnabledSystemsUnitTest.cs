@@ -1,7 +1,7 @@
 ﻿using Moq;
 using NUnit.Framework;
 using PNetAuthCoreService.Application.Interfaces.Repositories;
-using PNetAuthCoreService.Application.PnetSystems.Queries.GetEnabledSystems;
+using PNetAuthCoreService.Application.PNetSystems.Queries.GetEnabledSystems;
 using PNetAuthCoreService.Domain.Entities;
 using System;
 using System.Collections.Generic;
@@ -15,13 +15,13 @@ namespace PNetauthCoreService.Application.UnitTests.PNetSystems.Queries
     public class GetEnabledSystemsUnitTest
     {
 
-        private Mock<IPnetSystemRepository> _mockRepository;
+        private Mock<IPNetSystemRepository> _mockRepository;
         private GetEnabledSystemsQueryHandler _handler;
 
         [SetUp]
         public void Setup()
         {
-            _mockRepository = new Mock<IPnetSystemRepository>();
+            _mockRepository = new Mock<IPNetSystemRepository>();
             _handler = new GetEnabledSystemsQueryHandler(_mockRepository.Object);
         }
 
@@ -29,10 +29,10 @@ namespace PNetauthCoreService.Application.UnitTests.PNetSystems.Queries
         public async Task Handle_WithEnabledTrue_ShouldReturnEnabledSystems()
         {
             // Arrange
-            var enabledSystems = new List<PnetSystem>
+            var enabledSystems = new List<PNetSystem>
             {
-                new PnetSystem { Id = 1, Name = "System A", IsEnabled = true },
-                new PnetSystem { Id = 2, Name = "System B", IsEnabled = true }
+                new PNetSystem { Id = 1, Name = "System A", IsEnabled = true },
+                new PNetSystem { Id = 2, Name = "System B", IsEnabled = true }
             };
 
             _mockRepository.Setup(x => x.GetEnabledAsync(true))
@@ -53,9 +53,9 @@ namespace PNetauthCoreService.Application.UnitTests.PNetSystems.Queries
         public async Task Handle_WithEnabledFalse_ShouldReturnDisabledSystems()
         {
             // Arrange
-            var disabledSystems = new List<PnetSystem>
+            var disabledSystems = new List<PNetSystem>
             {
-                new PnetSystem { Id = 3, Name = "System C", IsEnabled = false }
+                new PNetSystem { Id = 3, Name = "System C", IsEnabled = false }
             };
 
             _mockRepository.Setup(x => x.GetEnabledAsync(false))

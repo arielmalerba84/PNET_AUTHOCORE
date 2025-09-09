@@ -3,18 +3,18 @@ using FluentValidation;
 using System.Collections.Generic;
 using PNet.Framework.Aplication.Common.Wrappers;
 using PNetAuthCoreService.Application.Interfaces.Repositories;
-using PNetAuthCoreService.Application.PnetSystems.Dto;
+using PNetAuthCoreService.Application.PNetSystems.Dto;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
 
-namespace PNetAuthCoreService.Application.PnetSystems.Queries.GetFilteredList
+namespace PNetAuthCoreService.Application.PNetSystems.Queries.GetFilteredList
 {
     public class GetFilteredListQueryValidator : AbstractValidator<GetFilteredList>
     {
-        private readonly IPnetSystemRepository _repo;
-        public GetFilteredListQueryValidator(IPnetSystemRepository repo)
+        private readonly IPNetSystemRepository _repo;
+        public GetFilteredListQueryValidator(IPNetSystemRepository repo)
 
 
         {

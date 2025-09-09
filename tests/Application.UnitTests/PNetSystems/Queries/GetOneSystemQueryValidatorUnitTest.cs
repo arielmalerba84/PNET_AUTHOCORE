@@ -2,8 +2,8 @@
 using Moq;
 using NUnit.Framework;
 using PNetAuthCoreService.Application.Interfaces.Repositories;
-using PNetAuthCoreService.Application.PnetSystems.Queries.GetByNameAsync;
-using PNetAuthCoreService.Application.PnetSystems.Queries.GetOneSystem;
+using PNetAuthCoreService.Application.PNetSystems.Queries.GetByNameAsync;
+using PNetAuthCoreService.Application.PNetSystems.Queries.GetOneSystem;
 using PNetAuthCoreService.Domain.Entities;
 using System;
 using System.Collections.Generic;
@@ -18,11 +18,11 @@ namespace PNetauthCoreService.Application.UnitTests.PNetSystems.Queries
     {
 
         private readonly GetOneSystemQueryValidator _validator;
-        private readonly Mock<IPnetSystemRepository> _mockRepository;
+        private readonly Mock<IPNetSystemRepository> _mockRepository;
 
         public GetOneSystemQueryValidatorUnitTest()
         {
-            _mockRepository = new Mock<IPnetSystemRepository>();
+            _mockRepository = new Mock<IPNetSystemRepository>();
             _validator = new GetOneSystemQueryValidator(_mockRepository.Object);
         }
 
@@ -33,7 +33,7 @@ namespace PNetauthCoreService.Application.UnitTests.PNetSystems.Queries
             var query = new GetOneSystem { SystemId = 1 };
 
             _mockRepository.Setup(x => x.GetByIdAsync(1))
-                     .ReturnsAsync(new PnetSystem());
+                     .ReturnsAsync(new PNetSystem());
 
 
 

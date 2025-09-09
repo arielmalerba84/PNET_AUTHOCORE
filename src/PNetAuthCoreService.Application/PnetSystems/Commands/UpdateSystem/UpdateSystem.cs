@@ -3,13 +3,13 @@ using PNet.Framework.Aplication.Common.Wrappers;
 using PNet.Framework.Aplication.Interfaces.Data;
 using PNet.Framework.Helpers.Utilities;
 using PNetAuthCoreService.Application.Interfaces.Repositories;
-using PNetAuthCoreService.Application.PnetSystems.Dto;
+using PNetAuthCoreService.Application.PNetSystems.Dto;
 using PNetAuthCoreService.Domain.Entities;
 using System.ComponentModel.DataAnnotations;
 
-namespace PNetAuthCoreService.Application.PnetSystems.Commands.UpdateSystem
+namespace PNetAuthCoreService.Application.PNetSystems.Commands.UpdateSystem
 {
-    public class UpdateSystemCommand : IRequest<ResultResponse<PnetSystemsDto>>
+    public class UpdateSystemCommand : IRequest<ResultResponse<PNetSystemsDto>>
     {
         [Required]
         public int Id { get; set; }
@@ -23,18 +23,18 @@ namespace PNetAuthCoreService.Application.PnetSystems.Commands.UpdateSystem
        // public bool IsDeleted { get; set; } = false;
     }
 
-    public class UpdateSystemCommandHandler : IRequestHandler<UpdateSystemCommand, ResultResponse<PnetSystemsDto>>
+    public class UpdateSystemCommandHandler : IRequestHandler<UpdateSystemCommand, ResultResponse<PNetSystemsDto>>
     {
-        private readonly IPnetSystemRepository _pnetRepository;
+        private readonly IPNetSystemRepository _pnetRepository;
         private readonly IUnitOfWork _unitOfWork;
 
-        public UpdateSystemCommandHandler(IPnetSystemRepository repository, IUnitOfWork unit)
+        public UpdateSystemCommandHandler(IPNetSystemRepository repository, IUnitOfWork unit)
         {
             _pnetRepository = repository;
             _unitOfWork = unit;
         }
 
-        public async Task<ResultResponse<PnetSystemsDto>> Handle(UpdateSystemCommand request, CancellationToken cancellationToken)
+        public async Task<ResultResponse<PNetSystemsDto>> Handle(UpdateSystemCommand request, CancellationToken cancellationToken)
         {
             await _unitOfWork.BeginTransactionAsync();
 
@@ -54,7 +54,7 @@ namespace PNetAuthCoreService.Application.PnetSystems.Commands.UpdateSystem
                 await _unitOfWork.SaveChangesAsync();
                 await _unitOfWork.CommitAsync();
 
-                return existingSystem.Adapt<PnetSystemsDto>();
+                return existingSystem.Adapt<PNetSystemsDto>();
             }
             catch (Exception)
             {

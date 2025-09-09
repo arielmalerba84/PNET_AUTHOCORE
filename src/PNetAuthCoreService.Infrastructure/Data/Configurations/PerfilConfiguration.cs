@@ -13,7 +13,7 @@ namespace PNetAuthCoreService.Infrastructure.Data.Configurations
     {
         public void Configure(EntityTypeBuilder<Perfil> builder)
         {
-            builder.ToTable("Profiles"); // define el nombre de la tabla
+            builder.ToTable("Profiles");
 
             builder.HasKey(p => p.Id);
 
@@ -42,7 +42,7 @@ namespace PNetAuthCoreService.Infrastructure.Data.Configurations
                    .IsRequired();
 
             builder.HasOne(p => p.PNetSystem)
-                 .WithMany() 
+                 .WithMany(s => s.Perfiles)
                  .HasForeignKey(p => p.PNetSystemId)
                  .OnDelete(DeleteBehavior.Restrict);
         }

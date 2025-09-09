@@ -1,7 +1,7 @@
 ﻿using Mapster;
 using PNet.Framework.Aplication.Common.Wrappers;
 using PNetAuthCoreService.Application.Interfaces.Repositories;
-using PNetAuthCoreService.Application.PnetSystems.Dto;
+using PNetAuthCoreService.Application.PNetSystems.Dto;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
@@ -9,9 +9,9 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace PNetAuthCoreService.Application.PnetSystems.Queries.GetSystemsWithPagination
+namespace PNetAuthCoreService.Application.PNetSystems.Queries.GetSystemsWithPagination
 {
-    public record GetSystemsWithPagination : IRequest<PaginatedList<PnetSystemsDto>>
+    public record GetSystemsWithPagination : IRequest<PaginatedList<PNetSystemsDto>>
     {
         public string Search { get; init; } = string.Empty;
         [Required]
@@ -20,24 +20,24 @@ namespace PNetAuthCoreService.Application.PnetSystems.Queries.GetSystemsWithPagi
         public int PageSize { get; init; } = 10;
     }
 
-    public class GetSystemsWithPaginationQueryHandler : IRequestHandler<GetSystemsWithPagination, PaginatedList<PnetSystemsDto>>
+    public class GetSystemsWithPaginationQueryHandler : IRequestHandler<GetSystemsWithPagination, PaginatedList<PNetSystemsDto>>
     {
-        private readonly IPnetSystemRepository _pnetsystemRepository;
+        private readonly IPNetSystemRepository _pnetsystemRepository;
 
-        public GetSystemsWithPaginationQueryHandler(IPnetSystemRepository pnetsystemRepository)
+        public GetSystemsWithPaginationQueryHandler(IPNetSystemRepository pnetsystemRepository)
         {
             _pnetsystemRepository = pnetsystemRepository;
         }
 
-        public async Task<PaginatedList<PnetSystemsDto>> Handle(GetSystemsWithPagination request, CancellationToken cancellationToken)
+        public async Task<PaginatedList<PNetSystemsDto>> Handle(GetSystemsWithPagination request, CancellationToken cancellationToken)
         {
 
 
             var query = _pnetsystemRepository.GetSystemQuery(asTracking: false)
-                                .ProjectToType<PnetSystemsDto>();
+                                .ProjectToType<PNetSystemsDto>();
 
 
-            return await PaginatedList<PnetSystemsDto>.CreateAsync(
+            return await PaginatedList<PNetSystemsDto>.CreateAsync(
                     query.OrderBy(x => x.Name),
                 request.PageNumber,
                 request.PageSize);

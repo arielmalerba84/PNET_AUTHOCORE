@@ -10,7 +10,7 @@ using PNetAuthCoreService.Infrastructure.Data;
 
 namespace PNetAuthCoreService.Infrastructure.Repositories
 {
-    public class PNetSystemRepository : BaseRepository<PnetSystem>, IPnetSystemRepository
+    public class PNetSystemRepository : BaseRepository<PNetSystem>, IPNetSystemRepository
     {
         protected readonly ApplicationDbContext _contextDB;
         public PNetSystemRepository(ApplicationDbContext context) : base(context)
@@ -18,21 +18,21 @@ namespace PNetAuthCoreService.Infrastructure.Repositories
 
             _contextDB = context;
         }
-        public IQueryable<PnetSystem> GetSystemQuery(bool asTracking = false)
+        public IQueryable<PNetSystem> GetSystemQuery(bool asTracking = false)
         {
-            var a = _contextDB.PnetSystems.AsNoTracking().ToList(); 
+            var a = _contextDB.PNetSystems.AsNoTracking().ToList(); 
 
             var query = _dbSet.OrderBy(x => x.Name);
 
             return asTracking ? query.AsTracking() : query.AsNoTracking();
         }
 
-        public async Task<IList<PnetSystem>> GetByNameAsync(string name)
+        public async Task<IList<PNetSystem>> GetByNameAsync(string name)
         {
             return await _dbSet.Where(u => u.Name.Contains(name)).ToListAsync();
         }
 
-        public async Task<IList<PnetSystem>> GetEnabledAsync(bool IsEnabled )
+        public async Task<IList<PNetSystem>> GetEnabledAsync(bool IsEnabled )
         {
 
             return await _dbSet
@@ -41,7 +41,7 @@ namespace PNetAuthCoreService.Infrastructure.Repositories
                             .ToListAsync();
         }
 
-        public async Task<IList<PnetSystem>> GetExistingAsync(bool isDeleted)
+        public async Task<IList<PNetSystem>> GetExistingAsync(bool isDeleted)
         {
             
             return await _dbSet
@@ -50,7 +50,7 @@ namespace PNetAuthCoreService.Infrastructure.Repositories
                        .ToListAsync();
         }
 
-        public async Task<PaginatedList<PnetSystem>> GetFilteredList(string Name, int pageNumber, int pageSize, bool asTracking = false)
+        public async Task<PaginatedList<PNetSystem>> GetFilteredList(string Name, int pageNumber, int pageSize, bool asTracking = false)
         {
             var query = _dbSet.Where(s => EF.Functions.Like(s.Name, $"%{Name}%") && !s.IsDeleted);
             // Aplicar tracking según parámetro
@@ -66,7 +66,7 @@ namespace PNetAuthCoreService.Infrastructure.Repositories
                 .Take(pageSize)
                 .ToListAsync();
 
-            return new PaginatedList<PnetSystem>(items, totalCount, pageNumber, pageSize);
+            return new PaginatedList<PNetSystem>(items, totalCount, pageNumber, pageSize);
         }
 
         public async Task<bool> ExistsAsync(int id)

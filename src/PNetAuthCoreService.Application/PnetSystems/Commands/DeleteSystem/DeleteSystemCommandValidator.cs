@@ -1,18 +1,18 @@
 ﻿using PNetAuthCoreService.Application.Interfaces.Repositories;
-using PNetAuthCoreService.Application.PnetSystems.Commands.UpdateSystem;
+using PNetAuthCoreService.Application.PNetSystems.Commands.UpdateSystem;
 using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace PNetAuthCoreService.Application.PnetSystems.Commands.DeleteSystem
+namespace PNetAuthCoreService.Application.PNetSystems.Commands.DeleteSystem
 {
     public class DeleteSystemCommandValidator : AbstractValidator<DeleteSystemCommand>
     {
-        private readonly IPnetSystemRepository _repo;
+        private readonly IPNetSystemRepository _repo;
 
-        public DeleteSystemCommandValidator(IPnetSystemRepository repo)
+        public DeleteSystemCommandValidator(IPNetSystemRepository repo)
         {
             _repo = repo;
 
