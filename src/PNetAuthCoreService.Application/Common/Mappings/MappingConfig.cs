@@ -25,12 +25,12 @@ namespace PNetAuthCoreService.Application.Common.Mappings
             config.NewConfig<List<Rol>, AvailableRolesByPerfilDto>()
                 .Map(dest => dest.Roles, src => src.Adapt<List<RolResumenDto>>());
 
-            // UpdateProfileCommand → Perfil
-            TypeAdapterConfig<UpdateProfileCommand, Perfil>
-                .NewConfig()
-                .Ignore(dest => dest.PNetSystem) // ignoramos la navegación
-                .Ignore(dest => dest.PerfilRoles) // opcional, para evitar problemas con listas
-                .IgnoreNonMapped(true); // ignora cualquier otra propiedad sin match exacto
+            //// UpdateProfileCommand → Perfil
+            //TypeAdapterConfig<UpdateProfileCommand, Perfil>
+            //    .NewConfig()
+            //    .Ignore(dest => dest.PNetSystem) // ignoramos la navegación
+            //    .Ignore(dest => dest.PerfilRoles) // opcional, para evitar problemas con listas
+            //    .IgnoreNonMapped(true); // ignora cualquier otra propiedad sin match exacto
 
         }
     }

@@ -25,10 +25,6 @@ namespace PNetAuthCoreService.Application.Profile.Commands.UpdateProfile
         public DateTime? DateTo { get; set; }  
         public int PNetSystemId { get; set; } 
         
-       // public DateTime CreatedAt { get; set; }
-        //public DateTime? UpdateAt { get; set; } = DateTime.UtcNow;
-       // public bool IsEnabled { get; set; }
-       // public bool IsDeleted { get; set; }
     }
 
     public class UpdateProfileCommandHandler : IRequestHandler<UpdateProfileCommand, ResultResponse<PerfilDto>> 
