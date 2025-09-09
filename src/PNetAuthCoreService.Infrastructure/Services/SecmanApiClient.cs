@@ -193,7 +193,7 @@ namespace PNetAuthCoreService.Infrastructure.Services
             return ResultResponse<DeleteUserResponseDto>.Ok(apiResponse);
         }
 
-        public async Task<ResultResponse<LoginResponseDto>> LoginAsync(LoginCommand command)
+        public async Task<ResultResponse<LoginSecmanResponseDto>> LoginAsync(LoginCommand command)
         {
             var url = $"{_settings.BaseUrl}/api/v1/auth/login";
 
@@ -202,14 +202,14 @@ namespace PNetAuthCoreService.Infrastructure.Services
                     { "x-api-key", _settings.ApiKey }
                 };
 
-            var apiResponse = await _clientRestApi.PostAsync<LoginResponseDto>(
+            var apiResponse = await _clientRestApi.PostAsync<LoginSecmanResponseDto>(
 
                  url,
                 body: command,
                 parameters: parameters,
                 urlSegmentType: false
                 );
-            return ResultResponse<LoginResponseDto>.Ok(apiResponse);
+            return ResultResponse<LoginSecmanResponseDto>.Ok(apiResponse);
         }
 
         public async Task<ResultResponse<ResetPasswordResponseDto>> ResetPasswordAsync(ResetPasswordCommand command)

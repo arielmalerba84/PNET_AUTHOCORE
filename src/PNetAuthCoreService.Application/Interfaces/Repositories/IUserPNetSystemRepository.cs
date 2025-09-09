@@ -12,5 +12,7 @@ namespace PNetAuthCoreService.Application.Interfaces.Repositories
     public interface IUserPNetSystemRepository :IBaseRepository<UserPNetSystemProfile>
     {
         Task<IList<PnetSystem>> GetActiveSystemsByUserIdAsync(int userId);
+
+        Task<List<string>> GetUserRoleCodesAsync(int userId, int sistemId);
     }
 }

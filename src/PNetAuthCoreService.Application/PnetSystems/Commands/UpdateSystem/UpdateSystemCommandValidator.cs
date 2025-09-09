@@ -14,7 +14,12 @@ namespace PNetAuthCoreService.Application.PnetSystems.Commands.UpdateSystem
         public UpdateSystemCommandValidator(IPnetSystemRepository repo)
         {
             _repo = repo;
-         
+
+            RuleFor(x => x.Id)
+            .NotEmpty().WithMessage("El campo ID es obligatorio")
+            .GreaterThan(0).WithMessage("El ID debe ser mayor a cero.")
+            .MustAsync(async (id, cancellation) => await SystemExist(id))
+            .WithMessage("No existe sistema con ese ID");
 
             RuleFor(x => x.Name)
                 .NotEmpty().WithMessage("El nombre es obligatorio")
@@ -34,9 +39,15 @@ namespace PNetAuthCoreService.Application.PnetSystems.Commands.UpdateSystem
             RuleFor(x => x.IsEnabled)
              .NotNull().WithMessage("El estado es obligatorio");
 
-            //RuleFor(x => x.IsDeleted)
-            // .NotNull().WithMessage("El estado es obligatorio");
-           
+          
+
+
+        }
+
+        private async Task<bool> SystemExist(int id)
+        {
+            var rol = await _repo.GetByIdAsync(id);
+            return rol != null;
 
 
         }

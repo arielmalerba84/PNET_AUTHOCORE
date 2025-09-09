@@ -11,8 +11,8 @@ namespace PNetAuthCoreService.Infrastructure.Data.Configurations.Settings
         public string Secret { get; set; }  = string.Empty; 
         public string Issuer {  get; set; } = string.Empty; 
         public string Audience {  get; set; } = string.Empty;
-        
-        public string ExpirationInMinutes = string.Empty;   
+
+        public int ExpirationInMinutes;
 
 
 

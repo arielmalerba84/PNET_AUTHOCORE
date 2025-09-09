@@ -35,7 +35,7 @@ namespace PNetauthCoreService.Application.UnitTests.DtoTest
         [Test]
         public void LoginResponseDto_ShouldInitializeAllFields()
         {
-            var dto = new LoginResponseDto
+            var dto = new LoginSecmanResponseDto
             {
                 id = 1,
                 email = "user@test.com",

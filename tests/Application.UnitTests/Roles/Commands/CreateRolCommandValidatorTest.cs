@@ -282,6 +282,7 @@ namespace PNetauthCoreService.Application.UnitTests.Roles.Commands
                 Name = "Nuevo Rol",
                 Description = "Descripción válida",
                 PNetSystemId = 1,
+                Code = "ROL001",
                 DateFrom = now.AddSeconds(-1),  // un segundo antes
                 CreatedAt = now.AddSeconds(-1), // un segundo antes
                 IsEnabled = true,

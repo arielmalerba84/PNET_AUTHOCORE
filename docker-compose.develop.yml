@@ -1,0 +1,57 @@
+version: "3.4"
+
+services:
+  authcoredata-api:
+    image: gitlab.provincianet.com.ar:5050/devnet/pnet-authcore-service-be:dev-1.0  
+    
+    networks:
+      - traefik-public
+      - sqlserver_sqlserver
+
+    environment:
+      - ASPNETCORE_URLS=http://+:8080
+      - ASPNETCORE_ENVIRONMENT=Development
+      - NO_PROXY=127.0.0.1,localhost,sqlserver
+
+    extra_hosts: 
+      - "MITWDSQL05:10.12.12.29"
+
+    deploy: 
+      update_config:
+        order: start-first
+        failure_action: rollback
+        delay: 10s
+      placement: 
+         constraints: 
+         - node.role==worker
+      labels:
+       - "traefik.enable=true" 
+       - "traefik.docker.network=traefik-public" 
+       - "traefik.constraint-label=traefik-public" 
+
+       # Rutas Traefik
+       - "traefik.http.routers.authcoredata-api.rule=Host(`dev-gestorautenticacion-backend.provincianet.com.ar`)" 
+       - "traefik.http.routers.authcoredata-api.entrypoints=http"
+       - "traefik.http.routers.authcoredata-api.middlewares=authcoredata-api-redirect"
+
+       # Middleware: redirección HTTP -> HTTPS
+       - "traefik.http.middlewares.authcoredata-api-redirect.redirectscheme.scheme=https"
+
+       # HTTPS router
+       - "traefik.http.routers.authcoredata-api-secured.rule=Host(`dev-gestorautenticacion-backend.provincianet.com.ar`)"
+       - "traefik.http.routers.authcoredata-api-secured.entrypoints=https"
+       - "traefik.http.routers.authcoredata-api-secured.tls.certresolver=leresolver"
+
+       # Puerto interno de la app
+       - "traefik.http.services.authcoredata-api.loadbalancer.server.port=8080"
+
+    # Importante: Traefik se encarga de exponer puertos
+    # ports:
+    #   - "8787:8080"
+    #   - "6355:443"
+
+networks: 
+   traefik-public: 
+     external: true
+   sqlserver_sqlserver:
+     external: true

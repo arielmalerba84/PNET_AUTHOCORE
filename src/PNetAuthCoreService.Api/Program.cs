@@ -14,9 +14,12 @@ builder.WebHost.ConfigureKestrel(serverOptions =>
     serverOptions.Limits.MaxRequestHeadersTotalSize = 1048576;
 });
 
+
+builder.Services.AddControllers();
+
 builder.Services.AddApplicationServices();
 builder.Services.AddInfrastructureServices(builder.Configuration);
-builder.Services.AddWebServices();
+builder.Services.AddWebServices(builder.Configuration);
 
 var app = builder.Build();
 
@@ -38,6 +41,9 @@ app.UseRouting();
 app.UseCors("_configCors");
 app.UseMiddleware<ErrorHandlerMiddleware>();
 app.UseSwaggerWithVersion();
+app.UseAuthentication();
+app.UseAuthorization();
 app.MapControllers();
 app.UseSerilogRequestLogging();
-await app.RunAsync();
+
+app.Run();

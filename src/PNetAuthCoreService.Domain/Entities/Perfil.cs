@@ -14,8 +14,6 @@ namespace PNetAuthCoreService.Domain.Entities
     [Auditable]
     public class Perfil : BaseEntity, ISoftDeletable
     {
-
-
         public string Name { get; set; } = string.Empty;
 
         public string? Description { get; set; }

@@ -1,4 +1,5 @@
 ﻿using Microsoft.EntityFrameworkCore;
+using PNet.Framework.Helpers.Utilities;
 using PNet.Framework.Infrastructure.Data;
 using PNet.Framework.Infrastructure.Repositories;
 using PNetAuthCoreService.Application.Interfaces.Repositories;
@@ -33,9 +34,9 @@ namespace PNetAuthCoreService.Infrastructure.Repositories
 
             // Obtener los perfiles activos del usuario
             var systems = await _contextDB.UsersPNetSystemProfiles
-                .Include(usp => usp.UserPnetSystem)       // Incluye la relación UserPnetSystem
-                    .ThenInclude(us => us!.PNetSystem)    // Incluye la relación PNetSystem
-                .Include(usp => usp.Perfil)               // Incluye la relación Perfil
+                .Include(usp => usp.UserPnetSystem)      
+                    .ThenInclude(us => us!.PNetSystem)   
+                .Include(usp => usp.Perfil)              
                 .Where(usp =>
                     !usp.IsDeleted &&
                     usp.UserPnetSystem != null &&
@@ -54,7 +55,25 @@ namespace PNetAuthCoreService.Infrastructure.Repositories
 
         }
 
+        public async Task<List<string>> GetUserRoleCodesAsync(int userId, int PntSystemId)
+        {
+            // Traés la hora actual en Argentina
+            var nowArgentina = DateTime.UtcNow.ToArgentinaTime();
 
+            var rolesCodes = await _contextDB.UsersPNetSystemProfiles
+                .Where(usp => !usp.IsDeleted &&
+                              usp.UserPnetSystem!.UserId == userId &&
+                              usp.UserPnetSystem!.PNetSystemId == PntSystemId &&
+                              !usp.Perfil!.IsDeleted &&
+                              (usp.DateTo == null || usp.DateTo > nowArgentina))
+                .SelectMany(usp => usp.Perfil!.PerfilRoles!)
+                .Where(pr => !pr.IsDeleted)
+                .Select(pr => pr.Rol!.Code)
+                .ToListAsync();
+
+            return rolesCodes;
+
+        }
     }
 
 }

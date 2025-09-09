@@ -72,10 +72,10 @@ namespace PNetAuthCoreService.Application.Users.Commands.CreateUser
                 return entity.Adapt<UserDto>();
 
             }
-            catch (Exception)
+            catch (Exception ex)
             {
                 await _unitOfWork.RollbackAsync();
-                throw;
+                throw ex;
             }
         }
     }

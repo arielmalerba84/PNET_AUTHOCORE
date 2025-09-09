@@ -108,6 +108,7 @@ namespace PNetauthCoreService.Application.UnitTests.PNetSystems.Commands
             {
                 Name = "New Valid System",
                 SystemCode = "Code1",
+                SystemXApiKey = "sdhksdjks",
                 IsEnabled = true,
                 IsDeleted = false
             };

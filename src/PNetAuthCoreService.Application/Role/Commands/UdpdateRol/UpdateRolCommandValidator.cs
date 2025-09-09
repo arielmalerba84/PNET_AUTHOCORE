@@ -31,19 +31,16 @@ namespace PNetAuthCoreService.Application.Role.Commands.UdpdateRol
                           r.Name.ToLower() == name.ToLower() && r.Id != command.Id);
                       return existingPerfil == null;
                   })
-                  .WithMessage("Ya existe un perfil con ese nombre.");
+                  .WithMessage("Ya existe un rol con ese nombre.");
 
 
             //Code
             RuleFor(x => x.Code)
-
             .NotEmpty().WithMessage("El campo Code es obligatorio.")
-
             .MaximumLength(6).WithMessage("El campo Code no debe superar los 6 caracteres.");
 
             //Descripcion
             RuleFor(x => x.Description)
-
             .NotEmpty().WithMessage("El campo Description es obligatorio.")
 
             .MaximumLength(100).WithMessage("El campo Description no debe superar los 100 caracteres.");

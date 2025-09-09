@@ -27,7 +27,8 @@ namespace PNetAuthCoreService.Application.PnetSystems.Commands.CreateSystem
                 })
                 .WithMessage("Ya existe Sistema con ese nombre");
 
-            RuleFor(x => x.SystemXApiKey)          
+            RuleFor(x => x.SystemXApiKey)
+              .NotEmpty().WithMessage("El SystemXApiKey es obligatorio")
               .MaximumLength(256).WithMessage("El SystemXApiKey no debe tener mas de 256 caracteres");
 
 

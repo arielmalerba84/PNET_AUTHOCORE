@@ -56,7 +56,9 @@ public static class DependencyInjection
         services.AddScoped<IPerfilRepository, PerfilRepository>();
         services.AddScoped<IProfileRoleRepository, ProfileRoleRepository>();
         services.AddScoped<IUserStatesRepository, UserStateRepository>();
-        services.AddScoped<IUserPNetSystemRepository, UserPNetSystemRepository>();  
+        services.AddScoped<IUserPNetSystemRepository, UserPNetSystemRepository>();
+        services.AddScoped<IUserPermissionService, UserPermissionService>();
+        services.AddScoped<IJwtService, JwtService>();
 
 
         // Secman & HTTP client REST

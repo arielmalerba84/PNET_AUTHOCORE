@@ -43,10 +43,10 @@ namespace PNetAuthCoreService.Tests.Controllers
         public async Task Login_ShouldReturnLoginResponse()
         {
             var command = new LoginCommand { app_name = "TestApp", email = "user@test.com", password = "123456" };
-            var expected = new LoginResponseDto { id = 1, email = command.email, fullname = "Test User", token = "jwt-token" };
+            var expected = new LoginSecmanResponseDto { id = 1, email = command.email, fullname = "Test User", token = "jwt-token" };
 
             _mockSender.Setup(s => s.Send(command, It.IsAny<CancellationToken>()))
-                       .ReturnsAsync(ResultResponse<LoginResponseDto>.Ok(expected));
+                       .ReturnsAsync(ResultResponse<LoginSecmanResponseDto>.Ok(expected));
 
             var result = await _controller.Login(_mockSender.Object, command);
 

@@ -257,7 +257,7 @@ namespace PNetAuthCoreService.Tests.Infrastructure
                 password = "SecurePass123"
             };
 
-            var expectedResponse = new LoginResponseDto
+            var expectedResponse = new LoginSecmanResponseDto
             {
                 id = 1,
                 email = command.email,
@@ -272,7 +272,7 @@ namespace PNetAuthCoreService.Tests.Infrastructure
             var headers = new Dictionary<string, object> { { "x-api-key", _settings.ApiKey } };
 
             _mockClientRestApi
-                .Setup(m => m.PostAsync<LoginResponseDto>(
+                .Setup(m => m.PostAsync<LoginSecmanResponseDto>(
                     url,
                     command,
                     headers,
