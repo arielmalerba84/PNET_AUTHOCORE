@@ -24,7 +24,7 @@ namespace PNetAuthCoreService.Infrastructure.Repositories
 
 
       
-           public async Task<IList<PnetSystem>> GetActiveSystemsByUserIdAsync(int userId)
+           public async Task<IList<PNetSystem>> GetActiveSystemsByUserIdAsync(int userId)
         {
             //Solucion parcial harcodeada hasta que este esten los nombres validos confirmados
           

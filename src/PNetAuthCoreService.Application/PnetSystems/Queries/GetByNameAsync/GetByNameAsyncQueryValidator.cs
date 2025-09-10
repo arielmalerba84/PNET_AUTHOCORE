@@ -5,12 +5,12 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace PNetAuthCoreService.Application.PnetSystems.Queries.GetByNameAsync
+namespace PNetAuthCoreService.Application.PNetSystems.Queries.GetByNameAsync
 {
     public class GetByNameAsyncQueryValidator : AbstractValidator<GetByNameAsync>
     {
-        private readonly IPnetSystemRepository _repo;
-        public GetByNameAsyncQueryValidator(IPnetSystemRepository repo)
+        private readonly IPNetSystemRepository _repo;
+        public GetByNameAsyncQueryValidator(IPNetSystemRepository repo)
 
 
         {

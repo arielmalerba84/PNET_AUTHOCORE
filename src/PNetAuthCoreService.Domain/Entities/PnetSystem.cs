@@ -4,7 +4,7 @@ using PNet.Framework.Domain.Interfaces;
 
 [Auditable]
 
-public class PnetSystem : BaseEntity, ISoftDeletable
+public class PNetSystem : BaseEntity, ISoftDeletable
 {
     public bool IsDeleted { get; set; }
     public string Name { get; set; } = string.Empty;

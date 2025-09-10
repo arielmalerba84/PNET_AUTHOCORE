@@ -2,7 +2,7 @@
 using Moq;
 using NUnit.Framework;
 using PNetAuthCoreService.Application.Interfaces.Repositories;
-using PNetAuthCoreService.Application.PnetSystems.Queries.GetByNameAsync;
+using PNetAuthCoreService.Application.PNetSystems.Queries.GetByNameAsync;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -15,11 +15,11 @@ namespace PNetauthCoreService.Application.UnitTests.PNetSystems.Queries
     public class GetNameAsyncQueryValidatorUnitTest
     {
         private readonly GetByNameAsyncQueryValidator _validator;
-        private readonly Mock<IPnetSystemRepository> _mockRepo;
+        private readonly Mock<IPNetSystemRepository> _mockRepo;
 
         public GetNameAsyncQueryValidatorUnitTest()
         {
-            _mockRepo = new Mock<IPnetSystemRepository>();
+            _mockRepo = new Mock<IPNetSystemRepository>();
             _validator = new GetByNameAsyncQueryValidator(_mockRepo.Object);
         }
 

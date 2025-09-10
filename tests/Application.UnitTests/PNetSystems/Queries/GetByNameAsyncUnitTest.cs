@@ -1,9 +1,9 @@
 ﻿using Moq;
 using NUnit.Framework;
 using PNetAuthCoreService.Application.Interfaces.Repositories;
-using PNetAuthCoreService.Application.PnetSystems.Commands.UpdateSystem;
-using PNetAuthCoreService.Application.PnetSystems.Queries.GetByNameAsync;
-using PNetAuthCoreService.Application.PnetSystems.Queries.GetEnabledSystems;
+using PNetAuthCoreService.Application.PNetSystems.Commands.UpdateSystem;
+using PNetAuthCoreService.Application.PNetSystems.Queries.GetByNameAsync;
+using PNetAuthCoreService.Application.PNetSystems.Queries.GetEnabledSystems;
 using PNetAuthCoreService.Domain.Entities;
 using System;
 using System.Collections.Generic;
@@ -16,13 +16,13 @@ namespace PNetauthCoreService.Application.UnitTests.PNetSystems.Queries
     [TestFixture]
     public class GetByNameAsyncUnitTest
     {
-        private Mock<IPnetSystemRepository> _mockRepository;
+        private Mock<IPNetSystemRepository> _mockRepository;
         private GetByNameAsynQueryHandler _handler;
 
         [SetUp]
         public void Setup()
         {
-            _mockRepository = new Mock<IPnetSystemRepository>();
+            _mockRepository = new Mock<IPNetSystemRepository>();
             _handler = new GetByNameAsynQueryHandler(_mockRepository.Object);
         }
 
@@ -33,9 +33,9 @@ namespace PNetauthCoreService.Application.UnitTests.PNetSystems.Queries
         {
             // Arrange
             // Arrange
-            var systems = new List<PnetSystem>
+            var systems = new List<PNetSystem>
         {
-            new PnetSystem
+            new PNetSystem
             {
                 Id = 1,
                 Name = "Existing System",
@@ -68,7 +68,7 @@ namespace PNetauthCoreService.Application.UnitTests.PNetSystems.Queries
             // Mock del repositorio: Simula que no encontró resultados
             _mockRepository
                 .Setup(x => x.GetByNameAsync(nonExistingName))
-                .ReturnsAsync(new List<PnetSystem>()); // Lista vacía
+                .ReturnsAsync(new List<PNetSystem>()); // Lista vacía
 
             // Act
             var result = await _handler.Handle(query, CancellationToken.None);

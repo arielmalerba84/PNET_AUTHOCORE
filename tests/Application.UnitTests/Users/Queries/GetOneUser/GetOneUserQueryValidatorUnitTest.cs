@@ -53,7 +53,7 @@ namespace PNetauthCoreService.Application.UnitTests.Users.Queries.GetOneUser
 
             // Assert
             result.ShouldHaveValidationErrorFor(x => x.Id)
-                  .WithErrorMessage("El campo ID es obligatorio");
+                  .WithErrorMessage("El campo ID es obligatorio.");
         }
 
         [Test]

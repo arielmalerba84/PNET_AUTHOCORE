@@ -6,9 +6,9 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace PNetAuthCoreService.Application.PnetSystems.Dto
+namespace PNetAuthCoreService.Application.PNetSystems.Dto
 {
-    public class PnetSystemsDto
+    public class PNetSystemsDto
     {
         public bool IsDeleted { get; set; }
 

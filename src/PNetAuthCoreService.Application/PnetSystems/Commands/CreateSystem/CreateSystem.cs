@@ -7,7 +7,7 @@ using PNetAuthCoreService.Domain.Events;
 using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
 
-namespace PNetAuthCoreService.Application.PnetSystems.Commands.CreateSystem
+namespace PNetAuthCoreService.Application.PNetSystems.Commands.CreateSystem
 {
     public class CreateSystemCommand : IRequest<ResultResponse<int>>
     {
@@ -28,10 +28,10 @@ namespace PNetAuthCoreService.Application.PnetSystems.Commands.CreateSystem
     {
 
 
-        private readonly IPnetSystemRepository _pnetrepository;
+        private readonly IPNetSystemRepository _pnetrepository;
         private readonly IUnitOfWork _unitOfWork;
 
-        public CreateSystemCommandHandler(IPnetSystemRepository repository, IUnitOfWork unit)
+        public CreateSystemCommandHandler(IPNetSystemRepository repository, IUnitOfWork unit)
         { 
          _pnetrepository = repository;
             this._unitOfWork = unit;
@@ -41,7 +41,7 @@ namespace PNetAuthCoreService.Application.PnetSystems.Commands.CreateSystem
 
         public async Task<ResultResponse<int>> Handle(CreateSystemCommand request, CancellationToken cancellationToken)
         {
-            var entity = new PnetSystem
+            var entity = new PNetSystem
             {
                 Name = request.Name,
                 Description = request.Description,

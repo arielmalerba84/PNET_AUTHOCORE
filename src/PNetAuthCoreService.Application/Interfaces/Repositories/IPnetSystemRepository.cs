@@ -5,16 +5,16 @@ using PNetAuthCoreService.Domain.Entities;
 
 namespace PNetAuthCoreService.Application.Interfaces.Repositories
 {
-    public interface IPnetSystemRepository : IBaseRepository<PnetSystem>
+    public interface IPNetSystemRepository : IBaseRepository<PNetSystem>
     {
-        IQueryable<PnetSystem> GetSystemQuery(bool asTracking = false);
-        Task<IList<PnetSystem>> GetByNameAsync(string name);
+        IQueryable<PNetSystem> GetSystemQuery(bool asTracking = false);
+        Task<IList<PNetSystem>> GetByNameAsync(string name);
 
-        Task<IList<PnetSystem>> GetEnabledAsync(bool IsEnabled);
+        Task<IList<PNetSystem>> GetEnabledAsync(bool IsEnabled);
 
-        Task<IList<PnetSystem>> GetExistingAsync(bool isDeleted);
+        Task<IList<PNetSystem>> GetExistingAsync(bool isDeleted);
 
-        Task<PaginatedList<PnetSystem>> GetFilteredList(string Name, int pageNumber , int pageSize, bool asTracking = false);
+        Task<PaginatedList<PNetSystem>> GetFilteredList(string Name, int pageNumber , int pageSize, bool asTracking = false);
 
         Task<bool> ExistsAsync(int id);
 

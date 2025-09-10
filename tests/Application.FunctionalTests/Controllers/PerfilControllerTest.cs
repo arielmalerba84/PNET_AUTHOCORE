@@ -149,14 +149,14 @@ namespace PNetAuthCoreService.UnitTests.Controllers
         {
             var command = new UpdateProfileCommand
             {
-                ProfileId = 1,
+                Id = 1,
                 Description = "Actualizado",
                 DateTo = DateTime.UtcNow.AddDays(5)
             };
 
             var updatedPerfil = new PerfilDto
             {
-                Id = command.ProfileId,
+                Id = command.Id,
                 Description = command.Description,
                 DateTo = command.DateTo
             };

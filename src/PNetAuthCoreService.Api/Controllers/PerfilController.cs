@@ -42,21 +42,21 @@ namespace PNetAuthCoreService.Api.Controllers
 
         [HttpPost("CreatePerfil")]
         [SwaggerOperation("Crear un perfil", "Devuelve el perfildto creado")]
-        public  Task<ResultResponse<PerfilDto>> CretePerfil(ISender sender, [FromQuery] CreateProfileCommand command)
+        public  Task<ResultResponse<PerfilDto>> CretePerfil(ISender sender,CreateProfileCommand command)
         {
             return sender.Send(command);
         }
 
         [HttpPut("UpdatePerfil")]
         [SwaggerOperation("Actualizar un perfil", "Devuelve el perfildto actualizado")]
-        public Task<ResultResponse<PerfilDto>> UpdatePerfil(ISender sender, [FromQuery] UpdateProfileCommand command)
+        public Task<ResultResponse<PerfilDto>> UpdatePerfil(ISender sender,UpdateProfileCommand command)
         {
             return sender.Send(command);
         }
 
         [HttpDelete("DeletePerfil")]
         [SwaggerOperation("borrado logico de un rol", "Devuelve el rolDto actualizado con IsDeleted valor true")]
-        public Task<ResultResponse<PerfilDto>> Delete(ISender sender, [FromQuery] DeleteProfileCommand command)
+        public Task<ResultResponse<PerfilDto>> Delete(ISender sender, DeleteProfileCommand command)
         {
             return sender.Send(command);
         }

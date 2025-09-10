@@ -16,14 +16,14 @@ namespace PNetauthCoreService.Application.UnitTests.ProfileRoles.Queries
     public class GetAvaibleRolesByProfileIdQueryValidatorTest
     {
         private Mock<IPerfilRepository> _perfilRepoMock;
-        private Mock<IPnetSystemRepository> _systemRepoMock;
+        private Mock<IPNetSystemRepository> _systemRepoMock;
         private GetAvaibleRolesByProfileIdQueryValidator _validator;
 
         [SetUp]
         public void Setup()
         {
             _perfilRepoMock = new Mock<IPerfilRepository>();
-            _systemRepoMock = new Mock<IPnetSystemRepository>();
+            _systemRepoMock = new Mock<IPNetSystemRepository>();
 
             _validator = new GetAvaibleRolesByProfileIdQueryValidator(
                 _perfilRepoMock.Object,
@@ -36,7 +36,7 @@ namespace PNetauthCoreService.Application.UnitTests.ProfileRoles.Queries
         {
             // Arrange
             _perfilRepoMock.Setup(r => r.GetByIdAsync(1)).ReturnsAsync(new Perfil { Id = 1 });
-            _systemRepoMock.Setup(r => r.GetByIdAsync(100)).ReturnsAsync(new PnetSystem { Id = 100 });
+            _systemRepoMock.Setup(r => r.GetByIdAsync(100)).ReturnsAsync(new PNetSystem { Id = 100 });
 
             var query = new GetAvaibleRolesByProfileIdQuery
             {
@@ -56,7 +56,7 @@ namespace PNetauthCoreService.Application.UnitTests.ProfileRoles.Queries
         {
             // Arrange
             _perfilRepoMock.Setup(r => r.GetByIdAsync(1)).ReturnsAsync((Perfil?)null);
-            _systemRepoMock.Setup(r => r.GetByIdAsync(100)).ReturnsAsync(new PnetSystem { Id = 100 });
+            _systemRepoMock.Setup(r => r.GetByIdAsync(100)).ReturnsAsync(new PNetSystem { Id = 100 });
 
             var query = new GetAvaibleRolesByProfileIdQuery
             {
@@ -77,7 +77,7 @@ namespace PNetauthCoreService.Application.UnitTests.ProfileRoles.Queries
         {
             // Arrange
             _perfilRepoMock.Setup(r => r.GetByIdAsync(1)).ReturnsAsync(new Perfil { Id = 1 });
-            _systemRepoMock.Setup(r => r.GetByIdAsync(100)).ReturnsAsync((PnetSystem?)null);
+            _systemRepoMock.Setup(r => r.GetByIdAsync(100)).ReturnsAsync((PNetSystem?)null);
 
             var query = new GetAvaibleRolesByProfileIdQuery
             {

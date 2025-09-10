@@ -47,14 +47,14 @@ namespace PNetAuthCoreService.Infrastructure.IntegrationTests.Repositories
             bool profileDeleted = false)
         {
             // 1️ Crear System
-            var system = new PnetSystem
+            var system = new PNetSystem
             {
                 Name = $"System_{Guid.NewGuid()}",
                 IsEnabled = systemEnabled,
                 IsDeleted = systemDeleted,
                 CreatedAt = DateTime.UtcNow
             };
-            _context.PnetSystems.Add(system);
+            _context.PNetSystems.Add(system);
 
             // 2️ Crear UserSystem
             var userSystem = new UserPnetSystem

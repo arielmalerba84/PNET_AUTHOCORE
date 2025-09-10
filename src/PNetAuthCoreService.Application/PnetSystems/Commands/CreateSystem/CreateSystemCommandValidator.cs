@@ -5,13 +5,13 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace PNetAuthCoreService.Application.PnetSystems.Commands.CreateSystem
+namespace PNetAuthCoreService.Application.PNetSystems.Commands.CreateSystem
 {
     public class CreateSystemCommandValidator : AbstractValidator<CreateSystemCommand>
     {
 
-        private readonly IPnetSystemRepository _repo;
-        public CreateSystemCommandValidator(IPnetSystemRepository repo)
+        private readonly IPNetSystemRepository _repo;
+        public CreateSystemCommandValidator(IPNetSystemRepository repo)
         {
 
             _repo = repo;
@@ -27,7 +27,8 @@ namespace PNetAuthCoreService.Application.PnetSystems.Commands.CreateSystem
                 })
                 .WithMessage("Ya existe Sistema con ese nombre");
 
-            RuleFor(x => x.SystemXApiKey)          
+            RuleFor(x => x.SystemXApiKey)
+              .NotEmpty().WithMessage("El SystemXApiKey es obligatorio")
               .MaximumLength(256).WithMessage("El SystemXApiKey no debe tener mas de 256 caracteres");
 
 

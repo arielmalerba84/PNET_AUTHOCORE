@@ -22,10 +22,10 @@ namespace PNetAuthCoreService.Application.Users.Queries.GetByNameAsync
                .MaximumLength(100).WithMessage("El nombre no debe tener mas de 100 caracteres");
 
             RuleFor(x => x.PageNumber)
-              .GreaterThanOrEqualTo(1).WithMessage("PageNumber at least greater than or equal to 1.");
+              .GreaterThanOrEqualTo(1).WithMessage("PageNumber debe ser mayor o igual a uno.");
 
             RuleFor(x => x.PageSize)
-                .GreaterThanOrEqualTo(1).WithMessage("PageSize at least greater than or equal to 1.");
+                .GreaterThanOrEqualTo(1).WithMessage("PageSize debe ser mayor o igual a uno.");
         }
 
     }

@@ -27,6 +27,12 @@ public class CreateRolCommandValidator : AbstractValidator<CreateRolCommand>
                 .WithMessage("Ya existe un rol con ese nombre.");
 
 
+        //Code
+        RuleFor(x => x.Code)
+        .NotEmpty().WithMessage("El campo Code es obligatorio.")
+        .MaximumLength(6).WithMessage("El campo Code no debe superar los 6 caracteres.");
+
+
         //Description
         RuleFor(x => x.Description)
             .NotEmpty().WithMessage("El campo Description es obligatorio.")
