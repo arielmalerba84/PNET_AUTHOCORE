@@ -84,6 +84,8 @@ public static class DependencyInjection
         services.AddScoped<IClientRestApi, ClientRestApi>();
         services.AddScoped<ISecmanApiClient, SecmanApiClient>();
         services.AddScoped<IApiKeyService, ApiKeyService>();
+        services.AddScoped<IRegistrationService, RegistrationService>();
+        services.AddScoped<IRegistrationHelperService, RegistrationHelperService>();
 
         services.AddScoped<IRequestHandler<CreateInternalUserCommand, ResultResponse<CreateUserResponseDto>>,
                 CreateInternalUserCommandHandler>();

@@ -4,6 +4,8 @@ using Microsoft.AspNetCore.Mvc.Filters;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Logging;
 using PNetAuthCoreService.Application.Interfaces.Repositories;
+using PNetAuthCoreService.Application.Interfaces.Services;
+using PNetAuthCoreService.Domain.Entities;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -70,6 +72,9 @@ namespace PNetAuthCoreService.Application.Common.Attributes
 
             // 3️⃣ Buscar el sistema en la base de datos
             var system = await systemRepository.GetOneAsync(s => s.SystemCode.ToLower() == systemCode.ToLower());
+
+           // var system2 =   await systemRepository.GetAllAsync();
+
 
             if (system == null)
             {

@@ -10,7 +10,7 @@ namespace PNetAuthCoreService.Application.UsersPNetSystems.Dto
     {
         public int Id { get; set; }
         public int UserId { get; set; }
-        public int PnetSystemId { get; set; }
+        public int PNetSystemId { get; set; }
         public DateTime CreatedAt { get; set; }
         public bool IsDeleted { get; set; }
     }
