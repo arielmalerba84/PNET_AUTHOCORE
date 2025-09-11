@@ -3,7 +3,7 @@ using FluentValidation.TestHelper;
 using Moq;
 using NUnit.Framework;
 using PNetAuthCoreService.Application.Interfaces.Repositories;
-using PNetAuthCoreService.Application.PnetSystems.Queries.GetOneSystem;
+using PNetAuthCoreService.Application.PNetSystems.Queries.GetOneSystem;
 using PNetAuthCoreService.Domain.Entities;
 using System;
 using System.Collections.Generic;
@@ -17,14 +17,14 @@ namespace PNetauthCoreService.Application.UnitTests.PNetSystems.Queries
     public class GetOneSystemUnitTest
     {
 
-        private Mock<IPnetSystemRepository> _mockRepository;
+        private Mock<IPNetSystemRepository> _mockRepository;
         private GetOneSystemQueryHandler _handler;
         private GetOneSystemQueryValidator _validator;
 
         [SetUp]
         public void Setup()
         {
-            _mockRepository = new Mock<IPnetSystemRepository>();
+            _mockRepository = new Mock<IPNetSystemRepository>();
             _handler = new GetOneSystemQueryHandler(_mockRepository.Object);
             _validator = new GetOneSystemQueryValidator(_mockRepository.Object);
         }
@@ -34,7 +34,7 @@ namespace PNetauthCoreService.Application.UnitTests.PNetSystems.Queries
         public async Task Handle_WithValidSystemId_ShouldReturnSystem()
         {
             // Arrange
-            var testSystem = new PnetSystem
+            var testSystem = new PNetSystem
             {
                 Id = 1,
                 Name = "Test System",
@@ -61,7 +61,7 @@ namespace PNetauthCoreService.Application.UnitTests.PNetSystems.Queries
         {
             // Arrange
             _mockRepository.Setup(x => x.GetByIdAsync(It.IsAny<int>()))
-                .ReturnsAsync((PnetSystem)null!); // Usamos el operador ! para indicar que sabemos que es null
+                .ReturnsAsync((PNetSystem)null!); // Usamos el operador ! para indicar que sabemos que es null
 
             var query = new GetOneSystem { SystemId = 999 };
 

@@ -2,7 +2,7 @@
 using Moq;
 using NUnit.Framework;
 using PNetAuthCoreService.Application.Interfaces.Repositories;
-using PNetAuthCoreService.Application.PnetSystems.Queries.GetFilteredList;
+using PNetAuthCoreService.Application.PNetSystems.Queries.GetFilteredList;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -15,12 +15,12 @@ namespace PNetauthCoreService.Application.UnitTests.PNetSystems.Queries
     public class GetFilteredListQueryValidatorUnitTest
     {
         private GetFilteredListQueryValidator _validator;
-        private Mock<IPnetSystemRepository> _mockRepo;
+        private Mock<IPNetSystemRepository> _mockRepo;
 
         [SetUp]
         public void Setup()
         {
-            _mockRepo = new Mock<IPnetSystemRepository>();
+            _mockRepo = new Mock<IPNetSystemRepository>();
             _validator = new GetFilteredListQueryValidator(_mockRepo.Object);
         }
 

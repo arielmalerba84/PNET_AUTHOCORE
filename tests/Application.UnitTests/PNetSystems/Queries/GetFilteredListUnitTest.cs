@@ -2,7 +2,7 @@
 using NUnit.Framework;
 using PNet.Framework.Aplication.Common.Wrappers;
 using PNetAuthCoreService.Application.Interfaces.Repositories;
-using PNetAuthCoreService.Application.PnetSystems.Queries.GetFilteredList;
+using PNetAuthCoreService.Application.PNetSystems.Queries.GetFilteredList;
 using PNetAuthCoreService.Domain.Entities;
 using System;
 using System.Collections.Generic;
@@ -15,13 +15,13 @@ namespace PNetauthCoreService.Application.UnitTests.PNetSystems.Queries
     [TestFixture]
     internal class GetFilteredListUnitTest
     {
-        private Mock<IPnetSystemRepository> _mockRepository;
+        private Mock<IPNetSystemRepository> _mockRepository;
         private GetFilteredListQueryHandler _handler;
 
         [SetUp]
         public void Setup()
         {
-            _mockRepository = new Mock<IPnetSystemRepository>();
+            _mockRepository = new Mock<IPNetSystemRepository>();
             _handler = new GetFilteredListQueryHandler(_mockRepository.Object);
         }
 
@@ -29,9 +29,9 @@ namespace PNetauthCoreService.Application.UnitTests.PNetSystems.Queries
         public async Task Handle_WithExistingName_ShouldReturnPaginatedSystems()
         {
             // Arrange
-            var systems = new List<PnetSystem>
+            var systems = new List<PNetSystem>
             {
-                new PnetSystem
+                new PNetSystem
                 {
                     Id = 1,
                     Name = "TestSystem",
@@ -39,7 +39,7 @@ namespace PNetauthCoreService.Application.UnitTests.PNetSystems.Queries
                 }
             };
 
-            var paginatedSystems = new PaginatedList<PnetSystem>(systems, 1, 1, 1);
+            var paginatedSystems = new PaginatedList<PNetSystem>(systems, 1, 1, 1);
 
             _mockRepository.Setup(x => x.GetByNameAsync("TestSystem"))
                           .ReturnsAsync(systems);
@@ -73,8 +73,8 @@ namespace PNetauthCoreService.Application.UnitTests.PNetSystems.Queries
         {
             // Arrange
             var nonExistingName = "NonExistingSystem";
-            var emptySystems = new List<PnetSystem>();
-            var emptyPaginatedSystems = new PaginatedList<PnetSystem>(emptySystems, 0, 1, 0);
+            var emptySystems = new List<PNetSystem>();
+            var emptyPaginatedSystems = new PaginatedList<PNetSystem>(emptySystems, 0, 1, 0);
 
             _mockRepository.Setup(x => x.GetByNameAsync(nonExistingName))
                           .ReturnsAsync(emptySystems);

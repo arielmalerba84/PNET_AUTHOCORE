@@ -63,17 +63,14 @@ namespace PNetauthCoreService.Application.UnitTests.Users.Commands
                 .Returns(Task.CompletedTask);
 
             _mockUnitOfWork.Setup(x => x.SaveChangesAsync())
-                .ThrowsAsync(new Exception("Database error"));
+                .ThrowsAsync(new Exception("Error al Guardar los datos"));
 
             // Act & Assert
             Func<Task> act = async () => await _handler.Handle(command, CancellationToken.None);
 
             await act.Should().ThrowAsync<Exception>()
-                .WithMessage("Database error");
+                .WithMessage("Error al Guardar los datos");
 
-            _mockUnitOfWork.Verify(x => x.BeginTransactionAsync(), Times.Once);
-            _mockUnitOfWork.Verify(x => x.RollbackAsync(), Times.Once);
-            _mockUnitOfWork.Verify(x => x.CommitAsync(), Times.Never);
         }
 
        

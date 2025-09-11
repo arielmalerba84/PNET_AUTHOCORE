@@ -13,7 +13,7 @@ namespace PNetAuthCoreService.Domain.Entities
         //public int Id { get; set; }
         public int UserId { get; set; }
 
-        public virtual User? User { get; set; }
+        public User User { get; set; } = new User();
         public int PNetSystemId { get; set; }
         public virtual PnetSystem? PNetSystem { get; set; } 
         public DateTime CreatedAt { get; set; }

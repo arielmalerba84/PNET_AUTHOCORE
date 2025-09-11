@@ -1,8 +1,9 @@
 ﻿using Mapster;
+using PNet.Framework.Aplication.Common.Exceptions;
 using PNet.Framework.Aplication.Common.Wrappers;
 using PNet.Framework.Aplication.Interfaces.Data;
 using PNetAuthCoreService.Application.Interfaces.Repositories;
-using PNetAuthCoreService.Application.PnetSystems.Dto;
+using PNetAuthCoreService.Application.PNetSystems.Dto;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
@@ -10,9 +11,9 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace PNetAuthCoreService.Application.PnetSystems.Commands.DeleteSystem
+namespace PNetAuthCoreService.Application.PNetSystems.Commands.DeleteSystem
 {
-    public class DeleteSystemCommand : IRequest<ResultResponse<PnetSystemsDto>>
+    public class DeleteSystemCommand : IRequest<ResultResponse<PNetSystemsDto>>
     {
         [Required]
 
@@ -23,20 +24,20 @@ namespace PNetAuthCoreService.Application.PnetSystems.Commands.DeleteSystem
         public bool IsEnabled { get; set; }
     }
 
-    public class DeleteSystemCommandHandler : IRequestHandler<DeleteSystemCommand, ResultResponse<PnetSystemsDto>>
+    public class DeleteSystemCommandHandler : IRequestHandler<DeleteSystemCommand, ResultResponse<PNetSystemsDto>>
     {
-        private readonly IPnetSystemRepository _pnetRepository;
+        private readonly IPNetSystemRepository _pnetRepository;
         private readonly IUnitOfWork _unitOfWork;
 
-        public DeleteSystemCommandHandler(IPnetSystemRepository repository, IUnitOfWork unit)
+        public DeleteSystemCommandHandler(IPNetSystemRepository repository, IUnitOfWork unit)
         {
             _pnetRepository = repository;
             _unitOfWork = unit;
         }
 
-        public async Task<ResultResponse<PnetSystemsDto>> Handle(DeleteSystemCommand request, CancellationToken cancellationToken)
+        public async Task<ResultResponse<PNetSystemsDto>> Handle(DeleteSystemCommand request, CancellationToken cancellationToken)
         {
-            await _unitOfWork.BeginTransactionAsync();
+
 
             try
             {
@@ -44,21 +45,18 @@ namespace PNetAuthCoreService.Application.PnetSystems.Commands.DeleteSystem
 
 
                 // Actualizar propiedades
-
                 existingSystem!.IsDeleted = request.IsDeleted;
                 existingSystem.UpdateAt = DateTime.UtcNow;
                 existingSystem!.IsEnabled = request.IsDeleted;
 
                 await _pnetRepository.UpdateAsync(existingSystem);
                 await _unitOfWork.SaveChangesAsync();
-                await _unitOfWork.CommitAsync();
 
-                return existingSystem.Adapt<PnetSystemsDto>();
+                return existingSystem.Adapt<PNetSystemsDto>();
             }
-            catch (Exception)
+            catch (Exception ex)
             {
-                await _unitOfWork.RollbackAsync();
-                throw;
+                throw new CommandException("Error al Guardar los datos", ex);
             }
         }
     }

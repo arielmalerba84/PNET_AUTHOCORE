@@ -5,7 +5,7 @@ using PNet.Framework.Aplication.Common.Enums;
 using PNet.Framework.Aplication.Common.Wrappers;
 using PNet.Framework.Aplication.Interfaces.Data;
 using PNetAuthCoreService.Application.Interfaces.Repositories;
-using PNetAuthCoreService.Application.PnetSystems.Commands.DeleteSystem;
+using PNetAuthCoreService.Application.PNetSystems.Commands.DeleteSystem;
 using PNetAuthCoreService.Domain.Entities;
 using System;
 using System.Threading;
@@ -16,14 +16,14 @@ namespace PNetauthCoreService.Application.UnitTests.PNetSystems.Commands
     [TestFixture]
     public class DeleteSystemCommandUnitTest
     {
-        private Mock<IPnetSystemRepository> _mockRepository;
+        private Mock<IPNetSystemRepository> _mockRepository;
         private Mock<IUnitOfWork> _mockUnitOfWork;
         private DeleteSystemCommandHandler _handler;
 
         [SetUp]
         public void Setup()
         {
-            _mockRepository = new Mock<IPnetSystemRepository>();
+            _mockRepository = new Mock<IPNetSystemRepository>();
             _mockUnitOfWork = new Mock<IUnitOfWork>();
             _handler = new DeleteSystemCommandHandler(_mockRepository.Object, _mockUnitOfWork.Object);
         }
@@ -33,7 +33,7 @@ namespace PNetauthCoreService.Application.UnitTests.PNetSystems.Commands
         {
             // Arrange
             var systemId = 1;
-            var existingSystem = new PnetSystem
+            var existingSystem = new PNetSystem
             {
                 Id = systemId,
                 IsDeleted = false,
@@ -63,8 +63,6 @@ namespace PNetauthCoreService.Application.UnitTests.PNetSystems.Commands
             existingSystem.UpdateAt.Should().BeCloseTo(DateTime.UtcNow, TimeSpan.FromSeconds(1));
 
             _mockRepository.Verify(x => x.UpdateAsync(existingSystem), Times.Once);
-            _mockUnitOfWork.Verify(x => x.BeginTransactionAsync(), Times.Once);
-            _mockUnitOfWork.Verify(x => x.CommitAsync(), Times.Once);
             _mockUnitOfWork.Verify(x => x.SaveChangesAsync(), Times.Once);
         }
 
@@ -75,7 +73,7 @@ namespace PNetauthCoreService.Application.UnitTests.PNetSystems.Commands
             var systemId = 99;
 
             _mockRepository.Setup(x => x.GetByIdAsync(systemId))
-                .ReturnsAsync((PnetSystem?)null);
+                .ReturnsAsync((PNetSystem?)null);
 
             var command = new DeleteSystemCommand { SystemId = systemId };
 
@@ -85,7 +83,6 @@ namespace PNetauthCoreService.Application.UnitTests.PNetSystems.Commands
             act.Should().ThrowAsync<KeyNotFoundException>()
                 .WithMessage($"Sistema con ID {systemId} no encontrado.");
 
-            _mockUnitOfWork.Verify(x => x.RollbackAsync(), Times.Once);
         }
 
         [Test]
@@ -93,24 +90,20 @@ namespace PNetauthCoreService.Application.UnitTests.PNetSystems.Commands
         {
             // Arrange
             var systemId = 1;
-            var existingSystem = new PnetSystem { Id = systemId };
+            var existingSystem = new PNetSystem { Id = systemId };
 
             _mockRepository.Setup(x => x.GetByIdAsync(systemId))
                 .ReturnsAsync(existingSystem);
 
             _mockUnitOfWork.Setup(x => x.SaveChangesAsync())
-                .ThrowsAsync(new Exception("Database error"));
+                .ThrowsAsync(new Exception("Error al Guardar los datos"));
 
             var command = new DeleteSystemCommand { SystemId = systemId };
 
             // Act & Assert
             Func<Task> act = async () => await _handler.Handle(command, CancellationToken.None);
 
-            await act.Should().ThrowAsync<Exception>().WithMessage("Database error");
-
-            _mockUnitOfWork.Verify(x => x.BeginTransactionAsync(), Times.Once);
-            _mockUnitOfWork.Verify(x => x.RollbackAsync(), Times.Once);
-            _mockUnitOfWork.Verify(x => x.CommitAsync(), Times.Never);
+            await act.Should().ThrowAsync<Exception>().WithMessage("Error al Guardar los datos");
         }
 
         [Test]
@@ -118,7 +111,7 @@ namespace PNetauthCoreService.Application.UnitTests.PNetSystems.Commands
         {
             // Arrange
             var systemId = 1;
-            var existingSystem = new PnetSystem
+            var existingSystem = new PNetSystem
             {
                 Id = systemId,
                 IsDeleted = true // Ya estaba borrado

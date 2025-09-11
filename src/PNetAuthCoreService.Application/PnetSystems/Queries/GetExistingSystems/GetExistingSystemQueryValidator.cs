@@ -5,13 +5,13 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace PNetAuthCoreService.Application.PnetSystems.Queries.GetExistingSystems
+namespace PNetAuthCoreService.Application.PNetSystems.Queries.GetExistingSystems
 {
     public class GetExistingSystemQueryValidator : AbstractValidator<GetExistingSystems>
     {
 
-        private readonly IPnetSystemRepository _repo;
-        public GetExistingSystemQueryValidator(IPnetSystemRepository repo)
+        private readonly IPNetSystemRepository _repo;
+        public GetExistingSystemQueryValidator(IPNetSystemRepository repo)
         {
 
             _repo = repo;

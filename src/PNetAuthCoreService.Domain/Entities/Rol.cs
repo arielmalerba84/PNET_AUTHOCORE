@@ -29,7 +29,7 @@ namespace PNetAuthCoreService.Domain.Entities
 
         public int PNetSystemId { get; set; }
 
-        public PnetSystem PNetSystem { get; set; } = new PnetSystem();
+        public PNetSystem PNetSystem { get; set; } = new PNetSystem();
         public DateTime CreatedAt { get; set; }
 
         public DateTime? UpdateAt { get; set; }

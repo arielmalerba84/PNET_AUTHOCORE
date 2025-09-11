@@ -1,4 +1,5 @@
 ﻿using Mapster;
+using PNet.Framework.Aplication.Common.Exceptions;
 using PNet.Framework.Aplication.Common.Wrappers;
 using PNet.Framework.Aplication.Interfaces.Data;
 using PNetAuthCoreService.Application.Interfaces.Repositories;
@@ -30,8 +31,6 @@ namespace PNetAuthCoreService.Application.Profile.Commands.DeleteProfile
 
         public async Task<ResultResponse<PerfilDto>> Handle(DeleteProfileCommand command, CancellationToken cancellationToken)
         {
-           await _unitOfWork.BeginTransactionAsync();
-
             try
             {
                 var perfilToDelete = await _perfilRepository.GetOneAsync(x => x.Id == command.Id);
@@ -43,11 +42,10 @@ namespace PNetAuthCoreService.Application.Profile.Commands.DeleteProfile
                 return perfilToDelete.Adapt<PerfilDto>();
 
             }
-            catch (Exception)
+            catch (Exception ex)
             {
 
-                await _unitOfWork.RollbackAsync();
-                throw;
+                throw new CommandException("Error al Guardar los datos", ex);
             }
 
    

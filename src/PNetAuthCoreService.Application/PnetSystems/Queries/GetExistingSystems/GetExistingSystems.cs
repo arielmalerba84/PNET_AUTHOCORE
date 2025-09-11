@@ -1,7 +1,7 @@
 ﻿using Mapster;
 using PNet.Framework.Aplication.Common.Wrappers;
 using PNetAuthCoreService.Application.Interfaces.Repositories;
-using PNetAuthCoreService.Application.PnetSystems.Dto;
+using PNetAuthCoreService.Application.PNetSystems.Dto;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
@@ -9,9 +9,9 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace PNetAuthCoreService.Application.PnetSystems.Queries.GetExistingSystems
+namespace PNetAuthCoreService.Application.PNetSystems.Queries.GetExistingSystems
 {
-    public record GetExistingSystems : IRequest<ResultResponse<IList<PnetSystemsDto>>>
+    public record GetExistingSystems : IRequest<ResultResponse<IList<PNetSystemsDto>>>
 
     {
 
@@ -23,23 +23,23 @@ namespace PNetAuthCoreService.Application.PnetSystems.Queries.GetExistingSystems
 
     }
 
-    public class GetExistingSystemQueryHandler : IRequestHandler<GetExistingSystems, ResultResponse<IList<PnetSystemsDto>>>
+    public class GetExistingSystemQueryHandler : IRequestHandler<GetExistingSystems, ResultResponse<IList<PNetSystemsDto>>>
     {
 
-        private readonly IPnetSystemRepository _repo;
+        private readonly IPNetSystemRepository _repo;
 
-        public GetExistingSystemQueryHandler(IPnetSystemRepository repo)
+        public GetExistingSystemQueryHandler(IPNetSystemRepository repo)
         {  
         _repo = repo;
         }
 
-        public async Task<ResultResponse<IList<PnetSystemsDto>>> Handle(GetExistingSystems request, CancellationToken cancellationToken)
+        public async Task<ResultResponse<IList<PNetSystemsDto>>> Handle(GetExistingSystems request, CancellationToken cancellationToken)
         {
             var systems = await _repo.GetExistingAsync(request.IsDeleted);
 
-            var dtos = systems.Adapt<IList<PnetSystemsDto>>();
+            var dtos = systems.Adapt<IList<PNetSystemsDto>>();
 
-            return ResultResponse<IList<PnetSystemsDto>>.Ok(dtos);
+            return ResultResponse<IList<PNetSystemsDto>>.Ok(dtos);
         }
     }
 }

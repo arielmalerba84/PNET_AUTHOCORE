@@ -1,10 +1,11 @@
 ﻿using Mapster;
 using Microsoft.AspNetCore.Diagnostics;
 using PNet.Framework.Aplication.Common.Enums;
+using PNet.Framework.Aplication.Common.Exceptions;
 using PNet.Framework.Aplication.Common.Wrappers;
 using PNet.Framework.Aplication.Interfaces.Data;
-using PNetAuthCoreService.Application.Role.Dto;
 using PNetAuthCoreService.Application.Interfaces.Repositories;
+using PNetAuthCoreService.Application.Role.Dto;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -32,7 +33,7 @@ namespace PNetAuthCoreService.Application.Role.Commands.DeleteRol
 
         public async Task<ResultResponse<RolDto>> Handle(DeleteRolCommand command, CancellationToken cancellationToken)
         {
-            await _unitOfWork.BeginTransactionAsync();
+
             try
             {
                 var rolDBtoDelete = await _rolRepository.GetOneAsync(x => x.Id == command.Id);
@@ -42,14 +43,12 @@ namespace PNetAuthCoreService.Application.Role.Commands.DeleteRol
                 rolDBtoDelete!.DateTo = DateTime.UtcNow;
                 await _rolRepository.DeleteAsync(rolDBtoDelete!);
                 await _unitOfWork.SaveChangesAsync();
-                await _unitOfWork.CommitAsync();
 
                 return rolDBtoDelete.Adapt<RolDto>();
             }
-            catch (Exception)
+            catch (Exception ex)
             {
-                await _unitOfWork.RollbackAsync();
-                throw;
+                throw new CommandException("Error al Guardar los datos", ex);
             }
           
 

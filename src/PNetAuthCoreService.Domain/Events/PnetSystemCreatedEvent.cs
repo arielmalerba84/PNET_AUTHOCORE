@@ -5,12 +5,12 @@ namespace PNetAuthCoreService.Domain.Events
 {
     public class PnetSystemCreatedEvent : BaseEvent
     {
-        public PnetSystemCreatedEvent(PnetSystem item)
+        public PnetSystemCreatedEvent(PNetSystem item)
         {
             Item = item;
         }
 
-        public PnetSystem Item { get; }
+        public PNetSystem Item { get; }
 
     }
 }

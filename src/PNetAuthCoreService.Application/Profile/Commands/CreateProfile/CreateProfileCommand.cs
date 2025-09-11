@@ -1,4 +1,5 @@
 ﻿using Mapster;
+using PNet.Framework.Aplication.Common.Exceptions;
 using PNet.Framework.Aplication.Common.Wrappers;
 using PNet.Framework.Aplication.Interfaces.Data;
 using PNetAuthCoreService.Application.Interfaces.Repositories;
@@ -48,21 +49,19 @@ namespace PNetAuthCoreService.Application.Profile.Commands.CreateProfile
 
             try
             {
-                await _unitOfWork.BeginTransactionAsync();
-
+  
                 var perfilToAdd = command.Adapt<Perfil>();
                 await _perfilRepository.AddAsync(perfilToAdd);
                 await _unitOfWork.SaveChangesAsync();
-                await _unitOfWork.CommitAsync();
+      
 
                 return perfilToAdd.Adapt<PerfilDto>();
 
             }
-            catch (Exception)
+            catch (Exception ex)
             {
-                await _unitOfWork.RollbackAsync();
-                throw;
-                
+                throw new CommandException("Error al Guardar los datos", ex);
+
             }
          
         }

@@ -18,7 +18,7 @@ namespace PNetauthCoreService.Application.UnitTests.Users.Dto
        
 
         [Test]
-        public void PnetSystemsDto_DataAnnotations_ShouldValidateCorrectly()
+        public void PNetSystemsDto_DataAnnotations_ShouldValidateCorrectly()
         {
             // Arrange
             var dto = new UserDto

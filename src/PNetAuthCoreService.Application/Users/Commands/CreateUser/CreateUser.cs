@@ -1,6 +1,8 @@
 ﻿using Mapster;
+using PNet.Framework.Aplication.Common.Exceptions;
 using PNet.Framework.Aplication.Common.Wrappers;
 using PNet.Framework.Aplication.Interfaces.Data;
+using PNet.Framework.Helpers.Utilities;
 using PNetAuthCoreService.Application.Interfaces.Repositories;
 using PNetAuthCoreService.Application.Users.Dto;
 using PNetAuthCoreService.Domain.Entities;
@@ -72,11 +74,9 @@ namespace PNetAuthCoreService.Application.Users.Commands.CreateUser
                 return entity.Adapt<UserDto>();
 
             }
-            catch (Exception ex)
+            catch (Exception)
             {
-                await _unitOfWork.RollbackAsync();
-                string a = ex.Message;
-                throw;
+                throw new CommandException("Error al Guardar los datos", ex);
             }
         }
     }

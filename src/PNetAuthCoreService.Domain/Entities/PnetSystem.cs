@@ -13,13 +13,10 @@ namespace PNetAuthCoreService.Domain.Entities
 {
 
     [Auditable]
-    public class PnetSystem : BaseEntity, ISoftDeletable
+    public class PNetSystem : BaseEntity, ISoftDeletable
     {
         public bool IsDeleted { get; set; }
 
-
-
-    
         public string Name { get; set; } = string.Empty;
         public string? Description { get; set; }
         public string SystemXApiKey { get; set; } = string.Empty;
@@ -28,6 +25,6 @@ namespace PNetAuthCoreService.Domain.Entities
         public DateTime? UpdateAt { get; set; }
         public bool IsEnabled { get; set; } = true;
         public ICollection<Perfil> Perfiles { get; set; } = new List<Perfil>();
-      
+
     }
 }

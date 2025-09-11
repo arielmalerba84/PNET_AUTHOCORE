@@ -3,8 +3,8 @@ using Moq;
 using NUnit.Framework;
 using PNet.Framework.Aplication.Interfaces.Data;
 using PNetAuthCoreService.Application.Interfaces.Repositories;
-using PNetAuthCoreService.Application.PnetSystems.Commands.CreateSystem;
-using PNetAuthCoreService.Application.PnetSystems.Commands.UpdateSystem;
+using PNetAuthCoreService.Application.PNetSystems.Commands.CreateSystem;
+using PNetAuthCoreService.Application.PNetSystems.Commands.UpdateSystem;
 using PNetAuthCoreService.Domain.Entities;
 using System;
 using System.Collections.Generic;
@@ -19,13 +19,13 @@ namespace PNetauthCoreService.Application.UnitTests.PNetSystems.Commands
     {
 
         private UpdateSystemCommandValidator _validator;
-        private Mock<IPnetSystemRepository> _mockRepository;
+        private Mock<IPNetSystemRepository> _mockRepository;
         private Mock<IUnitOfWork> _mockUnitOfWork;
 
         [SetUp]
         public void Setup()
         {
-            _mockRepository = new Mock<IPnetSystemRepository>();
+            _mockRepository = new Mock<IPNetSystemRepository>();
             _validator = new UpdateSystemCommandValidator(_mockRepository.Object);
             _mockUnitOfWork = new Mock<IUnitOfWork>();
         }
@@ -37,7 +37,7 @@ namespace PNetauthCoreService.Application.UnitTests.PNetSystems.Commands
 
             // Arrange
             var systemId = 1;
-            var existingSystem = new PnetSystem
+            var existingSystem = new PNetSystem
             {
                 Id = systemId,
                 Name = "Old Name",
