@@ -1,4 +1,5 @@
 ﻿using Mapster;
+using PNet.Framework.Aplication.Common.Exceptions;
 using PNet.Framework.Aplication.Common.Wrappers;
 using PNet.Framework.Aplication.Interfaces.Data;
 using PNet.Framework.Helpers.Utilities;
@@ -36,7 +37,6 @@ namespace PNetAuthCoreService.Application.PNetSystems.Commands.UpdateSystem
 
         public async Task<ResultResponse<PNetSystemsDto>> Handle(UpdateSystemCommand request, CancellationToken cancellationToken)
         {
-            await _unitOfWork.BeginTransactionAsync();
 
             try
             {
@@ -52,14 +52,12 @@ namespace PNetAuthCoreService.Application.PNetSystems.Commands.UpdateSystem
 
                 await _pnetRepository.UpdateAsync(existingSystem);
                 await _unitOfWork.SaveChangesAsync();
-                await _unitOfWork.CommitAsync();
 
                 return existingSystem.Adapt<PNetSystemsDto>();
             }
-            catch (Exception)
+            catch (Exception ex)
             {
-                await _unitOfWork.RollbackAsync();
-                throw;
+                throw new CommandException("Error al Guardar los datos", ex);
             }
         }
     }

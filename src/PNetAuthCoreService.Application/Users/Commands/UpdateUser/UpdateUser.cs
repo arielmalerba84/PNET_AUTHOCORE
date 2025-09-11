@@ -1,4 +1,5 @@
 ﻿using Mapster;
+using PNet.Framework.Aplication.Common.Exceptions;
 using PNet.Framework.Aplication.Common.Wrappers;
 using PNet.Framework.Aplication.Interfaces.Data;
 using PNet.Framework.Helpers.Utilities;
@@ -18,17 +19,8 @@ namespace PNetAuthCoreService.Application.Users.Commands.UpdateUser
         
          [Key]
         public int Id { get; set; }
-
         public string Email { get; set; } = string.Empty;
-        
-
-    
-
         public int UserStatesId { get; set; }
-
-      
-        //public DateTime? UpdatedAt { get; set; }
-     
         public bool IsDeleted { get; set; } = false;
     }
 
@@ -47,8 +39,8 @@ namespace PNetAuthCoreService.Application.Users.Commands.UpdateUser
         }
         public async Task<ResultResponse<UserDto>> Handle(UpdateUserCommand request, CancellationToken cancellationToken)
         {
-            await _unitOfWork.BeginTransactionAsync();
-                try
+
+            try
             {
                 var existingUser = await _userRepository.GetByIdAsync(request.Id);
                 request.Adapt(existingUser);
@@ -61,15 +53,13 @@ namespace PNetAuthCoreService.Application.Users.Commands.UpdateUser
 
                 await _userRepository.UpdateAsync(existingUser);
                 await _unitOfWork.SaveChangesAsync();
-                await _unitOfWork.CommitAsync();
 
                 return ResultResponse<UserDto>.Ok(existingUser.Adapt<UserDto>());
 
             }
-            catch (Exception)
+            catch (Exception ex)
             {
-                await _unitOfWork.RollbackAsync();
-                throw;
+                throw new CommandException("Error al Guardar los datos", ex);
             }
         }
     }

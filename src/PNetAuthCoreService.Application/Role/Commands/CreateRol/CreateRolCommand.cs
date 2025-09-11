@@ -1,8 +1,10 @@
 ﻿using Mapster;
+using PNet.Framework.Aplication.Common.Exceptions;
 using PNet.Framework.Aplication.Common.Wrappers;
 using PNet.Framework.Aplication.Interfaces.Data;
-using PNetAuthCoreService.Application.Role.Dto;
 using PNetAuthCoreService.Application.Interfaces.Repositories;
+using PNetAuthCoreService.Application.Profile.Commands.CreateProfile;
+using PNetAuthCoreService.Application.Role.Dto;
 using PNetAuthCoreService.Domain.Entities;
 using PNetAuthCoreService.Domain.Events;
 using System;
@@ -11,7 +13,6 @@ using System.ComponentModel.DataAnnotations;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
-using PNetAuthCoreService.Application.Profile.Commands.CreateProfile;
 
 namespace PNetAuthCoreService.Application.Role.Commands.CreateRol
 {
@@ -43,9 +44,6 @@ namespace PNetAuthCoreService.Application.Role.Commands.CreateRol
 
         public async Task<ResultResponse<RolDto>> Handle(CreateRolCommand command, CancellationToken cancellationToken)
         {
-              
-            
-                await _UnitOfWork.BeginTransactionAsync();
 
                 try
                 {
@@ -53,19 +51,17 @@ namespace PNetAuthCoreService.Application.Role.Commands.CreateRol
                     await _RolRepository.AddAsync(rolToAdd);
                     await _UnitOfWork.SaveChangesAsync();
                     await _UnitOfWork.CommitAsync();
+
                     return rolToAdd.Adapt<RolDto>();
-                //Esto si es necesario enviar a otras apis
-                //rol.AddDomainEvent(new ProcessItemCreatedEvent(rol));
+              
 
             }
-                catch (Exception)
+                catch (Exception ex)
                 {
+                throw new CommandException("Error al Guardar los datos", ex);
+            }
 
-                    await _UnitOfWork.RollbackAsync();
-                    throw;
-                }
-
-                //return ResultResponse<RolDto>.Ok(rol.Adapt<RolDto>());
+            
         }
     }
 }

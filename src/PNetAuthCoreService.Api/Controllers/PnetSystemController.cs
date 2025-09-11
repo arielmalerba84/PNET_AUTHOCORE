@@ -1,12 +1,9 @@
-﻿using Microsoft.AspNetCore.Http;
-using Microsoft.AspNetCore.Mvc;
+﻿using Microsoft.AspNetCore.Mvc;
 using PNet.Framework.Aplication.Common.Wrappers;
-using PNetAuthCoreService.Application.AuthCore.Commands.CreateProcess;
 using PNetAuthCoreService.Application.PNetSystems.Commands.CreateSystem;
 using PNetAuthCoreService.Application.PNetSystems.Commands.DeleteSystem;
 using PNetAuthCoreService.Application.PNetSystems.Commands.UpdateSystem;
 using PNetAuthCoreService.Application.PNetSystems.Dto;
-using PNetAuthCoreService.Application.PNetSystems.Queries;
 using PNetAuthCoreService.Application.PNetSystems.Queries.GetEnabledSystems;
 using PNetAuthCoreService.Application.PNetSystems.Queries.GetExistingSystems;
 using PNetAuthCoreService.Application.PNetSystems.Queries.GetFilteredList;
