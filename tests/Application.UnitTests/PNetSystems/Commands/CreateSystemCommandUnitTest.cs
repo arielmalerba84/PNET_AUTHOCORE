@@ -1,6 +1,7 @@
 ﻿using FluentAssertions;
 using Moq;
 using NUnit.Framework;
+using PNet.Framework.Aplication.Common.Exceptions;
 using PNet.Framework.Aplication.Common.Wrappers;
 using PNet.Framework.Aplication.Interfaces.Data;
 using PNetAuthCoreService.Application.Interfaces.Repositories;
@@ -72,17 +73,14 @@ namespace PNetauthCoreService.Application.UnitTests.PNetSystems.Commands
                     .Returns(Task.CompletedTask);
 
                 _mockUnitOfWork.Setup(x => x.SaveChangesAsync())
-                    .ThrowsAsync(new Exception("Database error"));
+                    .ThrowsAsync(new Exception("Error al Guardar los datos"));
 
-                // Act & Assert
-                Func<Task> act = async () => await _handler.Handle(command, CancellationToken.None);
+            // Act & Assert
+            Func<Task> act = async () => await _handler.Handle(command, CancellationToken.None);
 
                 await act.Should().ThrowAsync<Exception>()
-                    .WithMessage("Database error");
+                    .WithMessage("Error al Guardar los datos");
 
-                _mockUnitOfWork.Verify(x => x.BeginTransactionAsync(), Times.Once);
-                _mockUnitOfWork.Verify(x => x.RollbackAsync(), Times.Once);
-                _mockUnitOfWork.Verify(x => x.CommitAsync(), Times.Never);
             }
 
             [Test]

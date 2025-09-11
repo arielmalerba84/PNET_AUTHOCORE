@@ -42,7 +42,6 @@ namespace PNetAuthCoreService.Application.Profile.Commands.UpdateProfile
         {
             try
             {
-                await _unitOfWork.BeginTransactionAsync();
                var perfilDb = await _perfilRepository.GetOneAsync( x => x.Id == command.Id );
 
                 if(perfilDb == null)
@@ -58,13 +57,13 @@ namespace PNetAuthCoreService.Application.Profile.Commands.UpdateProfile
 
                 await _perfilRepository.UpdateAsync(perfilDb!);
                 await _unitOfWork.SaveChangesAsync();
-                await _unitOfWork.CommitAsync();
+
 
                 return perfilDb.Adapt<PerfilDto>();
             }
             catch (Exception ex)
             {
-                await _unitOfWork.RollbackAsync();
+
                 throw new CommandException("Error al Guardar los datos", ex);
             }
 
