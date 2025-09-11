@@ -1,4 +1,6 @@
-﻿using PNetAuthCoreService.Application.Users.Commands.CreateUser;
+﻿using PNetAuthCoreService.Application.Common.Interfaces;
+using PNetAuthCoreService.Application.Users.Commands.CreateUser;
+using PNetAuthCoreService.Application.Users.Dto.Response;
 using PNetAuthCoreService.Domain.Entities;
 using System;
 using System.Collections.Generic;
@@ -10,15 +12,26 @@ namespace PNetAuthCoreService.Application.Interfaces.Services
 {
     public interface IRegistrationHelperService
     {
-        public Task CreateUserPnetSystemProfile(User user, CreateInternalUserCommand? intUser, CreateExternalUserCommand? extUser);
+     //   public Task CreateUserPnetSystemProfile(User user, CreateInternalUserCommand? intUser, CreateExternalUserCommand? extUser);
 
         PNetAuthCoreService.Application.Security.Commands.CreateUser.CreateUserCommand CreateSecmanExtUserCommand(
-        CreateExternalUserCommand command, bool Isinternal, CancellationToken cancellationToken);
+        CreateExternalUserCommand command, CancellationToken cancellationToken);
 
         PNetAuthCoreService.Application.Security.Commands.CreateUser.CreateUserCommand CreateSecmanIntUserCommand(
-        CreateInternalUserCommand command, bool Isinternal, CancellationToken cancellationToken);
+        CreateInternalUserCommand command,CancellationToken cancellationToken);
 
-        User UserCreate(CreateInternalUserCommand? intUser, CreateExternalUserCommand? extUser, bool IsInternal);
+     //   User UserCreate(CreateInternalUserCommand? intUser, CreateExternalUserCommand? extUser, bool IsInternal);
+
+        Task<SecmanUserVerificationResult> VerifySecmanUserAsync(string email);
+
+        User UserCreate(IUserCreationData userData);
+        Task CreateUserPnetSystemProfile(User user, IUserCreationData userData);
+
+        User UserCreateFromExternal(CreateExternalUserCommand command);
+        User UserCreateFromInternal(CreateInternalUserCommand command);
+
+        Task CreateUserPnetSystemProfileFromExternal(User user, CreateExternalUserCommand command);
+        Task CreateUserPnetSystemProfileFromInternal(User user, CreateInternalUserCommand command);
 
     }
 }

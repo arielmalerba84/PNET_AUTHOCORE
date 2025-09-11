@@ -46,31 +46,26 @@ namespace PNetAuthCoreService.Infrastructure.Services
             _userPNetSystemProfileRepository = userPNetSystemProfileRepository;
             _helperservice = helperservice;
         }
-       // public async Task<ResultResponse<CreateUserResponseDto>> CreateExternalInAuthCore(CreateExternalUserCommand command, PnetSystem system, Perfil profile, bool isInternal, CancellationToken cancellationToken)
-             public async Task<ResultResponse<CreateUserResponseDto>> CreateExternalInAuthCore(CreateExternalUserCommand command, bool isInternal, CancellationToken cancellationToken)
+     
+             public async Task<ResultResponse<CreateUserResponseDto>> CreateExternalInAuthCore(CreateExternalUserCommand command,  CancellationToken cancellationToken)
         {
-            //var user = new User
-            //{
-            //    UserName = command.Request.Email.Split('@')[0],
-            //    Email = command.Request.Email,
-            //    FullName = command.Request.Name + " " + command.Request.LastName,
-            //    IsInternal = isInternal,
-            //    UserStatesId = 2, // Activo
-            //    CreatedAt = DateTime.UtcNow,
-            //    UpdateAt = null,
-            //    IsRoot = false,
-            //    IsDeleted = false
-            //};
 
-            var user = _helperservice.UserCreate(null, command, isInternal);
 
+            //var user = _helperservice.UserCreate(null, command, true);
+
+            //await _userRepository.AddAsync(user);
+            //await _unitOfWork.SaveChangesAsync();
+
+
+            //await _helperservice.CreateUserPnetSystemProfile(user, null, command);
+
+            var user = _helperservice.UserCreateFromExternal(command);
             await _userRepository.AddAsync(user);
             await _unitOfWork.SaveChangesAsync();
 
+            await _helperservice.CreateUserPnetSystemProfileFromExternal(user, command);
 
-            await _helperservice.CreateUserPnetSystemProfile(user, null, command);
 
-           
 
             return ResultResponse<CreateUserResponseDto>.Ok(new CreateUserResponseDto
             {
@@ -80,28 +75,22 @@ namespace PNetAuthCoreService.Infrastructure.Services
             });
         }
 
-        public async Task<ResultResponse<CreateUserResponseDto>> CreateInternalInAuthCore(CreateInternalUserCommand command, bool isInternal, CancellationToken cancellationToken)
+        public async Task<ResultResponse<CreateUserResponseDto>> CreateInternalInAuthCore(CreateInternalUserCommand command,  CancellationToken cancellationToken)
         {
-            //var user = new User
-            //{
-            //    UserName = command.Request.Email.Split('@')[0],
-            //    Email = command.Request.Email,
-            //    FullName = CultureInfo.CurrentCulture.TextInfo.ToTitleCase(
-            //    command.Request.Email.Split('@')[0].Replace('.', ' ').ToLower()),
-            //    IsInternal = isInternal,
-            //    UserStatesId = 2, // Activo
-            //    CreatedAt = DateTime.UtcNow,
-            //    UpdateAt = null,
-            //    IsRoot = false,
-            //    IsDeleted = false
-            //};
-            var user = _helperservice.UserCreate(command,null,isInternal);
 
+            //var user = _helperservice.UserCreate(command,null,false);
+
+            //await _userRepository.AddAsync(user);
+            //await _unitOfWork.SaveChangesAsync();
+
+
+            //await _helperservice.CreateUserPnetSystemProfile(user, command, null);
+
+            var user = _helperservice.UserCreateFromInternal(command);
             await _userRepository.AddAsync(user);
             await _unitOfWork.SaveChangesAsync();
 
-
-            await _helperservice.CreateUserPnetSystemProfile(user, command, null);
+            await _helperservice.CreateUserPnetSystemProfileFromInternal(user, command);
 
 
 

@@ -12,9 +12,9 @@ namespace PNetAuthCoreService.Application.Interfaces.Services
 {
     public interface IRegistrationService
     {
-            Task<ResultResponse<CreateUserResponseDto>> CreateExternalInAuthCore(CreateExternalUserCommand command, bool isInternal, CancellationToken cancellationToken);
+            Task<ResultResponse<CreateUserResponseDto>> CreateExternalInAuthCore(CreateExternalUserCommand command, CancellationToken cancellationToken);
 
         Task<ResultResponse<CreateUserResponseDto>> CreateInternalInAuthCore(
-            CreateInternalUserCommand command, bool isInternal, CancellationToken cancellationToken);
+            CreateInternalUserCommand command, CancellationToken cancellationToken);
     }
 }

@@ -87,8 +87,8 @@ public static class DependencyInjection
         services.AddScoped<IRegistrationService, RegistrationService>();
         services.AddScoped<IRegistrationHelperService, RegistrationHelperService>();
 
-        services.AddScoped<IRequestHandler<CreateInternalUserCommand, ResultResponse<CreateUserResponseDto>>,
-                CreateInternalUserCommandHandler>();
+        //services.AddScoped<IRequestHandler<CreateInternalUserCommand, ResultResponse<CreateUserResponseDto>>,
+        //        CreateInternalUserCommandHandler>();
 
 
 
