@@ -1,9 +1,11 @@
 ﻿using Mapster;
 using PNet.Framework.Aplication.Common.Enums;
+using PNet.Framework.Aplication.Common.Exceptions;
 using PNet.Framework.Aplication.Common.Wrappers;
 using PNet.Framework.Aplication.Interfaces.Data;
-using PNetAuthCoreService.Application.Role.Dto;
+using PNet.Framework.Helpers.Utilities;
 using PNetAuthCoreService.Application.Interfaces.Repositories;
+using PNetAuthCoreService.Application.Role.Dto;
 using PNetAuthCoreService.Domain.Entities;
 using System;
 using System.Collections.Generic;
@@ -50,23 +52,19 @@ namespace PNetAuthCoreService.Application.Role.Commands.UdpdateRol
                 var roldb = await _RolRepository.GetOneAsync(x => x.Id == command.Id);
 
 
-                // 3. Mapear los campos del command a rolDb (destino)
                 command.Adapt(roldb);
-                roldb!.UpdateAt = DateTime.UtcNow;
+                roldb!.UpdateAt = DateTime.UtcNow.ToArgentinaTime();
 
                 await _UnitOfWork.BeginTransactionAsync();
                 await _RolRepository.UpdateAsync(roldb);
                 await _UnitOfWork.SaveChangesAsync();
-                await _UnitOfWork.CommitAsync();
-
+ 
                 return roldb.Adapt<RolDto>();
                
             }
-            catch (Exception)
+            catch (Exception ex)
             {
-
-                await _UnitOfWork.RollbackAsync();
-                throw;
+                throw new CommandException("Error al Guardar los datos", ex);
             }
 
           

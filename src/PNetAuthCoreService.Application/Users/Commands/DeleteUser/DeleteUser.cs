@@ -1,4 +1,5 @@
 ﻿using Mapster;
+using PNet.Framework.Aplication.Common.Exceptions;
 using PNet.Framework.Aplication.Common.Wrappers;
 using PNet.Framework.Aplication.Interfaces.Data;
 using PNet.Framework.Helpers.Utilities;
@@ -17,8 +18,6 @@ namespace PNetAuthCoreService.Application.Users.Commands.DeleteUser
         public int Id { get; set; }
         public int UserStatesId { get; set; }
 
-
-     //   public DateTime? UpdatedAt { get; set; }
         public bool IsEnabled { get; set; } = true;
         public bool IsDeleted { get; set; } = false;
 
@@ -39,7 +38,6 @@ namespace PNetAuthCoreService.Application.Users.Commands.DeleteUser
         }
         public async Task<ResultResponse<UserDto>> Handle(DeleteUserCommand request, CancellationToken cancellationToken)
         {
-            await _unitOfWork.BeginTransactionAsync();
 
             try
             {
@@ -54,14 +52,12 @@ namespace PNetAuthCoreService.Application.Users.Commands.DeleteUser
 
                 await _userRepository.UpdateAsync(existingUser);
                 await _unitOfWork.SaveChangesAsync();
-                await _unitOfWork.CommitAsync();
 
                 return existingUser.Adapt<UserDto>();
             }
-            catch (Exception)
+            catch (Exception ex)
             {
-                await _unitOfWork.RollbackAsync();
-                throw;
+                throw new CommandException("Error al Guardar los datos", ex);
             }
         }
     }

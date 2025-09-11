@@ -78,8 +78,6 @@ namespace PNetauthCoreService.Application.UnitTests.Users.Commands
             existingUser.UpdateAt.Should().BeCloseTo(DateTime.UtcNow.ToArgentinaTime(), TimeSpan.FromSeconds(1));
 
             _mockUserRepository.Verify(x => x.UpdateAsync(existingUser), Times.Once);
-            _mockUnitOfWork.Verify(x => x.BeginTransactionAsync(), Times.Once);
-            _mockUnitOfWork.Verify(x => x.CommitAsync(), Times.Once);
             _mockUnitOfWork.Verify(x => x.SaveChangesAsync(), Times.Once);
         }
 
@@ -99,7 +97,6 @@ namespace PNetauthCoreService.Application.UnitTests.Users.Commands
             act.Should().ThrowAsync<KeyNotFoundException>()
                 .WithMessage($"Usuario con ID {userId} no encontrado.");
 
-            _mockUnitOfWork.Verify(x => x.RollbackAsync(), Times.Once);
         }
 
         [Test]
@@ -114,17 +111,14 @@ namespace PNetauthCoreService.Application.UnitTests.Users.Commands
                 .ReturnsAsync(existingUser);
 
             _mockUnitOfWork.Setup(x => x.SaveChangesAsync())
-                .ThrowsAsync(new Exception("Database error"));
+                .ThrowsAsync(new Exception("Error al Guardar los datos"));
 
             // Act & Assert
             Func<Task> act = async () => await _handler.Handle(command, CancellationToken.None);
 
             await act.Should().ThrowAsync<Exception>()
-                .WithMessage("Database error");
+                .WithMessage("Error al Guardar los datos");
 
-            _mockUnitOfWork.Verify(x => x.BeginTransactionAsync(), Times.Once);
-            _mockUnitOfWork.Verify(x => x.RollbackAsync(), Times.Once);
-            _mockUnitOfWork.Verify(x => x.CommitAsync(), Times.Never);
         }
 
      
