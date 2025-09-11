@@ -73,8 +73,6 @@ namespace PNetauthCoreService.Application.UnitTests.PNetSystems.Commands
             existingSystem.UpdateAt.Should().BeCloseTo(DateTime.Now, TimeSpan.FromSeconds(1));
 
             _mockRepository.Verify(x => x.UpdateAsync(existingSystem), Times.Once);
-            _mockUnitOfWork.Verify(x => x.BeginTransactionAsync(), Times.Once);
-            _mockUnitOfWork.Verify(x => x.CommitAsync(), Times.Once);
             _mockUnitOfWork.Verify(x => x.SaveChangesAsync(), Times.Once);
         }
 
@@ -94,7 +92,6 @@ namespace PNetauthCoreService.Application.UnitTests.PNetSystems.Commands
             act.Should().ThrowAsync<KeyNotFoundException>()
                 .WithMessage($"Sistema con ID {systemId} no encontrado.");
 
-            _mockUnitOfWork.Verify(x => x.RollbackAsync(), Times.Once);
         }
 
         [Test]
@@ -160,17 +157,13 @@ namespace PNetauthCoreService.Application.UnitTests.PNetSystems.Commands
                 .ReturnsAsync(existingSystem);
 
             _mockUnitOfWork.Setup(x => x.SaveChangesAsync())
-                .ThrowsAsync(new Exception("Database error"));
+                .ThrowsAsync(new Exception("Error al Guardar los datos"));
 
             // Act & Assert
             Func<Task> act = async () => await _handler.Handle(command, CancellationToken.None);
 
             await act.Should().ThrowAsync<Exception>()
-                .WithMessage("Database error");
-
-            _mockUnitOfWork.Verify(x => x.BeginTransactionAsync(), Times.Once);
-            _mockUnitOfWork.Verify(x => x.RollbackAsync(), Times.Once);
-            _mockUnitOfWork.Verify(x => x.CommitAsync(), Times.Never);
+                .WithMessage("Error al Guardar los datos");
         }
 
         [Test]

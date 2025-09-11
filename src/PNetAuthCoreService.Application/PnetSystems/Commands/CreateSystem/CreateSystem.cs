@@ -1,4 +1,5 @@
-﻿using PNet.Framework.Aplication.Common.Wrappers;
+﻿using PNet.Framework.Aplication.Common.Exceptions;
+using PNet.Framework.Aplication.Common.Wrappers;
 using PNet.Framework.Aplication.Interfaces.Data;
 using PNetAuthCoreService.Application.Interfaces.Repositories;
 using PNetAuthCoreService.Domain.Entities;
@@ -55,26 +56,19 @@ namespace PNetAuthCoreService.Application.PNetSystems.Commands.CreateSystem
 
             };
 
-            await _unitOfWork.BeginTransactionAsync();
 
             try
             {
                 await _pnetrepository.AddAsync(entity);
                 await _unitOfWork.SaveChangesAsync();
-                await _unitOfWork.CommitAsync();
 
-
-                //
-                // entity.AddDomainEvent(new)
                 entity!.AddDomainEvent(new PnetSystemCreatedEvent(entity));
                 return entity.Id;
 
             }
-            catch (Exception)
+            catch (Exception ex)
             {
-
-                await _unitOfWork.RollbackAsync();
-                throw;
+                throw new CommandException("Error al Guardar los datos", ex);
             }
         }
     }

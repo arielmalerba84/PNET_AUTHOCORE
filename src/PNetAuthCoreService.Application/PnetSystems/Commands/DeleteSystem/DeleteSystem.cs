@@ -1,4 +1,5 @@
 ﻿using Mapster;
+using PNet.Framework.Aplication.Common.Exceptions;
 using PNet.Framework.Aplication.Common.Wrappers;
 using PNet.Framework.Aplication.Interfaces.Data;
 using PNetAuthCoreService.Application.Interfaces.Repositories;
@@ -36,7 +37,7 @@ namespace PNetAuthCoreService.Application.PNetSystems.Commands.DeleteSystem
 
         public async Task<ResultResponse<PNetSystemsDto>> Handle(DeleteSystemCommand request, CancellationToken cancellationToken)
         {
-            await _unitOfWork.BeginTransactionAsync();
+
 
             try
             {
@@ -44,21 +45,18 @@ namespace PNetAuthCoreService.Application.PNetSystems.Commands.DeleteSystem
 
 
                 // Actualizar propiedades
-
                 existingSystem!.IsDeleted = request.IsDeleted;
                 existingSystem.UpdateAt = DateTime.UtcNow;
                 existingSystem!.IsEnabled = request.IsDeleted;
 
                 await _pnetRepository.UpdateAsync(existingSystem);
                 await _unitOfWork.SaveChangesAsync();
-                await _unitOfWork.CommitAsync();
 
                 return existingSystem.Adapt<PNetSystemsDto>();
             }
-            catch (Exception)
+            catch (Exception ex)
             {
-                await _unitOfWork.RollbackAsync();
-                throw;
+                throw new CommandException("Error al Guardar los datos", ex);
             }
         }
     }

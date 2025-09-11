@@ -46,7 +46,6 @@ namespace PNetauthCoreService.Application.UnitTests.Users.Commands
             act.Should().ThrowAsync<KeyNotFoundException>()
                 .WithMessage($"Usuario con ID {userId} no encontrado.");
 
-            _mockUnitOfWork.Verify(x => x.RollbackAsync(), Times.Once);
         }
 
         [Test]
@@ -75,7 +74,6 @@ namespace PNetauthCoreService.Application.UnitTests.Users.Commands
          
 
             _mockRepository.Verify(x => x.UpdateAsync(existingUser), Times.Once);
-            _mockUnitOfWork.Verify(x => x.CommitAsync(), Times.Once);
         }
 
 

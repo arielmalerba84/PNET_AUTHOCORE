@@ -1,23 +1,12 @@
 ﻿using FluentAssertions;
-using Mapster;
 using Microsoft.AspNetCore.Http;
 using Microsoft.EntityFrameworkCore;
-using Microsoft.EntityFrameworkCore.ChangeTracking;
 using Moq;
 using NUnit.Framework;
-using PNet.Framework.Infrastructure.Data;
-using PNet.Framework.Infrastructure.Repositories;
-using PNetAuthCoreService.Application.AuthCore;
-using PNetAuthCoreService.Application.Interfaces.Repositories;
 using PNetAuthCoreService.Domain.Entities;
 using PNetAuthCoreService.Infrastructure.Data;
 using PNetAuthCoreService.Infrastructure.Repositories;
-using System;
-using System.Collections.Generic;
-using System.Linq;
 using System.Security.Claims;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace PNetauthCoreService.Infrastructure.IntegrationTests.Repositories
 {
