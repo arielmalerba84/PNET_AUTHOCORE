@@ -4,12 +4,12 @@ using PNetAuthCoreService.Domain.Entities;
 
 namespace PNetAuthCoreService.Infrastructure.Data.Configurations
 {
-    public class PnetSystemConfiguration : IEntityTypeConfiguration<PnetSystem>
+    public class PNetSystemConfiguration : IEntityTypeConfiguration<PNetSystem>
     {
 
 
 
-        public void Configure(EntityTypeBuilder<PnetSystem> builder)
+        public void Configure(EntityTypeBuilder<PNetSystem> builder)
         {
             builder.ToTable("PNetSystems");
             builder.HasKey(x => x.Id);

@@ -13,13 +13,13 @@ namespace PNetAuthCoreService.Infrastructure.Services
         private readonly IUserRepository _userRepository;
         private readonly IUserPNetSystemRepository _userPNetSystemRepository;
         private readonly IProfileRoleRepository _profileRoleRepository;
-        private readonly IPnetSystemRepository _pnetSystemRepository;
+        private readonly IPNetSystemRepository _pnetSystemRepository;
 
         public UserPermissionService(
             IUserRepository userRepository,
             IUserPNetSystemRepository userPNetSystemRepository,
             IProfileRoleRepository profileRoleRepository,
-            IPnetSystemRepository pnetSystemRepository  )
+            IPNetSystemRepository pnetSystemRepository  )
         {
             _userRepository = userRepository;
             _userPNetSystemRepository = userPNetSystemRepository;

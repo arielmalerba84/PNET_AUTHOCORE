@@ -41,21 +41,21 @@ namespace PNetAuthCoreService.Api.Controllers
 
         [HttpPost("CreateRol")]
         [SwaggerOperation("Crear un rol", "Devuelve el rolDto creado")]
-        public Task<ResultResponse<RolDto>> CreteRol(ISender sender, [FromQuery] CreateRolCommand command)
+        public Task<ResultResponse<RolDto>> CreteRol(ISender sender, CreateRolCommand command)
         {
             return sender.Send(command);
         }
 
         [HttpPut("UpdateRol")]
         [SwaggerOperation("Actualizar un rol", "Devuelve el rolDto actualizado")]
-        public Task<ResultResponse<RolDto>> UpdateRol(ISender sender, [FromQuery] UpdateRolCommand command)
+        public Task<ResultResponse<RolDto>> UpdateRol(ISender sender,  UpdateRolCommand command)
         {
             return sender.Send(command);
         }
 
         [HttpDelete("DeleteRol")]
         [SwaggerOperation("borrado logico de un rol", "Devuelve el rolDto actualizado con IsDeleted valor true")]
-        public Task<ResultResponse<RolDto>> Delete(ISender sender, [FromQuery] DeleteRolCommand command)
+        public Task<ResultResponse<RolDto>> Delete(ISender sender, DeleteRolCommand command)
         {
             return sender.Send(command);
         }

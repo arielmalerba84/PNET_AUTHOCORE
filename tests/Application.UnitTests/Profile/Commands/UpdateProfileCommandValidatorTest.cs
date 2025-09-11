@@ -38,11 +38,12 @@ namespace PNetauthCoreService.Application.UnitTests.Profile.Commands
         private UpdateProfileCommand GetValidCommand() =>
             new UpdateProfileCommand
             {
-                ProfileId = 1,
+                Id = 1,
                 Name = "Nombre Valido",  
 
                 Description = "Descripción válida",
-                SystemId = 1,
+                PNetSystemId = 1,
+                DateFrom = DateTime.UtcNow.AddDays(-10), // Fecha válida en el pasado
                 DateTo = DateTime.UtcNow.AddDays(-1),   // Fecha válida pasada
                
             };
@@ -67,13 +68,13 @@ namespace PNetauthCoreService.Application.UnitTests.Profile.Commands
         public async Task Should_Have_Error_When_RolId_Not_Exists()
         {
             var command = GetValidCommand();
-            command.ProfileId = 999; // Forzamos un RolId inexistente
+            command.Id = 999; // Forzamos un RolId inexistente
 
             var result = await _validator.TestValidateAsync(command);
 
             // Debe generar error en RolId con mensaje esperado
-            result.ShouldHaveValidationErrorFor(x => x.ProfileId)
-                  .WithErrorMessage($"No se encontró un perfil con ID {command.ProfileId}");
+            result.ShouldHaveValidationErrorFor(x => x.Id)
+                  .WithErrorMessage($"No se encontró un perfil con ID {command.Id}");
         }
 
         [Test] // Test para validar que un comando completamente válido no genera errores

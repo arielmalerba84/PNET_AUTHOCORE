@@ -2,6 +2,7 @@
 using Microsoft.EntityFrameworkCore;
 using Moq;
 using NUnit.Framework;
+using PNet.Framework.Helpers.Utilities;
 using PNetAuthCoreService.Domain.Entities;
 using PNetAuthCoreService.Infrastructure.Data;
 using PNetAuthCoreService.Infrastructure.Repositories;
@@ -44,17 +45,20 @@ namespace PNetAuthCoreService.Infrastructure.IntegrationTests.Repositories
             bool systemEnabled = true,
             bool systemDeleted = false,
             bool userSystemDeleted = false,
-            bool profileDeleted = false)
+            bool profileDeleted = false,
+            string roleCode = "DUMMY_ROLE",  // nuevo parámetro para roles
+            bool roleDeleted = false         // control de borrado de rol
+        )
         {
             // 1️ Crear System
-            var system = new PnetSystem
+            var system = new PNetSystem
             {
                 Name = $"System_{Guid.NewGuid()}",
                 IsEnabled = systemEnabled,
                 IsDeleted = systemDeleted,
                 CreatedAt = DateTime.UtcNow
             };
-            _context.PnetSystems.Add(system);
+            _context.PNetSystems.Add(system);
 
             // 2️ Crear UserSystem
             var userSystem = new UserPnetSystem
@@ -92,8 +96,27 @@ namespace PNetAuthCoreService.Infrastructure.IntegrationTests.Repositories
                 _context.UsersPNetSystemProfiles.Add(userProfile);
             }
 
+            // 5️ Crear Rol
+            var rol = new Rol
+            {
+                Code = roleCode
+            };
+            _context.Roles.Add(rol);
+
+
+            // 6️ Crear PerfilRol
+            var perfilRol = new PerfilRol
+            {
+                ProfileId = profile.Id,
+                RoleId = rol.Id,
+                IsDeleted = roleDeleted
+            };
+            _context.PerfilRoles.Add(perfilRol);
+
             await _context.SaveChangesAsync(); // guarda todo junto
         }
+
+
 
         // ===================== TESTS =====================
 
@@ -163,5 +186,41 @@ namespace PNetAuthCoreService.Infrastructure.IntegrationTests.Repositories
             var result = await _repository.GetActiveSystemsByUserIdAsync(800);
             Assert.That(result, Has.Count.EqualTo(1));
         }
+
+        [Test]
+        public async Task GetUserRoleCodesAsync_ReturnsRoles_WhenActive()
+        {
+            await SeedUserSystemAsync(100, "Admin", roleCode: "ADMIN_ROLE");
+            var sytemId = _context.PNetSystems.First().Id;
+
+            var result = await _repository.GetUserRoleCodesAsync(100, sytemId);
+
+            Assert.That(result, Has.Count.EqualTo(1));
+            Assert.That(result, Does.Contain("ADMIN_ROLE"));
+        }
+
+        [Test]
+        public async Task GetUserRoleCodesAsync_ReturnsEmpty_WhenRoleDeleted()
+        {
+            await SeedUserSystemAsync(1100, "Admin", roleCode: "DELETED_ROLE", roleDeleted: true);
+            var systemId = _context.PNetSystems.First().Id;
+
+            var result = await _repository.GetUserRoleCodesAsync(1100, systemId);
+
+            Assert.That(result, Is.Empty);
+        }
+
+        [Test]
+        public async Task GetUserRoleCodesAsync_ReturnsEmpty_WhenProfileDeleted()
+        {
+            await SeedUserSystemAsync(1200, "Admin", profileDeleted: true, roleCode: "SHOULD_NOT_RETURN");
+            var systemId = _context.PNetSystems.First().Id;
+
+            var result = await _repository.GetUserRoleCodesAsync(1200, systemId);
+
+            Assert.That(result, Is.Empty);
+        }
+
     }
+
 }

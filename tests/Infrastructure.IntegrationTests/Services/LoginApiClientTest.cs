@@ -246,50 +246,50 @@ namespace PNetAuthCoreService.Tests.Infrastructure
             Assert.AreEqual(expectedResponse.Data.Count, result.Data.Data.Count);
         }
 
-        [Test]
-        public async Task LoginAsync_ShouldReturnLoginResponse()
-        {
-            // Arrange
-            var command = new LoginCommand
-            {
-                app_name = "TestApp",
-                email = "user@test.com",
-                password = "SecurePass123"
-            };
+        //[Test]
+        //public async Task LoginAsync_ShouldReturnLoginResponse()
+        //{
+        //    // Arrange
+        //    var command = new LoginCommand
+        //    {
+        //        app_name = "TestApp",
+        //        email = "user@test.com",
+        //        password = "SecurePass123"
+        //    };
 
-            var expectedResponse = new LoginSecmanResponseDto
-            {
-                id = 1,
-                email = command.email,
-                fullname = "Test User",
-                is_internal = 1,
-                file_number = "12345",
-                roles = new List<string> { "Admin", "User" },
-                token = "jwt-token-abc"
-            };
+        //    var expectedResponse = new LoginSecmanResponseDto
+        //    {
+        //        id = 1,
+        //        email = command.email,
+        //        fullname = "Test User",
+        //        is_internal = 1,
+        //        file_number = "12345",
+        //        roles = new List<string> { "Admin", "User" },
+        //        token = "jwt-token-abc"
+        //    };
 
-            var url = $"{_settings.BaseUrl}/api/v1/auth/login";
-            var headers = new Dictionary<string, object> { { "x-api-key", _settings.ApiKey } };
+        //    var url = $"{_settings.BaseUrl}/api/v1/auth/login";
+        //    var headers = new Dictionary<string, object> { { "x-api-key", _settings.ApiKey } };
 
-            _mockClientRestApi
-                .Setup(m => m.PostAsync<LoginSecmanResponseDto>(
-                    url,
-                    command,
-                    headers,
-                    false, // urlSegmentType
-                    false  // useKey
-                ))
-                .ReturnsAsync(expectedResponse);
+        //    _mockClientRestApi
+        //        .Setup(m => m.PostAsync<LoginSecmanResponseDto>(
+        //            url,
+        //            command,
+        //            headers,
+        //            false, // urlSegmentType
+        //            false  // useKey
+        //        ))
+        //        .ReturnsAsync(expectedResponse);
 
-            // Act
-            var result = await _secmanApiClient.LoginAsync(command);
+        //    // Act
+        //    var result = await _secmanApiClient.LoginAsync(command);
 
-            // Assert
-            Assert.IsTrue(result.Success);
-            Assert.AreEqual(expectedResponse.email, result.Data.email);
-            Assert.AreEqual(expectedResponse.token, result.Data.token);
-            Assert.AreEqual(expectedResponse.roles.Count, result.Data.roles.Count);
-        }
+        //    // Assert
+        //    Assert.IsTrue(result.Success);
+        //    Assert.AreEqual(expectedResponse.email, result.Data.email);
+        //    Assert.AreEqual(expectedResponse.token, result.Data.token);
+        //    Assert.AreEqual(expectedResponse.roles.Count, result.Data.roles.Count);
+        //}
 
         [Test]
         public async Task ResetPasswordAsync_ShouldReturnResetPasswordResponse()

@@ -70,14 +70,14 @@ namespace PNetAuthCoreService.Api.Controllers
         [HttpPost("CreateUserCommand")]
       
         [SwaggerOperation("Crear un usuario", "Datos del usuario")]
-        public Task<ResultResponse<UserDto>> CreateUser(ISender sender, [FromQuery] CreateUserCommand command)
+        public Task<ResultResponse<UserDto>> CreateUser(ISender sender, CreateUserCommand command)
         {
             return sender.Send(command);
         }
 
         [HttpPut("UpdateUserCommand")]
         [SwaggerOperation("Actualizar un usuario", "Formulario usuario")]
-        public Task<ResultResponse<UserDto>> UpdateUser(ISender sender, [FromQuery] UpdateUserCommand command)
+        public Task<ResultResponse<UserDto>> UpdateUser(ISender sender,  UpdateUserCommand command)
         {
             return sender.Send(command);
         }
@@ -85,7 +85,7 @@ namespace PNetAuthCoreService.Api.Controllers
 
         [HttpDelete("DeleteUserCommand")]
         [SwaggerOperation("Actualizar un sistema", "dfdfdf")]
-        public Task<ResultResponse<UserDto>> DeleteUser(ISender sender, [FromQuery] DeleteUserCommand command)
+        public Task<ResultResponse<UserDto>> DeleteUser(ISender sender,  DeleteUserCommand command)
         {
             return sender.Send(command);
         }

@@ -4,7 +4,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace PNetAuthCoreService.Application.PnetSystems.Queries.GetSystemsWithPagination
+namespace PNetAuthCoreService.Application.PNetSystems.Queries.GetSystemsWithPagination
 {
     public class GetSystemsWithPaginationQueryValidator : AbstractValidator<GetSystemsWithPagination>
     {

@@ -2,7 +2,7 @@
 using Moq;
 using NUnit.Framework;
 using PNetAuthCoreService.Application.Interfaces.Repositories;
-using PNetAuthCoreService.Application.PnetSystems.Commands.CreateSystem;
+using PNetAuthCoreService.Application.PNetSystems.Commands.CreateSystem;
 using PNetAuthCoreService.Domain.Entities;
 using PNet.Framework.Helpers.Utilities;
 using System;
@@ -18,19 +18,19 @@ namespace PNetauthCoreService.Application.UnitTests.PNetSystems.Commands
     public class CreateSystemCommandValidatorUnitTest 
   
     {
-        private Mock<IPnetSystemRepository> _mockRepository;
+        private Mock<IPNetSystemRepository> _mockRepository;
         private CreateSystemCommandValidator _validator;
-        private List<PnetSystem> _testSystems;
+        private List<PNetSystem> _testSystems;
 
         [SetUp]
         public void Setup()
         {
-            _testSystems = new List<PnetSystem>
+            _testSystems = new List<PNetSystem>
         {
-            new PnetSystem { Id = 1, Name = "Existing System", IsEnabled = true, IsDeleted = false }
+            new PNetSystem { Id = 1, Name = "Existing System", IsEnabled = true, IsDeleted = false }
         };
 
-            _mockRepository = new Mock<IPnetSystemRepository>();
+            _mockRepository = new Mock<IPNetSystemRepository>();
             _validator = new CreateSystemCommandValidator(_mockRepository.Object);
         }
 
@@ -88,8 +88,8 @@ namespace PNetauthCoreService.Application.UnitTests.PNetSystems.Commands
             //_mockRepository.Setup(x => x.GetExistingAsync(It.IsAny<bool>()))
             //    .ReturnsAsync(_testSystems.Where(s => !s.IsDeleted).ToList());
 
-            _mockRepository.Setup(r => r.GetOneAsync(It.IsAny<Expression<Func<PnetSystem, bool>>>()))
-              .ReturnsAsync(new PnetSystem { Name = "Existing System" });
+            _mockRepository.Setup(r => r.GetOneAsync(It.IsAny<Expression<Func<PNetSystem, bool>>>()))
+              .ReturnsAsync(new PNetSystem { Name = "Existing System" });
 
 
             // Act
@@ -114,7 +114,7 @@ namespace PNetauthCoreService.Application.UnitTests.PNetSystems.Commands
             };
 
             _mockRepository.Setup(x => x.GetExistingAsync(It.IsAny<bool>()))
-                .ReturnsAsync(new List<PnetSystem>());
+                .ReturnsAsync(new List<PNetSystem>());
 
             // Act
             var result = await _validator.ValidateAsync(command);

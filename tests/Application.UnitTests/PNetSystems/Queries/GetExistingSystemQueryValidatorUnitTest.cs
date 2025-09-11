@@ -2,7 +2,7 @@
 using NUnit.Framework;
 using FluentValidation.TestHelper;
 using PNetAuthCoreService.Application.Interfaces.Repositories;
-using PNetAuthCoreService.Application.PnetSystems.Queries.GetExistingSystems;
+using PNetAuthCoreService.Application.PNetSystems.Queries.GetExistingSystems;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -16,12 +16,12 @@ namespace PNetauthCoreService.Application.UnitTests.PNetSystems.Queries
     {
 
         private GetExistingSystemQueryValidator _validator;
-        private Mock<IPnetSystemRepository> _mockRepository;
+        private Mock<IPNetSystemRepository> _mockRepository;
 
         [SetUp]
         public void Setup()
         {
-            _mockRepository = new Mock<IPnetSystemRepository>();
+            _mockRepository = new Mock<IPNetSystemRepository>();
             _validator = new GetExistingSystemQueryValidator(_mockRepository.Object);
         }
 

@@ -11,10 +11,10 @@ namespace PNetAuthCoreService.Application.Security.Commands.Login
 {
     public class LoginCommandValidator : AbstractValidator<LoginCommand>
     {
-        private readonly IPnetSystemRepository _pnetSystemRepository;
+        private readonly IPNetSystemRepository _pnetSystemRepository;
         private readonly IUserRepository _userRepository;
         private readonly IUserPNetSystemRepository _userPNetSystemRepository;
-        public LoginCommandValidator(IPnetSystemRepository pnetSystemRepository,
+        public LoginCommandValidator(IPNetSystemRepository pnetSystemRepository,
                                     IUserRepository userRepository,
                                     IUserPNetSystemRepository userPNetSystemRepository)
         {
