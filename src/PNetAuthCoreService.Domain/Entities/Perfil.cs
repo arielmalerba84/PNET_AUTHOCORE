@@ -29,6 +29,7 @@ namespace PNetAuthCoreService.Domain.Entities
 
         public DateTime? UpdateAt { get; set; }
         public bool IsDeleted { get; set; }
-        public List<PerfilRol> PerfilRoles { get; set; } = []; 
+        public List<PerfilRol> PerfilRoles { get; set; } = [];
+        public string ProfileCode { get; set; } = string.Empty;
     }
 }

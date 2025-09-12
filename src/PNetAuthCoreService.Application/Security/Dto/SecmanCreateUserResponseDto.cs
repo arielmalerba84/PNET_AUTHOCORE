@@ -10,30 +10,30 @@ namespace PNetAuthCoreService.Application.Security.Dto
     public class SecmanCreateUserResponseDto
     {
         [JsonProperty("id")]
-        public int id { get; set; }
+        public int Id { get; set; }
 
         [JsonProperty("email")]
-        public string email { get; set; } = string.Empty;
+        public string Email { get; set; } = string.Empty;
 
         [JsonProperty("fullname")]
-        public string fullname { get; set; } = string.Empty;
+        public string FullName { get; set; } = string.Empty;
 
         [JsonProperty("number_of_retries")]
-        public int number_of_retries { get; set; }
+        public int NumberOfRetries { get; set; }
 
         [JsonProperty("status_id")]
-        public int status_id { get; set; }
+        public int StatusId { get; set; }
 
         [JsonProperty("last_login")]
-        public DateTime? last_login { get; set; }
+        public DateTime? LastLogin { get; set; }
 
         [JsonProperty("comment")]
-        public string comment { get; set; } = string.Empty;
+        public string Comment { get; set; } = string.Empty;
 
         [JsonProperty("created")]
-        public DateTime created { get; set; }
+        public DateTime Created { get; set; }
 
         [JsonProperty("updated")]
-        public DateTime updated { get; set; }
+        public DateTime Updated { get; set; }
     }
 }

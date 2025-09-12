@@ -107,65 +107,7 @@ namespace PNetAuthCoreService.Application.Users.Commands.CreateUser
                 _logger.LogError(ex, "Error inesperado al crear usuario externo: {Email}", request.Request.Email);
                 return ResultResponse<CreateUserResponseDto>.Failure(new Error(ErrorCodeResponse.Exception, "No se pudo realizar el alta del usuario: " + ex.Message));
             }
-            //await _unitOfWork.BeginTransactionAsync();
-
-            //try
-            //{    
-
-            //    // 2. Verificar en Secman
-            //    var secmanUsers = await _secmanApiClient.GetSecmanUsers();
-
-            //    if (!secmanUsers.Success)
-            //    {
-            //        _logger.LogError("Error al obtener usuarios de Secman: {Message}", "error");
-            //        return ResultResponse<CreateUserResponseDto>.Failure(new Error(ErrorCodeResponse.FieldDataInvalid, "Error al comunicarse con Secman"));
-            //    }
-
-            //    var secmanUser = secmanUsers.Data?.FirstOrDefault(u =>u.Email.Equals(request.Request.Email, StringComparison.OrdinalIgnoreCase));
-
-            //    // 3. Manejar los diferentes casos según la existencia en Secman
-            //    if (secmanUser != null)
-            //    {
-            //        // Caso 1: Usuario existe en Secman con estado distinto de 2/3
-            //        if (secmanUser.Status != SecmanUserStates.Active && secmanUser.Status != SecmanUserStates.Inactive)
-            //        {
-            //            _logger.LogWarning("Usuario {Email} existe en Secman con estado: {Status}",
-            //               request.Request.Email, secmanUser.Status);
-            //            return ResultResponse<CreateUserResponseDto>.Failure( new Error(ErrorCodeResponse.FieldDataInvalid, $"No se pudo completar el alta del usuario. Estado en Secman: {secmanUser.Status}"));
-            //        }
-
-            //        // Caso 2: Usuario existe en Secman con estado 2 (activo)
-            //        // if (secmanUser.Status == "2")
-            //        if (secmanUser.Status == SecmanUserStates.Active)
-            //        {
-
-
-            //            var result2 = await _registrationService.CreateExternalInAuthCore(request,  cancellationToken);
-            //            await _unitOfWork.CommitAsync();
-            //            return result2;
-            //        }
-            //    }
-
-            //    // Caso 3: Usuario no existe en Secman - crear en ambos sistemas
-
-            //    var secmanResult = await _secmanApiClient.CreateUser(_helperservice.CreateSecmanExtUserCommand(request,false ,cancellationToken));
-
-            //    if (!secmanResult.Success)
-            //    {
-            //        _logger.LogError("Error al crear usuario en Secman: {Message}", "error");
-            //        return ResultResponse<CreateUserResponseDto>.Failure( new Error(ErrorCodeResponse.FieldDataInvalid, "Error al crear usuario en Secman"));
-            //    }
-            //    var createResult = await _registrationService.CreateExternalInAuthCore(request, cancellationToken);
-            //    await _unitOfWork.CommitAsync();
-            //    return createResult;
-            //}
-            //catch (Exception ex)
-            //{
-            //    await _unitOfWork.RollbackAsync();
-            //    _logger.LogError(ex, "Error inesperado al crear usuario interno: {Email}", request.Request.Email);
-            //    return ResultResponse<CreateUserResponseDto>.Failure( new Error(ErrorCodeResponse.Exception,
-            //        "No se pudo realizar el alta del usuario " + ex.Message));
-            //}
+        
         }
 
 

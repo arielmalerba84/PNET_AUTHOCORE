@@ -22,10 +22,10 @@ namespace PNetAuthCoreService.Application.Common.Attributes
 
         public async Task OnActionExecutionAsync(ActionExecutingContext context, ActionExecutionDelegate next)
         {
-            var systemRepository = context.HttpContext.RequestServices.GetRequiredService<IPnetSystemRepository>();
+            var systemRepository = context.HttpContext.RequestServices.GetRequiredService<IPNetSystemRepository>();
             var logger = context.HttpContext.RequestServices.GetRequiredService<ILogger<ApiKeyAuthAttribute>>();
 
-            // 1️⃣ Validar API Key desde el header
+          
             if (!context.HttpContext.Request.Headers.TryGetValue(ApiKeyHeaderName, out var extractedApiKey) ||
                 string.IsNullOrEmpty(extractedApiKey))
             {
@@ -34,13 +34,13 @@ namespace PNetAuthCoreService.Application.Common.Attributes
                 return;
             }
 
-            // 2️⃣ Obtener SystemCode desde los parámetros del action
+            
             string? systemCode = null;
 
-            // Intentar obtener SystemCode de los argumentos del action
+            
             if (context.ActionArguments.TryGetValue("request", out var requestObject))
             {
-                // Usar reflexión para obtener SystemCode del DTO
+               
                 var systemCodeProperty = requestObject!.GetType()!.GetProperty("SystemCode")!;
                 if (systemCodeProperty != null)
                 {
@@ -48,13 +48,12 @@ namespace PNetAuthCoreService.Application.Common.Attributes
                 }
             }
 
-            // Si no se encontró, buscar en otros lugares
+          
             if (string.IsNullOrEmpty(systemCode))
             {
-                // Buscar en query string
+            
                 systemCode = context.HttpContext.Request.Query["systemCode"];
 
-                // Buscar en route values
                 if (string.IsNullOrEmpty(systemCode))
                 {
                     systemCode = context.HttpContext.Request.RouteValues["systemCode"] as string;
@@ -70,10 +69,10 @@ namespace PNetAuthCoreService.Application.Common.Attributes
 
             logger.LogInformation("SystemCode obtenido: {SystemCode}", systemCode);
 
-            // 3️⃣ Buscar el sistema en la base de datos
+            
             var system = await systemRepository.GetOneAsync(s => s.SystemCode.ToLower() == systemCode.ToLower());
 
-           // var system2 =   await systemRepository.GetAllAsync();
+          
 
 
             if (system == null)
@@ -83,7 +82,7 @@ namespace PNetAuthCoreService.Application.Common.Attributes
                 return;
             }
 
-            // 4️⃣ Validar API Key contra la base de datos
+          
             if (string.IsNullOrEmpty(system.SystemXApiKey) || system.SystemXApiKey != extractedApiKey)
             {
                 logger.LogWarning("API Key inválida para sistema {SystemCode}. Esperada: {Expected}, Recibida: {Received}",

@@ -8,8 +8,9 @@ using System.Threading.Tasks;
 
 namespace PNetAuthCoreService.Application.Interfaces.Repositories
 {
-    public interface IUserPnetSystemProfileRepository : IBaseRepository<UserPNetSystemProfile>
+    public interface IUserPNetSystemProfileRepository : IBaseRepository<UserPNetSystemProfile>
     {
-        IQueryable<UserPNetSystemProfile> GetUserStates(int id);
+
+        Task<IList<Perfil>> GetActiveProfilesByUserIdAsync(int userId);
     }
 }

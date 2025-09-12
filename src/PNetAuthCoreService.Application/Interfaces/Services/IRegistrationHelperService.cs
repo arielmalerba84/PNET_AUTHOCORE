@@ -25,13 +25,13 @@ namespace PNetAuthCoreService.Application.Interfaces.Services
         Task<SecmanUserVerificationResult> VerifySecmanUserAsync(string email);
 
         User UserCreate(IUserCreationData userData);
-        Task CreateUserPnetSystemProfile(User user, IUserCreationData userData);
+        Task CreateUserPNetSystemProfile(User user, IUserCreationData userData);
 
         User UserCreateFromExternal(CreateExternalUserCommand command);
         User UserCreateFromInternal(CreateInternalUserCommand command);
 
-        Task CreateUserPnetSystemProfileFromExternal(User user, CreateExternalUserCommand command);
-        Task CreateUserPnetSystemProfileFromInternal(User user, CreateInternalUserCommand command);
+        Task CreateUserPNetSystemProfileFromExternal(User user, CreateExternalUserCommand command);
+        Task CreateUserPNetSystemProfileFromInternal(User user, CreateInternalUserCommand command);
 
     }
 }

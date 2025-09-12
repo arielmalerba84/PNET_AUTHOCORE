@@ -6,7 +6,6 @@ using PNet.Framework.Helpers.Utilities;
 using PNetAuthCoreService.Application.Interfaces.Repositories;
 using PNetAuthCoreService.Application.Users.Dto;
 using PNetAuthCoreService.Domain.Entities;
-using PNet.Framework.Helpers.Utilities;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -74,7 +73,7 @@ namespace PNetAuthCoreService.Application.Users.Commands.CreateUser
                 return entity.Adapt<UserDto>();
 
             }
-            catch (Exception)
+            catch (Exception ex)
             {
                 throw new CommandException("Error al Guardar los datos", ex);
             }

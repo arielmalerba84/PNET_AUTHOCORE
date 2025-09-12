@@ -17,10 +17,10 @@ namespace PNetAuthCoreService.Application.Users.Commands.CreateUser
 
 
         private readonly IUserRepository _userRepository;
-        private readonly IPnetSystemRepository _netSystemRepository;
+        private readonly IPNetSystemRepository _netSystemRepository;
         private readonly IPerfilRepository _perfilRepository;
-        private readonly IUserPnetSystemRepository _userPnetSystemRepository;
-        private readonly IUserPnetSystemProfileRepository _userPNetSystemProfileRepository;
+        private readonly IUserPNetSystemRepository _userPNetSystemRepository;
+        private readonly IUserPNetSystemProfileRepository _userPNetSystemProfileRepository;
         private readonly IUnitOfWork _unitOfWork;
 
         private readonly ILogger<CreateInternalUserCommandHandler> _logger;
@@ -33,10 +33,10 @@ namespace PNetAuthCoreService.Application.Users.Commands.CreateUser
            IUnitOfWork unitOfWork,
            ISecmanApiClient secmanApiClient,
            ILogger<CreateInternalUserCommandHandler> logger,
-           IPnetSystemRepository netSystemRepository,
+           IPNetSystemRepository netSystemRepository,
            IPerfilRepository perfilRepository,
-           IUserPnetSystemRepository userPnetSystemRepository,
-           IUserPnetSystemProfileRepository userPNetSystemProfileRepository, IRegistrationService registrationService)
+           IUserPNetSystemRepository userPNetSystemRepository,
+           IUserPNetSystemProfileRepository userPNetSystemProfileRepository, IRegistrationService registrationService)
         {
             _userRepository = userRepository;
             _unitOfWork = unitOfWork;
@@ -44,7 +44,7 @@ namespace PNetAuthCoreService.Application.Users.Commands.CreateUser
             _logger = logger;
             _netSystemRepository = netSystemRepository;
             _perfilRepository = perfilRepository;
-            _userPnetSystemRepository = userPnetSystemRepository;
+            _userPNetSystemRepository = userPNetSystemRepository;
             _userPNetSystemProfileRepository = userPNetSystemProfileRepository;
             _registrationService = registrationService;
 

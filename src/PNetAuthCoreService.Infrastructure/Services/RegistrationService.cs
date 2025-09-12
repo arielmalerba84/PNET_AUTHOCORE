@@ -19,10 +19,10 @@ namespace PNetAuthCoreService.Infrastructure.Services
     {
 
         private readonly IUserRepository _userRepository;
-        private readonly IPnetSystemRepository _netSystemRepository;
+        private readonly IPNetSystemRepository _netSystemRepository;
         private readonly IPerfilRepository _perfilRepository;
-        private readonly IUserPnetSystemRepository _userPnetSystemRepository;
-        private readonly IUserPnetSystemProfileRepository _userPNetSystemProfileRepository;
+        private readonly IUserPNetSystemRepository _userPNetSystemRepository;
+        private readonly IUserPNetSystemProfileRepository _userPNetSystemProfileRepository;
         private readonly IUnitOfWork _unitOfWork;
 
         private readonly ILogger<RegistrationService> _logger;
@@ -32,9 +32,9 @@ namespace PNetAuthCoreService.Infrastructure.Services
 
         public RegistrationService(IUserRepository userRepository,IUnitOfWork unitOfWork,
            ISecmanApiClient secmanApiClient,ILogger<RegistrationService> logger,
-           IPnetSystemRepository netSystemRepository,IPerfilRepository perfilRepository,
-           IUserPnetSystemRepository userPnetSystemRepository,
-           IUserPnetSystemProfileRepository userPNetSystemProfileRepository, IRegistrationHelperService helperservice)
+           IPNetSystemRepository netSystemRepository,IPerfilRepository perfilRepository,
+           IUserPNetSystemRepository userPNetSystemRepository,
+           IUserPNetSystemProfileRepository userPNetSystemProfileRepository, IRegistrationHelperService helperservice)
         {
             _userRepository = userRepository;
             _unitOfWork = unitOfWork;
@@ -42,7 +42,7 @@ namespace PNetAuthCoreService.Infrastructure.Services
             _logger = logger;
             _netSystemRepository = netSystemRepository;
             _perfilRepository = perfilRepository;
-            _userPnetSystemRepository = userPnetSystemRepository;
+            _userPNetSystemRepository = userPNetSystemRepository;
             _userPNetSystemProfileRepository = userPNetSystemProfileRepository;
             _helperservice = helperservice;
         }
@@ -50,20 +50,11 @@ namespace PNetAuthCoreService.Infrastructure.Services
              public async Task<ResultResponse<CreateUserResponseDto>> CreateExternalInAuthCore(CreateExternalUserCommand command,  CancellationToken cancellationToken)
         {
 
-
-            //var user = _helperservice.UserCreate(null, command, true);
-
-            //await _userRepository.AddAsync(user);
-            //await _unitOfWork.SaveChangesAsync();
-
-
-            //await _helperservice.CreateUserPnetSystemProfile(user, null, command);
-
             var user = _helperservice.UserCreateFromExternal(command);
             await _userRepository.AddAsync(user);
             await _unitOfWork.SaveChangesAsync();
 
-            await _helperservice.CreateUserPnetSystemProfileFromExternal(user, command);
+            await _helperservice.CreateUserPNetSystemProfileFromExternal(user, command);
 
 
 
@@ -78,19 +69,12 @@ namespace PNetAuthCoreService.Infrastructure.Services
         public async Task<ResultResponse<CreateUserResponseDto>> CreateInternalInAuthCore(CreateInternalUserCommand command,  CancellationToken cancellationToken)
         {
 
-            //var user = _helperservice.UserCreate(command,null,false);
-
-            //await _userRepository.AddAsync(user);
-            //await _unitOfWork.SaveChangesAsync();
-
-
-            //await _helperservice.CreateUserPnetSystemProfile(user, command, null);
 
             var user = _helperservice.UserCreateFromInternal(command);
             await _userRepository.AddAsync(user);
             await _unitOfWork.SaveChangesAsync();
 
-            await _helperservice.CreateUserPnetSystemProfileFromInternal(user, command);
+            await _helperservice.CreateUserPNetSystemProfileFromInternal(user, command);
 
 
 

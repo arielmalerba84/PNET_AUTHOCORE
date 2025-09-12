@@ -9,9 +9,9 @@ using System.Threading.Tasks;
 
 namespace PNetAuthCoreService.Infrastructure.Data.Configurations
 {
-    public class UserPNetSystemConfiguration : IEntityTypeConfiguration<UserPnetSystem>
+    public class UserPNetSystemConfiguration : IEntityTypeConfiguration<UserPNetSystem>
     {
-        public void Configure(EntityTypeBuilder<UserPnetSystem> builder)
+        public void Configure(EntityTypeBuilder<UserPNetSystem> builder)
         {
             builder.ToTable("UsersPNetSystems");
             builder.HasKey(x => x.Id);

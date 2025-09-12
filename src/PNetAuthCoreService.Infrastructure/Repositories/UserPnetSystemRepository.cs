@@ -18,23 +18,28 @@ using static Microsoft.EntityFrameworkCore.DbLoggerCategory;
 
 namespace PNetAuthCoreService.Infrastructure.Repositories
 {
-    public class UserPnetSystemRepository :BaseRepository<UserPnetSystem>, IUserPnetSystemRepository
+    public class UserPNetSystemRepository :BaseRepository<UserPNetSystem>, IUserPNetSystemRepository
     {
         protected readonly ApplicationDbContext _contextDB;
-    public UserPnetSystemRepository(ApplicationDbContext context) : base(context)
+    public UserPNetSystemRepository(ApplicationDbContext context) : base(context)
     {
 
         _contextDB = context;
     }
 
-    //public IQueryable<UserPNetSystemProfile> GetUserStates(string name)
-    //{
-    //    return _dbSet.Where(x => x..Contains(name));
-    //}
-
-        IQueryable<UserPnetSystem> IUserPnetSystemRepository.GetUserStates(int id)
+        public async Task<IList<PNetSystem>> GetActiveSystemsByUserIdAsync(int userId)
         {
-            return _dbSet.Where(s => s.Id == id);
+            return await _contextDB.UserPNetSystems
+                .Where(upns => upns.UserId == userId && !upns.IsDeleted)
+                 .Join(_contextDB.PNetSystems,
+                     upns => upns.PNetSystemId,
+                     ps => ps.Id,
+                     (upns, ps) => ps)
+                 .Where(ps => ps.IsEnabled && !ps.IsDeleted)
+                 .ToListAsync();
         }
+
+       
+
     }
 }

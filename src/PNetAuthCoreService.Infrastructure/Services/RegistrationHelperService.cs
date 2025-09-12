@@ -26,10 +26,10 @@ namespace PNetAuthCoreService.Infrastructure.Services
     {
 
         private readonly IUserRepository _userRepository;
-        private readonly IPnetSystemRepository _netSystemRepository;
+        private readonly IPNetSystemRepository _netSystemRepository;
         private readonly IPerfilRepository _perfilRepository;
-        private readonly IUserPnetSystemRepository _userPnetSystemRepository;
-        private readonly IUserPnetSystemProfileRepository _userPNetSystemProfileRepository;
+        private readonly IUserPNetSystemRepository _userPNetSystemRepository;
+        private readonly IUserPNetSystemProfileRepository _userPNetSystemProfileRepository;
         private readonly IUnitOfWork _unitOfWork;
 
         private readonly ILogger<RegistrationService> _logger;
@@ -38,9 +38,9 @@ namespace PNetAuthCoreService.Infrastructure.Services
 
         public RegistrationHelperService(IUserRepository userRepository, IUnitOfWork unitOfWork,
            ISecmanApiClient secmanApiClient, ILogger<RegistrationService> logger,
-           IPnetSystemRepository netSystemRepository, IPerfilRepository perfilRepository,
-           IUserPnetSystemRepository userPnetSystemRepository,
-           IUserPnetSystemProfileRepository userPNetSystemProfileRepository)
+           IPNetSystemRepository netSystemRepository, IPerfilRepository perfilRepository,
+           IUserPNetSystemRepository userPNetSystemRepository,
+           IUserPNetSystemProfileRepository userPNetSystemProfileRepository)
         {
             _userRepository = userRepository;
             _unitOfWork = unitOfWork;
@@ -48,7 +48,7 @@ namespace PNetAuthCoreService.Infrastructure.Services
             _logger = logger;
             _netSystemRepository = netSystemRepository;
             _perfilRepository = perfilRepository;
-            _userPnetSystemRepository = userPnetSystemRepository;
+            _userPNetSystemRepository = userPNetSystemRepository;
             _userPNetSystemProfileRepository = userPNetSystemProfileRepository;
         }
 
@@ -56,16 +56,27 @@ namespace PNetAuthCoreService.Infrastructure.Services
         {
             var secmanCommand = new PNetAuthCoreService.Application.Security.Commands.CreateUser.CreateUserCommand
             {
-                email = command.Request.Email,
-                fullname = string.Concat(command.Request.Name, " ", command.Request.LastName),
+                Email = command.Request.Email,
+                FullName = string.Concat(command.Request.Name, " ", command.Request.LastName),
                 //fullname = string.Empty,
-                password = _secmanApiClient.GeneratePasswordAsync().Result.Data.Password,
-                status_id = 2, // Activo
-                organization_id = 1, // ProvincialNET (valor por defecto)
-                comment = "Usuario externo creado automáticamente",
-                send_password_by_email = 0, // No enviar por email
-                is_internal = command.Request.IsInternal,
-                roles = _secmanApiClient.GetSecmanRoles().Result.Data.Roles
+                Password = _secmanApiClient.GeneratePasswordAsync().Result.Data.Password,
+                StatusId = Int32.Parse(SecmanUserStates.Active), // Activo
+                OrganizationId = 1, // ProvincialNET (valor por defecto)
+                Comment = "Usuario externo creado automáticamente",
+                SendPasswordByEmail = 0, // No enviar por email
+                IsInternal = command.Request.IsInternal,
+                Roles = _secmanApiClient.GetSecmanRoles().Result.Data.Roles
+
+                // email = command.Request.Email,
+                //fullname = string.Concat(command.Request.Name, " ", command.Request.LastName),
+                ////fullname = string.Empty,
+                //password = _secmanApiClient.GeneratePasswordAsync().Result.Data.Password,
+                //status_id = 2, // Activo
+                //organization_id = 1, // ProvincialNET (valor por defecto)
+                //comment = "Usuario externo creado automáticamente",
+                //send_password_by_email = 0, // No enviar por email
+                //is_internal = command.Request.IsInternal,
+                //roles = _secmanApiClient.GetSecmanRoles().Result.Data.Roles
 
             };
 
@@ -76,16 +87,27 @@ namespace PNetAuthCoreService.Infrastructure.Services
         {
             var secmanCommand = new PNetAuthCoreService.Application.Security.Commands.CreateUser.CreateUserCommand
             {
-                email = command.Request.Email,
-                fullname = command.Request.Email.Split('@')[0],
+                Email = command.Request.Email,
+                FullName = command.Request.Email.Split('@')[0],
                 //fullname = string.Empty,
-                password = _secmanApiClient.GeneratePasswordAsync().Result.Data.Password,
-                status_id = 2, // Activo
-                organization_id = 1, // ProvincialNET (valor por defecto)
-                comment = "Usuario externo creado automáticamente",
-                send_password_by_email = 0, // No enviar por email
-                is_internal = command.Request.IsInternal,
-                roles = _secmanApiClient.GetSecmanRoles().Result.Data.Roles
+                Password = _secmanApiClient.GeneratePasswordAsync().Result.Data.Password,
+                StatusId = Int32.Parse(SecmanUserStates.Active), // Activo
+                OrganizationId = 1, // ProvincialNET (valor por defecto)
+                Comment = "Usuario externo creado automáticamente",
+                SendPasswordByEmail = 0, // No enviar por email
+                IsInternal = command.Request.IsInternal,
+                Roles = _secmanApiClient.GetSecmanRoles().Result.Data.Roles
+
+                //email = command.Request.Email,
+                //fullname = command.Request.Email.Split('@')[0],
+                ////fullname = string.Empty,
+                //password = _secmanApiClient.GeneratePasswordAsync().Result.Data.Password,
+                //status_id = 2, // Activo
+                //organization_id = 1, // ProvincialNET (valor por defecto)
+                //comment = "Usuario externo creado automáticamente",
+                //send_password_by_email = 0, // No enviar por email
+                //is_internal = command.Request.IsInternal,
+                //roles = _secmanApiClient.GetSecmanRoles().Result.Data.Roles
 
             };
 
@@ -104,7 +126,7 @@ namespace PNetAuthCoreService.Infrastructure.Services
                 Email = userData.Email,
                 FullName = fullname,
                 IsInternal = userData.IsInternal,
-                UserStatesId = 2, // Activo
+                UserStatesId = Int32.Parse(SecmanUserStates.Active), // Activo
                 CreatedAt = DateTime.UtcNow,
                 UpdateAt = null,
                 IsRoot = false,
@@ -113,7 +135,7 @@ namespace PNetAuthCoreService.Infrastructure.Services
         }
 
 
-        public async Task CreateUserPnetSystemProfile(User user, IUserCreationData userData)
+        public async Task CreateUserPNetSystemProfile(User user, IUserCreationData userData)
         {
             var existingSystem = await _netSystemRepository.GetOneAsync(s =>
                 s.SystemCode.ToLower() == userData.SystemCode.ToLower());
@@ -121,7 +143,7 @@ namespace PNetAuthCoreService.Infrastructure.Services
             var existingProfile = await _perfilRepository.GetOneAsync(s =>
                 s.ProfileCode.ToLower() == userData.ProfileCode.ToLower());
 
-            var userPnetSystem = new UserPnetSystem
+            var userPNetSystem = new UserPNetSystem
             {
                 UserId = user.Id,
                 PNetSystemId = existingSystem!.Id,
@@ -129,12 +151,12 @@ namespace PNetAuthCoreService.Infrastructure.Services
                 IsDeleted = false
             };
 
-            await _userPnetSystemRepository.AddAsync(userPnetSystem);
+            await _userPNetSystemRepository.AddAsync(userPNetSystem);
             await _unitOfWork.SaveChangesAsync();
 
             var userPNetSystemProfile = new UserPNetSystemProfile
             {
-                UserPNetSystemId = userPnetSystem.Id,
+                UserPNetSystemId = userPNetSystem.Id,
                 ProfileId = existingProfile!.Id,
                 DateFrom = DateTime.UtcNow,
                 DateTo = null,
@@ -146,7 +168,6 @@ namespace PNetAuthCoreService.Infrastructure.Services
             await _unitOfWork.SaveChangesAsync();
         }
 
-        // Métodos específicos para cada tipo de comando
         public User UserCreateFromExternal(CreateExternalUserCommand command)
         {
             return UserCreate(command.Request);
@@ -157,114 +178,17 @@ namespace PNetAuthCoreService.Infrastructure.Services
             return UserCreate(command.Request);
         }
 
-        public async Task CreateUserPnetSystemProfileFromExternal(User user, CreateExternalUserCommand command)
+        public async Task CreateUserPNetSystemProfileFromExternal(User user, CreateExternalUserCommand command)
         {
-            await CreateUserPnetSystemProfile(user, command.Request);
+            await CreateUserPNetSystemProfile(user, command.Request);
         }
 
-        public async Task CreateUserPnetSystemProfileFromInternal(User user, CreateInternalUserCommand command)
+        public async Task CreateUserPNetSystemProfileFromInternal(User user, CreateInternalUserCommand command)
         {
-            await CreateUserPnetSystemProfile(user, command.Request);
+            await CreateUserPNetSystemProfile(user, command.Request);
         }
 
-        //public User UserCreate(CreateInternalUserCommand? intUser, CreateExternalUserCommand? extUser, bool IsInternal)
-        //{
-        //    string username, email, fullname;
-
-        //    if (intUser != null)
-        //    {
-
-        //        fullname = intUser.Request.SystemCode;
-        //        email = intUser.Request.Email;
-        //        username = intUser.Request.Email.Split('@')[0];
-        //    }
-        //    else
-        //    {
-
-        //        fullname = extUser!.Request.Name + " " + extUser.Request.LastName;
-        //        email = extUser.Request.Email;
-        //        username = extUser.Request.Email.Split('@')[0];
-        //    }
-
-
-
-
-        //    var newUser = new User
-        //    {
-        //        UserName = username,
-        //        Email = email,
-        //        FullName = fullname,
-        //        IsInternal = IsInternal,
-        //        UserStatesId = 2, // Activo
-        //        CreatedAt = DateTime.UtcNow,
-        //        UpdateAt = null,
-        //        IsRoot = false,
-        //        IsDeleted = false
-
-        //    };
-
-
-        //    return newUser;
-
-        //}
-
-        //public async Task CreateUserPnetSystemProfile(User user, CreateInternalUserCommand? intUser, CreateExternalUserCommand? extUser)
-        //{
-        //    string profileCode, systemCode, email, username;
-
-        //    if (intUser != null)
-        //    {
-        //        profileCode = intUser.Request.ProfileCode;
-        //        systemCode = intUser.Request.SystemCode;
-        //        email = intUser.Request.Email;
-        //        username = intUser.Request.Email.Split('@')[0]; // Ajusta según la propiedad real
-        //    }
-        //    else
-        //    {
-        //        profileCode = extUser!.Request.ProfileCode;
-        //        systemCode = extUser.Request.SystemCode;
-        //        email = extUser.Request.Email;
-        //        username = extUser.Request.Email.Split('@')[0]; // Ajusta según la propiedad real
-        //    }
-
-        //    var existingUserEmail = await _userRepository.GetOneAsync(r => r.Email.ToLower() == email.ToLower());
-
-
-        //    var existingUserName = await _userRepository.GetOneAsync(r => r.UserName.ToLower() == username.ToLower());
-
-
-
-        //    var existingSystem = await _netSystemRepository.GetOneAsync(s => s.SystemCode.ToLower() == systemCode.ToLower());
-
-
-        //    var existingProfile = await _perfilRepository.GetOneAsync(s => s.ProfileCode.ToLower() == profileCode.ToLower());
-
-
-        //    var userPnetSystem = new UserPnetSystem
-        //    {
-        //        UserId = user.Id,
-        //        PNetSystemId = existingSystem!.Id,
-        //        CreatedAt = DateTime.UtcNow,
-        //        IsDeleted = false
-        //    };
-
-        //    await _userPnetSystemRepository.AddAsync(userPnetSystem);
-        //    await _unitOfWork.SaveChangesAsync();
-
-
-        //    var userPNetSystemProfile = new UserPNetSystemProfile
-        //    {
-        //        UserPNetSystemId = userPnetSystem.Id,
-        //        ProfileId = existingProfile!.Id,
-        //        DateFrom = DateTime.UtcNow,
-        //        DateTo = null,
-        //        AssignmentDate = DateTime.UtcNow,
-        //        IsDeleted = false
-        //    };
-
-        //    await _userPNetSystemProfileRepository.AddAsync(userPNetSystemProfile);
-        //    await _unitOfWork.SaveChangesAsync();
-        //}
+        
 
 
         public async Task<SecmanUserVerificationResult> VerifySecmanUserAsync(string email)

@@ -12,10 +12,10 @@ namespace PNetAuthCoreService.Infrastructure.Services
 {
     public class ApiKeyService : IApiKeyService
     {
-        private readonly IPnetSystemRepository _systemRepository;
+        private readonly IPNetSystemRepository _systemRepository;
         private readonly ILogger<ApiKeyService> _logger;
 
-        public ApiKeyService(IPnetSystemRepository systemRepository, ILogger<ApiKeyService> logger)
+        public ApiKeyService(IPNetSystemRepository systemRepository, ILogger<ApiKeyService> logger)
         {
             _systemRepository = systemRepository;
             _logger = logger;
@@ -29,7 +29,6 @@ namespace PNetAuthCoreService.Infrastructure.Services
 
         public string HashApiKey(string apiKey)
         {
-            // Usar un algoritmo de hashing simple
             using (var sha256 = SHA256.Create())
             {
                 var hashedBytes = sha256.ComputeHash(Encoding.UTF8.GetBytes(apiKey));

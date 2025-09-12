@@ -24,7 +24,7 @@ namespace PNetAuthCoreService.Infrastructure.Data.Configurations
             builder.Property(x => x.IsDeleted).IsRequired();
 
             // Relación con UserPnetSystem
-            builder.HasOne(upsp => upsp.UserPnetSystem)
+            builder.HasOne(upsp => upsp.UserPNetSystem)
                 .WithMany()
                 .HasForeignKey(upsp => upsp.UserPNetSystemId)
                 .OnDelete(DeleteBehavior.Cascade)
