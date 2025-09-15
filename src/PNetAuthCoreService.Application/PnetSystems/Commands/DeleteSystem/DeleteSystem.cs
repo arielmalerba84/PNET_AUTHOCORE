@@ -2,6 +2,7 @@
 using PNet.Framework.Aplication.Common.Exceptions;
 using PNet.Framework.Aplication.Common.Wrappers;
 using PNet.Framework.Aplication.Interfaces.Data;
+using PNet.Framework.Helpers.Utilities;
 using PNetAuthCoreService.Application.Interfaces.Repositories;
 using PNetAuthCoreService.Application.PNetSystems.Dto;
 using System;
@@ -19,9 +20,6 @@ namespace PNetAuthCoreService.Application.PNetSystems.Commands.DeleteSystem
 
         public int SystemId { get; set; }
         
-        public bool IsDeleted { get; set; } = false;
-
-        public bool IsEnabled { get; set; }
     }
 
     public class DeleteSystemCommandHandler : IRequestHandler<DeleteSystemCommand, ResultResponse<PNetSystemsDto>>
@@ -45,9 +43,9 @@ namespace PNetAuthCoreService.Application.PNetSystems.Commands.DeleteSystem
 
 
                 // Actualizar propiedades
-                existingSystem!.IsDeleted = request.IsDeleted;
-                existingSystem.UpdateAt = DateTime.UtcNow;
-                existingSystem!.IsEnabled = request.IsDeleted;
+                existingSystem!.IsDeleted = true;
+                existingSystem.UpdateAt = DateTime.UtcNow.ToArgentinaTime();
+                existingSystem!.IsEnabled = false;
 
                 await _pnetRepository.UpdateAsync(existingSystem);
                 await _unitOfWork.SaveChangesAsync();
