@@ -17,7 +17,9 @@ namespace PNetAuthCoreService.Application.Users.Queries.GetByNameAsync
       
         public string UserName { get; set; } = string.Empty;
 
-        public int StatusId { get; set; }
+        public int UserStateId { get; set; }
+
+        public int PerfilId { get; set; }
 
         [Required]
         public int PageNumber { get; set; } 
@@ -44,7 +46,8 @@ namespace PNetAuthCoreService.Application.Users.Queries.GetByNameAsync
             
             var paginatedSystems = await _repo.GetByNameFilterAsync(
             request.UserName,
-            request.StatusId,
+            request.UserStateId,
+            request.PerfilId,
             request.PageNumber,
             request.PageSize);
 

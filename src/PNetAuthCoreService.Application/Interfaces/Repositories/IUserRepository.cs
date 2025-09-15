@@ -1,4 +1,5 @@
-﻿using PNet.Framework.Aplication.Common.Wrappers;
+﻿using MediatR;
+using PNet.Framework.Aplication.Common.Wrappers;
 using PNet.Framework.Aplication.Interfaces.Repositories.Base;
 using PNetAuthCoreService.Application.Users.Dto;
 using PNetAuthCoreService.Domain.Entities;
@@ -15,14 +16,16 @@ namespace PNetAuthCoreService.Application.Interfaces.Repositories
         IQueryable<User> GetUserQuery(bool asTracking = false);
         Task<IList<User>> GetByNameAsync(string name);
 
-       
-      
+
+
 
         Task<IList<User>> GetExistingAsync(bool isDeleted);
 
-        Task<PaginatedList<User>> GetByNameFilterAsync(string nameFilter,int statusId ,int pageNumber , int pageSize, bool asTracking = false);
+        Task<PaginatedList<User>> GetByNameFilterAsync(string nameFilter, int userstateid, int perfilid, int pageNumber, int pageSize, bool asTracking = false);
 
 
-        Task<PaginatedList<UserDto>> GetPaginatedUsersAsync(string search, int pageNumber, int pageSize, bool asTracking);
+        Task<PaginatedList<UserDto>> GetPaginatedUsersAsync(string search,int pageNumber, int pageSize, bool asTracking);
+
+       
     }
 }

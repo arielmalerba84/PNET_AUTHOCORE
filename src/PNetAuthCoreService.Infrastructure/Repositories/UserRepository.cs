@@ -36,7 +36,7 @@ namespace PNetAuthCoreService.Infrastructure.Repositories
             return await _dbSet.Where(u => u.UserName.Contains(name)).AsNoTracking().ToListAsync();
         }
 
-        public async Task<PaginatedList<User>> GetByNameFilterAsync(string nameFilter, int statusId, int pageNumber, int pageSize, bool asTracking = false)
+        public async Task<PaginatedList<User>> GetByNameFilterAsync(string nameFilter, int userstateid,int perfilid, int pageNumber, int pageSize, bool asTracking = false)
         {
 
          
@@ -49,12 +49,18 @@ namespace PNetAuthCoreService.Infrastructure.Repositories
             }
 
          
-            if (statusId != 0)
+            if (userstateid != 0)
             {
-                query = query.Where(s => s.UserStatesId == statusId);
+                query = query.Where(s => s.UserStatesId == userstateid);
             }
 
+            if (perfilid != 0)
+            {
+                query = query.Where(s => s.Perfiles != null && s.Perfiles.Contains(perfilid));
+            }
            
+
+
             query = asTracking ? query.AsTracking() : query.AsNoTracking();
 
           
@@ -100,6 +106,29 @@ namespace PNetAuthCoreService.Infrastructure.Repositories
             // Crear y retornar la lista paginada
             return PaginatedList<UserDto>.CreateAsync(orderedQuery, pageNumber, pageSize);
         }
+
+        //public Task<PaginatedList<UserDto>> GetPaginatedUsersAsync(string search, int perfilid, int userstateid, int pageNumber, int pageSize, bool asTracking)
+        //{
+        //    var query = GetUserQuery(asTracking);
+
+        //    // Aplicar filtro de búsqueda si se proporciona
+        //    if (!string.IsNullOrWhiteSpace(search))
+        //    {
+        //        query = query.Where(u =>
+        //            u.UserName.Contains(search) ||
+        //            u.FullName.Contains(search) ||
+        //            u.Email.Contains(search));
+        //    }
+
+        //    // Proyectar a UserDto usando Mapster
+        //    var projectedQuery = query.ProjectToType<UserDto>();
+
+        //    // Ordenar por nombre de usuario
+        //    var orderedQuery = projectedQuery.OrderBy(u => u.UserName);
+
+        //    // Crear y retornar la lista paginada
+        //    return PaginatedList<UserDto>.CreateAsync(orderedQuery, pageNumber, pageSize);
+        //}
 
         public IQueryable<User> GetUserQuery(bool asTracking = false)
         {
