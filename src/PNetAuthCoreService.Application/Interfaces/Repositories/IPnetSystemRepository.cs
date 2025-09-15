@@ -18,5 +18,12 @@ namespace PNetAuthCoreService.Application.Interfaces.Repositories
 
         Task<bool> ExistsAsync(int id);
 
+        Task<bool> ExistsUpdateNameAsync(int id, string name);
+        Task<bool> ExistsUpdateCodeAsync(int id, string code);
+        Task<bool> ExistsUpdateApiKeyAsync(int id, string key);
+        Task<bool> ExistsNameAsync(string name);
+        Task<bool> ExistsCodeAsync(string code);
+        Task<bool> ExistsApiKeyAsync(string key);
+
     }
 }

@@ -73,5 +73,50 @@ namespace PNetAuthCoreService.Infrastructure.Repositories
         {
             return await _dbSet.AnyAsync(s => s.Id == id && !s.IsDeleted);
         }
+
+
+        public async Task<bool> ExistsNameAsync(string name)
+        {
+            return await _dbSet.AnyAsync(
+               s => !s.IsDeleted && s.Name.ToUpper() == name.ToUpper()
+           );
+        }
+
+        public async Task<bool> ExistsCodeAsync(string code)
+        {
+            return await _dbSet.AnyAsync(
+              s => !s.IsDeleted && s.SystemCode.ToUpper() == code.ToUpper()
+          );
+        }
+
+        public async Task<bool> ExistsApiKeyAsync(string key)
+        {
+            return await _dbSet.AnyAsync(
+             s => !s.IsDeleted && s.SystemXApiKey.ToUpper() == key.ToUpper()
+         );
+        }
+
+        public async Task<bool> ExistsUpdateNameAsync(int id, string name)
+        {
+            return await _dbSet.AnyAsync(
+                s => s.Id != id && !s.IsDeleted && s.Name.ToUpper() == name.ToUpper()
+            );
+        }
+
+        public async Task<bool> ExistsUpdateCodeAsync(int id, string code)
+        {
+            return await _dbSet.AnyAsync(
+                            s => s.Id != id && !s.IsDeleted && s.SystemCode.ToUpper() == code.ToUpper()
+                        );
+        }
+
+        public async Task<bool> ExistsUpdateApiKeyAsync(int id, string key)
+        {
+            return await _dbSet.AnyAsync(
+                            s => s.Id != id && !s.IsDeleted && s.SystemXApiKey.ToUpper() == key.ToUpper()
+                        );
+        }
+
+ 
     }
 }
