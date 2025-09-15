@@ -2,7 +2,7 @@
 using PNet.Framework.Domain.Interfaces;
 
 
-[Auditable]
+//[Auditable]
 
 public class UserPnetSystem : BaseEntity, ISoftDeletable
 {

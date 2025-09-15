@@ -115,6 +115,18 @@ namespace PNetAuthCoreService.Infrastructure.Repositories
             return await _dbSet.AnyAsync(u => u.Id == userId && !u.IsDeleted);
         }
 
+        public async Task<User> AddUserWithRelationsAsync(User user)
+        {
+           
+                _contextDB.Users.Add(user);
+                await _contextDB.SaveChangesAsync();
+            
+            return await _contextDB.Users
+                    .Include(u => u.UserPnetSystems!)
+                        .ThenInclude(ups => ups.UserPNetSystemProfiles)
+                            .ThenInclude(usp => usp.Perfil)
+                    .FirstAsync(u => u.Id == user.Id);
 
+        }
     }
 }

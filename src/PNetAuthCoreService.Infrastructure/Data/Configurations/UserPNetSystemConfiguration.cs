@@ -14,7 +14,7 @@ public class UserPNetSystemConfiguration : IEntityTypeConfiguration<UserPnetSyst
         builder.Property(x => x.IsDeleted).IsRequired();
 
         builder.HasOne(ups => ups.User)
-               .WithMany()
+               .WithMany(u => u.UserPnetSystems)
                .HasForeignKey(ups => ups.UserId)
                .OnDelete(DeleteBehavior.Cascade);
 

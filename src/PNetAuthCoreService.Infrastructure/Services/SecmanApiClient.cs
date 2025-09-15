@@ -153,7 +153,7 @@ namespace PNetAuthCoreService.Infrastructure.Services
 
         }
 
-        public async Task<ResultResponse<SecmanCreateUserResponseDto>> CreateUser(CreateUserCommand user)
+        public async Task<ResultResponse<SecmanCreateUserResponseDto>> CreateUser(CreateUserSecmanCommand user)
         {
             var url = $"{_settings.BaseUrl}/api/v1/application/users/new";
 

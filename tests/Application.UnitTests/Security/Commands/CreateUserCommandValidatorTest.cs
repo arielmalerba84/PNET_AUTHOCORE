@@ -13,7 +13,7 @@ namespace PNetAuthCoreService.Tests.Validators
     [TestFixture]
     public class CreateUserCommandValidatorTests
     {
-        private CreateUserCommandValidator _validator;
+        private CreateUserSecmanCommandValidator _validator;
         private Mock<ISecmanApiClient> _secmanApiClientMock;
 
         [SetUp]
@@ -34,20 +34,20 @@ namespace PNetAuthCoreService.Tests.Validators
                 .Setup(x => x.GetPolicies())
                 .ReturnsAsync(ResultResponse<PoliciesDto>.Ok(policyDto));
 
-            _validator = new CreateUserCommandValidator(_secmanApiClientMock.Object);
+            _validator = new CreateUserSecmanCommandValidator(_secmanApiClientMock.Object);
         }
 
         [Test]
         public void Should_Have_Error_When_Email_Is_Empty()
         {
-            var command = new CreateUserCommand { email = "" };
+            var command = new CreateUserSecmanCommand { email = "" };
             var result = _validator.TestValidate(command);
             result.ShouldHaveValidationErrorFor(x => x.email);
         }
         [Test]
         public void Should_Have_Error_When_Email_Is_Invalid()
         {
-            var command = new CreateUserCommand { email = "invalid-email" };
+            var command = new CreateUserSecmanCommand { email = "invalid-email" };
             var result = _validator.TestValidate(command);
             result.ShouldHaveValidationErrorFor(x => x.email);
         }
@@ -55,7 +55,7 @@ namespace PNetAuthCoreService.Tests.Validators
         [Test]
         public void Should_Have_Error_When_FullName_Is_Empty()
         {
-            var command = new CreateUserCommand { fullname = "" };
+            var command = new CreateUserSecmanCommand { fullname = "" };
             var result = _validator.TestValidate(command);
             result.ShouldHaveValidationErrorFor(x => x.fullname);
         }
@@ -63,7 +63,7 @@ namespace PNetAuthCoreService.Tests.Validators
         [Test]
         public void Should_Have_Error_When_Password_Is_Empty_For_ExternalUser()
         {
-            var command = new CreateUserCommand
+            var command = new CreateUserSecmanCommand
             {
                 is_internal = false,
                 password = ""
@@ -75,7 +75,7 @@ namespace PNetAuthCoreService.Tests.Validators
         [Test]
         public void Should_Not_Have_Error_For_Valid_ExternalUser()
         {
-            var command = new CreateUserCommand
+            var command = new CreateUserSecmanCommand
             {
                 email = "user@example.com",
                 fullname = "John Doe",
@@ -94,7 +94,7 @@ namespace PNetAuthCoreService.Tests.Validators
         [Test]
         public void Should_Have_Error_When_Roles_Is_Empty()
         {
-            var command = new CreateUserCommand
+            var command = new CreateUserSecmanCommand
             {
                 roles = new List<SecmanRol>()
             };
@@ -105,7 +105,7 @@ namespace PNetAuthCoreService.Tests.Validators
         [Test]
         public void Should_Have_Error_When_StatusId_Is_Not_2()
         {
-            var command = new CreateUserCommand { status_id = 1 };
+            var command = new CreateUserSecmanCommand { status_id = 1 };
             var result = _validator.TestValidate(command);
             result.ShouldHaveValidationErrorFor(x => x.status_id);
         }
@@ -113,7 +113,7 @@ namespace PNetAuthCoreService.Tests.Validators
         [Test]
         public void Should_Have_Error_When_OrganizationId_Is_Not_1()
         {
-            var command = new CreateUserCommand { organization_id = 2 };
+            var command = new CreateUserSecmanCommand { organization_id = 2 };
             var result = _validator.TestValidate(command);
             result.ShouldHaveValidationErrorFor(x => x.organization_id);
         }
@@ -121,7 +121,7 @@ namespace PNetAuthCoreService.Tests.Validators
         [Test]
         public void Should_Have_Error_When_Password_DoesNot_Meet_Complexity()
         {
-            var command = new CreateUserCommand
+            var command = new CreateUserSecmanCommand
             {
                 is_internal = false,
                 password = "" // Vacía

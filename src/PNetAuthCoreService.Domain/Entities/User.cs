@@ -28,5 +28,7 @@ namespace PNetAuthCoreService.Domain.Entities
         public DateTime? UpdateAt { get; set; }
          public bool IsRoot { get; set; }
         public bool IsDeleted { get; set; }
+
+        public ICollection<UserPnetSystem>? UserPnetSystems { get; set; }    
     }
 }

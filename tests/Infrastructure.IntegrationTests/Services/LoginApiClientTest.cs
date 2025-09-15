@@ -153,7 +153,7 @@ namespace PNetAuthCoreService.Tests.Infrastructure
         public async Task CreateUser_ShouldReturnCreatedUser()
         {
             // Arrange
-            var command = new CreateUserCommand
+            var command = new CreateUserSecmanCommand
             {
                 email = "user@test.com",
                 fullname = "Test User",
@@ -192,7 +192,7 @@ namespace PNetAuthCoreService.Tests.Infrastructure
             _mockClientRestApi
                 .Setup(m => m.PostAsync<SecmanApiResponse<SecmanCreateUserResponseDto>>(
                     expectedUrl,
-                    It.IsAny<CreateUserCommand>(),
+                    It.IsAny<CreateUserSecmanCommand>(),
                     expectedHeaders,
                     false, // urlSegmentType
                     false  // useKey
