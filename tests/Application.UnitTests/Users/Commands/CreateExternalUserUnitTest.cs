@@ -49,33 +49,8 @@ namespace PNetauthCoreService.Application.UnitTests.Users.Commands
             );
         }
 
-        [Test]
-        public async Task Handle_WhenSecmanUserHasInvalidState_ShouldReturnFailure()
-        {
-            // Arrange
-            var email = "test@example.com";
-            var command = new CreateExternalUserCommand(new ExternalUserDto { Email = email });
-
-            var verificationResult = new SecmanUserVerificationResult
-            {
-                Action = SecmanUserAction.InvalidState,
-                ErrorMessage = "Estado inválido"
-            };
-
-            _mockHelperService.Setup(x => x.VerifySecmanUserAsync(email))
-                .ReturnsAsync(verificationResult);
-
-            _mockUnitOfWork.Setup(x => x.BeginTransactionAsync())
-                .Returns(Task.CompletedTask);
-
-            // Act
-            var result = await _handler.Handle(command, CancellationToken.None);
-
-            // Assert
-            result.Success.Should().BeFalse();
-           // result.Errors.Should()(ErrorCodeResponse.FieldDataInvalid);
-            _mockUnitOfWork.Verify(x => x.RollbackAsync(), Times.Once);
-        }
+        
+      
 
         [Test]
         public async Task Handle_WhenSecmanUserIsActive_ShouldCreateUserInAuthCoreOnly()

@@ -19,7 +19,9 @@ namespace PNetAuthCoreService.Application.Users.Queries.GetByNameAsync
 
         public int UserStateId { get; set; }
 
-        public int PerfilId { get; set; }
+        public List<int>? PerfilId { get; set; }
+
+        public bool IsInternal { get; set; }
 
         [Required]
         public int PageNumber { get; set; } 
@@ -48,6 +50,7 @@ namespace PNetAuthCoreService.Application.Users.Queries.GetByNameAsync
             request.UserName,
             request.UserStateId,
             request.PerfilId,
+            request.IsInternal,
             request.PageNumber,
             request.PageSize);
 

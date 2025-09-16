@@ -4,6 +4,7 @@ using Microsoft.Extensions.Logging;
 using PNet.Framework.Aplication.Common.Enums;
 using PNet.Framework.Aplication.Common.Wrappers;
 using PNet.Framework.Aplication.Interfaces.Data;
+using PNet.Framework.Helpers.Utilities;
 using PNetAuthCoreService.Application.Common.Enums;
 using PNetAuthCoreService.Application.Common.Interfaces;
 using PNetAuthCoreService.Application.Interfaces.Repositories;
@@ -147,7 +148,7 @@ namespace PNetAuthCoreService.Infrastructure.Services
             {
                 UserId = user.Id,
                 PNetSystemId = existingSystem!.Id,
-                CreatedAt = DateTime.UtcNow,
+                CreatedAt = DateTime.UtcNow.ToArgentinaTime(),
                 IsDeleted = false
             };
 
@@ -158,9 +159,9 @@ namespace PNetAuthCoreService.Infrastructure.Services
             {
                 UserPNetSystemId = userPNetSystem.Id,
                 ProfileId = existingProfile!.Id,
-                DateFrom = DateTime.UtcNow,
+                DateFrom = DateTime.UtcNow.ToArgentinaTime(),
                 DateTo = null,
-                AssignmentDate = DateTime.UtcNow,
+                AssignmentDate = DateTime.UtcNow.ToArgentinaTime(),
                 IsDeleted = false
             };
 
