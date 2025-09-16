@@ -73,5 +73,10 @@ namespace PNetAuthCoreService.Infrastructure.Repositories
                 .Where(pr => pr.ProfileId == profileId && !pr.IsDeleted)
                 .ToListAsync();    
         }
+
+        public IQueryable<PerfilRol> GetAllQueryable()
+        {
+            return _dbSet.AsQueryable();
+        }
     }
 }

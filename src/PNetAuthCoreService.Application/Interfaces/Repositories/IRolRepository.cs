@@ -1,4 +1,5 @@
 ﻿using PNet.Framework.Aplication.Interfaces.Repositories.Base;
+using PNetAuthCoreService.Application.Role.Dto;
 using PNetAuthCoreService.Domain.Entities;
 using System;
 using System.Collections.Generic;
@@ -15,6 +16,8 @@ namespace PNetAuthCoreService.Application.Interfaces.Repositories
         IQueryable<Rol> GetAllQueryable();
 
         Task<List<Rol>> GetByIdsAsync(List<int> roleIds);
+
+        IQueryable<RolDto> GetAllSystemQuery(string? name, DateTime? dateFrom, DateTime? dateTo);
 
     }
 

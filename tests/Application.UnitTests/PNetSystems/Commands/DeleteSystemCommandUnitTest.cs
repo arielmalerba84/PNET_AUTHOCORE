@@ -4,6 +4,7 @@ using NUnit.Framework;
 using PNet.Framework.Aplication.Common.Enums;
 using PNet.Framework.Aplication.Common.Wrappers;
 using PNet.Framework.Aplication.Interfaces.Data;
+using PNet.Framework.Helpers.Utilities;
 using PNetAuthCoreService.Application.Interfaces.Repositories;
 using PNetAuthCoreService.Application.PNetSystems.Commands.DeleteSystem;
 using PNetAuthCoreService.Domain.Entities;
@@ -48,8 +49,7 @@ namespace PNetauthCoreService.Application.UnitTests.PNetSystems.Commands
 
             var command = new DeleteSystemCommand
             {
-                SystemId = systemId,
-                IsDeleted = true
+                SystemId = systemId
             };
 
             // Act
@@ -60,7 +60,7 @@ namespace PNetauthCoreService.Application.UnitTests.PNetSystems.Commands
             result.Should().NotBeNull();
             result.Data.Id.Should().Be(systemId);
             existingSystem.IsDeleted.Should().BeTrue();
-            existingSystem.UpdateAt.Should().BeCloseTo(DateTime.UtcNow, TimeSpan.FromSeconds(1));
+            existingSystem.UpdateAt.Should().BeCloseTo(DateTime.UtcNow.ToArgentinaTime(), TimeSpan.FromSeconds(1));
 
             _mockRepository.Verify(x => x.UpdateAsync(existingSystem), Times.Once);
             _mockUnitOfWork.Verify(x => x.SaveChangesAsync(), Times.Once);
@@ -122,8 +122,7 @@ namespace PNetauthCoreService.Application.UnitTests.PNetSystems.Commands
 
             var command = new DeleteSystemCommand
             {
-                SystemId = systemId,
-                IsDeleted = true
+                SystemId = systemId
             };
 
             // Act

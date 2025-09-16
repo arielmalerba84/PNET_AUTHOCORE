@@ -134,9 +134,6 @@ namespace PNetAuthCoreService.UnitTests.Controllers
                 Description = "Acceso al panel principal",
                 PNetSystemId = 1,
                 DateFrom = DateTime.UtcNow,
-                CreatedAt = DateTime.UtcNow,
-                IsEnabled = true,
-                IsDeleted = false
             };
 
             var createdRolDto = new RolDto
@@ -146,9 +143,6 @@ namespace PNetAuthCoreService.UnitTests.Controllers
                 Description = createCommand.Description,
                 PNetSystemId = createCommand.PNetSystemId,
                 DateFrom = createCommand.DateFrom,
-                CreatedAt = createCommand.CreatedAt,
-
-                IsDeleted = createCommand.IsDeleted
             };
 
             _mediatorMock
