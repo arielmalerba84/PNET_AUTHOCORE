@@ -24,11 +24,7 @@ namespace PNetAuthCoreService.Application.Role.Commands.CreateRol
         public int PNetSystemId { get; init; }
         public string Code { get; set; } = string.Empty;    
         public DateTime DateFrom { get; init; } = DateTime.UtcNow.ToArgentinaTime();
-        public DateTime CreatedAt { get; init; } = DateTime.UtcNow.ToArgentinaTime();
         public DateTime? DateTo { get; init; } = null;
-        public DateTime? UpdateAt { get; init; } = null;
-        public bool IsEnabled { get; init; } = true;
-        public bool IsDeleted { get; init; } = false;
 
     }
 
@@ -51,7 +47,6 @@ namespace PNetAuthCoreService.Application.Role.Commands.CreateRol
                     var rolToAdd = command.Adapt<Rol>();
                     await _RolRepository.AddAsync(rolToAdd);
                     await _UnitOfWork.SaveChangesAsync();
-                    await _UnitOfWork.CommitAsync();
 
                     return rolToAdd.Adapt<RolDto>();
               

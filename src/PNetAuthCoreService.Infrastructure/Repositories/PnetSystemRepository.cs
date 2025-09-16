@@ -5,27 +5,67 @@ using PNet.Framework.Infrastructure.Data;
 using PNet.Framework.Infrastructure.Repositories;
 using PNetAuthCoreService.Application.Common.Interfaces;
 using PNetAuthCoreService.Application.Interfaces.Repositories;
+using PNetAuthCoreService.Application.PNetSystems.Dto;
 using PNetAuthCoreService.Domain.Entities;
 using PNetAuthCoreService.Infrastructure.Data;
+using System.Threading.Tasks;
 
 namespace PNetAuthCoreService.Infrastructure.Repositories
 {
     public class PNetSystemRepository : BaseRepository<PNetSystem>, IPNetSystemRepository
     {
-        protected readonly ApplicationDbContext _contextDB;
+        protected readonly ApplicationDbContext ContextDB;
         public PNetSystemRepository(ApplicationDbContext context) : base(context)
         {
 
-            _contextDB = context;
+            ContextDB = context;
         }
         public IQueryable<PNetSystem> GetSystemQuery(bool asTracking = false)
         {
-            var a = _contextDB.PNetSystems.AsNoTracking().ToList(); 
+            var a = ContextDB.PNetSystems.AsNoTracking().ToList(); 
 
             var query = _dbSet.OrderBy(x => x.Name);
 
             return asTracking ? query.AsTracking() : query.AsNoTracking();
         }
+
+        public IQueryable<PNetSystemsDto> GetAllSystemQuery(string? name, string? code, bool? enabled)
+        {
+            var query = _dbSet.AsNoTracking().AsQueryable();
+
+            // Filtros condicionales
+            if (!string.IsNullOrWhiteSpace(name))
+            {
+                var filterName = name.Trim().ToLower();
+                query = query.Where(s => s.Name.ToLower().Contains(filterName));
+            }
+
+            if (!string.IsNullOrWhiteSpace(code))
+            {
+                var filterCode = code.Trim().ToLower();
+                query = query.Where(s => s.SystemCode.ToLower().Contains(filterCode));
+            }
+
+            if (enabled.HasValue)
+            {
+                query = query.Where(s => s.IsEnabled == enabled.Value);
+            }
+
+            return query
+                .OrderBy(s => s.Name)
+                .Select(s => new PNetSystemsDto
+                {
+                    Id = s.Id,
+                    Name = s.Name,
+                    Description = s.Description,
+                    SystemXApiKey = s.SystemXApiKey,
+                    SystemCode = s.SystemCode,
+                    CreatedAt = s.CreatedAt,
+                    UpdateAt = s.UpdateAt,
+                    IsEnabled = s.IsEnabled
+                });
+        }
+
 
         public async Task<IList<PNetSystem>> GetByNameAsync(string name)
         {
@@ -73,5 +113,50 @@ namespace PNetAuthCoreService.Infrastructure.Repositories
         {
             return await _dbSet.AnyAsync(s => s.Id == id && !s.IsDeleted);
         }
+
+
+        public async Task<bool> ExistsNameAsync(string name)
+        {
+            return await _dbSet.AnyAsync(
+               s => !s.IsDeleted && s.Name.ToUpper() == name.ToUpper()
+           );
+        }
+
+        public async Task<bool> ExistsCodeAsync(string code)
+        {
+            return await _dbSet.AnyAsync(
+              s => !s.IsDeleted && s.SystemCode.ToUpper() == code.ToUpper()
+          );
+        }
+
+        public async Task<bool> ExistsApiKeyAsync(string key)
+        {
+            return await _dbSet.AnyAsync(
+             s => !s.IsDeleted && s.SystemXApiKey.ToUpper() == key.ToUpper()
+         );
+        }
+
+        public async Task<bool> ExistsUpdateNameAsync(int id, string name)
+        {
+            return await _dbSet.AnyAsync(
+                s => s.Id != id && !s.IsDeleted && s.Name.ToUpper() == name.ToUpper()
+            );
+        }
+
+        public async Task<bool> ExistsUpdateCodeAsync(int id, string code)
+        {
+            return await _dbSet.AnyAsync(
+                            s => s.Id != id && !s.IsDeleted && s.SystemCode.ToUpper() == code.ToUpper()
+                        );
+        }
+
+        public async Task<bool> ExistsUpdateApiKeyAsync(int id, string key)
+        {
+            return await _dbSet.AnyAsync(
+                            s => s.Id != id && !s.IsDeleted && s.SystemXApiKey.ToUpper() == key.ToUpper()
+                        );
+        }
+
+ 
     }
 }

@@ -10,8 +10,6 @@ namespace PNetAuthCoreService.Application.PNetSystems.Dto
 {
     public class PNetSystemsDto
     {
-        public bool IsDeleted { get; set; }
-
 
         [Key]
         public int Id { get; set; }
@@ -36,6 +34,8 @@ namespace PNetAuthCoreService.Application.PNetSystems.Dto
 
 
         public bool IsEnabled { get; set; } = true;
+
+        public bool IsDeleted { get; set; } = false;
 
     }
 }

@@ -4,6 +4,7 @@ using PNet.Framework.Aplication.Common.Enums;
 using PNet.Framework.Aplication.Common.Exceptions;
 using PNet.Framework.Aplication.Common.Wrappers;
 using PNet.Framework.Aplication.Interfaces.Data;
+using PNet.Framework.Helpers.Utilities;
 using PNetAuthCoreService.Application.Interfaces.Repositories;
 using PNetAuthCoreService.Application.Role.Dto;
 using System;
@@ -39,8 +40,7 @@ namespace PNetAuthCoreService.Application.Role.Commands.DeleteRol
             {
                 var rolDBtoDelete = await _rolRepository.GetOneAsync(x => x.Id == command.Id);
 
-               
-                //rolDBtoDelete!.IsEnabled = false;
+                rolDBtoDelete!.IsDeleted = true;
                 rolDBtoDelete!.DateTo = DateTime.UtcNow.ToArgentinaTime();
                 await _rolRepository.DeleteAsync(rolDBtoDelete!);
                 await _unitOfWork.SaveChangesAsync();

@@ -2,6 +2,8 @@
 using PNet.Framework.Helpers.Utilities;
 using PNet.Framework.Infrastructure.Repositories;
 using PNetAuthCoreService.Application.Interfaces.Repositories;
+using PNetAuthCoreService.Application.PNetSystems.Dto;
+using PNetAuthCoreService.Application.Role.Dto;
 using PNetAuthCoreService.Domain.Entities;
 using PNetAuthCoreService.Infrastructure.Data;
 using System;
@@ -41,14 +43,43 @@ namespace PNetAuthCoreService.Infrastructure.Repositories
                 .ToListAsync();
         }
 
-        public async Task<IList<Rol>> GetActivosAsync()
+        public IQueryable<RolDto> GetAllSystemQuery(string? name, DateTime? dateFrom, DateTime? dateTo)
         {
-            var now = DateTime.UtcNow.ToArgentinaTime();
-            return await _dbSet
-                .Where(r => !r.IsDeleted
-                            && r.DateFrom <= now
-                            && (r.DateTo == null || r.DateTo > now))
-                .ToListAsync();
+            var query = _dbSet.AsNoTracking().AsQueryable();
+
+            // Filtros condicionales
+            if (!string.IsNullOrWhiteSpace(name))
+            {
+                var filterName = name.Trim().ToLower();
+                query = query.Where(s => s.Name.ToLower().Contains(filterName));
+            }
+
+            if (dateFrom.HasValue)
+            {
+                query = query.Where(s => s.DateFrom.Date >= dateFrom.Value.Date);
+            }
+
+            if (dateTo.HasValue)
+            {
+                query = query.Where(s => s.DateFrom.Date <= dateTo.Value.Date);
+            }
+
+
+            return query
+                .OrderBy(s => s.Name)
+                .Select(s => new RolDto
+                {
+                    Id = s.Id,
+                    Name = s.Name,
+                    Code = s.Code,
+                    Description = s.Description,
+                    DateFrom = s.DateFrom,
+                    DateTo = s.DateTo,
+                    PNetSystemId = s.PNetSystemId,
+                    CreatedAt = s.CreatedAt,
+                    UpdateAt = s.UpdateAt,
+            
+                });
         }
     }
 }

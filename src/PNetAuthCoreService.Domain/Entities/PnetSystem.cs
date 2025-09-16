@@ -4,17 +4,20 @@ using PNet.Framework.Domain.Interfaces;
 
 [Auditable]
 
-public class PNetSystem : BaseEntity, ISoftDeletable
-{
-    public bool IsDeleted { get; set; }
-    public string Name { get; set; } = string.Empty;
-    public string? Description { get; set; }
-    public string SystemXApiKey { get; set; } = string.Empty;
-    public string SystemCode { get; set; } = string.Empty;
-    public DateTime CreatedAt { get; set; } = DateTime.UtcNow;
-    public DateTime? UpdateAt { get; set; }
-    public bool IsEnabled { get; set; } = true;
+    [Auditable]
+    public class PNetSystem : BaseEntity, ISoftDeletable
+    {
+        public bool IsDeleted { get; set; }
 
-    public ICollection<Perfil> Perfiles { get; set; } = new List<Perfil>();
-    public ICollection<UserPnetSystem> UserSystems { get; set; } = new List<UserPnetSystem>();
+        public string Name { get; set; } = string.Empty;
+        public string? Description { get; set; }
+        public string SystemXApiKey { get; set; } = string.Empty;
+        public string SystemCode { get; set; } = string.Empty ;
+        public DateTime CreatedAt { get; set; } = DateTime.UtcNow;
+        public DateTime? UpdateAt { get; set; }
+        public bool IsEnabled { get; set; } = true;
+        public ICollection<Perfil> Perfiles { get; set; } = new List<Perfil>();
+        public ICollection<Rol> Roles { get; set; } = new List<Rol>();
+
+    }
 }
