@@ -117,9 +117,9 @@ namespace PNetAuthCoreService.UnitTests.Controllers
                 Name = "NewPerfil",
                 Description = "Creación de perfil",
                 DateFrom = DateTime.UtcNow,
-                CreatedAt = DateTime.UtcNow,
+        
                 PNetSystemId = 1,
-                IsDeleted = false
+       
             };
 
             var createdPerfil = new PerfilDto
@@ -128,8 +128,7 @@ namespace PNetAuthCoreService.UnitTests.Controllers
                 Name = command.Name,
                 Description = command.Description,
                 PNetSystemId = command.PNetSystemId,
-                CreatedAt = command.CreatedAt,
-                DateFrom = command.DateFrom,
+                    DateFrom = command.DateFrom,
 
                 IsDeleted = false
             };

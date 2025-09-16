@@ -56,7 +56,7 @@ namespace PNetAuthCoreService.Api.Controllers
 
         [HttpDelete("DeletePerfil")]
         [SwaggerOperation("borrado logico de un rol", "Devuelve el rolDto actualizado con IsDeleted valor true")]
-        public Task<ResultResponse<PerfilDto>> Delete(ISender sender, DeleteProfileCommand command)
+        public Task<ResultResponse<PerfilDto>> Delete(ISender sender, [FromQuery] DeleteProfileCommand command)
         {
             return sender.Send(command);
         }
