@@ -52,21 +52,6 @@ public class CreateRolCommandValidator : AbstractValidator<CreateRolCommand>
                 .GreaterThanOrEqualTo(DateTime.UtcNow.ToArgentinaTime().Date)
                     .WithMessage($"El campo DateFrom debe ser mayor a la fecha actual {DateTime.UtcNow.ToArgentinaTime():dd/MM/yyyy}");
 
-        ////CreatedAt
-        //RuleFor(x => x.CreatedAt)
-        //    .Cascade(CascadeMode.Stop)
-        //    .Must(date => date != default(DateTime)) // No puede ser la fecha por defecto 01/01/0001
-        //        .WithMessage("El campo CreatedAt es obligatorio y no puede ser la fecha por defecto.")
-        //    .GreaterThanOrEqualTo(DateTime.UtcNow.ToArgentinaTime().Date) // No puede ser posterior a la fecha actual UTC
-        //        .WithMessage($"El campo CreatedAt debe ser mayor a la fecha actual {DateTime.UtcNow.ToArgentinaTime():dd/MM/yyyy}");
-
-        ////IsEnabled
-        //RuleFor(x => x.IsEnabled)
-        //    .Equal(true).WithMessage("El campo IsEnabled debe ser true.");
-
-        ////Is Deleted
-        //RuleFor(x => x.IsDeleted)
-        //    .Equal(false).WithMessage("El campo IsDeleted debe ser false.");
 
     }
 }

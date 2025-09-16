@@ -24,13 +24,7 @@ namespace PNetAuthCoreService.Application.Profile.Commands.CreateProfile
         public DateTime? DateTo { get; init; }
 
         public int PNetSystemId { get; init; }
-        public DateTime CreatedAt { get; init; }
 
-        public DateTime? UpdateAt { get; init; }
-
-        public bool IsEnabled { get; init; }
-
-        public bool IsDeleted { get; init; }
     }
 
     public class CreatePerfilCommandHandler : IRequestHandler<CreateProfileCommand, ResultResponse<PerfilDto>>
