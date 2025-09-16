@@ -25,6 +25,7 @@ namespace PNetAuthCoreService.Domain.Entities
         public DateTime? UpdateAt { get; set; }
         public bool IsEnabled { get; set; } = true;
         public ICollection<Perfil> Perfiles { get; set; } = new List<Perfil>();
+        public ICollection<Rol> Roles { get; set; } = new List<Rol>();
 
     }
 }

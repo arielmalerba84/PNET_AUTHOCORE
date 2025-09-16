@@ -47,7 +47,6 @@ namespace PNetAuthCoreService.Application.Role.Commands.CreateRol
                     var rolToAdd = command.Adapt<Rol>();
                     await _RolRepository.AddAsync(rolToAdd);
                     await _UnitOfWork.SaveChangesAsync();
-                    await _UnitOfWork.CommitAsync();
 
                     return rolToAdd.Adapt<RolDto>();
               
