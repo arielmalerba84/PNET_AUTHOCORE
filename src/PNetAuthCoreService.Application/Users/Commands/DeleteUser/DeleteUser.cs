@@ -16,10 +16,6 @@ namespace PNetAuthCoreService.Application.Users.Commands.DeleteUser
     public  class DeleteUserCommand : IRequest<ResultResponse<UserDto>>
     {
         public int Id { get; set; }
-        public int UserStatesId { get; set; }
-
-        public bool IsEnabled { get; set; } = true;
-        public bool IsDeleted { get; set; } = false;
 
     }
 
@@ -48,7 +44,7 @@ namespace PNetAuthCoreService.Application.Users.Commands.DeleteUser
                 existingUser!.IsDeleted = true;
                 existingUser.IsRoot = false;
                 existingUser.UpdateAt = DateTime.UtcNow.ToArgentinaTime();
-                existingUser.UserStatesId = request.UserStatesId;
+                existingUser.UserStatesId = 2; // Activo, Crear Enum
 
                 await _userRepository.UpdateAsync(existingUser);
                 await _unitOfWork.SaveChangesAsync();

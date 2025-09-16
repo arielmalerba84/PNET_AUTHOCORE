@@ -18,27 +18,27 @@ namespace PNetAuthCoreService.Application.Role.Queries.GetAllRoles
 {
     public class GetActivosWithPaginationQuery : IRequest<PaginatedList<RolDto>>
     {
-       // public string Search { get; init; } = string.Empty;
+        public string? Name { get; init; }
+        public DateTime? DateFrom { get; init; }
+        public DateTime? DateTo { get; init; }
+
         [Required]
         public int PageNumber { get; init; } = 1;
         [Required]
         public int PageSize { get; init; } = 10;
 
-        public static implicit operator GetActivosWithPaginationQuery(GetActivosWithPaginationQueryHandler v)
-        {
-            throw new NotImplementedException();
-        }
     }
 
     public class GetActivosWithPaginationQueryHandler : IRequestHandler<GetActivosWithPaginationQuery, PaginatedList<RolDto>>
     {
         private readonly IRolRepository _rolRepository;
-        private readonly IUnitOfWork _unitOfWork;   
+        private readonly IProfileRoleRepository _profileRoleRepository;
+ 
 
-        public GetActivosWithPaginationQueryHandler(IRolRepository rolRepository, IUnitOfWork unitOfWork)
+        public GetActivosWithPaginationQueryHandler(IRolRepository rolRepository, IProfileRoleRepository profileRoleRepository)
         {
             _rolRepository = rolRepository;
-            _unitOfWork = unitOfWork;
+           _profileRoleRepository = profileRoleRepository;
         }
 
 
@@ -46,27 +46,28 @@ namespace PNetAuthCoreService.Application.Role.Queries.GetAllRoles
         public async Task<PaginatedList<RolDto>> Handle(GetActivosWithPaginationQuery request, CancellationToken cancellationToken)
         {
 
-            var result = await _rolRepository.GetAllAsync();
-
-            var totalCount = result.Count;
+            var query = _rolRepository.GetAllSystemQuery(request.Name, request.DateFrom, request.DateTo);
 
 
-            return MapAndPaginatedlist(result.ToList(), request.PageNumber, request.PageSize);
+            var result = await PaginatedList<RolDto>.CreateAsync(
+                    query.OrderBy(x => x.Name),
+                request.PageNumber,
+                request.PageSize);
+
+            //Saber si se usa este registro en ProfileRole
+            foreach (var s in result.Items)
+            {
+                bool hasRoles = await _profileRoleRepository.GetAllQueryable()
+                            .AsNoTracking()
+                            .AnyAsync(u => u.RoleId == s.Id && !u.IsDeleted, cancellationToken);
+
+                s.IsDeleted = !(hasRoles);
+            }
+
+            return result;
         }
 
 
-        private PaginatedList<RolDto> MapAndPaginatedlist(List<Rol> lista, int pageNumber, int pageSize)
-        {
-            var totalCount = lista.Count();
-
-            var items = lista
-                .OrderBy(r => r.Name)
-                .Skip((pageNumber - 1) * pageSize)
-                .Take(pageSize)
-                .Select(r => r.Adapt<RolDto>())
-                .ToList();
-
-            return new PaginatedList<RolDto>(items, totalCount, pageNumber, pageSize);
-        }
+       
     }
 }

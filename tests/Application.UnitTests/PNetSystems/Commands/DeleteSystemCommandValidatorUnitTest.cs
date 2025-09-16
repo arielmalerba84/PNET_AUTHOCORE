@@ -65,8 +65,7 @@ namespace PNetauthCoreService.Application.UnitTests.PNetSystems.Commands
             // Arrange
             var command = new DeleteSystemCommand
             {
-                SystemId = 1,
-                IsDeleted = true
+                SystemId = 1
             };
 
             _mockRepository.Setup(x => x.GetByIdAsync(1))

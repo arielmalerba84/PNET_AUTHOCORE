@@ -73,7 +73,7 @@ namespace PNetAuthCoreService.Api.Controllers
 
         [HttpDelete("DeleteSystem")]
         [SwaggerOperation("Eliminar un sistema", "Sistema a eliminar")]
-        public Task<ResultResponse<PNetSystemsDto>> UpdateSystem(ISender sender, DeleteSystemCommand command)
+        public Task<ResultResponse<PNetSystemsDto>> UpdateSystem(ISender sender, [FromQuery] DeleteSystemCommand command)
         {
             return sender.Send(command);
         }
