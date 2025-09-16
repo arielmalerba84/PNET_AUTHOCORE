@@ -32,8 +32,10 @@ namespace PNetAuthCoreService.Infrastructure.Data.Configurations
                 .HasForeignKey(u => u.UserStatesId)
                 .OnDelete(DeleteBehavior.Restrict)
                 .IsRequired();
-            
+
+            // Ignorar la propiedad UserPNetSystems durante las operaciones de crear/actualizar
+            builder.Ignore(u => u.UserPNetSystems);
         }
-       
+
     }
 }

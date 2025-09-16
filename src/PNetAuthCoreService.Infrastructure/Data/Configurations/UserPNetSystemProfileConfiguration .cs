@@ -25,7 +25,7 @@ namespace PNetAuthCoreService.Infrastructure.Data.Configurations
 
             // Relación con UserPnetSystem
             builder.HasOne(upsp => upsp.UserPNetSystem)
-                .WithMany()
+                .WithMany(ups => ups.UserPNetSystemProfiles)
                 .HasForeignKey(upsp => upsp.UserPNetSystemId)
                 .OnDelete(DeleteBehavior.Cascade)
                 .IsRequired();
@@ -36,6 +36,7 @@ namespace PNetAuthCoreService.Infrastructure.Data.Configurations
                 .HasForeignKey(upsp => upsp.ProfileId)
                 .OnDelete(DeleteBehavior.Cascade)
                 .IsRequired();
+
         }
     }
 }

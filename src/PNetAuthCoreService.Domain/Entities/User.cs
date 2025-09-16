@@ -29,7 +29,6 @@ namespace PNetAuthCoreService.Domain.Entities
         public bool IsRoot { get; set; }
         public bool IsDeleted { get; set; }
 
-      //  public List<int> Profiles { get; set; } = [];
 
         public virtual ICollection<UserPNetSystem>? UserPNetSystems { get; set; }
 
