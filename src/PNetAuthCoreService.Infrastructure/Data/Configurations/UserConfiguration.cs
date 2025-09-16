@@ -34,7 +34,7 @@ namespace PNetAuthCoreService.Infrastructure.Data.Configurations
                 .IsRequired();
 
             // Ignorar la propiedad UserPNetSystems durante las operaciones de crear/actualizar
-            builder.Ignore(u => u.UserPNetSystems);
+           // builder.Ignore(u => u.UserPNetSystems);
         }
 
     }

@@ -52,10 +52,9 @@ namespace PNetAuthCoreService.Infrastructure.Services
 
             var user = _helperservice.UserCreateFromExternal(command);
             await _userRepository.AddAsync(user);
-            await _unitOfWork.SaveChangesAsync();
+          //  await _unitOfWork.SaveChangesAsync();
 
             await _helperservice.CreateUserPNetSystemProfileFromExternal(user, command);
-
 
 
             return ResultResponse<CreateUserResponseDto>.Ok(new CreateUserResponseDto
@@ -72,7 +71,7 @@ namespace PNetAuthCoreService.Infrastructure.Services
 
             var user = _helperservice.UserCreateFromInternal(command);
             await _userRepository.AddAsync(user);
-            await _unitOfWork.SaveChangesAsync();
+           // await _unitOfWork.SaveChangesAsync();
 
             await _helperservice.CreateUserPNetSystemProfileFromInternal(user, command);
 

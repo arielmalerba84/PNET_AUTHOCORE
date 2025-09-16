@@ -27,11 +27,11 @@ namespace PNetAuthCoreService.Application.PNetSystems.Commands.CreateSystem
                 })
                 .WithMessage("Ya existe Sistema con ese nombre");
 
-            RuleFor(x => x.SystemXApiKey)
-              .NotEmpty().WithMessage("El SystemXApiKey es obligatorio")
-              .MaximumLength(256).WithMessage("El SystemXApiKey no debe tener mas de 256 caracteres")
-              .MustAsync(async (SystemXApiKey, cancellation) => await ExistsApiKeyAsync(SystemXApiKey))
-                            .WithMessage("Ya existe SystemXApiKey en el sitema");
+            //RuleFor(x => x.SystemXApiKey)
+            //  .NotEmpty().WithMessage("El SystemXApiKey es obligatorio")
+            //  .MaximumLength(256).WithMessage("El SystemXApiKey no debe tener mas de 256 caracteres")
+            //  .MustAsync(async (SystemXApiKey, cancellation) => await ExistsApiKeyAsync(SystemXApiKey))
+            //                .WithMessage("Ya existe SystemXApiKey en el sitema");
 
 
             RuleFor(x => x.CreatedAt)
@@ -43,11 +43,11 @@ namespace PNetAuthCoreService.Application.PNetSystems.Commands.CreateSystem
             RuleFor(x => x.Description)
               .MaximumLength(500).WithMessage("Description no debe tener mas de 500 caracteres");
 
-            RuleFor(x => x.SystemCode)
-               .NotEmpty().WithMessage("El SystemCode es obligatorio")
-               .MaximumLength(100).WithMessage("El SystemCode no debe tener mas de 100 caracteres")
-               .MustAsync(async (SystemCode, cancellation) => await ExistsCodeAsync(SystemCode))
-                            .WithMessage("Ya existe código en el sistema");
+            //RuleFor(x => x.SystemCode)
+            //   .NotEmpty().WithMessage("El SystemCode es obligatorio")
+            //   .MaximumLength(100).WithMessage("El SystemCode no debe tener mas de 100 caracteres")
+            //   .MustAsync(async (SystemCode, cancellation) => await ExistsCodeAsync(SystemCode))
+            //                .WithMessage("Ya existe código en el sistema");
 
             RuleFor(x => x.IsEnabled)
              .NotNull().WithMessage("El estado es obligatorio")

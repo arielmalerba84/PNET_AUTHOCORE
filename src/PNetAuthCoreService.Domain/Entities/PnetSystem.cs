@@ -20,12 +20,14 @@ namespace PNetAuthCoreService.Domain.Entities
         public string Name { get; set; } = string.Empty;
         public string? Description { get; set; }
         public string SystemXApiKey { get; set; } = string.Empty;
-        public string SystemCode { get; set; } = string.Empty ;
+        public string SystemCode { get; set; } = string.Empty;
         public DateTime CreatedAt { get; set; } = DateTime.UtcNow;
         public DateTime? UpdateAt { get; set; }
         public bool IsEnabled { get; set; } = true;
         public ICollection<Perfil> Perfiles { get; set; } = new List<Perfil>();
         public ICollection<Rol> Roles { get; set; } = new List<Rol>();
+
+        public string RegistrationXApiKey { get; set; } = string.Empty;
 
     }
 }

@@ -59,25 +59,13 @@ namespace PNetAuthCoreService.Infrastructure.Services
             {
                 Email = command.Request.Email,
                 FullName = string.Concat(command.Request.Name, " ", command.Request.LastName),
-                //fullname = string.Empty,
                 Password = _secmanApiClient.GeneratePasswordAsync().Result.Data.Password,
                 StatusId = Int32.Parse(SecmanUserStates.Active), // Activo
                 OrganizationId = 1, // ProvincialNET (valor por defecto)
                 Comment = "Usuario externo creado automáticamente",
                 SendPasswordByEmail = 0, // No enviar por email
                 IsInternal = command.Request.IsInternal,
-                Roles = _secmanApiClient.GetSecmanRoles().Result.Data.Roles
-
-                // email = command.Request.Email,
-                //fullname = string.Concat(command.Request.Name, " ", command.Request.LastName),
-                ////fullname = string.Empty,
-                //password = _secmanApiClient.GeneratePasswordAsync().Result.Data.Password,
-                //status_id = 2, // Activo
-                //organization_id = 1, // ProvincialNET (valor por defecto)
-                //comment = "Usuario externo creado automáticamente",
-                //send_password_by_email = 0, // No enviar por email
-                //is_internal = command.Request.IsInternal,
-                //roles = _secmanApiClient.GetSecmanRoles().Result.Data.Roles
+                Roles = _secmanApiClient.GetSecmanRoles().Result.Data.Roles 
 
             };
 
@@ -89,8 +77,7 @@ namespace PNetAuthCoreService.Infrastructure.Services
             var secmanCommand = new PNetAuthCoreService.Application.Security.Commands.CreateUser.CreateUserCommand
             {
                 Email = command.Request.Email,
-                FullName = command.Request.Email.Split('@')[0],
-                //fullname = string.Empty,
+                FullName = command.Request.Email.Split('@')[0],             
                 Password = _secmanApiClient.GeneratePasswordAsync().Result.Data.Password,
                 StatusId = Int32.Parse(SecmanUserStates.Active), // Activo
                 OrganizationId = 1, // ProvincialNET (valor por defecto)
@@ -98,18 +85,7 @@ namespace PNetAuthCoreService.Infrastructure.Services
                 SendPasswordByEmail = 0, // No enviar por email
                 IsInternal = command.Request.IsInternal,
                 Roles = _secmanApiClient.GetSecmanRoles().Result.Data.Roles
-
-                //email = command.Request.Email,
-                //fullname = command.Request.Email.Split('@')[0],
-                ////fullname = string.Empty,
-                //password = _secmanApiClient.GeneratePasswordAsync().Result.Data.Password,
-                //status_id = 2, // Activo
-                //organization_id = 1, // ProvincialNET (valor por defecto)
-                //comment = "Usuario externo creado automáticamente",
-                //send_password_by_email = 0, // No enviar por email
-                //is_internal = command.Request.IsInternal,
-                //roles = _secmanApiClient.GetSecmanRoles().Result.Data.Roles
-
+              
             };
 
             return secmanCommand;
@@ -153,7 +129,8 @@ namespace PNetAuthCoreService.Infrastructure.Services
             };
 
             await _userPNetSystemRepository.AddAsync(userPNetSystem);
-            await _unitOfWork.SaveChangesAsync();
+           
+            // await _unitOfWork.SaveChangesAsync();
 
             var userPNetSystemProfile = new UserPNetSystemProfile
             {
@@ -166,7 +143,8 @@ namespace PNetAuthCoreService.Infrastructure.Services
             };
 
             await _userPNetSystemProfileRepository.AddAsync(userPNetSystemProfile);
-            await _unitOfWork.SaveChangesAsync();
+          
+            // await _unitOfWork.SaveChangesAsync();
         }
 
         public User UserCreateFromExternal(CreateExternalUserCommand command)
@@ -182,14 +160,17 @@ namespace PNetAuthCoreService.Infrastructure.Services
         public async Task CreateUserPNetSystemProfileFromExternal(User user, CreateExternalUserCommand command)
         {
             await CreateUserPNetSystemProfile(user, command.Request);
+           
+
         }
 
         public async Task CreateUserPNetSystemProfileFromInternal(User user, CreateInternalUserCommand command)
         {
             await CreateUserPNetSystemProfile(user, command.Request);
+          
         }
 
-        
+
 
 
         public async Task<SecmanUserVerificationResult> VerifySecmanUserAsync(string email)

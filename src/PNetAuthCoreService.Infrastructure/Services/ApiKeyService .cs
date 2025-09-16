@@ -46,10 +46,10 @@ namespace PNetAuthCoreService.Infrastructure.Services
         {
             var system = await _systemRepository.GetOneAsync(s => s.SystemCode == systemCode);
 
-            if (system == null || string.IsNullOrEmpty(system.SystemXApiKey))
+            if (system == null || string.IsNullOrEmpty(system.RegistrationXApiKey))
                 return false;
 
-            return VerifyApiKey(apiKey, system.SystemXApiKey);
+            return VerifyApiKey(apiKey, system.RegistrationXApiKey);
         }
     }
 }

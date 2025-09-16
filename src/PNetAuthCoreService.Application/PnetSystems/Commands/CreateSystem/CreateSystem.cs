@@ -56,7 +56,8 @@ namespace PNetAuthCoreService.Application.PNetSystems.Commands.CreateSystem
                 CreatedAt = DateTime.Now,
               //  UpdateAt = null,
                 IsEnabled = request.IsEnabled,
-                IsDeleted = request.IsDeleted
+                IsDeleted = request.IsDeleted,
+                RegistrationXApiKey = hashedApiKey
 
 
 

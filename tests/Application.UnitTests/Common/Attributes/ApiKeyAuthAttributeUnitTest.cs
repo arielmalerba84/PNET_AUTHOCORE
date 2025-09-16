@@ -155,7 +155,7 @@ namespace PNetauthCoreService.Application.UnitTests.Common.Attributes
             var system = new PNetSystem
             {
                 SystemCode = "TEST",
-                SystemXApiKey = "valid-api-key"
+                RegistrationXApiKey = "valid-api-key"
             };
 
             _mockSystemRepository.Setup(x => x.GetOneAsync(It.IsAny<Expression<Func<PNetSystem, bool>>>()))
@@ -193,7 +193,7 @@ namespace PNetauthCoreService.Application.UnitTests.Common.Attributes
             var system = new PNetSystem
             {
                 SystemCode = "TEST",
-                SystemXApiKey = "valid-api-key"
+                RegistrationXApiKey = "valid-api-key"
             };
 
             _mockSystemRepository.Setup(x => x.GetOneAsync(It.IsAny<Expression<Func<PNetSystem, bool>>>()))

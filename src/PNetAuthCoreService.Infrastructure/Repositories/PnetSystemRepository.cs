@@ -62,7 +62,9 @@ namespace PNetAuthCoreService.Infrastructure.Repositories
                     SystemCode = s.SystemCode,
                     CreatedAt = s.CreatedAt,
                     UpdateAt = s.UpdateAt,
-                    IsEnabled = s.IsEnabled
+                    IsEnabled = s.IsEnabled,
+                    RegistrationXApiKey = s.RegistrationXApiKey
+                    
                 });
         }
 

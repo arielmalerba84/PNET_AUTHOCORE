@@ -94,7 +94,9 @@ namespace PNetAuthCoreService.Application.Users.Commands.CreateUser
 
                         // Luego crear en AuthCore
                         var createResult = await _registrationService.CreateExternalInAuthCore(request, cancellationToken);
+                      
                         await _unitOfWork.CommitAsync();
+                     
                         return createResult;
 
                     default:

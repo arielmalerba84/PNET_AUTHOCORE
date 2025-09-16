@@ -83,10 +83,10 @@ namespace PNetAuthCoreService.Application.Common.Attributes
             }
 
           
-            if (string.IsNullOrEmpty(system.SystemXApiKey) || system.SystemXApiKey != extractedApiKey)
+            if (string.IsNullOrEmpty(system.RegistrationXApiKey) || system.RegistrationXApiKey != extractedApiKey)
             {
                 logger.LogWarning("API Key inválida para sistema {SystemCode}. Esperada: {Expected}, Recibida: {Received}",
-                    systemCode, system.SystemXApiKey, extractedApiKey);
+                    systemCode, system.RegistrationXApiKey, extractedApiKey);
                 context.Result = new UnauthorizedObjectResult("API Key inválida");
                 return;
             }
