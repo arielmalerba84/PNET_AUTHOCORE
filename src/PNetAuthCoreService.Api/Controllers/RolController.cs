@@ -41,7 +41,7 @@ namespace PNetAuthCoreService.Api.Controllers
 
         [HttpPost("CreateRol")]
         [SwaggerOperation("Crear un rol", "Devuelve el rolDto creado")]
-        public Task<ResultResponse<RolDto>> CreteRol(ISender sender, CreateRolCommand command)
+        public Task<ResultResponse<RolDto>> CreteRol([FromServices] ISender sender, [FromBody] CreateRolCommand command)
         {
             return sender.Send(command);
         }
@@ -58,14 +58,6 @@ namespace PNetAuthCoreService.Api.Controllers
         public Task<ResultResponse<RolDto>> Delete(ISender sender, DeleteRolCommand command)
         {
             return sender.Send(command);
-        }
-
-        [HttpGet("GetRolesByFilters")]
-        [SwaggerOperation("Filtrar roles por nombre (mín. 5 caracteres) y vigencia",
-        "Devuelve un paginado con los RolesDto filtrados")]
-        public Task<PaginatedList<RolDto>> GetRolesByFilters(ISender sender,[FromQuery] GetRolesByFiltersWithPaginationQuery query)
-        {
-            return sender.Send(query);
         }
     }
 }

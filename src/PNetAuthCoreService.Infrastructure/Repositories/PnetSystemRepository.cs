@@ -31,34 +31,39 @@ namespace PNetAuthCoreService.Infrastructure.Repositories
 
         public IQueryable<PNetSystemsDto> GetAllSystemQuery(string? name, string? code, bool? enabled)
         {
-            var query = _dbSet.AsQueryable();
+            var query = _dbSet.AsNoTracking().AsQueryable();
 
             // Filtros condicionales
             if (!string.IsNullOrWhiteSpace(name))
-                query = query.Where(s => s.Name.ToLower().Contains(name.ToLower()));
+            {
+                var filterName = name.Trim().ToLower();
+                query = query.Where(s => s.Name.ToLower().Contains(filterName));
+            }
 
             if (!string.IsNullOrWhiteSpace(code))
-                query = query.Where(s => s.SystemCode.ToLower().Contains(code.ToLower()));
+            {
+                var filterCode = code.Trim().ToLower();
+                query = query.Where(s => s.SystemCode.ToLower().Contains(filterCode));
+            }
 
             if (enabled.HasValue)
+            {
                 query = query.Where(s => s.IsEnabled == enabled.Value);
+            }
 
-
-            var result = query
-                 .Select(s => new PNetSystemsDto
-                 {
-                     Id = s.Id,
-                     Name = s.Name,
-                     Description = s.Description,
-                     SystemXApiKey = s.SystemXApiKey,
-                     SystemCode = s.SystemCode,
-                     CreatedAt = s.CreatedAt,
-                     UpdateAt = s.UpdateAt,
-                     IsEnabled = s.IsEnabled
-                 })
-                 .OrderBy(x => x.Name).AsNoTracking();
-
-               return result;
+            return query
+                .OrderBy(s => s.Name)
+                .Select(s => new PNetSystemsDto
+                {
+                    Id = s.Id,
+                    Name = s.Name,
+                    Description = s.Description,
+                    SystemXApiKey = s.SystemXApiKey,
+                    SystemCode = s.SystemCode,
+                    CreatedAt = s.CreatedAt,
+                    UpdateAt = s.UpdateAt,
+                    IsEnabled = s.IsEnabled
+                });
         }
 
 
