@@ -2,6 +2,7 @@
 using PNet.Framework.Aplication.Common.Exceptions;
 using PNet.Framework.Aplication.Common.Wrappers;
 using PNet.Framework.Aplication.Interfaces.Data;
+using PNet.Framework.Helpers.Utilities;
 using PNetAuthCoreService.Application.Interfaces.Repositories;
 using PNetAuthCoreService.Application.Profile.Commands.CreateProfile;
 using PNetAuthCoreService.Application.Role.Dto;
@@ -22,12 +23,8 @@ namespace PNetAuthCoreService.Application.Role.Commands.CreateRol
         public string Description { get; init; } = string.Empty;
         public int PNetSystemId { get; init; }
         public string Code { get; set; } = string.Empty;    
-        public DateTime DateFrom { get; init; } = DateTime.UtcNow;
-        public DateTime CreatedAt { get; init; } = DateTime.UtcNow;
+        public DateTime DateFrom { get; init; } = DateTime.UtcNow.ToArgentinaTime();
         public DateTime? DateTo { get; init; } = null;
-        public DateTime? UpdateAt { get; init; } = null;
-        public bool IsEnabled { get; init; } = true;
-        public bool IsDeleted { get; init; } = false;
 
     }
 
