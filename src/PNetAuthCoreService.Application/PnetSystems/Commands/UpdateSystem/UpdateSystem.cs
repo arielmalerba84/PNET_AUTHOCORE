@@ -47,7 +47,8 @@ namespace PNetAuthCoreService.Application.PNetSystems.Commands.UpdateSystem
                 existingSystem!.UpdateAt = DateTime.UtcNow.ToArgentinaTime();
                 existingSystem!.SystemXApiKey = request.SystemXApiKey;
                 existingSystem!.SystemCode = request.SystemCode ?? string.Empty;
-                existingSystem.IsEnabled = request.IsEnabled;
+                existingSystem.IsEnabled = true;
+                existingSystem.IsDeleted = false;
 
 
                 await _pnetRepository.UpdateAsync(existingSystem);
