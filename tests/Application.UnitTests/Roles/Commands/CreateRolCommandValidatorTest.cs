@@ -175,7 +175,7 @@ namespace PNetauthCoreService.Application.UnitTests.Roles.Commands
             _rolRepositoryMock.Setup(r => r.GetOneAsync(It.IsAny<Expression<Func<Rol, bool>>>()))
                 .ReturnsAsync((Rol)null!); // No hay duplicado
 
-            var now = DateTime.UtcNow;
+            var now = DateTime.UtcNow.ToArgentinaTime();
 
             var command = new CreateRolCommand
             {

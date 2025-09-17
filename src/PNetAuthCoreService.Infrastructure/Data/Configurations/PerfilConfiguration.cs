@@ -15,40 +15,23 @@ namespace PNetAuthCoreService.Infrastructure.Data.Configurations
         {
             builder.ToTable("Profiles");
 
-            builder.HasKey(p => p.Id);
+        builder.Property(p => p.Name).HasMaxLength(100).IsUnicode(false).IsRequired();
+        builder.Property(p => p.Description).HasMaxLength(500).IsUnicode(false);
+        builder.Property(p => p.DateFrom).IsRequired();
+        builder.Property(p => p.DateTo).IsRequired(false);
+        builder.Property(p => p.PNetSystemId).IsRequired();
+        builder.Property(p => p.CreatedAt).IsRequired();
+        builder.Property(p => p.UpdateAt).IsRequired(false);
+        builder.Property(p => p.IsDeleted).IsRequired();
 
-            builder.Property(p => p.Name)
-                .IsUnicode(false)
-                   .HasMaxLength(100)
-                   .IsRequired();
+        builder.HasOne(p => p.PNetSystem)
+               .WithMany(ps => ps.Perfiles)
+               .HasForeignKey(p => p.PNetSystemId)
+               .OnDelete(DeleteBehavior.Restrict);
 
-            builder.Property(p => p.Description)
-                   .HasMaxLength(500);
-
-            builder.Property(p => p.DateFrom)
-                   .IsRequired();
-
-            builder.Property(p => p.DateTo)
-                   .IsRequired(false);
-
-            builder.Property(p => p.CreatedAt)
-                   .IsRequired();
-
-            builder.Property(p => p.UpdateAt)
-                   .IsRequired(false);
-
-            builder.Property(p => p.IsDeleted)
-                   .IsRequired();
-
-            builder.HasOne(p => p.PNetSystem)
-                 .WithMany(s => s.Perfiles)
-                 .HasForeignKey(p => p.PNetSystemId)
-                 .OnDelete(DeleteBehavior.Restrict);
-
-            builder.Property(p => p.ProfileCode)
-                .IsUnicode(false)
-                   .HasMaxLength(20)
-                   .IsRequired();
-        }
+        builder.HasMany(p => p.UserPNetSystemProfiles)
+               .WithOne(upsp => upsp.Perfil)
+               .HasForeignKey(upsp => upsp.ProfileId)
+               .OnDelete(DeleteBehavior.Cascade);
     }
 }

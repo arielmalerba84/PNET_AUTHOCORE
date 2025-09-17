@@ -11,7 +11,7 @@ namespace PNetAuthCoreService.Application.Security.Commands.Logout
         public LogoutCommandValidator()
         {
             // Token: obligatorio
-            RuleFor(x => x.Token)
+            RuleFor(x => x.token)
                 .NotEmpty()
                 .WithMessage("El token es obligatorio para cerrar sesión.");
         }

@@ -35,32 +35,32 @@ namespace PNetauthCoreService.Application.UnitTests.DtoTest
         [Test]
         public void LoginResponseDto_ShouldInitializeAllFields()
         {
-            var dto = new LoginResponseDto
+            var dto = new LoginSecmanResponseDto
             {
-                Id = 1,
-                Email = "user@test.com",
-                FullName = "Test User",
-                IsInternal = 1,
-                FileNumber = "FN123",
-                Roles = new List<string> { "Admin", "User" },
-                Token = "jwt-token"
+                id = 1,
+                email = "user@test.com",
+                fullname = "Test User",
+                is_internal = 1,
+                file_number = "FN123",
+                roles = new List<string> { "Admin", "User" },
+                token = "jwt-token"
             };
 
-            Assert.AreEqual(1, dto.Id);
-            Assert.AreEqual("user@test.com", dto.Email);
-            Assert.AreEqual("Test User", dto.FullName);
-            Assert.AreEqual(1, dto.IsInternal);
-            Assert.AreEqual("FN123", dto.FileNumber);
-            Assert.AreEqual(2, dto.Roles.Count);
-            Assert.AreEqual("jwt-token", dto.Token);
+            Assert.AreEqual(1, dto.id);
+            Assert.AreEqual("user@test.com", dto.email);
+            Assert.AreEqual("Test User", dto.fullname);
+            Assert.AreEqual(1, dto.is_internal);
+            Assert.AreEqual("FN123", dto.file_number);
+            Assert.AreEqual(2, dto.roles.Count);
+            Assert.AreEqual("jwt-token", dto.token);
         }
 
         [Test]
         public void LogoutResponseDto_ShouldAllowNullValues()
         {
             var dto = new LogoutResponseDto();
-            Assert.IsNull(dto.Code);
-            Assert.IsNull(dto.Message);
+            Assert.IsNull(dto.code);
+            Assert.IsNull(dto.message);
         }
 
         [Test]
@@ -69,21 +69,21 @@ namespace PNetauthCoreService.Application.UnitTests.DtoTest
             var now = DateTime.UtcNow;
             var dto = new PoliciesDto
             {
-                CountSpecialCharacter = 2,
-                SpecialCharacter = 1,
-                MinimalLengthPassword = 8,
-                CantMinimalLetter = 3,
-                CantMinimalCapitalLetter = 1,
-                CantMinimalNumber = 2,
-                Updated = now,
-                Created = now.AddDays(-1),
-                Message = "Policy OK"
+                count_special_character = 2,
+                special_character = 1,
+                minimal_length_password = 8,
+                cant_minimal_letter = 3,
+                cant_minimal_capital_letter = 1,
+                cant_minimal_number = 2,
+                updated = now,
+                created = now.AddDays(-1),
+                message = "Policy OK"
             };
 
-            Assert.AreEqual(2, dto.CountSpecialCharacter);
-            Assert.AreEqual(1, dto.SpecialCharacter);
-            Assert.AreEqual(8, dto.MinimalLengthPassword);
-            Assert.AreEqual("Policy OK", dto.Message);
+            Assert.AreEqual(2, dto.count_special_character);
+            Assert.AreEqual(1, dto.special_character);
+            Assert.AreEqual(8, dto.minimal_length_password);
+            Assert.AreEqual("Policy OK", dto.message);
         }
 
         [Test]
@@ -111,14 +111,14 @@ namespace PNetauthCoreService.Application.UnitTests.DtoTest
         {
             var dto = new SecmanApiResponse<string>
             {
-                Code = 200,
-                Message = "Success",
-                Data = "WrappedData"
+                code = 200,
+                message = "Success",
+                data = "WrappedData"
             };
 
-            Assert.AreEqual(200, dto.Code);
-            Assert.AreEqual("Success", dto.Message);
-            Assert.AreEqual("WrappedData", dto.Data);
+            Assert.AreEqual(200, dto.code);
+            Assert.AreEqual("Success", dto.message);
+            Assert.AreEqual("WrappedData", dto.data);
         }
 
         [Test]
@@ -152,21 +152,21 @@ namespace PNetauthCoreService.Application.UnitTests.DtoTest
             var now = DateTime.UtcNow;
             var dto = new SecmanCreateUserResponseDto
             {
-                Id = 2,
-                Email = "created@user.com",
-                FullName = "Created User",
-                NumberOfRetries = 1,
-                StatusId = 2,
-                LastLogin = now,
-                Comment = "Created comment",
-                Created = now.AddDays(-3),
-                Updated = now
+                id = 2,
+                email = "created@user.com",
+                fullname = "Created User",
+                number_of_retries = 1,
+                status_id = 2,
+                last_login = now,
+                comment = "Created comment",
+                created = now.AddDays(-3),
+                updated = now
             };
 
-            Assert.AreEqual(2, dto.Id);
-            Assert.AreEqual("created@user.com", dto.Email);
-            Assert.AreEqual("Created User", dto.FullName);
-            Assert.AreEqual("Created comment", dto.Comment);
+            Assert.AreEqual(2, dto.id);
+            Assert.AreEqual("created@user.com", dto.email);
+            Assert.AreEqual("Created User", dto.fullname);
+            Assert.AreEqual("Created comment", dto.comment);
         }
 
         [Test]
@@ -209,25 +209,25 @@ namespace PNetauthCoreService.Application.UnitTests.DtoTest
             var now = DateTime.UtcNow;
             var dto = new SecmanUserDto
             {
-                Id = 99,
-                Email = "user@test.com",
-                FullName = "Test User",
-                Status = "Active",
-                CuitCuil = "20-12345678-9",
-                Comment = "User comment",
-                NumberOfRetries = 0,
-                LastLogin = now.AddDays(-1),
-                Created = now.AddDays(-10),
-                Updated = now,
-                Role = new List<string> { "Admin", "User" }
+                id = 99,
+                email = "user@test.com",
+                fullname = "Test User",
+                status = "Active",
+                cuitcuil = "20-12345678-9",
+                comment = "User comment",
+                number_of_retries = 0,
+                last_login = now.AddDays(-1),
+                created = now.AddDays(-10),
+                updated = now,
+                role = new List<string> { "Admin", "User" }
             };
 
-            Assert.AreEqual(99, dto.Id);
-            Assert.AreEqual("user@test.com", dto.Email);
-            Assert.AreEqual("Test User", dto.FullName);
-            Assert.AreEqual("Active", dto.Status);
-            Assert.AreEqual("20-12345678-9", dto.CuitCuil);
-            Assert.AreEqual(2, dto.Role.Count);
+            Assert.AreEqual(99, dto.id);
+            Assert.AreEqual("user@test.com", dto.email);
+            Assert.AreEqual("Test User", dto.fullname);
+            Assert.AreEqual("Active", dto.status);
+            Assert.AreEqual("20-12345678-9", dto.cuitcuil);
+            Assert.AreEqual(2, dto.role.Count);
         }
 
         [Test]

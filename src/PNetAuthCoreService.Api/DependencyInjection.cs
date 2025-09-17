@@ -2,8 +2,10 @@
 using Mapster;
 using MapsterMapper;
 using MediatR;
+using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.ResponseCompression;
+using Microsoft.IdentityModel.Tokens;
 using Newtonsoft.Json;
 using Newtonsoft.Json.Serialization;
 using PNetAuthCoreService.Api.Services;
@@ -11,13 +13,15 @@ using PNetAuthCoreService.Application.Common.Extensions;
 using PNetAuthCoreService.Application.Common.Interfaces;
 using PNetAuthCoreService.Application.Common.Mappings;
 using PNetAuthCoreService.Infrastructure.Data;
+using PNetAuthCoreService.Infrastructure.Data.Configurations.Settings;
 using System.IO.Compression;
+using System.Text;
 
 namespace Microsoft.Extensions.DependencyInjection;
 
 public static class DependencyInjection
 {
-    public static IServiceCollection AddWebServices(this IServiceCollection services)
+    public static IServiceCollection AddWebServices(this IServiceCollection services, IConfiguration configuration)
     {
         // Configuración de controllers con Newtonsoft.Json
         services.AddControllers()
@@ -91,6 +95,35 @@ public static class DependencyInjection
         // MediatR: registra todos los handlers de la capa Application automáticamente
         var applicationAssembly = typeof(MappingConfig).Assembly; // cualquier tipo de la capa Application
         services.AddMediatR(cfg => cfg.RegisterServicesFromAssembly(applicationAssembly));
+
+        //JWT Settings
+        services.Configure<JwtSettings>(configuration.GetSection("JwtSettings"));
+
+        var jwtSettings = configuration.GetSection("JwtSettings").Get<JwtSettings>();
+        var key = Encoding.UTF8.GetBytes(jwtSettings!.Secret);
+
+        services.AddAuthentication(options =>
+        {
+            options.DefaultAuthenticateScheme = JwtBearerDefaults.AuthenticationScheme;
+            options.DefaultAuthenticateScheme = JwtBearerDefaults.AuthenticationScheme;
+        })
+            .AddJwtBearer(options => 
+            {
+                options.TokenValidationParameters = new TokenValidationParameters
+                {
+                    ValidateIssuer = true,
+                    ValidateAudience = true,
+                    ValidateLifetime = true,
+                    ValidateIssuerSigningKey = true,
+
+                    ValidIssuer = jwtSettings.Issuer,
+                    ValidAudience = jwtSettings.Audience,   
+                    IssuerSigningKey = new SymmetricSecurityKey(key),
+                    ClockSkew = TimeSpan.Zero // no da tolerancia en expiración
+                };
+            });
+
+        services.AddAuthorization();
 
         return services;
     }

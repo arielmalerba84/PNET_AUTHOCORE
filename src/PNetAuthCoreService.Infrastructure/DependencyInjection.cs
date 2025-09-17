@@ -1,9 +1,7 @@
-﻿using MediatR;
-using Microsoft.EntityFrameworkCore;
+﻿using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Diagnostics;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Win32;
-using PNet.Framework.Aplication.Common.Wrappers;
 using PNet.Framework.Aplication.Interfaces.Data;
 using PNet.Framework.Aplication.Interfaces.Repositories.Base;
 using PNet.Framework.Aplication.Interfaces.RestApi;
@@ -13,8 +11,6 @@ using PNet.Framework.Infrastructure.RestApi;
 using PNetAuthCoreService.Application.Common.Interfaces;
 using PNetAuthCoreService.Application.Interfaces.Repositories;
 using PNetAuthCoreService.Application.Interfaces.Services;
-using PNetAuthCoreService.Application.Users.Commands.CreateUser;
-using PNetAuthCoreService.Application.Users.Dto.Response;
 using PNetAuthCoreService.Infrastructure.Data;
 using PNetAuthCoreService.Infrastructure.Data.Configurations;
 using PNetAuthCoreService.Infrastructure.Repositories;
@@ -60,8 +56,10 @@ public static class DependencyInjection
         services.AddScoped<IPerfilRepository, PerfilRepository>();
         services.AddScoped<IProfileRoleRepository, ProfileRoleRepository>();
         services.AddScoped<IUserStatesRepository, UserStateRepository>();
-        services.AddScoped<IUserPNetSystemProfileRepository, UserPNetSystemProfileRepository>();
         services.AddScoped<IUserPNetSystemRepository, UserPNetSystemRepository>();
+        services.AddScoped<IUserPermissionService, UserPermissionService>();
+        services.AddScoped<IJwtService, JwtService>();
+
 
         // Secman & HTTP client REST
 
@@ -82,13 +80,9 @@ public static class DependencyInjection
         });
 
         services.AddScoped<IClientRestApi, ClientRestApi>();
-        services.AddScoped<ISecmanApiClient, SecmanApiClient>();
-        services.AddScoped<IApiKeyService, ApiKeyService>();
-        services.AddScoped<IRegistrationService, RegistrationService>();
-        services.AddScoped<IRegistrationHelperService, RegistrationHelperService>();
+        services.AddScoped<ISecmanApiClient,SecmanApiClient>();
+      
 
-        //services.AddScoped<IRequestHandler<CreateInternalUserCommand, ResultResponse<CreateUserResponseDto>>,
-        //        CreateInternalUserCommandHandler>();
 
 
 

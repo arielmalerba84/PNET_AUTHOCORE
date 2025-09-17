@@ -22,20 +22,17 @@ namespace PNetAuthCoreService.Infrastructure.Data.Configurations
             builder.Property(t => t.Email).HasMaxLength(150).IsUnicode(false).IsRequired();
             builder.Property(t => t.CreatedAt).IsRequired();
             builder.Property(t => t.UpdateAt);
-            builder.Property(t => t.IsRoot).IsRequired().HasDefaultValue(false);
-            builder.Property(t => t.IsDeleted).IsRequired();
-            builder.Property(t => t.UserStatesId)
-              .IsRequired();
+           
+            builder.Property(t => t.IsRoot)
+               .IsRequired();   // sin HasDefaultValue
 
+            builder.Property(t => t.IsDeleted)
+                .IsRequired();   //sin HasDefaultValue
             builder.HasOne(u => u.UserState)
                 .WithMany()
                 .HasForeignKey(u => u.UserStatesId)
-                .OnDelete(DeleteBehavior.Restrict)
-                .IsRequired();
-
-            // Ignorar la propiedad UserPNetSystems durante las operaciones de crear/actualizar
-           // builder.Ignore(u => u.UserPNetSystems);
+                .OnDelete(DeleteBehavior.Restrict);
         }
-
+       
     }
 }

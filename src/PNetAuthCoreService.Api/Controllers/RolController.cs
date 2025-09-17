@@ -32,8 +32,8 @@ namespace PNetAuthCoreService.Api.Controllers
             return sender.Send(query);
         }
 
-        [HttpGet("GetAllWithPagination")]
-        [SwaggerOperation("Obtener todos los  de roles", "Devuelve list RolesDto")]
+        [HttpGet("GetActivosWithPagination")]
+        [SwaggerOperation("Obtener todos los roles activos", "Devuelve lista de Roles vigentes")]
         public Task<PaginatedList<RolDto>> GetAllWithPagination(ISender sender, [FromQuery] GetActivosWithPaginationQuery query)
         {
             return sender.Send(query);

@@ -9,11 +9,9 @@ namespace PNetAuthCoreService.Application.Security.Dto
 {
     public class LogoutResponseDto
     {
-        [JsonProperty("code")]
-        public int? Code { get; set; }
-
-        [JsonProperty("message")]
-        public string? Message { get; set; }
+  
+        public int? code { get; set; }
+        public string? message { get; set; }
 
        
     }

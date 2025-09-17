@@ -1,6 +1,7 @@
 ﻿using FluentValidation.TestHelper;
 using Moq;
 using NUnit.Framework;
+using PNet.Framework.Helpers.Utilities;
 using PNetAuthCoreService.Application.Interfaces.Repositories;
 using PNetAuthCoreService.Application.Profile.Commands.CreateProfile;
 using PNetAuthCoreService.Domain.Entities;
@@ -199,7 +200,7 @@ namespace PNetauthCoreService.Application.UnitTests.Profile.Commands
                 .Setup(r => r.ExistsAsync(It.IsAny<int>()))
                 .ReturnsAsync(true); // El SystemId existe
 
-            var now = DateTime.UtcNow;
+            var now = DateTime.UtcNow.ToArgentinaTime();
 
             var command = new CreateProfileCommand
             {
