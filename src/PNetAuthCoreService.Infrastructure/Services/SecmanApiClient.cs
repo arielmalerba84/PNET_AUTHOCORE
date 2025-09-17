@@ -13,7 +13,7 @@ using PNetAuthCoreService.Application.Security.Commands.Logout;
 using PNetAuthCoreService.Application.Security.Commands.ResetPassword;
 using PNetAuthCoreService.Application.Security.Commands.ValidateToken;
 using PNetAuthCoreService.Application.Security.Dto;
-using PNetAuthCoreService.Infrastructure.Data.Configurations;
+using PNetAuthCoreService.Infrastructure.Data.Configurations.Settings;
 using RestSharp;
 using System.Collections.Generic;
 using System.Threading.Tasks;
@@ -87,7 +87,7 @@ namespace PNetAuthCoreService.Infrastructure.Services
                 useKey: true
             );
 
-            return ResultResponse<PoliciesDto>.Ok(apiResponse.Data!);
+            return ResultResponse<PoliciesDto>.Ok(apiResponse.data!);
 
         }
 
@@ -109,7 +109,7 @@ namespace PNetAuthCoreService.Infrastructure.Services
                 useKey: true
         );
 
-            return ResultResponse<List<SecmanUserDto>>.Ok(apiResponse.Data!);
+            return ResultResponse<List<SecmanUserDto>>.Ok(apiResponse.data!);
         }
 
         public async Task<ResultResponse<SecmanRolesData>> GetSecmanRoles()
@@ -129,7 +129,7 @@ namespace PNetAuthCoreService.Infrastructure.Services
                     useKey: true
                 );
 
-            return ResultResponse<SecmanRolesData>.Ok(apiResponse.Data!);
+            return ResultResponse<SecmanRolesData>.Ok(apiResponse.data!);
         }
 
         public async Task<ResultResponse<RecoveryTokenDto>> RecoveryToken(GenerateRecoveryTokenCommand command)
@@ -170,7 +170,7 @@ namespace PNetAuthCoreService.Infrastructure.Services
                 urlSegmentType: false
             );
 
-            return ResultResponse<SecmanCreateUserResponseDto>.Ok(apiResponse.Data!);
+            return ResultResponse<SecmanCreateUserResponseDto>.Ok(apiResponse.data!);
         }
 
         public async Task<ResultResponse<DeleteUserResponseDto>> DeleteUserAsync(DeleteUserCommand command)
@@ -193,7 +193,7 @@ namespace PNetAuthCoreService.Infrastructure.Services
             return ResultResponse<DeleteUserResponseDto>.Ok(apiResponse);
         }
 
-        public async Task<ResultResponse<LoginResponseDto>> LoginAsync(LoginCommand command)
+        public async Task<ResultResponse<LoginSecmanResponseDto>> LoginAsync(LoginCommand command)
         {
             var url = $"{_settings.BaseUrl}/api/v1/auth/login";
 
@@ -202,14 +202,14 @@ namespace PNetAuthCoreService.Infrastructure.Services
                     { "x-api-key", _settings.ApiKey }
                 };
 
-            var apiResponse = await _clientRestApi.PostAsync<LoginResponseDto>(
+            var apiResponse = await _clientRestApi.PostAsync<LoginSecmanResponseDto>(
 
                  url,
                 body: command,
                 parameters: parameters,
                 urlSegmentType: false
                 );
-            return ResultResponse<LoginResponseDto>.Ok(apiResponse);
+            return ResultResponse<LoginSecmanResponseDto>.Ok(apiResponse);
         }
 
         public async Task<ResultResponse<ResetPasswordResponseDto>> ResetPasswordAsync(ResetPasswordCommand command)
@@ -273,7 +273,7 @@ namespace PNetAuthCoreService.Infrastructure.Services
                 var parameters = new Dictionary<string, object>
                 {
                     { "x-api-key", _settings.ApiKey },
-                    { "bearerToken", command.Token }
+                    { "bearerToken", command.token }
                 };
 
                 var apiResponse = await _clientRestApi.PostAsync<LogoutResponseDto>(
@@ -285,7 +285,7 @@ namespace PNetAuthCoreService.Infrastructure.Services
                         );
 
                 // Si hay un código distinto a 200(error), devolverlo tal cual
-                if (apiResponse != null && apiResponse.Code.HasValue && apiResponse.Code != 200)
+                if (apiResponse != null && apiResponse.code.HasValue && apiResponse.code != 200)
                     {
                         return ResultResponse<LogoutResponseDto>.Ok(apiResponse);
                     }
@@ -293,8 +293,8 @@ namespace PNetAuthCoreService.Infrastructure.Services
                 // Si es 200 o la API devuelve {}, entonces devolvemos un DTO  consistente para que no retorne vacio
                 var successResponse = new LogoutResponseDto
                 {
-                    Code = 200,
-                    Message = "Logout successful"
+                    code = 200,
+                    message = "Logout successful"
                 };
 
                 return ResultResponse<LogoutResponseDto>.Ok(successResponse);

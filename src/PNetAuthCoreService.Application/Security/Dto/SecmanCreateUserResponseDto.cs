@@ -9,31 +9,31 @@ namespace PNetAuthCoreService.Application.Security.Dto
 {
     public class SecmanCreateUserResponseDto
     {
-        [JsonProperty("id")]
-        public int Id { get; set; }
+       // [JsonProperty("id")]
+        public int id { get; set; }
 
-        [JsonProperty("email")]
-        public string Email { get; set; } = string.Empty;
+        //[JsonProperty("email")]
+        public string email { get; set; } = string.Empty;
 
-        [JsonProperty("fullname")]
-        public string FullName { get; set; } = string.Empty;
+        //[JsonProperty("fullname")]
+        public string fullname { get; set; } = string.Empty;
 
-        [JsonProperty("number_of_retries")]
-        public int NumberOfRetries { get; set; }
+        //[JsonProperty("number_of_retries")]
+        public int number_of_retries { get; set; }
 
-        [JsonProperty("status_id")]
-        public int StatusId { get; set; }
+        //[JsonProperty("status_id")]
+        public int status_id { get; set; }
 
-        [JsonProperty("last_login")]
-        public DateTime? LastLogin { get; set; }
+        //[JsonProperty("last_login")]
+        public DateTime? last_login { get; set; }
 
-        [JsonProperty("comment")]
-        public string Comment { get; set; } = string.Empty;
+        //[JsonProperty("comment")]
+        public string comment { get; set; } = string.Empty;
 
-        [JsonProperty("created")]
-        public DateTime Created { get; set; }
+        //[JsonProperty("created")]
+        public DateTime created { get; set; }
 
-        [JsonProperty("updated")]
-        public DateTime Updated { get; set; }
+        //[JsonProperty("updated")]
+        public DateTime updated { get; set; }
     }
 }

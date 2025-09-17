@@ -22,7 +22,7 @@ namespace PNetAuthCoreService.Domain.Entities
         public bool IsInternal  { get; set; }
 
         public int UserStatesId { get; set; }
-        public UserState UserState { get; set; } = new UserState();
+        public UserState? UserState { get; set; } 
 
         public DateTime CreatedAt { get; set; }
         public DateTime? UpdateAt { get; set; }

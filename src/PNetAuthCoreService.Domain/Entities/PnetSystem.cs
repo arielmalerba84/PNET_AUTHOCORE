@@ -1,16 +1,8 @@
 ﻿using PNet.Framework.Domain.Common;
 using PNet.Framework.Domain.Interfaces;
-using System;
-using System.Collections.Generic;
-using System.ComponentModel.DataAnnotations;
-using System.ComponentModel.DataAnnotations.Schema;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
 
-namespace PNetAuthCoreService.Domain.Entities
-{
+[Auditable]
 
     [Auditable]
     public class PNetSystem : BaseEntity, ISoftDeletable

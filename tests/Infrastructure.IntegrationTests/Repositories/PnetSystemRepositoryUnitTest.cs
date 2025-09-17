@@ -66,10 +66,11 @@ namespace PNetauthCoreService.Infrastructure.IntegrationTests.Repositories
             result.Count().Should().Be(3);
         }
 
-      
-       
-       
-       
+
+
+
+
+
 
         [Test]
         public async Task AddAsync_ShouldAddSystem()

@@ -30,15 +30,15 @@ namespace PNetauthCoreService.Application.UnitTests.Security.Queries
             // Arrange
             var expectedDto = new PoliciesDto
             {
-                CountSpecialCharacter = 2,
-                SpecialCharacter = 1,
-                MinimalLengthPassword = 8,
-                CantMinimalLetter = 3,
-                CantMinimalCapitalLetter = 1,
-                CantMinimalNumber = 2,
-                Created = DateTime.UtcNow.AddDays(-1),
-                Updated = DateTime.UtcNow,
-                Message = "Valid policies"
+                count_special_character = 2,
+                special_character = 1,
+                minimal_length_password = 8,
+                cant_minimal_letter= 3,
+                cant_minimal_capital_letter = 1,
+                cant_minimal_number = 2,
+                created = DateTime.UtcNow.AddDays(-1),
+                updated = DateTime.UtcNow,
+                message = "Valid policies"
             };
 
             var expectedResponse = ResultResponse<PoliciesDto>.Ok(expectedDto);
@@ -55,9 +55,9 @@ namespace PNetauthCoreService.Application.UnitTests.Security.Queries
             // Assert
             Assert.IsTrue(result.Success);
             Assert.IsNotNull(result.Data);
-            Assert.AreEqual(expectedDto.MinimalLengthPassword, result.Data.MinimalLengthPassword);
-            Assert.AreEqual(expectedDto.CantMinimalNumber, result.Data.CantMinimalNumber);
-            Assert.AreEqual(expectedDto.Message, result.Data.Message);
+            Assert.AreEqual(expectedDto.minimal_length_password, result.Data.minimal_length_password);
+            Assert.AreEqual(expectedDto.cant_minimal_number, result.Data.cant_minimal_number);
+            Assert.AreEqual(expectedDto.message, result.Data.message);
 
             _secmanApiClientMock.Verify(c => c.GetPolicies(), Times.Once);
         }

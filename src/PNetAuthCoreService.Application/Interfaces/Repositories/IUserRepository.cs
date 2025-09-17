@@ -15,8 +15,8 @@ namespace PNetAuthCoreService.Application.Interfaces.Repositories
         IQueryable<User> GetUserQuery(bool asTracking = false);
         Task<IList<User>> GetByNameAsync(string name);
 
-       
-      
+
+        Task<bool> ExistsAsync(int userId);
 
         Task<IList<User>> GetExistingAsync(bool isDeleted);
 
