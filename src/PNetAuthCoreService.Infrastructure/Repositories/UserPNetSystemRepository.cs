@@ -13,7 +13,7 @@ using System.Threading.Tasks;
 
 namespace PNetAuthCoreService.Infrastructure.Repositories
 {
-    public class UserPNetSystemRepository : BaseRepository<UserPNetSystemProfile>, IUserPNetSystemRepository
+    public class UserPNetSystemRepository : BaseRepository<UserPNetSystem>, IUserPNetSystemRepository
     {
 
         protected readonly ApplicationDbContext _contextDB;
@@ -34,21 +34,21 @@ namespace PNetAuthCoreService.Infrastructure.Repositories
 
             // Obtener los perfiles activos del usuario
             var systems = await _contextDB.UsersPNetSystemProfiles
-                .Include(usp => usp.UserPnetSystem)      
+                .Include(usp => usp.UserPNetSystem)      
                     .ThenInclude(us => us!.PNetSystem)   
                 .Include(usp => usp.Perfil)              
                 .Where(usp =>
                     !usp.IsDeleted &&
-                    usp.UserPnetSystem != null &&
-                    !usp.UserPnetSystem.IsDeleted &&
-                    usp.UserPnetSystem.PNetSystem != null &&
-                    !usp.UserPnetSystem.PNetSystem.IsDeleted &&
-                    usp.UserPnetSystem.PNetSystem.IsEnabled &&
-                    usp.UserPnetSystem.UserId == userId &&
+                    usp.UserPNetSystem != null &&
+                    !usp.UserPNetSystem.IsDeleted &&
+                    usp.UserPNetSystem.PNetSystem != null &&
+                    !usp.UserPNetSystem.PNetSystem.IsDeleted &&
+                    usp.UserPNetSystem.PNetSystem.IsEnabled &&
+                    usp.UserPNetSystem.UserId == userId &&
                     usp.Perfil != null &&
                     validProfiles.Contains(usp.Perfil.Name)
                 )
-                .Select(usp => usp.UserPnetSystem!.PNetSystem!)
+                .Select(usp => usp.UserPNetSystem!.PNetSystem!)
                 .ToListAsync();
 
             return systems;
@@ -62,8 +62,8 @@ namespace PNetAuthCoreService.Infrastructure.Repositories
 
             var rolesCodes = await _contextDB.UsersPNetSystemProfiles
                 .Where(usp => !usp.IsDeleted &&
-                              usp.UserPnetSystem!.UserId == userId &&
-                              usp.UserPnetSystem!.PNetSystemId == PntSystemId &&
+                              usp.UserPNetSystem!.UserId == userId &&
+                              usp.UserPNetSystem!.PNetSystemId == PntSystemId &&
                               !usp.Perfil!.IsDeleted &&
                               (usp.DateTo == null || usp.DateTo > nowArgentina))
                 .SelectMany(usp => usp.Perfil!.PerfilRoles!)

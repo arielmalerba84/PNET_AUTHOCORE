@@ -19,13 +19,15 @@ namespace PNetAuthCoreService.Domain.Entities
         public DateTime DateFrom { get; set; }
         public DateTime? DateTo { get; set; }
         public int PNetSystemId { get; set; }
-        public  PNetSystem? PNetSystem { get; set; }
+        public PNetSystem? PNetSystem { get; set; }
         public DateTime CreatedAt { get; set; }
         public DateTime? UpdateAt { get; set; }
         public bool IsDeleted { get; set; }
 
-           public List<PerfilRol>? PerfilRoles { get; set; }   
-           public List<UserPNetSystemProfile>? UserPNetSystemProfiles { get; set; } 
+        public List<PerfilRol>? PerfilRoles { get; set; }
+        public List<UserPNetSystemProfile>? UserPNetSystemProfiles { get; set; }
+
+        public string ProfileCode { get; set; } = string.Empty;
 
     }
 }

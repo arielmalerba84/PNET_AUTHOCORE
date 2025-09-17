@@ -81,5 +81,10 @@ namespace PNetAuthCoreService.Infrastructure.Repositories
             
                 });
         }
+
+        public Task<IList<Rol>> GetActivosAsync()
+        {
+            throw new NotImplementedException();
+        }
     }
 }

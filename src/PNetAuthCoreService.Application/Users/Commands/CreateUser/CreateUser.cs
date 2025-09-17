@@ -62,11 +62,13 @@ namespace PNetAuthCoreService.Application.Users.Commands.CreateUser
 
             };
 
+            await _unitOfWork.BeginTransactionAsync();
             try
             {
 
                 await _userRepository.AddAsync(entity);
                 await _unitOfWork.SaveChangesAsync();
+                await _unitOfWork.CommitAsync();
 
                 return entity.Adapt<UserDto>();
 

@@ -29,7 +29,7 @@ namespace PNetAuthCoreService.Infrastructure.Data.Configurations
             builder.HasOne(ush => ush.User)
                 .WithMany()
                 .HasForeignKey(ush => ush.UserId)
-                .OnDelete(DeleteBehavior.Cascade);
+                .OnDelete(DeleteBehavior.Restrict);
 
             // Relación con UserState
             builder.HasOne(ush => ush.UserState)

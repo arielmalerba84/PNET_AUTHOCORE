@@ -44,6 +44,15 @@ namespace PNetAuthCoreService.Application.Common.Extensions
                     Format = "duration",
                     Example = new OpenApiString("00:00:00")
                 });
+
+                swagger.AddSecurityDefinition("X-API-KEY", new OpenApiSecurityScheme
+                {
+                    Name = "X-API-KEY",
+                    Type = SecuritySchemeType.ApiKey,
+                    In = ParameterLocation.Header,
+                    Description = "API Key para autenticación de sistemas"
+                });
+
                 swagger.AddSecurityDefinition("Bearer", new OpenApiSecurityScheme
                 {
                     Name = "Authorization",
@@ -65,8 +74,21 @@ namespace PNetAuthCoreService.Application.Common.Extensions
                                 }
                             },
                             Array.Empty<string>()
+                    },
+                     {
+                        new OpenApiSecurityScheme
+                        {
+                            Reference = new OpenApiReference
+                            {
+                                Type = ReferenceType.SecurityScheme,
+                                Id = "X-API-KEY"
+                            }
+                        },
+                        Array.Empty<string>()
                     }
                 });
+
+
             });
         }
     }

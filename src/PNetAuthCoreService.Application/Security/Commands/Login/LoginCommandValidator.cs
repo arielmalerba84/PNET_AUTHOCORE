@@ -13,14 +13,14 @@ namespace PNetAuthCoreService.Application.Security.Commands.Login
     {
         private readonly IPNetSystemRepository _pnetSystemRepository;
         private readonly IUserRepository _userRepository;
-        private readonly IUserPNetSystemRepository _userPNetSystemRepository;
+        private readonly IUserPNetSystemRepository _UserPNetSystemRepository;
         public LoginCommandValidator(IPNetSystemRepository pnetSystemRepository,
                                     IUserRepository userRepository,
-                                    IUserPNetSystemRepository userPNetSystemRepository)
+                                    IUserPNetSystemRepository UserPNetSystemRepository)
         {
             _pnetSystemRepository = pnetSystemRepository;
             _userRepository = userRepository;
-            _userPNetSystemRepository = userPNetSystemRepository;
+            _UserPNetSystemRepository = UserPNetSystemRepository;
 
             // EMAIL: obligatorio y formato válido y que el usuario exista en el sistema
             RuleFor(x => x.email)
@@ -59,9 +59,9 @@ namespace PNetAuthCoreService.Application.Security.Commands.Login
             var system = await _pnetSystemRepository.GetOneAsync(s => s.SystemCode == command.systemcode);
             if (system == null) return false;
 
-            var userSystem = await _userPNetSystemRepository.GetOneAsync(us =>
-                us.UserPnetSystem!.UserId == user.Id &&
-                us.UserPnetSystem.PNetSystem!.SystemCode == command.systemcode);
+            var userSystem = await _UserPNetSystemRepository.GetOneAsync(us =>
+                us.UserId! == user.Id &&
+                us.PNetSystem!.SystemCode == command.systemcode);
 
             return userSystem != null;
         }

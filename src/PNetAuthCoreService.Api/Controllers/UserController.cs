@@ -7,6 +7,7 @@ using PNetAuthCoreService.Application.Users.Commands.CreateUser;
 using PNetAuthCoreService.Application.Users.Commands.DeleteUser;
 using PNetAuthCoreService.Application.Users.Commands.UpdateUser;
 using PNetAuthCoreService.Application.Users.Dto;
+using PNetAuthCoreService.Application.Users.Dto.Request;
 using PNetAuthCoreService.Application.Users.Queries.GetByNameAsync;
 using PNetAuthCoreService.Application.Users.Queries.GetExistingAsync;
 using PNetAuthCoreService.Application.Users.Queries.GetOneUser;
@@ -14,6 +15,7 @@ using PNetAuthCoreService.Application.Users.Queries.GetUserWithPagination;
 using PNetAuthCoreService.Application.UserStates.Dto;
 using PNetAuthCoreService.Application.UserStates.Queries.GetUserStates;
 using Swashbuckle.AspNetCore.Annotations;
+using static Microsoft.EntityFrameworkCore.DbLoggerCategory.Database;
 
 namespace PNetAuthCoreService.Api.Controllers
 {
@@ -21,7 +23,12 @@ namespace PNetAuthCoreService.Api.Controllers
     [ApiController]
     public class UserController : ControllerBase
     {
+        //private readonly IMediator _mediator;
 
+        //public UserController(IMediator mediator)
+        //{
+        //    _mediator = mediator;
+        //}
 
 
         [HttpGet("GetOneUSer")]
@@ -61,9 +68,7 @@ namespace PNetAuthCoreService.Api.Controllers
             return sender.Send(query);
         }
 
-      
-
-
+       
 
 
 

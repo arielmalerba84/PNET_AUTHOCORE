@@ -17,6 +17,7 @@ namespace PNetAuthCoreService.Infrastructure.Data.Configurations
             builder.Property(t => t.Name).HasMaxLength(100).IsUnicode(false).IsRequired();
             builder.Property(t => t.Description).HasMaxLength(500).IsUnicode(false);
             builder.Property(t => t.SystemXApiKey).HasMaxLength(256).IsUnicode(false).IsRequired();
+            builder.Property(t => t.RegistrationXApiKey).HasMaxLength(256).IsUnicode(false).IsRequired();          
             builder.Property(t => t.SystemCode).HasMaxLength(10).IsUnicode(false).IsRequired();
             builder.Property(t => t.CreatedAt).IsRequired();
             builder.Property(t => t.UpdateAt);

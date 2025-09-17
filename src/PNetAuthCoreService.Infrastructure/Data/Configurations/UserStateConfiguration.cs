@@ -15,7 +15,7 @@ namespace PNetAuthCoreService.Infrastructure.Data.Configurations
         {
             builder.ToTable("UserStates");
             builder.HasKey(x => x.Id);
-            builder.Property(x => x.Id).ValueGeneratedOnAdd();
+            builder.Property(x => x.Id).ValueGeneratedNever();
             builder.Property(t => t.Name).HasMaxLength(100).IsUnicode(false).IsRequired();
             builder.Property(t => t.Description).HasMaxLength(500).IsUnicode(false).IsRequired();
             builder.Property(t => t.CreatedAt).IsRequired();

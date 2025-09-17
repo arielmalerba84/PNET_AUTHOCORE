@@ -37,7 +37,7 @@ namespace PNetauthCoreService.Domain.UnitTests.UserPNETSystems.Entities
             Assert.IsFalse(profile.IsDeleted);
 
             // Propiedades de navegación pueden ser null
-            Assert.That(profile.UserPnetSystem, Is.Null);
+            Assert.That(profile.UserPNetSystem, Is.Null);
             Assert.That(profile.Perfil, Is.Null);
         }
 
@@ -70,7 +70,7 @@ namespace PNetauthCoreService.Domain.UnitTests.UserPNETSystems.Entities
             Assert.That(profile.IsDeleted, Is.False);
 
             // Propiedades de navegación pueden ser null al crear el objeto vacío
-            Assert.That(profile.UserPnetSystem, Is.Null);
+            Assert.That(profile.UserPNetSystem, Is.Null);
             Assert.That(profile.Perfil, Is.Null);
         }
 
@@ -79,17 +79,17 @@ namespace PNetauthCoreService.Domain.UnitTests.UserPNETSystems.Entities
         public void Should_Link_UserPnetSystem_And_Perfil_To_Profile()
         {
             // Arrange
-            var userSystem = new UserPnetSystem { UserId = 1 };
+            var userSystem = new UserPNetSystem { UserId = 1 };
             var perfil = new Perfil { Id = 2, Name = "Admin" };
 
             var profile = new UserPNetSystemProfile
             {
-                UserPnetSystem = userSystem,
+                UserPNetSystem = userSystem,
                 Perfil = perfil
             };
 
             // Assert
-            Assert.AreEqual(1, profile.UserPnetSystem.UserId);
+            Assert.AreEqual(1, profile.UserPNetSystem.UserId);
             Assert.AreEqual("Admin", profile.Perfil.Name);
         }
 
@@ -97,7 +97,7 @@ namespace PNetauthCoreService.Domain.UnitTests.UserPNETSystems.Entities
         public void Should_Assign_All_Properties_Correctly()
         {
             // Arrange
-            var userSystem = new UserPnetSystem { UserId = 10 };
+            var userSystem = new UserPNetSystem { UserId = 10 };
             var perfil = new Perfil { Name = "Admin Profile" };
             var dateFrom = DateTime.Today;
             var dateTo = DateTime.Today.AddDays(5);
@@ -107,7 +107,7 @@ namespace PNetauthCoreService.Domain.UnitTests.UserPNETSystems.Entities
             var profile = new UserPNetSystemProfile
             {
                 UserPNetSystemId = 1,
-                UserPnetSystem = userSystem,
+                UserPNetSystem = userSystem,
                 ProfileId = 2,
                 Perfil = perfil,
                 DateFrom = dateFrom,
@@ -118,7 +118,7 @@ namespace PNetauthCoreService.Domain.UnitTests.UserPNETSystems.Entities
 
             // Assert
             Assert.AreEqual(1, profile.UserPNetSystemId);
-            Assert.AreEqual(userSystem, profile.UserPnetSystem);
+            Assert.AreEqual(userSystem, profile.UserPNetSystem);
             Assert.AreEqual(2, profile.ProfileId);
             Assert.AreEqual(perfil, profile.Perfil);
             Assert.AreEqual(dateFrom, profile.DateFrom);
