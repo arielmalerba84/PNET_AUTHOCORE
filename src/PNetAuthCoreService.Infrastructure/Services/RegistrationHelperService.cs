@@ -57,17 +57,21 @@ namespace PNetAuthCoreService.Infrastructure.Services
         {
             var secmanCommand = new PNetAuthCoreService.Application.Security.Commands.CreateUser.CreateUserCommand
             {
-                Email = command.Request.Email,
-                FullName = string.Concat(command.Request.Name, " ", command.Request.LastName),
-                Password = _secmanApiClient.GeneratePasswordAsync().Result.Data.Password,
-                StatusId = Int32.Parse(SecmanUserStates.Active), // Activo
-                OrganizationId = 1, // ProvincialNET (valor por defecto)
-                Comment = "Usuario externo creado automáticamente",
-                SendPasswordByEmail = 0, // No enviar por email
-                IsInternal = command.Request.IsInternal,
-                Roles = _secmanApiClient.GetSecmanRoles().Result.Data.Roles 
+                email = command.Request.Email,
+                fullname = string.Concat(command.Request.Name, " ", command.Request.LastName),
+                password = _secmanApiClient.GeneratePasswordAsync().Result.Data.Password,
+                status_id = Int32.Parse(SecmanUserStates.Active), // Activo
+                organization_id = 1, // ProvincialNET (valor por defecto)
+                comment = "Usuario externo creado automáticamente",
+                sendPasswordByEmail = 0, // No enviar por email
+                is_internal = command.Request.IsInternal,
+                roles = _secmanApiClient.GetSecmanRoles().Result.Data.Roles 
 
             };
+
+           
+
+
 
             return secmanCommand;
         }
@@ -76,17 +80,19 @@ namespace PNetAuthCoreService.Infrastructure.Services
         {
             var secmanCommand = new PNetAuthCoreService.Application.Security.Commands.CreateUser.CreateUserCommand
             {
-                Email = command.Request.Email,
-                FullName = command.Request.Email.Split('@')[0],             
-                Password = _secmanApiClient.GeneratePasswordAsync().Result.Data.Password,
-                StatusId = Int32.Parse(SecmanUserStates.Active), // Activo
-                OrganizationId = 1, // ProvincialNET (valor por defecto)
-                Comment = "Usuario externo creado automáticamente",
-                SendPasswordByEmail = 0, // No enviar por email
-                IsInternal = command.Request.IsInternal,
-                Roles = _secmanApiClient.GetSecmanRoles().Result.Data.Roles
-              
+                email = command.Request.Email,
+                fullname = command.Request.Email.Split('@')[0],
+                password = _secmanApiClient.GeneratePasswordAsync().Result.Data.Password,
+                status_id = Int32.Parse(SecmanUserStates.Active), // Activo
+                organization_id = 1, // ProvincialNET (valor por defecto)
+                comment = "Usuario externo creado automáticamente",
+                sendPasswordByEmail = 0, // No enviar por email
+                is_internal = command.Request.IsInternal,
+                roles = _secmanApiClient.GetSecmanRoles().Result.Data.Roles
+
             };
+
+           
 
             return secmanCommand;
         }
@@ -191,7 +197,7 @@ namespace PNetAuthCoreService.Infrastructure.Services
 
                 // 2. Buscar usuario por email
                 var secmanUser = secmanUsers.Data?.FirstOrDefault(u =>
-                    u.Email.Equals(email, StringComparison.OrdinalIgnoreCase));
+                    u.email.Equals(email, StringComparison.OrdinalIgnoreCase));
 
                 // 3. Determinar acción basada en el estado
                 if (secmanUser == null)
@@ -202,18 +208,18 @@ namespace PNetAuthCoreService.Infrastructure.Services
                     };
                 }
 
-                if (secmanUser.Status != SecmanUserStates.Active &&
-                    secmanUser.Status != SecmanUserStates.Inactive)
+                if (secmanUser.status != SecmanUserStates.Active &&
+                    secmanUser.status != SecmanUserStates.Inactive)
                 {
                     return new SecmanUserVerificationResult
                     {
                         Action = SecmanUserAction.InvalidState,
                         User = secmanUser,
-                        ErrorMessage = $"Usuario existe en Secman con estado inválido: {secmanUser.Status}"
+                        ErrorMessage = $"Usuario existe en Secman con estado inválido: {secmanUser.status}"
                     };
                 }
 
-                if (secmanUser.Status == SecmanUserStates.Active)
+                if (secmanUser.status == SecmanUserStates.Active)
                 {
                     return new SecmanUserVerificationResult
                     {
@@ -227,7 +233,7 @@ namespace PNetAuthCoreService.Infrastructure.Services
                 {
                     Action = SecmanUserAction.InvalidState,
                     User = secmanUser,
-                    ErrorMessage = $"Usuario existe en Secman con estado inactivo: {secmanUser.Status}"
+                    ErrorMessage = $"Usuario existe en Secman con estado inactivo: {secmanUser.status}"
                 };
             }
             catch (Exception ex)

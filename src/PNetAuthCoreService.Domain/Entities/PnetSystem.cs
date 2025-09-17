@@ -1,10 +1,11 @@
 ﻿using PNet.Framework.Domain.Common;
 using PNet.Framework.Domain.Interfaces;
 
-
-[Auditable]
-
+namespace PNetAuthCoreService.Domain.Entities
+{
     [Auditable]
+
+
     public class PNetSystem : BaseEntity, ISoftDeletable
     {
         public bool IsDeleted { get; set; }
@@ -20,6 +21,8 @@ using PNet.Framework.Domain.Interfaces;
         public ICollection<Rol> Roles { get; set; } = new List<Rol>();
 
         public string RegistrationXApiKey { get; set; } = string.Empty;
+
+        public ICollection<UserPNetSystem> UserPNetSystems { get; set; } = new List<UserPNetSystem>();
 
     }
 }

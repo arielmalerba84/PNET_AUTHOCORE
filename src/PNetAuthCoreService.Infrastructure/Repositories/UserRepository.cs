@@ -100,12 +100,12 @@ namespace PNetAuthCoreService.Infrastructure.Repositories
             if (perfilid != null && perfilid.Any())
             {
                 userQuery = userQuery
-                    .Join(_contextDB.UserPNetSystems.Where(ups => !ups.IsDeleted),
+                    .Join(_contextDB.UsersPNetSystems.Where(ups => !ups.IsDeleted),
                         u => u.Id,
                         ups => ups.UserId,
                         (u, ups) => new { User = u, UserPNetSystem = ups })
                    // .Join(_contextDB.UserPNetSystemProfiles.Where(upsp => !upsp.IsDeleted && upsp.ProfileId == perfilid),
-                   .Join(_contextDB.UserPNetSystemProfiles.Where(upsp => !upsp.IsDeleted && perfilid.Contains(upsp.ProfileId)),
+                   .Join(_contextDB.UsersPNetSystemProfiles.Where(upsp => !upsp.IsDeleted && perfilid.Contains(upsp.ProfileId)),
                         x => x.UserPNetSystem.Id,
                         upsp => upsp.UserPNetSystemId,
                         (x, upsp) => x.User)
@@ -129,9 +129,9 @@ namespace PNetAuthCoreService.Infrastructure.Repositories
                 .Select(u => new
                 {
                     User = u,
-                    ProfileNames = _contextDB.UserPNetSystems
+                    ProfileNames = _contextDB.UsersPNetSystems
                         .Where(ups => !ups.IsDeleted && ups.UserId == u.Id)
-                        .Join(_contextDB.UserPNetSystemProfiles.Where(upsp => !upsp.IsDeleted),
+                        .Join(_contextDB.UsersPNetSystemProfiles.Where(upsp => !upsp.IsDeleted),
                             ups => ups.Id,
                             upsp => upsp.UserPNetSystemId,
                             (ups, upsp) => upsp)
@@ -163,7 +163,7 @@ namespace PNetAuthCoreService.Infrastructure.Repositories
             return new PaginatedList<UserDto>(items, totalCount, pageNumber, pageSize);
         }
 
-
+       
         public async Task<IList<User>> GetExistingAsync(bool isDeleted)
         {
             return await _dbSet.Where(s => s.IsDeleted == isDeleted).AsNoTracking().ToListAsync();
@@ -193,28 +193,7 @@ namespace PNetAuthCoreService.Infrastructure.Repositories
             return PaginatedList<UserDto>.CreateAsync(orderedQuery, pageNumber, pageSize);
         }
 
-        //public Task<PaginatedList<UserDto>> GetPaginatedUsersAsync(string search, int perfilid, int userstateid, int pageNumber, int pageSize, bool asTracking)
-        //{
-        //    var query = GetUserQuery(asTracking);
-
-        //    // Aplicar filtro de búsqueda si se proporciona
-        //    if (!string.IsNullOrWhiteSpace(search))
-        //    {
-        //        query = query.Where(u =>
-        //            u.UserName.Contains(search) ||
-        //            u.FullName.Contains(search) ||
-        //            u.Email.Contains(search));
-        //    }
-
-        //    // Proyectar a UserDto usando Mapster
-        //    var projectedQuery = query.ProjectToType<UserDto>();
-
-        //    // Ordenar por nombre de usuario
-        //    var orderedQuery = projectedQuery.OrderBy(u => u.UserName);
-
-        //    // Crear y retornar la lista paginada
-        //    return PaginatedList<UserDto>.CreateAsync(orderedQuery, pageNumber, pageSize);
-        //}
+        
 
         public IQueryable<User> GetUserQuery(bool asTracking = false)
         {
@@ -230,6 +209,6 @@ namespace PNetAuthCoreService.Infrastructure.Repositories
             return await _dbSet.AnyAsync(u => u.Id == userId && !u.IsDeleted);
         }
 
-
+        
     }
 }

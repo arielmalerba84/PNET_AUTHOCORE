@@ -24,9 +24,9 @@ namespace PNetAuthCoreService.Infrastructure.Repositories
 
         public async Task<IList<Perfil>> GetActiveProfilesByUserIdAsync(int userId)
         {
-            return await _contextDB.UserPNetSystems
+            return await _contextDB.UsersPNetSystems
                  .Where(upns => upns.UserId == userId && !upns.IsDeleted)
-                 .Join(_contextDB.UserPNetSystemProfiles,
+                 .Join(_contextDB.UsersPNetSystemProfiles,
                      upns => upns.Id,
                      upsProfile => upsProfile.UserPNetSystemId,
                      (upns, upsProfile) => upsProfile)

@@ -30,8 +30,9 @@ namespace PNetauthCoreService.Application.UnitTests.PNetSystems.Commands
                 _mockRepository = new Mock<IPNetSystemRepository>();
             _mockUnitOfWork = new Mock<IUnitOfWork>();
             _mockApiKey = new Mock<IApiKeyService>();
-            _handler = new CreateSystemCommandHandler(_mockRepository.Object, _mockUnitOfWork.Object,_mockApiKey.Object);
-            }
+            /// _handler = new CreateSystemCommandHandler(_mockRepository.Object, _mockUnitOfWork.Object,_mockApiKey.Object);
+            _handler = new CreateSystemCommandHandler(_mockRepository.Object, _mockUnitOfWork.Object);
+        }
 
             
        

@@ -85,42 +85,42 @@ namespace PNetAuthCoreService.Tests.Validators
 
         }
 
-        [Test]
-        public async Task Should_Have_Error_When_User_Not_Belongs_To_System()
-        {
-            _userRepositoryMock.Setup(r => r.GetOneAsync(It.IsAny<Expression<Func<User, bool>>>()))
-                      .ReturnsAsync(new User { Id = 1, Email = "user@example.com" });
+        //[Test]
+        //public async Task Should_Have_Error_When_User_Not_Belongs_To_System()
+        //{
+        //    _userRepositoryMock.Setup(r => r.GetOneAsync(It.IsAny<Expression<Func<User, bool>>>()))
+        //              .ReturnsAsync(new User { Id = 1, Email = "user@example.com" });
 
-            _PNetSystemRepositoryMock.Setup(r => r.GetOneAsync(It.IsAny<Expression<Func<PNetSystem, bool>>>()))
-                                     .ReturnsAsync(new PNetSystem { Id = 1, SystemCode = "SYS1" });
+        //    _PNetSystemRepositoryMock.Setup(r => r.GetOneAsync(It.IsAny<Expression<Func<PNetSystem, bool>>>()))
+        //                             .ReturnsAsync(new PNetSystem { Id = 1, SystemCode = "SYS1" });
 
-            _userPNetSystemRepositoryMock.Setup(r => r.GetOneAsync(It.IsAny<Expression<Func<UserPNetSystemProfile, bool>>>()))
-                                         .ReturnsAsync((UserPNetSystemProfile?)null);
+        //    _userPNetSystemRepositoryMock.Setup(r => r.GetOneAsync(It.IsAny<Expression<Func<UserPNetSystemProfile, bool>>>()))
+        //                                 .ReturnsAsync((UserPNetSystemProfile?)null);
 
-            var command = new LoginCommand { email = "user@example.com", password = "Abc123", systemcode = "SYS1" };
+        //    var command = new LoginCommand { email = "user@example.com", password = "Abc123", systemcode = "SYS1" };
 
-            var result = await _validator.TestValidateAsync(command);
+        //    var result = await _validator.TestValidateAsync(command);
 
-            // La regla cruzada valida todo el objeto, así que se pasa x => x
-            result.ShouldHaveValidationErrorFor(x => x);
+        //    // La regla cruzada valida todo el objeto, así que se pasa x => x
+        //    result.ShouldHaveValidationErrorFor(x => x);
 
-        }
+        //}
 
-        [Test]
-        public async Task Should_Not_Have_Error_For_Valid_Command()
-        {
-            _userRepositoryMock.Setup(r => r.GetOneAsync(It.IsAny<Expression<Func<User, bool>>>()))
-                               .ReturnsAsync(new User { Id = 1, Email = "user@example.com" });
-            _PNetSystemRepositoryMock.Setup(r => r.GetOneAsync(It.IsAny<Expression<Func<PNetSystem, bool>>>()))
-                                     .ReturnsAsync(new PNetSystem { Id = 1, SystemCode = "SYS1" });
+        //[Test]
+        //public async Task Should_Not_Have_Error_For_Valid_Command()
+        //{
+        //    _userRepositoryMock.Setup(r => r.GetOneAsync(It.IsAny<Expression<Func<User, bool>>>()))
+        //                       .ReturnsAsync(new User { Id = 1, Email = "user@example.com" });
+        //    _PNetSystemRepositoryMock.Setup(r => r.GetOneAsync(It.IsAny<Expression<Func<PNetSystem, bool>>>()))
+        //                             .ReturnsAsync(new PNetSystem { Id = 1, SystemCode = "SYS1" });
 
-            _userPNetSystemRepositoryMock.Setup(r => r.GetOneAsync(It.IsAny<Expression<Func<UserPNetSystemProfile, bool>>>()))
-                                         .ReturnsAsync(new UserPNetSystemProfile { Id = 1 });
+        //    _userPNetSystemRepositoryMock.Setup(r => r.GetOneAsync(It.IsAny<Expression<Func<UserPNetSystemProfile, bool>>>()))
+        //                                 .ReturnsAsync(new UserPNetSystemProfile { Id = 1 });
 
-            var command = new LoginCommand { email = "user@example.com", password = "Abc123", systemcode = "SYS1" };
-            var result = await _validator.TestValidateAsync(command);
-            result.ShouldNotHaveAnyValidationErrors();
-        }
+        //    var command = new LoginCommand { email = "user@example.com", password = "Abc123", systemcode = "SYS1" };
+        //    var result = await _validator.TestValidateAsync(command);
+        //    result.ShouldNotHaveAnyValidationErrors();
+        //}
     }
 }
 

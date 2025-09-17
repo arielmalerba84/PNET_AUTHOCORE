@@ -223,16 +223,16 @@ namespace PNetAuthCoreService.Tests.Infrastructure.Services
             var result = _registrationHelperService.CreateSecmanExtUserCommand(command, CancellationToken.None);
 
             // Assert
-            Assert.AreEqual("test@example.com", result.Email);
-            Assert.AreEqual("John Doe", result.FullName);
-            Assert.AreEqual("Secure#123", result.Password);
-            Assert.AreEqual(Int32.Parse(SecmanUserStates.Active), result.StatusId);
-            Assert.AreEqual(1, result.OrganizationId);
-            Assert.AreEqual("Usuario externo creado automáticamente", result.Comment);
-            Assert.AreEqual(0, result.SendPasswordByEmail);
-            Assert.IsFalse(result.IsInternal);
-            Assert.IsNotNull(result.Roles);
-            Assert.AreEqual(1, result.Roles.Count);
+            Assert.AreEqual("test@example.com", result.email);
+            Assert.AreEqual("John Doe", result.fullname);
+            Assert.AreEqual("Secure#123", result.password);
+            Assert.AreEqual(Int32.Parse(SecmanUserStates.Active), result.status_id);
+            Assert.AreEqual(1, result.organization_id);
+            Assert.AreEqual("Usuario externo creado automáticamente", result.comment);
+            Assert.AreEqual(0, result.sendPasswordByEmail);
+            Assert.IsFalse(result.is_internal);
+            Assert.IsNotNull(result.roles);
+            Assert.AreEqual(1, result.roles.Count);
         }
 
         [Test]
@@ -261,16 +261,16 @@ namespace PNetAuthCoreService.Tests.Infrastructure.Services
             var result = _registrationHelperService.CreateSecmanIntUserCommand(command, CancellationToken.None);
 
             // Assert
-            Assert.AreEqual("test@example.com", result.Email);
-            Assert.AreEqual("test", result.FullName);
-            Assert.AreEqual("Secure#123", result.Password);
-            Assert.AreEqual(Int32.Parse(SecmanUserStates.Active), result.StatusId);
-            Assert.AreEqual(1, result.OrganizationId);
-            Assert.AreEqual("Usuario externo creado automáticamente", result.Comment);
-            Assert.AreEqual(0, result.SendPasswordByEmail);
-            Assert.IsTrue(result.IsInternal);
-            Assert.IsNotNull(result.Roles);
-            Assert.AreEqual(1, result.Roles.Count);
+            Assert.AreEqual("test@example.com", result.email);
+            Assert.AreEqual("test", result.fullname);
+            Assert.AreEqual("Secure#123", result.password);
+            Assert.AreEqual(Int32.Parse(SecmanUserStates.Active), result.status_id);
+            Assert.AreEqual(1, result.organization_id);
+            Assert.AreEqual("Usuario externo creado automáticamente", result.comment);
+            Assert.AreEqual(0, result.sendPasswordByEmail);
+            Assert.IsTrue(result.is_internal);
+            Assert.IsNotNull(result.roles);
+            Assert.AreEqual(1, result.roles.Count);
         }
 
         [Test]
@@ -297,7 +297,7 @@ namespace PNetAuthCoreService.Tests.Infrastructure.Services
         {
             // Arrange
             var email = "test@example.com";
-            var user = new SecmanUserDto { Email = email, Status = SecmanUserStates.Active };
+            var user = new SecmanUserDto { email = email, status = SecmanUserStates.Active };
             var usersResult = ResultResponse<List<SecmanUserDto>>.Ok(new List<SecmanUserDto> { user });
 
             _mockSecmanApiClient.Setup(x => x.GetSecmanUsers())
@@ -309,7 +309,7 @@ namespace PNetAuthCoreService.Tests.Infrastructure.Services
             // Assert
             Assert.AreEqual(SecmanUserAction.CreateInAuthCoreOnly, result.Action);
             Assert.IsNotNull(result.User);
-            Assert.AreEqual(email, result.User.Email);
+            Assert.AreEqual(email, result.User.email);
             Assert.IsNull(result.ErrorMessage);
         }
 
@@ -318,7 +318,7 @@ namespace PNetAuthCoreService.Tests.Infrastructure.Services
         {
             // Arrange
             var email = "test@example.com";
-            var user = new SecmanUserDto { Email = email, Status = SecmanUserStates.Inactive };
+            var user = new SecmanUserDto { email = email, status = SecmanUserStates.Inactive };
             var usersResult = ResultResponse<List<SecmanUserDto>>.Ok(new List<SecmanUserDto> { user });
 
             _mockSecmanApiClient.Setup(x => x.GetSecmanUsers())
@@ -330,7 +330,7 @@ namespace PNetAuthCoreService.Tests.Infrastructure.Services
             // Assert
             Assert.AreEqual(SecmanUserAction.InvalidState, result.Action);
             Assert.IsNotNull(result.User);
-            Assert.AreEqual(email, result.User.Email);
+            Assert.AreEqual(email, result.User.email);
             Assert.IsNotNull(result.ErrorMessage);
         }
 
