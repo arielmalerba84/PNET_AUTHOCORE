@@ -84,7 +84,24 @@ namespace PNetAuthCoreService.Api.Controllers
         [HttpPost("CreateInternalUserWithSystemProfiles")]
 
         [SwaggerOperation("Crear un usuario interno con sus perfiles de sistema", "Datos del usuario")]
-        public  Task<ResultResponse<CreateInternalUserResponseDto>> CreateInternallUserWithSystemProfiles(ISender sender,CreateInternalUserWithProfilesCommand command)
+        public  Task<ResultResponse<CreateInternalUserResponseDto>> CreateInternalUserWithSystemProfiles(ISender sender,CreateInternalUserWithProfilesCommand command)
+        {
+            return sender.Send(command);
+        }
+
+
+        [HttpPut("UpdateInternalUserWithSystemProfiles")]
+
+        [SwaggerOperation("Actualiza los perfiles de sistema del usuario interno", "Datos del usuario con sus perfiles actualizados")]
+        public Task<ResultResponse<UpdateInternalUserResponseDto>> UpdateInternalUserWithSystemProfiles(ISender sender, UpdateInternalUserProfilesCommand command)
+        {
+            return sender.Send(command);
+        }
+
+        [HttpPut("UpdateExternallUserWithSystemProfiles")]
+
+        [SwaggerOperation("Actualiza los perfiles de sistema del usario externo", "Datos del usuario con sus perfiles actualizados")]
+        public Task<ResultResponse<UpdateExternalUserResponseDto>> UpdateInternalUserWithSystemProfiles(ISender sender, UpdateExternalUserProfilesCommand command)
         {
             return sender.Send(command);
         }

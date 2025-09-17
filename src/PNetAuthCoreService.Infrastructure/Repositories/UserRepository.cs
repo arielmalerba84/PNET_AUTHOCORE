@@ -123,7 +123,7 @@ namespace PNetAuthCoreService.Infrastructure.Repositories
             
             return await _contextDB.Users
                     .Include(u => u.UserPnetSystems!)
-                        .ThenInclude(ups => ups.UserPNetSystemProfiles)
+                        .ThenInclude(ups => ups.UserPNetSystemProfiles!)
                             .ThenInclude(usp => usp.Perfil)
                     .FirstAsync(u => u.Id == user.Id);
 

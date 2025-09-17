@@ -7,7 +7,8 @@ using System.Threading.Tasks;
 
 namespace PNetAuthCoreService.Application.Users.Dto
 {
-    public class CreateInternalUserResponseDto 
+   
+ public class CreateInternalUserResponseDto 
     {
         public string Email { get; set; } = string.Empty;
         public int UserStateId { get; set; }
@@ -16,6 +17,5 @@ namespace PNetAuthCoreService.Application.Users.Dto
         public int PNetSystemId { get; set; }
         public List<string> Profiles { get; set; } = new List<string>();
     }
-
     
 }

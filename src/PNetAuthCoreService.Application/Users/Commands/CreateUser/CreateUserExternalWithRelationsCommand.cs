@@ -59,6 +59,7 @@ namespace PNetAuthCoreService.Application.Users.Commands.CreateUser
                 {
                     var user = MapToUser(command);
                     var UsedAddedDB = await _userRepository.AddUserWithRelationsAsync(user);
+                    await _unitOfWork.CommitAsync();
 
                     var response = MapToResponse(UsedAddedDB);
                     return ResultResponse<CreateUserExternalResponseDto>.Ok(response);

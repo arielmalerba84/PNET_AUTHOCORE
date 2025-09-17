@@ -15,9 +15,7 @@ public class UserPnetSystem : BaseEntity, ISoftDeletable
         public DateTime CreatedAt { get; set; }
         public bool IsDeleted { get; set; }
 
-
-
-    public ICollection<UserPNetSystemProfile> UserPNetSystemProfiles { get; set; } = new List<UserPNetSystemProfile>();
+    public virtual ICollection<UserPNetSystemProfile>? UserPNetSystemProfiles { get; set; } 
 
 
 }

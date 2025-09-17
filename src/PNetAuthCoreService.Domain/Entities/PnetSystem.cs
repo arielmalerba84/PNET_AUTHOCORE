@@ -2,7 +2,7 @@
 using PNet.Framework.Domain.Interfaces;
 
 
-[Auditable]
+
 
     [Auditable]
     public class PNetSystem : BaseEntity, ISoftDeletable
@@ -18,6 +18,9 @@ using PNet.Framework.Domain.Interfaces;
         public bool IsEnabled { get; set; } = true;
         public ICollection<Perfil> Perfiles { get; set; } = new List<Perfil>();
         public ICollection<Rol> Roles { get; set; } = new List<Rol>();
-
-    }
+        public ICollection<UserPnetSystem> UserSystems { get; set; } = new List<UserPnetSystem>();
 }
+
+
+    
+
