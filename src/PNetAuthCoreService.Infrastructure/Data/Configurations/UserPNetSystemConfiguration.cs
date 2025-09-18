@@ -1,9 +1,9 @@
 ﻿using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
 
-public class UserPNetSystemConfiguration : IEntityTypeConfiguration<UserPnetSystem>
+public class UserPNetSystemConfiguration : IEntityTypeConfiguration<UserPNetSystem>
 {
-    public void Configure(EntityTypeBuilder<UserPnetSystem> builder)
+    public void Configure(EntityTypeBuilder<UserPNetSystem> builder)
     {
         builder.ToTable("UsersPNetSystems");
         builder.HasKey(x => x.Id);
@@ -24,7 +24,7 @@ public class UserPNetSystemConfiguration : IEntityTypeConfiguration<UserPnetSyst
                .OnDelete(DeleteBehavior.Cascade);
 
         builder.HasMany(ups => ups.UserPNetSystemProfiles)
-               .WithOne(upsp => upsp.UserPnetSystem)
+               .WithOne(upsp => upsp.UserPNetSystem)
                .HasForeignKey(upsp => upsp.UserPNetSystemId)
                .OnDelete(DeleteBehavior.Cascade);
     }

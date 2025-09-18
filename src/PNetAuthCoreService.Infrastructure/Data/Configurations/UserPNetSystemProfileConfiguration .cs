@@ -17,7 +17,7 @@ public class UserPNetSystemProfileConfiguration : IEntityTypeConfiguration<UserP
         builder.Property(x => x.AssignmentDate).IsRequired();
         builder.Property(x => x.IsDeleted).IsRequired();
 
-        builder.HasOne(upsp => upsp.UserPnetSystem)
+        builder.HasOne(upsp => upsp.UserPNetSystem)
                .WithMany(ups => ups.UserPNetSystemProfiles) //  propiedad inversa explícita
                .HasForeignKey(upsp => upsp.UserPNetSystemId)
                .OnDelete(DeleteBehavior.Cascade);

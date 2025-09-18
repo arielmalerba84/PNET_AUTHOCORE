@@ -124,9 +124,9 @@ namespace PNetAuthCoreService.Application.Users.Commands.CreateUser
                 IsDeleted = false,
                 IsRoot = false,
 
-                UserPnetSystems = new List<UserPnetSystem>()
+                UserPnetSystems = new List<UserPNetSystem>()
                 {
-                   new UserPnetSystem
+                   new UserPNetSystem
                    {
                     PNetSystemId = request.PNetSystemId,
                     CreatedAt = DateTime.UtcNow.ToArgentinaTime(),

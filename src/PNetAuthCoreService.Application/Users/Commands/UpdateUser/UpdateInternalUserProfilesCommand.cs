@@ -70,13 +70,13 @@ namespace PNetAuthCoreService.Application.Users.Commands.UpdateUser
 
             Guard.Against.Null(user, nameof(user));
 
-            user.UserPnetSystems ??= new List<UserPnetSystem>();
+            user.UserPnetSystems ??= new List<UserPNetSystem>();
 
             // Buscar o crear el sistema
             var system = user.UserPnetSystems.FirstOrDefault(s => s.PNetSystemId == command.PNetSystemId);
             if (system == null)
             {
-                system = new UserPnetSystem
+                system = new UserPNetSystem
                 {
                     PNetSystemId = command.PNetSystemId,
                     CreatedAt = DateTime.Now,

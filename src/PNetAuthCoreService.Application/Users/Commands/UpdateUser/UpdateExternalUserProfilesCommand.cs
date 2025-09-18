@@ -78,7 +78,7 @@ namespace PNetAuthCoreService.Application.Users.Commands.UpdateUser
             if (!string.IsNullOrEmpty(command.Email))
                 user.Email = command.Email;
 
-            user.UserPnetSystems ??= new List<UserPnetSystem>();
+            user.UserPnetSystems ??= new List<UserPNetSystem>();
 
             // Buscar o crear relación con el sistema
             var system = user.UserPnetSystems
@@ -86,7 +86,7 @@ namespace PNetAuthCoreService.Application.Users.Commands.UpdateUser
 
             if (system == null)
             {
-                system = new UserPnetSystem
+                system = new UserPNetSystem
                 {
                     PNetSystemId = command.PNetSystemId,
                     CreatedAt = DateTime.Now,

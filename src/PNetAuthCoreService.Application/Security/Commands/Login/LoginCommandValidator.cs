@@ -60,8 +60,8 @@ namespace PNetAuthCoreService.Application.Security.Commands.Login
             if (system == null) return false;
 
             var userSystem = await _userPNetSystemRepository.GetOneAsync(us =>
-                us.UserPnetSystem!.UserId == user.Id &&
-                us.UserPnetSystem.PNetSystem!.SystemCode == command.systemcode);
+                us.UserId == user.Id &&
+                us.PNetSystem!.SystemCode == command.systemcode);
 
             return userSystem != null;
         }

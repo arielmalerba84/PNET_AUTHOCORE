@@ -4,7 +4,7 @@ using PNet.Framework.Domain.Interfaces;
 
 //[Auditable]
 
-public class UserPnetSystem : BaseEntity, ISoftDeletable
+public class UserPNetSystem : BaseEntity, ISoftDeletable
 {
     public int UserId { get; set; }
     public User? User { get; set; }
