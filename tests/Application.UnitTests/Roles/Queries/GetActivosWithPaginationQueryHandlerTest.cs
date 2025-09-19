@@ -74,7 +74,7 @@ namespace PNetauthCoreService.Application.UnitTests.Roles.Queries
             var rolRepositoryMock = new Mock<IRolRepository>();
             var profileRoleRepositoryMock = new Mock<IProfileRoleRepository>();
 
-            var query = new GetActivosWithPaginationQuery
+            var query = new GetAllWithPaginationQuery
             {
                 PageNumber = 1,
                 PageSize = 2

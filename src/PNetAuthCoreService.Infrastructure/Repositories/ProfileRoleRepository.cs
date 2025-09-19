@@ -46,16 +46,18 @@ namespace PNetAuthCoreService.Infrastructure.Repositories
            var assignedRolesId = await _contextDB.PerfilRoles
                 .Where( pr => pr.ProfileId == profileId && !pr.IsDeleted )
                 .Select( pr => pr.RoleId)
-                .ToListAsync();  
+                .ToListAsync();
 
             //roles no asignados al perfil  
 
-            var avaiableRoles =  await _contextDB.Roles
-                                        .Where(r => r.PNetSystemId == systemId && 
-                                               !r.IsDeleted &&
-                                               (r.DateTo == null || r.DateTo > DateTime.UtcNow.ToArgentinaTime()) &&
-                                               !assignedRolesId.Contains(r.Id))
-                                        .ToListAsync();   
+            var argentinaNow = DateTime.UtcNow.ToArgentinaTime();
+
+            var avaiableRoles = await _contextDB.Roles
+                .Where(r => r.PNetSystemId == systemId &&
+                            !r.IsDeleted &&
+                            (r.DateTo == null || r.DateTo > argentinaNow) &&
+                            !assignedRolesId.Contains(r.Id))
+                .ToListAsync();
 
             return avaiableRoles;
         }

@@ -13,5 +13,7 @@ namespace PNetAuthCoreService.Application.Interfaces.Repositories
     {
         Task<IList<PNetSystem>> GetActiveSystemsByUserIdAsync(int userId);
         Task<List<string>> GetUserRoleCodesAsync(int userId, int sistemId);
+
+        IQueryable<UserPNetSystem> GetAllQueryable();
     }
 }

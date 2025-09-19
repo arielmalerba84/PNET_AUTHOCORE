@@ -43,7 +43,7 @@ namespace PNetAuthCoreService.Infrastructure.Repositories
                 .ToListAsync();
         }
 
-        public IQueryable<RolDto> GetAllSystemQuery(string? name, DateTime? dateFrom, DateTime? dateTo)
+        public IQueryable<RolDto> GetAllRolQuery(string? name, DateTime? dateFrom, DateTime? dateTo, int? systemId)
         {
             var query = _dbSet.AsNoTracking().AsQueryable();
 
@@ -52,6 +52,12 @@ namespace PNetAuthCoreService.Infrastructure.Repositories
             {
                 var filterName = name.Trim().ToLower();
                 query = query.Where(s => s.Name.ToLower().Contains(filterName));
+            }
+
+
+            if (systemId > 0)
+            {
+                query = query.Where(s => s.PNetSystemId == systemId);
             }
 
             if (dateFrom.HasValue)

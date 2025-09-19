@@ -17,7 +17,7 @@ namespace PNetAuthCoreService.Application.Interfaces.Repositories
 
         Task<List<Rol>> GetByIdsAsync(List<int> roleIds);
 
-        IQueryable<RolDto> GetAllSystemQuery(string? name, DateTime? dateFrom, DateTime? dateTo);
+        IQueryable<RolDto> GetAllRolQuery(string? name, DateTime? dateFrom, DateTime? dateTo,int? systemId);
 
     }
 

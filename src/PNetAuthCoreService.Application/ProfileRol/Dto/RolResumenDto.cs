@@ -10,6 +10,8 @@ namespace PNetAuthCoreService.Application.ProfileRol.Dto
     {
         public int Id { get; set; }
         public string? Name { get; set; }
+
+        public string? Code { get; set; }
         public int PNetSystemId { get; set; }
         public DateTime DateFrom { get; set; }
         public DateTime? DateTo { get; set; }
