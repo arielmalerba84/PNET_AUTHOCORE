@@ -78,9 +78,56 @@ namespace PNetAuthCoreService.Infrastructure.Repositories
             return rolesCodes;
 
         }
-    }
 
+        public async Task<IList<Perfil>> GetActiveProfilesByUserIdAsync(int userId, int pnetSystemId)
+        {
+            var nowArgentina = DateTime.UtcNow.ToArgentinaTime();
+
+            var perfiles = await _contextDB.UsersPNetSystemProfiles
+                .Include(usp => usp.Perfil)
+                .Where(usp => !usp.IsDeleted &&
+                              usp.UserPNetSystem!.UserId == userId &&
+                              usp.UserPNetSystem.PNetSystemId == pnetSystemId &&
+                              usp.UserPNetSystem.PNetSystem!.IsEnabled &&
+                              usp.Perfil != null &&
+                              !usp.Perfil.IsDeleted &&
+                              usp.Perfil.PNetSystemId == pnetSystemId &&
+                              (usp.DateTo == null || usp.DateTo > nowArgentina))
+                .Select(usp => usp.Perfil!)
+                .Distinct()
+                .AsNoTracking()
+                .ToListAsync();
+
+            return perfiles;
+        }
+          public async Task<List<Perfil>> GetAvailableProfilesForUserAsync(int userId, int systemId)
+          {
+            var now = DateTime.UtcNow.ToArgentinaTime();
+
+            // IDs de perfiles que ya tiene el usuario en este sistema
+            var assignedProfileIds = await _contextDB.UsersPNetSystemProfiles
+                .Where(up => !up.IsDeleted
+                          && up.UserPNetSystem!.UserId == userId
+                          && up.UserPNetSystem.PNetSystemId == systemId
+                          && (up.DateTo == null || up.DateTo > now))
+                .Select(up => up.ProfileId)
+                .ToListAsync();
+
+            // Perfiles del sistema que no están asignados al usuario
+            var availableProfiles = await _contextDB.Perfiles
+                .Where(p => !p.IsDeleted
+                         && p.PNetSystemId == systemId
+                         && (p.DateTo == null || p.DateTo > now)
+                         && !assignedProfileIds.Contains(p.Id))
+                .ToListAsync();
+
+            return availableProfiles;
+        }
+
+    }
 }
+
+
 
 
 

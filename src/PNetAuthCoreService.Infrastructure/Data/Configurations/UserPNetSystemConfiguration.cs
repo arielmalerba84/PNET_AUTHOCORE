@@ -26,6 +26,6 @@ public class UserPNetSystemConfiguration : IEntityTypeConfiguration<UserPNetSyst
         builder.HasMany(ups => ups.UserPNetSystemProfiles)
                .WithOne(upsp => upsp.UserPNetSystem)
                .HasForeignKey(upsp => upsp.UserPNetSystemId)
-               .OnDelete(DeleteBehavior.Cascade);
+               .OnDelete(DeleteBehavior.Restrict);
     }
 }

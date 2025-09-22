@@ -26,6 +26,6 @@ public class PerfilConfiguration : IEntityTypeConfiguration<Perfil>
         builder.HasMany(p => p.UserPNetSystemProfiles)
                .WithOne(upsp => upsp.Perfil)
                .HasForeignKey(upsp => upsp.ProfileId)
-               .OnDelete(DeleteBehavior.Cascade);
+               .OnDelete(DeleteBehavior.Restrict);
     }
 }

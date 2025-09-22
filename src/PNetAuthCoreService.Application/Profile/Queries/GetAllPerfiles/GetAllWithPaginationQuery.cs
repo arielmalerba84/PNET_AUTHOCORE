@@ -18,7 +18,8 @@ namespace PNetAuthCoreService.Application.Profile.Queries.GetAllPerfiles
         public string? Name { get; init; }
         public DateTime? DateFrom { get; init; }
         public DateTime? DateTo { get; init; }
-        public int SystemId { get; init; }
+        public int? PNetSystemId { get; init; }
+
         [Required]
         public int PageNumber { get; init; } = 1;
         [Required]
@@ -41,7 +42,7 @@ namespace PNetAuthCoreService.Application.Profile.Queries.GetAllPerfiles
         public async Task<PaginatedList<PerfilDto>> Handle(GetAllWithPaginationQuery request, CancellationToken cancellationToken)
         {
             // Armamos query base
-            var query = _perfilRepository.GetAllPerfilQuery(request.Name,request.DateFrom,request.DateTo, request.SystemId).AsNoTracking();
+            var query = _perfilRepository.GetAllPerfilQuery(request.Name,request.DateFrom,request.DateTo, request.PNetSystemId).AsNoTracking();
 
             // Total antes de paginar
             var totalCount = await query.CountAsync(cancellationToken);

@@ -1,4 +1,5 @@
-﻿using PNet.Framework.Aplication.Interfaces.Repositories.Base;
+﻿using PNet.Framework.Aplication.Common.Models;
+using PNet.Framework.Aplication.Interfaces.Repositories.Base;
 using PNetAuthCoreService.Application.Role.Dto;
 using PNetAuthCoreService.Domain.Entities;
 using System;
@@ -17,6 +18,8 @@ namespace PNetAuthCoreService.Application.Interfaces.Repositories
         Task<Perfil?> GetByIdAsNoTrackingAsync(int profileId);
 
         IQueryable<Perfil> GetAllQueryable();
+
+        Task<IList<LookupDto>> GetAllWithSelectAsync( int? PNetSystemId, int? ProfileId);
 
         IQueryable<Perfil> GetAllPerfilQuery(string? name, DateTime? dateFrom, DateTime? dateTo, int? systemId);
 

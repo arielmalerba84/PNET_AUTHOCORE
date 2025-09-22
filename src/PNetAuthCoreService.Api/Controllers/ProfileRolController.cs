@@ -1,5 +1,6 @@
 ﻿using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
+using PNet.Framework.Aplication.Common.Models;
 using PNet.Framework.Aplication.Common.Wrappers;
 using PNetAuthCoreService.Application.ProfileRol.Commands.AddManyRolesToProfile;
 using PNetAuthCoreService.Application.ProfileRol.Commands.DeleteProfileRole;
@@ -34,7 +35,7 @@ namespace PNetAuthCoreService.Api.Controllers
         Summary = "Obtener los roles disponibles que tiene un perfil",
         Description = "Devuelve listado de roles disponibles para asignar")]
 
-        public async Task<ResultResponse<AvailableRolesByPerfilDto>> GetAvailableRolesByProfileId(ISender sender, [FromQuery] GetAvaibleRolesByProfileIdQuery query)
+        public async Task<IList<LookupDto>> GetAvailableRolesByProfileId(ISender sender, [FromQuery] GetAvaibleRolesByProfileIdQuery query)
         {
             return await sender.Send(query);
         }
