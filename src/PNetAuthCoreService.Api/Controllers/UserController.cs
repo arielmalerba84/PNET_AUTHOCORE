@@ -45,7 +45,7 @@ namespace PNetAuthCoreService.Api.Controllers
         }
 
 
-        [HttpGet("GetFilteredWithPagination")]
+        [HttpGet("GetAllWithPagination")]
         [SwaggerOperation("Buscar Sistema por Nombre", "Busca sistemas usando coincidencias parciales en el nombre y/o estado")]
         public Task<PaginatedList<UserDto>> GetFilteredWithPagination(ISender sender, [FromQuery] GetByNameUser query)
         {

@@ -20,7 +20,7 @@ public class UserPNetSystemConfiguration : IEntityTypeConfiguration<UserPNetSyst
         builder.Property(x => x.IsDeleted).IsRequired();
 
         builder.HasOne(ups => ups.User)
-               .WithMany(u => u.UserPnetSystems)
+               .WithMany(u => u.UserPNetSystems)
                .HasForeignKey(ups => ups.UserId)
                .OnDelete(DeleteBehavior.Cascade);
 

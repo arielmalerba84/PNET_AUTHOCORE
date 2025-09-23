@@ -63,17 +63,17 @@ namespace PNetAuthCoreService.Application.Users.Commands.UpdateUser
             // Traer todos los perfiles, incluyendo los eliminados lógicamente
             var user = await _userRepository.GetUserQuery()
                 .IgnoreQueryFilters()
-                .Include(u => u.UserPnetSystems!)
+                .Include(u => u.UserPNetSystems!)
                     .ThenInclude(s => s.UserPNetSystemProfiles!)
                         .ThenInclude(usp => usp.Perfil)
                 .FirstOrDefaultAsync(u => u.Id == command.UserId);
 
             Guard.Against.Null(user, nameof(user));
 
-            user.UserPnetSystems ??= new List<UserPNetSystem>();
+            user.UserPNetSystems ??= new List<UserPNetSystem>();
 
             // Buscar o crear el sistema
-            var system = user.UserPnetSystems.FirstOrDefault(s => s.PNetSystemId == command.PNetSystemId);
+            var system = user.UserPNetSystems.FirstOrDefault(s => s.PNetSystemId == command.PNetSystemId);
             if (system == null)
             {
                 system = new UserPNetSystem
@@ -83,7 +83,7 @@ namespace PNetAuthCoreService.Application.Users.Commands.UpdateUser
                     IsDeleted = !command.IsEnabled,
                     UserPNetSystemProfiles = new List<UserPNetSystemProfile>()
                 };
-                user.UserPnetSystems.Add(system);
+                user.UserPNetSystems.Add(system);
             }
             else
             {
@@ -127,7 +127,7 @@ namespace PNetAuthCoreService.Application.Users.Commands.UpdateUser
 
         private UpdateInternalUserResponseDto MapToResponse(User user, int pNetSystemId)
         {
-            var system = user.UserPnetSystems?.FirstOrDefault(s => s.PNetSystemId == pNetSystemId);
+            var system = user.UserPNetSystems?.FirstOrDefault(s => s.PNetSystemId == pNetSystemId);
 
             if (system == null)
             {

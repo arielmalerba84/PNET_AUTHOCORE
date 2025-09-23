@@ -10,7 +10,7 @@ namespace PNetAuthCoreService.Domain.Entities
 {
     //[Auditable]
 
-    [Auditable]
+  //  [Auditable]
 
     public class UserPNetSystem : BaseEntity, ISoftDeletable
     {

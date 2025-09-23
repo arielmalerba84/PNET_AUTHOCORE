@@ -20,7 +20,7 @@ namespace PNetAuthCoreService.Application.Interfaces.Repositories
 
         Task<IList<User>> GetExistingAsync(bool isDeleted);
 
-        Task<PaginatedList<UserDto>> GetByNameFilterAsync(string nameFilter, int userstateid, List<int>? perfilid, bool isInternal, int pageNumber, int pageSize, bool asTracking = false);
+        Task<PaginatedList<UserDto>> GetByNameFilterAsync(string? nameFilter, int? userstateid, List<int>? perfilid, bool? isInternal, int pageNumber, int pageSize, bool asTracking = false);
 
 
         Task<PaginatedList<UserDto>> GetPaginatedUsersAsync(string search, int pageNumber, int pageSize, bool asTracking);
