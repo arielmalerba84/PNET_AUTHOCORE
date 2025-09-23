@@ -9,7 +9,7 @@ using System.Text;
 using System.Threading.Tasks;
 using System.Xml;
 
-namespace PNetAuthCoreService.Application.UserPNetSystems.Queries
+namespace PNetAuthCoreService.Application.UserPNetSystems.Queries.GetSystemsByUserId
 {
     public record GetSystemsByUserIdQuery : IRequest<ResultResponse<List<PnetSystemResumeDto>>> 
     {

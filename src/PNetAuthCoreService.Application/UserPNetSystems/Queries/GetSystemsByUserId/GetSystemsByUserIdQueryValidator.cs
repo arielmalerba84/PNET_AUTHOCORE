@@ -1,5 +1,5 @@
 ﻿using PNetAuthCoreService.Application.Interfaces.Repositories;
-using PNetAuthCoreService.Application.UserPNetSystems.Queries;
+using PNetAuthCoreService.Application.UserPNetSystems.Queries.GetSystemsByUserId;
 
 public class GetSystemsByUserIdQueryValidator : AbstractValidator<GetSystemsByUserIdQuery>
 {

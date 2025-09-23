@@ -1,5 +1,6 @@
 ﻿using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
+using PNet.Framework.Aplication.Common.Models;
 using PNet.Framework.Aplication.Common.Wrappers;
 using PNetAuthCoreService.Application.Profile.Commands.CreateProfile;
 using PNetAuthCoreService.Application.Profile.Commands.DeleteProfile;
@@ -9,6 +10,11 @@ using PNetAuthCoreService.Application.Profile.Queries.GetAllPerfiles;
 using PNetAuthCoreService.Application.Profile.Queries.GetOnePerfil;
 using PNetAuthCoreService.Application.Profile.Queries.GetPerfilesByName;
 using PNetAuthCoreService.Application.Profile.Queries.GetPerfilesWithFilters;
+using PNetAuthCoreService.Application.ProfileRol.Commands.AddManyRolesToProfile;
+using PNetAuthCoreService.Application.ProfileRol.Commands.DeleteProfileRole;
+using PNetAuthCoreService.Application.ProfileRol.Dto;
+using PNetAuthCoreService.Application.ProfileRol.Queries.GetAvaiableRolesbyProfileId;
+using PNetAuthCoreService.Application.ProfileRol.Queries.GetRolesByProfileId;
 using Swashbuckle.AspNetCore.Annotations;
 
 namespace PNetAuthCoreService.Api.Controllers
@@ -29,6 +35,14 @@ namespace PNetAuthCoreService.Api.Controllers
         [HttpGet("GetAllWithPagination")]
         [SwaggerOperation("Obtener todos los perfiles", "Devuelve paginated list de perfiles vigentes")]
         public  Task<PaginatedList<PerfilDto>> GetAllWithPagination(ISender sender, [FromQuery] GetAllWithPaginationQuery query)
+        {
+            return sender.Send(query);
+        }
+
+
+        [HttpGet("GetAllWithCombo")]
+        [SwaggerOperation("Obtener todos los perfiles", "Devuelve paginated list de perfiles vigentes")]
+        public Task<IList<LookupDto>> GetAllWithCombo(ISender sender, [FromQuery] GetAllWithSelectComboQuery query)
         {
             return sender.Send(query);
         }
@@ -62,12 +76,52 @@ namespace PNetAuthCoreService.Api.Controllers
         }
 
 
+
         [HttpGet("GetPerfilesByFilters")]
         [SwaggerOperation("Filtrar perfiles por nombre (mín. 5 caracteres) y vigencia",
         "Devuelve un paginado con los Perfilesdto filtrados")]
         public Task<PaginatedList<PerfilDto>> GetPerfilesByFilters(ISender sender, [FromQuery] GetPerfilesByFiltersWithPaginationQuery query)
         {
             return sender.Send(query);
+        }
+
+
+        [HttpGet("{ProfileId}/Roles")]
+        [SwaggerOperation(
+         Summary = "Obtener los roles que tiene un perfil",
+         Description = "Devuelve listado de roles")]
+
+        public async Task<ResultResponse<RolesByProfileDto>> GetRolesByProfileId(ISender sender, [FromRoute] GetRolesByProfileIdQuery query)
+        {
+            return await sender.Send(query);
+        }
+
+        [HttpGet("systems/AvaiableRolesByPerfil")]
+        [SwaggerOperation(
+        Summary = "Obtener los roles disponibles que tiene un perfil",
+        Description = "Devuelve listado de roles disponibles para asignar")]
+
+        public async Task<IList<LookupDto>> GetAvailableRolesByProfileId(ISender sender, [FromQuery] GetAvaibleRolesByProfileIdQuery query)
+        {
+            return await sender.Send(query);
+        }
+
+        [HttpPost("AddManyRoles")]
+        [SwaggerOperation(
+        Summary = "Insertar roles a un perfil",
+        Description = "Devuelve listado de los insertados")]
+        public async Task<ResultResponse<List<PerfilRolDto>>> AddManyRolesToProfile(ISender sender, AddManyRolesToProfileCommand command)
+        {
+            return await sender.Send(command);
+        }
+
+        [HttpDelete("DeleteRolToProfile")]
+        [SwaggerOperation(
+       Summary = "Elimina de manera logica un rol a un perfil",
+       Description = "Devuelve el perfilRol eliminado")]
+        public async Task<ResultResponse<PerfilRolDto>> DeleteRolProfile(ISender sender, DeleteProfileRoleCommand command)
+        {
+            return await sender.Send(command);
         }
 
     }

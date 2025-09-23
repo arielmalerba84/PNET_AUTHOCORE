@@ -1,4 +1,5 @@
 ﻿using Microsoft.EntityFrameworkCore;
+using PNet.Framework.Aplication.Common.Models;
 using PNet.Framework.Aplication.Interfaces.Repositories.Base;
 using PNet.Framework.Helpers.Utilities;
 using PNet.Framework.Infrastructure.Data;
@@ -40,7 +41,7 @@ namespace PNetAuthCoreService.Infrastructure.Repositories
                                                        !pr.IsDeleted); // solo activos
         }
 
-        public async Task<IList<Rol>> GetAvailableRolesbyProfileIdAsync(int systemId, int profileId)
+        public async Task<IList<LookupDto>> GetAvailableRolesbyProfileIdAsync(int systemId, int profileId)
         {
             //Roles asignados al perfil
            var assignedRolesId = await _contextDB.PerfilRoles
@@ -57,9 +58,15 @@ namespace PNetAuthCoreService.Infrastructure.Repositories
                             !r.IsDeleted &&
                             (r.DateTo == null || r.DateTo > argentinaNow) &&
                             !assignedRolesId.Contains(r.Id))
+                .Select(x => new LookupDto() { 
+                    Id = x.Id,
+                    Description = x.Name
+                })
                 .ToListAsync();
 
             return avaiableRoles;
+               
+           
         }
 
         public async Task<PerfilRol?> GetOneIncludingDeletedAsync(Expression<Func<PerfilRol, bool>> predicate)

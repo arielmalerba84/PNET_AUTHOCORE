@@ -1,0 +1,42 @@
+﻿using FluentValidation; 
+using PNetAuthCoreService.Application.Interfaces.Repositories;
+using System.Threading;
+using System.Threading.Tasks;
+
+namespace PNetAuthCoreService.Application.UserPNetSystems.Queries.GetAvailableProfilesForUser
+{
+    public class GetAvailableProfilesForUserQueryValidator
+        : AbstractValidator<GetAvailableProfilesForUserQuery>  
+    {
+        private readonly IUserRepository _userRepository;
+        private readonly IPNetSystemRepository _pnetSystemRepository;
+
+        public GetAvailableProfilesForUserQueryValidator(IUserRepository userRepository, IPNetSystemRepository pnetSystemRepository)
+        {
+            _userRepository = userRepository;
+            _pnetSystemRepository = pnetSystemRepository;
+
+            RuleFor(x => x.UserId)
+                .Cascade(CascadeMode.Stop)
+                .NotEmpty().WithMessage("El campo UserId es obligatorio")
+                .GreaterThan(0).WithMessage("El UserId debe ser mayor a cero")
+                .MustAsync(UserIdExistsAsync).WithMessage("El usuario no existe en nuestros registros.");
+
+            RuleFor(x => x.PNetSystemId)
+                .Cascade(CascadeMode.Stop)
+                .NotEmpty().WithMessage("El campo PNetSystemId es obligatorio")
+                .GreaterThan(0).WithMessage("El PNetSystemId debe ser mayor a cero")
+                .MustAsync(SystemIdExistsAsync).WithMessage("El sistema no existe en nuestros registros.");
+        }
+
+        private async Task<bool> UserIdExistsAsync(int userId, CancellationToken cancellationToken)
+        {
+            return await _userRepository.ExistsAsync(userId);
+        }
+
+        private async Task<bool> SystemIdExistsAsync(int systemId, CancellationToken cancellationToken)
+        {
+            return await _pnetSystemRepository.ExistsAsync(systemId);
+        }
+    }
+}
