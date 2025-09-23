@@ -9,39 +9,18 @@ namespace PNetAuthCoreService.Application.Security.Dto
 {
     public class SecmanUserDto
     {
-        [JsonProperty("id")]  
-        public int Id { get; set; }
 
-        [JsonProperty("email")]
-        public string Email { get; set; } = string.Empty;
-
-        [JsonProperty("fullname")]  
-        public string FullName { get; set; } = string.Empty ;
-
-
-        [JsonProperty("status")]
-        public string Status { get; set; } = string.Empty;
-
-        [JsonProperty("cuitcuil")]
-        public string? CuitCuil { get; set; }
-
-
-        [JsonProperty("comment")]
-        public string Comment { get; set; } = string.Empty;
-
-        [JsonProperty("number_of_retries")]
-        public int NumberOfRetries { get; set; }
-
-        [JsonProperty("last_login")]
-        public DateTime LastLogin { get; set; }
-
-        [JsonProperty("created")]
-        public DateTime Created {  get; set; }
-
-        [JsonProperty("updated")]
-        public DateTime Updated { get; set; }
-
-        [JsonProperty("role")]
-        public List<string> Role { get; set; } = new();
+        public int id { get; set; }
+        public string email { get; set; } = string.Empty;
+        public string fullname { get; set; } = string.Empty ;
+        public string status { get; set; } = string.Empty;
+        public string? cuitcuil { get; set; }
+        public string comment { get; set; } = string.Empty;
+        public int is_internal { get; set; }
+        public int number_of_retries { get; set; }
+        public DateTime last_login { get; set; }
+        public DateTime created {  get; set; }
+        public DateTime updated { get; set; }
+        public List<string> role { get; set; } = new();
     }
 }

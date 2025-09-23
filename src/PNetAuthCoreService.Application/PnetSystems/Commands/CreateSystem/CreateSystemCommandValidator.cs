@@ -5,13 +5,13 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace PNetAuthCoreService.Application.PnetSystems.Commands.CreateSystem
+namespace PNetAuthCoreService.Application.PNetSystems.Commands.CreateSystem
 {
     public class CreateSystemCommandValidator : AbstractValidator<CreateSystemCommand>
     {
 
-        private readonly IPnetSystemRepository _repo;
-        public CreateSystemCommandValidator(IPnetSystemRepository repo)
+        private readonly IPNetSystemRepository _repo;
+        public CreateSystemCommandValidator(IPNetSystemRepository repo)
         {
 
             _repo = repo;
@@ -27,23 +27,27 @@ namespace PNetAuthCoreService.Application.PnetSystems.Commands.CreateSystem
                 })
                 .WithMessage("Ya existe Sistema con ese nombre");
 
-            RuleFor(x => x.SystemXApiKey)          
-              .MaximumLength(256).WithMessage("El SystemXApiKey no debe tener mas de 256 caracteres");
+            RuleFor(x => x.SystemXApiKey)
+              .NotEmpty().WithMessage("El SystemXApiKey es obligatorio")
+              .MaximumLength(256).WithMessage("El SystemXApiKey no debe tener mas de 256 caracteres")
+              .MustAsync(async (SystemXApiKey, cancellation) => await ExistsApiKeyAsync(SystemXApiKey))
+                            .WithMessage("Ya existe SystemXApiKey en el sitema");
 
 
             RuleFor(x => x.CreatedAt)
                .Cascade(CascadeMode.Stop)
                .Must(date => date != default(DateTime)) // No puede ser la fecha por defecto 01/01/0001
                    .WithMessage("El campo CreatedAt es obligatorio y no puede ser la fecha por defecto.");
-               //.LessThan(DateTime.Now) // No puede ser posterior a la fecha actual UTC
-               //    .WithMessage($"El campo CreatedAt no puede ser una fecha posterior a la fecha actual {DateTime.Now:dd/MM/yyyy}");
+              
 
             RuleFor(x => x.Description)
               .MaximumLength(500).WithMessage("Description no debe tener mas de 500 caracteres");
 
             RuleFor(x => x.SystemCode)
-                .NotEmpty().WithMessage("El SystemCode es obligatorio")
-              .MaximumLength(10).WithMessage("El SystemCode no debe tener mas de 10 caracteres");
+               .NotEmpty().WithMessage("El SystemCode es obligatorio")
+               .MaximumLength(100).WithMessage("El SystemCode no debe tener mas de 100 caracteres")
+               .MustAsync(async (SystemCode, cancellation) => await ExistsCodeAsync(SystemCode))
+                            .WithMessage("Ya existe código en el sistema");
 
             RuleFor(x => x.IsEnabled)
              .NotNull().WithMessage("El estado es obligatorio")
@@ -55,5 +59,18 @@ namespace PNetAuthCoreService.Application.PnetSystems.Commands.CreateSystem
 
 
         }
+
+        private async Task<bool> ExistsCodeAsync(string code)
+        {
+            return !await _repo.ExistsCodeAsync(code);
+
+        }
+
+        private async Task<bool> ExistsApiKeyAsync(string key)
+        {
+            return !await _repo.ExistsApiKeyAsync(key);
+
+        }
+
     }
 }

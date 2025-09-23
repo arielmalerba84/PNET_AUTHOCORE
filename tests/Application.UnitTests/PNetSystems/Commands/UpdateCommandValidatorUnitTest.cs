@@ -1,8 +1,11 @@
 ﻿using FluentValidation.TestHelper;
 using Moq;
 using NUnit.Framework;
+using PNet.Framework.Aplication.Interfaces.Data;
 using PNetAuthCoreService.Application.Interfaces.Repositories;
-using PNetAuthCoreService.Application.PnetSystems.Commands.UpdateSystem;
+using PNetAuthCoreService.Application.PNetSystems.Commands.CreateSystem;
+using PNetAuthCoreService.Application.PNetSystems.Commands.UpdateSystem;
+using PNetAuthCoreService.Domain.Entities;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -16,18 +19,48 @@ namespace PNetauthCoreService.Application.UnitTests.PNetSystems.Commands
     {
 
         private UpdateSystemCommandValidator _validator;
-        private Mock<IPnetSystemRepository> _mockRepository;
+        private Mock<IPNetSystemRepository> _mockRepository;
+        private Mock<IUnitOfWork> _mockUnitOfWork;
 
         [SetUp]
         public void Setup()
         {
-            _mockRepository = new Mock<IPnetSystemRepository>();
+            _mockRepository = new Mock<IPNetSystemRepository>();
             _validator = new UpdateSystemCommandValidator(_mockRepository.Object);
+            _mockUnitOfWork = new Mock<IUnitOfWork>();
         }
 
         [Test]
-        public void Validate_WithValidCommand_ShouldNotHaveValidationErrors()
+        public async Task Validate_WithValidCommand_ShouldNotHaveValidationErrors()
         {
+
+
+            // Arrange
+            var systemId = 1;
+            var existingSystem = new PNetSystem
+            {
+                Id = systemId,
+                Name = "Old Name",
+                Description = "Old Description",
+                IsEnabled = false
+            };
+
+            var command = new UpdateSystemCommand
+            {
+                Id = systemId,
+                //  Name = "New Name",
+                Description = "New Description",
+
+                IsEnabled = true,
+
+            };
+
+            _mockRepository.Setup(x => x.GetByIdAsync(systemId))
+                .ReturnsAsync(existingSystem);
+
+            _mockUnitOfWork.Setup(x => x.SaveChangesAsync())
+                .Returns(Task.CompletedTask);
+
             // Arrange
             var validCommand = new UpdateSystemCommand
             {
@@ -40,14 +73,14 @@ namespace PNetauthCoreService.Application.UnitTests.PNetSystems.Commands
             };
 
             // Act
-            var result = _validator.TestValidate(validCommand);
+            var result =  await _validator.TestValidateAsync(validCommand);
 
             // Assert
             result.ShouldNotHaveAnyValidationErrors();
         }
 
         [Test]
-        public void Validate_WhenNameIsEmpty_ShouldHaveValidationError()
+        public async Task Validate_WhenNameIsEmpty_ShouldHaveValidationError()
         {
             // Arrange
             var invalidCommand = new UpdateSystemCommand
@@ -58,7 +91,7 @@ namespace PNetauthCoreService.Application.UnitTests.PNetSystems.Commands
             };
 
             // Act
-            var result = _validator.TestValidate(invalidCommand);
+            var result = await _validator.TestValidateAsync(invalidCommand);
 
             // Assert
             result.ShouldHaveValidationErrorFor(x => x.Name)
@@ -66,18 +99,19 @@ namespace PNetauthCoreService.Application.UnitTests.PNetSystems.Commands
         }
 
         [Test]
-        public void Validate_WhenNameExceedsMaxLength_ShouldHaveValidationError()
+        public async Task Validate_WhenNameExceedsMaxLength_ShouldHaveValidationError()
         {
             // Arrange
             var invalidCommand = new UpdateSystemCommand
             {
                 Id = 1,
                 Name = new string('a', 101), // 101 caracteres
-                IsEnabled = true
+                IsEnabled = true,
+                SystemXApiKey = "Code01"
             };
 
             // Act
-            var result = _validator.TestValidate(invalidCommand);
+            var result = await _validator.TestValidateAsync(invalidCommand);
 
             // Assert
             result.ShouldHaveValidationErrorFor(x => x.Name)
@@ -85,7 +119,7 @@ namespace PNetauthCoreService.Application.UnitTests.PNetSystems.Commands
         }
 
         [Test]
-        public void Validate_WhenDescriptionExceedsMaxLength_ShouldHaveValidationError()
+        public async Task Validate_WhenDescriptionExceedsMaxLength_ShouldHaveValidationError()
         {
             // Arrange
             var invalidCommand = new UpdateSystemCommand
@@ -93,11 +127,12 @@ namespace PNetauthCoreService.Application.UnitTests.PNetSystems.Commands
                 Id = 1,
                 Name = "Valid Name",
                 Description = new string('a', 501), // 501 caracteres
+                SystemXApiKey = "sdhksdjks",
                 IsEnabled = true
             };
 
             // Act
-            var result = _validator.TestValidate(invalidCommand);
+            var result = await _validator.TestValidateAsync(invalidCommand);
 
             // Assert
             result.ShouldHaveValidationErrorFor(x => x.Description)

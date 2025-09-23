@@ -2,7 +2,7 @@
 using Moq;
 using NUnit.Framework;
 using PNetAuthCoreService.Application.Interfaces.Repositories;
-using PNetAuthCoreService.Application.PnetSystems.Queries.GetFilteredList;
+using PNetAuthCoreService.Application.PNetSystems.Queries.GetFilteredList;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -15,12 +15,12 @@ namespace PNetauthCoreService.Application.UnitTests.PNetSystems.Queries
     public class GetFilteredListQueryValidatorUnitTest
     {
         private GetFilteredListQueryValidator _validator;
-        private Mock<IPnetSystemRepository> _mockRepo;
+        private Mock<IPNetSystemRepository> _mockRepo;
 
         [SetUp]
         public void Setup()
         {
-            _mockRepo = new Mock<IPnetSystemRepository>();
+            _mockRepo = new Mock<IPNetSystemRepository>();
             _validator = new GetFilteredListQueryValidator(_mockRepo.Object);
         }
 
@@ -58,7 +58,7 @@ namespace PNetauthCoreService.Application.UnitTests.PNetSystems.Queries
 
             // Assert
             result.ShouldHaveValidationErrorFor(x => x.Name)
-                .WithErrorMessage("El nombre no debe tener mas de 100 caracteres");
+                .WithErrorMessage("El nombre no debe tener mas de 100 caracteres.");
         }
 
         [Test]
@@ -77,7 +77,7 @@ namespace PNetauthCoreService.Application.UnitTests.PNetSystems.Queries
 
             // Assert
             result.ShouldHaveValidationErrorFor(x => x.Name)
-                .WithErrorMessage("El nombre es obligatorio");
+                .WithErrorMessage("El nombre es obligatorio.");
         }
 
         [Test]
@@ -96,7 +96,7 @@ namespace PNetauthCoreService.Application.UnitTests.PNetSystems.Queries
 
             // Assert
             result.ShouldHaveValidationErrorFor(x => x.PageNumber)
-                .WithErrorMessage("PageNumber at least greater than or equal to 1.");
+                .WithErrorMessage("PageNumber debe ser mayor igual a 1.");
         }
 
         [Test]
@@ -115,7 +115,7 @@ namespace PNetauthCoreService.Application.UnitTests.PNetSystems.Queries
 
             // Assert
             result.ShouldHaveValidationErrorFor(x => x.PageSize)
-                .WithErrorMessage("PageSize at least greater than or equal to 1.");
+                .WithErrorMessage("PageSize debe ser mayor igual a 1.");
         }
 
         [Test]
@@ -134,7 +134,7 @@ namespace PNetauthCoreService.Application.UnitTests.PNetSystems.Queries
 
             // Assert
             result.ShouldHaveValidationErrorFor(x => x.PageNumber)
-                .WithErrorMessage("PageNumber at least greater than or equal to 1.");
+                .WithErrorMessage("PageNumber debe ser mayor igual a 1.");
         }
 
         [Test]
@@ -153,7 +153,7 @@ namespace PNetauthCoreService.Application.UnitTests.PNetSystems.Queries
 
             // Assert
             result.ShouldHaveValidationErrorFor(x => x.PageSize)
-                .WithErrorMessage("PageSize at least greater than or equal to 1.");
+                .WithErrorMessage("PageSize debe ser mayor igual a 1.");
         }
     }
 }

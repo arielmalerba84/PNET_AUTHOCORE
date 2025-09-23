@@ -16,16 +16,11 @@ builder.Configuration
 builder.Host.UseSerilog((context, config) =>
     config.ReadFrom.Configuration(context.Configuration));
 
-// Configuración de Kestrel para Docker
-builder.WebHost.ConfigureKestrel(options =>
-{
-    options.ListenAnyIP(80); // HTTP
-});
 
 builder.Services.AddControllers();
 builder.Services.AddApplicationServices();
 builder.Services.AddInfrastructureServices(builder.Configuration);
-builder.Services.AddWebServices();
+builder.Services.AddWebServices(builder.Configuration);
 
 // HealthCheck básico
 builder.Services.AddHealthChecks();
@@ -68,6 +63,8 @@ app.UseRouting();
 app.UseCors("_configCors");
 app.UseMiddleware<ErrorHandlerMiddleware>();
 app.UseSwaggerWithVersion();
+app.UseAuthentication();
+app.UseAuthorization();
 app.MapControllers();
 app.UseSerilogRequestLogging();
 

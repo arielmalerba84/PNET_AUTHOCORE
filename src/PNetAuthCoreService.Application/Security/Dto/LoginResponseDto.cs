@@ -1,5 +1,4 @@
-﻿using Newtonsoft.Json;
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -9,25 +8,14 @@ namespace PNetAuthCoreService.Application.Security.Dto
 {
     public class LoginResponseDto
     {
-        [JsonProperty("id")]
-        public int Id { get; set; }
-
-        [JsonProperty("email")]
         public string Email { get; set; } = string.Empty;
-
-        [JsonProperty("fullname")]
         public string FullName { get; set; } = string.Empty;
-
-        [JsonProperty("is_internal")]
-        public int IsInternal { get; set; }
-
-        [JsonProperty("file_number")]
-        public string? FileNumber { get; set; }
-
-        [JsonProperty("roles")]
-        public List<string> Roles { get; set; } = new();
-
-        [JsonProperty("token")]
-        public string Token { get; set; } = string.Empty;
+        public string Token {  get; set; } = string.Empty;  
+        //public int UserIdSecman {  get; set; }  
+        //public int UserId { get; set;}
+        //public string Email { get; set;} = string.Empty;
+        //public string FullName { get; set;} = string.Empty ;
+        //public bool IsInternal { get; set; }
+        //public List<string> Permissions { get; set; } = new List<string> ();
     }
 }

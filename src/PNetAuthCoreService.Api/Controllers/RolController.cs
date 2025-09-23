@@ -33,22 +33,22 @@ namespace PNetAuthCoreService.Api.Controllers
         }
 
         [HttpGet("GetAllWithPagination")]
-        [SwaggerOperation("Obtener todos los  de roles", "Devuelve list RolesDto")]
-        public Task<PaginatedList<RolDto>> GetAllWithPagination(ISender sender, [FromQuery] GetActivosWithPaginationQuery query)
+        [SwaggerOperation("Obtener todos los roles", "Devuelve lista de Roles ")]
+        public Task<PaginatedList<RolDto>> GetAllWithPagination(ISender sender, [FromQuery] GetAllWithPaginationQuery query)
         {
             return sender.Send(query);
         }
 
         [HttpPost("CreateRol")]
         [SwaggerOperation("Crear un rol", "Devuelve el rolDto creado")]
-        public Task<ResultResponse<RolDto>> CreteRol(ISender sender, [FromQuery] CreateRolCommand command)
+        public Task<ResultResponse<RolDto>> CreteRol([FromServices] ISender sender, [FromBody] CreateRolCommand command)
         {
             return sender.Send(command);
         }
 
         [HttpPut("UpdateRol")]
         [SwaggerOperation("Actualizar un rol", "Devuelve el rolDto actualizado")]
-        public Task<ResultResponse<RolDto>> UpdateRol(ISender sender, [FromQuery] UpdateRolCommand command)
+        public Task<ResultResponse<RolDto>> UpdateRol(ISender sender,  UpdateRolCommand command)
         {
             return sender.Send(command);
         }
@@ -58,14 +58,6 @@ namespace PNetAuthCoreService.Api.Controllers
         public Task<ResultResponse<RolDto>> Delete(ISender sender, [FromQuery] DeleteRolCommand command)
         {
             return sender.Send(command);
-        }
-
-        [HttpGet("GetRolesByFilters")]
-        [SwaggerOperation("Filtrar roles por nombre (mín. 5 caracteres) y vigencia",
-        "Devuelve un paginado con los RolesDto filtrados")]
-        public Task<PaginatedList<RolDto>> GetRolesByFilters(ISender sender,[FromQuery] GetRolesByFiltersWithPaginationQuery query)
-        {
-            return sender.Send(query);
         }
     }
 }

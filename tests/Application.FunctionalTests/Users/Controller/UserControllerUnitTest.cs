@@ -67,7 +67,7 @@ namespace PNetauthCoreService.Application.FunctionalTests.Users.Controller
             };
 
             var paginatedList = new PaginatedList<UserDto>(systems, 2, 1, 10);
-            var query = new GetUserWithPagination { PageNumber = 1, PageSize = 10 };
+            var query = new GetUserWithPaginationQuery { PageNumber = 1, PageSize = 10 };
 
             _mockSender.Setup(x => x.Send(query, It.IsAny<CancellationToken>()))
                 .ReturnsAsync(paginatedList);

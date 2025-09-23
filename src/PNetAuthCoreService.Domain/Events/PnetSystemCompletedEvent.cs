@@ -10,12 +10,12 @@ namespace PNetAuthCoreService.Domain.Events
     public class PnetSystemCompletedEvent : BaseEvent
     {
 
-        public PnetSystemCompletedEvent(PnetSystem item)
+        public PnetSystemCompletedEvent(PNetSystem item)
         {
             Item = item;
         }
 
-        public PnetSystem Item { get; }
+        public PNetSystem Item { get; }
 
     }
 }

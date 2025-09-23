@@ -1,4 +1,5 @@
-﻿using PNetAuthCoreService.Application.Interfaces.Repositories;
+﻿using PNet.Framework.Helpers.Utilities;
+using PNetAuthCoreService.Application.Interfaces.Repositories;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -31,50 +32,40 @@ namespace PNetAuthCoreService.Application.Role.Commands.UdpdateRol
                           r.Name.ToLower() == name.ToLower() && r.Id != command.Id);
                       return existingPerfil == null;
                   })
-                  .WithMessage("Ya existe un perfil con ese nombre.");
+                  .WithMessage("Ya existe un rol con ese nombre.");
 
 
+            //Code
+            RuleFor(x => x.Code)
+            .NotEmpty().WithMessage("El campo Code es obligatorio.")
+            .MaximumLength(6).WithMessage("El campo Code no debe superar los 6 caracteres.");
 
             //Descripcion
             RuleFor(x => x.Description)
-
             .NotEmpty().WithMessage("El campo Description es obligatorio.")
 
             .MaximumLength(100).WithMessage("El campo Description no debe superar los 100 caracteres.");
 
-            //Activo
-            //RuleFor(x => x.IsEnabled)
+            // DateFrom
+            RuleFor(x => x.DateFrom)
+                .Cascade(CascadeMode.Stop)
+                .NotNull().WithMessage("El campo DateFrom es obligatorio.")
+                .Must(date => date != default(DateTime))
+                    .WithMessage("El campo DateFrom no puede ser la fecha por defecto.");
 
-            //.NotNull().WithMessage("El campo IsEnabled es obligatorio.")
+            // DateTo
+            RuleFor(x => x.DateTo)
+                .Cascade(CascadeMode.Stop)
+                .NotNull().WithMessage("El campo DateTo es obligatorio.")
+                .Must(date => date != default(DateTime))
+                    .WithMessage("El campo DateTo no puede ser la fecha por defecto.")
+                .GreaterThanOrEqualTo(DateTime.UtcNow.ToArgentinaTime().Date)
+                    .WithMessage($"El campo DateTo debe ser mayor o igual a la fecha actual {DateTime.UtcNow.ToArgentinaTime():dd/MM/yyyy}");
 
-            //.Must(value => value == true || value == false)
-
-            //.WithMessage("El campo IsEnabled debe ser un valor booleano válido (true o false).");
-
-            //Eliminado
-            /* RuleFor(x => x.IsDeleted)
-
-             .NotNull().WithMessage("El campo IsDeleted es obligatorio.")
-
-             .Must(value => value == true || value == false)
-
-             .WithMessage("El campo IsDeleted debe ser un valor booleano válido (true o false).");
-
-             //DateFrom
-             RuleFor(x => x.DateFrom)
-                  .Cascade(CascadeMode.Stop) // Si falla la primera regla no ejecuta las siguientes para optimizar
-                  .Must(date => date != default(DateTime)) // Valida que no sea la fecha por defecto 01/01/0001
-                      .WithMessage("El campo DateFrom es obligatorio y no puede ser la fecha por defecto.")
-                  .LessThanOrEqualTo(DateTime.UtcNow) // Valida que no sea posterior a la fecha actual UTC
-                      .WithMessage($"El campo DateFrom no puede ser una fecha posterior a la fecha actual {DateTime.UtcNow:dd/MM/yyyy}");
-
-             //UdpateAt
-             RuleFor(x => x.UpdateAt)
-                 .Cascade(CascadeMode.Stop)
-                 .Must(date => date != default(DateTime)) // No puede ser la fecha por defecto 01/01/0001
-                     .WithMessage("El campo UdpateAt es obligatorio y no puede ser la fecha por defecto.")
-                 .LessThanOrEqualTo(DateTime.UtcNow) // No puede ser posterior a la fecha actual UTC
-                     .WithMessage($"El campo UdpateAt no puede ser una fecha posterior a la fecha actual {DateTime.UtcNow:dd/MM/yyyy}");  */
+            // Relación DateFrom < DateTo
+            RuleFor(x => x)
+                .Must(x => x.DateTo != null && x.DateFrom < x.DateTo)
+                .WithMessage("El campo DateFrom debe ser menor que DateTo.");
 
         }
 

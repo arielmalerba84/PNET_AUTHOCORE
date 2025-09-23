@@ -13,10 +13,10 @@ namespace PNetAuthCoreService.Application.Users.Queries.GetUserWithPagination
 
 
             RuleFor(x => x.PageNumber)
-                .GreaterThanOrEqualTo(1).WithMessage("PageNumber at least greater than or equal to 1.");
+                .GreaterThanOrEqualTo(1).WithMessage("PageNumber debe ser mayor o igual a uno.");
 
             RuleFor(x => x.PageSize)
-                .GreaterThanOrEqualTo(1).WithMessage("PageSize at least greater than or equal to 1.");
+                .GreaterThanOrEqualTo(1).WithMessage("PageSize debe ser mayor o igual a uno.");
 
 
         }

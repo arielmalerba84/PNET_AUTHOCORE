@@ -6,12 +6,10 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace PNetAuthCoreService.Application.PnetSystems.Dto
+namespace PNetAuthCoreService.Application.PNetSystems.Dto
 {
-    public class PnetSystemsDto
+    public class PNetSystemsDto
     {
-        public bool IsDeleted { get; set; }
-
 
         [Key]
         public int Id { get; set; }
@@ -36,6 +34,8 @@ namespace PNetAuthCoreService.Application.PnetSystems.Dto
 
 
         public bool IsEnabled { get; set; } = true;
+
+        public bool IsDeleted { get; set; } = false;
 
     }
 }

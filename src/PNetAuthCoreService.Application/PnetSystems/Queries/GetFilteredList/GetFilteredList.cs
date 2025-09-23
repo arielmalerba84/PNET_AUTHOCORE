@@ -1,7 +1,7 @@
 ﻿using Mapster;
 using PNet.Framework.Aplication.Common.Wrappers;
 using PNetAuthCoreService.Application.Interfaces.Repositories;
-using PNetAuthCoreService.Application.PnetSystems.Dto;
+using PNetAuthCoreService.Application.PNetSystems.Dto;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
@@ -9,9 +9,9 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace PNetAuthCoreService.Application.PnetSystems.Queries.GetFilteredList
+namespace PNetAuthCoreService.Application.PNetSystems.Queries.GetFilteredList
 {
-  public  record  GetFilteredList : IRequest<PaginatedList<PnetSystemsDto>>
+  public  record  GetFilteredList : IRequest<PaginatedList<PNetSystemsDto>>
     {
         [Required]
         public string Name { get; set; } = string.Empty;
@@ -24,18 +24,18 @@ namespace PNetAuthCoreService.Application.PnetSystems.Queries.GetFilteredList
     }
 
 
-    public class GetFilteredListQueryHandler : IRequestHandler<GetFilteredList, PaginatedList<PnetSystemsDto>>
+    public class GetFilteredListQueryHandler : IRequestHandler<GetFilteredList, PaginatedList<PNetSystemsDto>>
     {
 
-        private readonly IPnetSystemRepository _repo;
+        private readonly IPNetSystemRepository _repo;
 
-        public GetFilteredListQueryHandler(IPnetSystemRepository repo)
+        public GetFilteredListQueryHandler(IPNetSystemRepository repo)
         {
             _repo = repo;
         }
 
 
-        public async Task<PaginatedList<PnetSystemsDto>> Handle(GetFilteredList request, CancellationToken cancellationToken)
+        public async Task<PaginatedList<PNetSystemsDto>> Handle(GetFilteredList request, CancellationToken cancellationToken)
         {
             var systems = await _repo.GetByNameAsync(request.Name);
 
@@ -46,10 +46,10 @@ namespace PNetAuthCoreService.Application.PnetSystems.Queries.GetFilteredList
 
 
 
-            var systemDtos = paginatedSystems.Items.Adapt<List<PnetSystemsDto>>();
+            var systemDtos = paginatedSystems.Items.Adapt<List<PNetSystemsDto>>();
 
 
-            var paginatedResult = new PaginatedList<PnetSystemsDto>(
+            var paginatedResult = new PaginatedList<PNetSystemsDto>(
             systemDtos,
             paginatedSystems.TotalCount,
             paginatedSystems.PageNumber,

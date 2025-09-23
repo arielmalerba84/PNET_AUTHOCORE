@@ -8,6 +8,13 @@
   </PropertyGroup>
 
   <ItemGroup>
+    <Compile Remove="wwwroot\api\**" />
+    <Content Remove="wwwroot\api\**" />
+    <EmbeddedResource Remove="wwwroot\api\**" />
+    <None Remove="wwwroot\api\**" />
+  </ItemGroup>
+
+  <ItemGroup>
     <ProjectReference Include="..\PNetAuthCoreService.Application\PNetAuthCoreService.Application.csproj" />
     <ProjectReference Include="..\PNetAuthCoreService.Infrastructure\PNetAuthCoreService.Infrastructure.csproj" />
   </ItemGroup>
@@ -16,6 +23,7 @@
     <PackageReference Include="Azure.Extensions.AspNetCore.Configuration.Secrets" />
     <PackageReference Include="Azure.Identity" />
     <PackageReference Include="FluentValidation" />
+    <PackageReference Include="Microsoft.AspNetCore.Authentication.JwtBearer" />
     <PackageReference Include="Microsoft.AspNetCore.Diagnostics.EntityFrameworkCore" />
     <PackageReference Include="Microsoft.AspNetCore.Identity.EntityFrameworkCore" />
     <PackageReference Include="Microsoft.AspNetCore.Mvc.NewtonsoftJson" />
@@ -28,7 +36,7 @@
   </ItemGroup>
 
   <ItemGroup>
-    <Folder Include="wwwroot\api\" />
+    <Folder Include="wwwroot\" />
   </ItemGroup>
 
 	<ItemGroup>

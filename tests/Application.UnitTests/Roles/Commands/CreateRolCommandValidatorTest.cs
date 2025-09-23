@@ -7,6 +7,7 @@ using PNetAuthCoreService.Domain.Entities;
 using System;
 using System.Linq.Expressions;
 using System.Threading.Tasks;
+using PNet.Framework.Helpers.Utilities;
 
 namespace PNetauthCoreService.Application.UnitTests.Roles.Commands
 {
@@ -30,11 +31,8 @@ namespace PNetauthCoreService.Application.UnitTests.Roles.Commands
             {
                 Name = "",
                 Description = "Test",
-                SystemId = 1,
+                PNetSystemId = 1,
                 DateFrom = DateTime.UtcNow,
-                CreatedAt = DateTime.UtcNow,
-                IsEnabled = true,
-                IsDeleted = false
             };
 
             var result = await _validator.TestValidateAsync(command);
@@ -50,11 +48,8 @@ namespace PNetauthCoreService.Application.UnitTests.Roles.Commands
             {
                 Name = new string('a', 101), // más de 100 caracteres
                 Description = "Test",
-                SystemId = 1,
+                PNetSystemId = 1,
                 DateFrom = DateTime.UtcNow,
-                CreatedAt = DateTime.UtcNow,
-                IsEnabled = true,
-                IsDeleted = false
             };
 
             var result = await _validator.TestValidateAsync(command);
@@ -70,11 +65,8 @@ namespace PNetauthCoreService.Application.UnitTests.Roles.Commands
             {
                 Name = "Nombre válido",
                 Description = "",
-                SystemId = 1,
-                DateFrom = DateTime.UtcNow,
-                CreatedAt = DateTime.UtcNow,
-                IsEnabled = true,
-                IsDeleted = false
+                PNetSystemId = 1,
+                DateFrom = DateTime.UtcNow
             };
 
             var result = await _validator.TestValidateAsync(command);
@@ -90,11 +82,8 @@ namespace PNetauthCoreService.Application.UnitTests.Roles.Commands
             {
                 Name = "Nombre válido",
                 Description = new string('b', 101),
-                SystemId = 1,
+                PNetSystemId = 1,
                 DateFrom = DateTime.UtcNow,
-                CreatedAt = DateTime.UtcNow,
-                IsEnabled = true,
-                IsDeleted = false
             };
 
             var result = await _validator.TestValidateAsync(command);
@@ -115,11 +104,8 @@ namespace PNetauthCoreService.Application.UnitTests.Roles.Commands
             {
                 Name = duplicateName,
                 Description = "desc",
-                SystemId = 1,
+                PNetSystemId = 1,
                 DateFrom = DateTime.UtcNow,
-                CreatedAt = DateTime.UtcNow,
-                IsEnabled = true,
-                IsDeleted = false
             };
 
             var result = await _validator.TestValidateAsync(command);
@@ -135,16 +121,13 @@ namespace PNetauthCoreService.Application.UnitTests.Roles.Commands
             {
                 Name = "Nombre válido",
                 Description = "Descripción válida",
-                SystemId = 0,
+                PNetSystemId = 0,
                 DateFrom = DateTime.UtcNow,
-                CreatedAt = DateTime.UtcNow,
-                IsEnabled = true,
-                IsDeleted = false
             };
 
             var result = await _validator.TestValidateAsync(command);
 
-            result.ShouldHaveValidationErrorFor(x => x.SystemId)
+            result.ShouldHaveValidationErrorFor(x => x.PNetSystemId)
                   .WithErrorMessage("El SystemId debe ser mayor a cero.");
         }
 
@@ -155,17 +138,14 @@ namespace PNetauthCoreService.Application.UnitTests.Roles.Commands
             {
                 Name = "Nombre válido",
                 Description = "Descripción válida",
-                SystemId = 1,
+                PNetSystemId = 1,
                 DateFrom = default,
-                CreatedAt = DateTime.UtcNow,
-                IsEnabled = true,
-                IsDeleted = false
             };
 
             var result = await _validator.TestValidateAsync(command);
 
             result.ShouldHaveValidationErrorFor(x => x.DateFrom)
-                  .WithErrorMessage("El campo DateFrom es obligatorio y no puede ser la fecha por defecto.");
+                  .WithErrorMessage("El campo DateFrom no puede ser la fecha por defecto.");
         }
 
         [Test]
@@ -175,98 +155,19 @@ namespace PNetauthCoreService.Application.UnitTests.Roles.Commands
             {
                 Name = "Nombre válido",
                 Description = "Descripción válida",
-                SystemId = 1,
-                DateFrom = DateTime.UtcNow.AddMinutes(5), // fecha en el futuro
-                CreatedAt = DateTime.UtcNow,
-                IsEnabled = true,
-                IsDeleted = false
+                Code = "ROL01",
+                PNetSystemId = 1,
+                DateFrom = DateTime.UtcNow.ToArgentinaTime().AddDays(-5), // fecha en el futuro
             };
 
             var result = await _validator.TestValidateAsync(command);
 
             result.ShouldHaveValidationErrorFor(x => x.DateFrom)
-                  .WithErrorMessage($"El campo DateFrom no puede ser una fecha posterior a la fecha actual {DateTime.UtcNow:dd/MM/yyyy}");
+                  .WithErrorMessage($"El campo DateFrom debe ser mayor a la fecha actual {DateTime.UtcNow.ToArgentinaTime():dd/MM/yyyy}");
         }
 
-        [Test]
-        public async Task Should_Have_Error_When_CreatedAt_Is_Default()
-        {
-            var command = new CreateRolCommand
-            {
-                Name = "Nombre válido",
-                Description = "Descripción válida",
-                SystemId = 1,
-                DateFrom = DateTime.UtcNow,
-                CreatedAt = default,
-                IsEnabled = true,
-                IsDeleted = false
-            };
 
-            var result = await _validator.TestValidateAsync(command);
 
-            result.ShouldHaveValidationErrorFor(x => x.CreatedAt)
-                  .WithErrorMessage("El campo CreatedAt es obligatorio y no puede ser la fecha por defecto.");
-        }
-
-        [Test]
-        public async Task Should_Have_Error_When_CreatedAt_Is_In_Future()
-        {
-            var command = new CreateRolCommand
-            {
-                Name = "Nombre válido",
-                Description = "Descripción válida",
-                SystemId = 1,
-                DateFrom = DateTime.UtcNow,
-                CreatedAt = DateTime.UtcNow.AddMinutes(10), // fecha futura
-                IsEnabled = true,
-                IsDeleted = false
-            };
-
-            var result = await _validator.TestValidateAsync(command);
-
-            result.ShouldHaveValidationErrorFor(x => x.CreatedAt)
-                  .WithErrorMessage($"El campo CreatedAt no puede ser una fecha posterior a la fecha actual {DateTime.UtcNow:dd/MM/yyyy}");
-        }
-
-        [Test]
-        public async Task Should_Have_Error_When_IsEnabled_Is_False()
-        {
-            var command = new CreateRolCommand
-            {
-                Name = "Nombre válido",
-                Description = "Descripción válida",
-                SystemId = 1,
-                DateFrom = DateTime.UtcNow,
-                CreatedAt = DateTime.UtcNow,
-                IsEnabled = false,
-                IsDeleted = false
-            };
-
-            var result = await _validator.TestValidateAsync(command);
-
-            result.ShouldHaveValidationErrorFor(x => x.IsEnabled)
-                  .WithErrorMessage("El campo IsEnabled debe ser true.");
-        }
-
-        [Test]
-        public async Task Should_Have_Error_When_IsDeleted_Is_True()
-        {
-            var command = new CreateRolCommand
-            {
-                Name = "Nombre válido",
-                Description = "Descripción válida",
-                SystemId = 1,
-                DateFrom = DateTime.UtcNow,
-                CreatedAt = DateTime.UtcNow,
-                IsEnabled = true,
-                IsDeleted = true
-            };
-
-            var result = await _validator.TestValidateAsync(command);
-
-            result.ShouldHaveValidationErrorFor(x => x.IsDeleted)
-                  .WithErrorMessage("El campo IsDeleted debe ser false.");
-        }
 
         [Test]
         public async Task Should_Not_Have_Error_When_Command_Is_Valid()
@@ -274,17 +175,15 @@ namespace PNetauthCoreService.Application.UnitTests.Roles.Commands
             _rolRepositoryMock.Setup(r => r.GetOneAsync(It.IsAny<Expression<Func<Rol, bool>>>()))
                 .ReturnsAsync((Rol)null!); // No hay duplicado
 
-            var now = DateTime.UtcNow;
+            var now = DateTime.UtcNow.ToArgentinaTime();
 
             var command = new CreateRolCommand
             {
                 Name = "Nuevo Rol",
                 Description = "Descripción válida",
-                SystemId = 1,
+                PNetSystemId = 1,
+                Code = "ROL001",
                 DateFrom = now.AddSeconds(-1),  // un segundo antes
-                CreatedAt = now.AddSeconds(-1), // un segundo antes
-                IsEnabled = true,
-                IsDeleted = false
             };
 
             var result = await _validator.TestValidateAsync(command);

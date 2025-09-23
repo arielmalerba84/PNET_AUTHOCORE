@@ -2,7 +2,7 @@
 using Moq;
 using NUnit.Framework;
 using PNetAuthCoreService.Application.Interfaces.Repositories;
-using PNetAuthCoreService.Application.PnetSystems.Commands.DeleteSystem;
+using PNetAuthCoreService.Application.PNetSystems.Commands.DeleteSystem;
 using PNetAuthCoreService.Domain.Entities;
 using System;
 using System.Collections.Generic;
@@ -16,12 +16,12 @@ namespace PNetauthCoreService.Application.UnitTests.PNetSystems.Commands
     public class DeleteSystemCommandValidatorUnitTest
     {
         private DeleteSystemCommandValidator _validator;
-        private Mock<IPnetSystemRepository> _mockRepository;
+        private Mock<IPNetSystemRepository> _mockRepository;
 
         [SetUp]
         public void Setup()
         {
-            _mockRepository = new Mock<IPnetSystemRepository>();
+            _mockRepository = new Mock<IPNetSystemRepository>();
             _validator = new DeleteSystemCommandValidator(_mockRepository.Object);
         }
 
@@ -30,7 +30,7 @@ namespace PNetauthCoreService.Application.UnitTests.PNetSystems.Commands
         {
             // Arrange
             var command = new DeleteSystemCommand { SystemId = 99 }; // ID inexistente
-            _mockRepository.Setup(x => x.GetByIdAsync(99)).ReturnsAsync((PnetSystem)null!);
+            _mockRepository.Setup(x => x.GetByIdAsync(99)).ReturnsAsync((PNetSystem)null!);
 
             // Act
             var result = await _validator.TestValidateAsync(command);
@@ -65,12 +65,11 @@ namespace PNetauthCoreService.Application.UnitTests.PNetSystems.Commands
             // Arrange
             var command = new DeleteSystemCommand
             {
-                SystemId = 1,
-                IsDeleted = true
+                SystemId = 1
             };
 
             _mockRepository.Setup(x => x.GetByIdAsync(1))
-                          .ReturnsAsync(new PnetSystem { Id = 1 });
+                          .ReturnsAsync(new PNetSystem { Id = 1 });
 
             // Act
             var result = await _validator.TestValidateAsync(command);

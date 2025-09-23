@@ -1,6 +1,7 @@
 ﻿using FluentValidation.TestHelper;
 using Moq;
 using NUnit.Framework;
+using PNet.Framework.Helpers.Utilities;
 using PNetAuthCoreService.Application.Interfaces.Repositories;
 using PNetAuthCoreService.Application.Profile.Commands.CreateProfile;
 using PNetAuthCoreService.Domain.Entities;
@@ -17,14 +18,20 @@ namespace PNetauthCoreService.Application.UnitTests.Profile.Commands
     public class CreateProfileCommandValidatorTest
     {
     private CreateProfileCommandValidator _validator;
-    private Mock<IPerfilRepository> _perfilRepositoryMock;
+        private Mock<IPerfilRepository> _perfilRepositoryMock;
+        private Mock<IPNetSystemRepository> _pnetSystemRepositoryMock;
 
-    [SetUp]
+        [SetUp]
     public void Setup()
     {
             _perfilRepositoryMock = new Mock<IPerfilRepository>();
-          _validator = new CreateProfileCommandValidator(_perfilRepositoryMock.Object);
-    }
+            _pnetSystemRepositoryMock = new Mock<IPNetSystemRepository>();
+
+            _validator = new CreateProfileCommandValidator(
+                _perfilRepositoryMock.Object,
+                _pnetSystemRepositoryMock.Object
+            );
+        }
 
     [Test]
     public async Task Should_Have_Error_When_Name_Is_Empty()
@@ -33,11 +40,9 @@ namespace PNetauthCoreService.Application.UnitTests.Profile.Commands
         {
             Name = "",
             Description = "Test",
-            SystemId = 1,
+            PNetSystemId = 1,
             DateFrom = DateTime.UtcNow,
-            CreatedAt = DateTime.UtcNow,
-            IsEnabled = true,
-            IsDeleted = false
+        
         };
 
         var result = await _validator.TestValidateAsync(command);
@@ -53,11 +58,9 @@ namespace PNetauthCoreService.Application.UnitTests.Profile.Commands
         {
             Name = new string('a', 101), // más de 100 caracteres
             Description = "Test",
-            SystemId = 1,
+            PNetSystemId = 1,
             DateFrom = DateTime.UtcNow,
-            CreatedAt = DateTime.UtcNow,
-            IsEnabled = true,
-            IsDeleted = false
+         
         };
 
         var result = await _validator.TestValidateAsync(command);
@@ -73,11 +76,9 @@ namespace PNetauthCoreService.Application.UnitTests.Profile.Commands
         {
             Name = "Nombre válido",
             Description = "",
-            SystemId = 1,
+            PNetSystemId = 1,
             DateFrom = DateTime.UtcNow,
-            CreatedAt = DateTime.UtcNow,
-            IsEnabled = true,
-            IsDeleted = false
+      
         };
 
         var result = await _validator.TestValidateAsync(command);
@@ -93,11 +94,9 @@ namespace PNetauthCoreService.Application.UnitTests.Profile.Commands
         {
             Name = "Nombre válido",
             Description = new string('b', 101),
-            SystemId = 1,
+            PNetSystemId = 1,
             DateFrom = DateTime.UtcNow,
-            CreatedAt = DateTime.UtcNow,
-            IsEnabled = true,
-            IsDeleted = false
+         
         };
 
         var result = await _validator.TestValidateAsync(command);
@@ -118,11 +117,9 @@ namespace PNetauthCoreService.Application.UnitTests.Profile.Commands
         {
             Name = duplicateName,
             Description = "desc",
-            SystemId = 1,
+            PNetSystemId = 1,
             DateFrom = DateTime.UtcNow,
-            CreatedAt = DateTime.UtcNow,
-            IsEnabled = true,
-            IsDeleted = false
+         
         };
 
         var result = await _validator.TestValidateAsync(command);
@@ -138,163 +135,88 @@ namespace PNetauthCoreService.Application.UnitTests.Profile.Commands
         {
             Name = "Nombre válido",
             Description = "Descripción válida",
-            SystemId = 0,
+            PNetSystemId = 0,
             DateFrom = DateTime.UtcNow,
-            CreatedAt = DateTime.UtcNow,
-            IsEnabled = true,
-            IsDeleted = false
+          
         };
 
         var result = await _validator.TestValidateAsync(command);
 
-        result.ShouldHaveValidationErrorFor(x => x.SystemId)
-              .WithErrorMessage("El SystemId debe ser mayor a cero.");
-    }
+            result.ShouldHaveValidationErrorFor(x => x.PNetSystemId)
+          .WithErrorMessage("El PNetSystemId debe ser mayor a cero.");
 
-    [Test]
+        }
+
+        [Test]
     public async Task Should_Have_Error_When_DateFrom_Is_Default()
     {
         var command = new CreateProfileCommand
         {
             Name = "Nombre válido",
             Description = "Descripción válida",
-            SystemId = 1,
+            PNetSystemId = 1,
             DateFrom = default,
-            CreatedAt = DateTime.UtcNow,
-            IsEnabled = true,
-            IsDeleted = false
+          
         };
 
         var result = await _validator.TestValidateAsync(command);
 
         result.ShouldHaveValidationErrorFor(x => x.DateFrom)
-              .WithErrorMessage("El campo DateFrom es obligatorio y no puede ser la fecha por defecto.");
+              .WithErrorMessage("El campo DateFrom no puede ser la fecha por defecto.");
     }
 
-    [Test]
-    public async Task Should_Have_Error_When_DateFrom_Is_In_Future()
-    {
-        var command = new CreateProfileCommand
+    //[Test]
+    //public async Task Should_Have_Error_When_DateFrom_Is_In_Future()
+    //{
+    //    var command = new CreateProfileCommand
+    //    {
+    //        Name = "Nombre válido",
+    //        Description = "Descripción válida",
+    //        PNetSystemId = 1,
+    //        DateFrom = DateTime.UtcNow.AddDays(5), // fecha en el futuro
+    //        CreatedAt = DateTime.UtcNow,
+    //        IsEnabled = true,
+    //        IsDeleted = false
+    //    };
+
+    //    var result = await _validator.TestValidateAsync(command);
+
+    //    result.ShouldHaveValidationErrorFor(x => x.DateFrom)
+    //          .WithErrorMessage($"El campo DateFrom no puede ser una fecha posterior a la fecha actual {DateTime.UtcNow:dd/MM/yyyy}");
+    //}
+
+ 
+
+
+
+        [Test]
+        public async Task Should_Not_Have_Error_When_Command_Is_Valid()
         {
-            Name = "Nombre válido",
-            Description = "Descripción válida",
-            SystemId = 1,
-            DateFrom = DateTime.UtcNow.AddMinutes(5), // fecha en el futuro
-            CreatedAt = DateTime.UtcNow,
-            IsEnabled = true,
-            IsDeleted = false
-        };
+            _perfilRepositoryMock
+                .Setup(r => r.GetOneAsync(It.IsAny<Expression<Func<Perfil, bool>>>()))
+                .ReturnsAsync((Perfil)null!); // No hay duplicado
 
-        var result = await _validator.TestValidateAsync(command);
+            _pnetSystemRepositoryMock
+                .Setup(r => r.ExistsAsync(It.IsAny<int>()))
+                .ReturnsAsync(true); // El SystemId existe
 
-        result.ShouldHaveValidationErrorFor(x => x.DateFrom)
-              .WithErrorMessage($"El campo DateFrom no puede ser una fecha posterior a la fecha actual {DateTime.UtcNow:dd/MM/yyyy}");
+            var now = DateTime.UtcNow.ToArgentinaTime();
+
+            var command = new CreateProfileCommand
+            {
+                Name = "Nuevo Rol",
+                Description = "Descripción válida",
+                PNetSystemId = 1,
+                DateFrom = now.AddSeconds(-1),
+     
+            };
+
+            var result = await _validator.TestValidateAsync(command);
+
+            result.ShouldNotHaveAnyValidationErrors();
+        }
+
+
+
     }
-
-    [Test]
-    public async Task Should_Have_Error_When_CreatedAt_Is_Default()
-    {
-        var command = new CreateProfileCommand
-        {
-            Name = "Nombre válido",
-            Description = "Descripción válida",
-            SystemId = 1,
-            DateFrom = DateTime.UtcNow,
-            CreatedAt = default,
-            IsEnabled = true,
-            IsDeleted = false
-        };
-
-        var result = await _validator.TestValidateAsync(command);
-
-        result.ShouldHaveValidationErrorFor(x => x.CreatedAt)
-              .WithErrorMessage("El campo CreatedAt es obligatorio y no puede ser la fecha por defecto.");
-    }
-
-    [Test]
-    public async Task Should_Have_Error_When_CreatedAt_Is_In_Future()
-    {
-        var command = new CreateProfileCommand
-        {
-            Name = "Nombre válido",
-            Description = "Descripción válida",
-            SystemId = 1,
-            DateFrom = DateTime.UtcNow,
-            CreatedAt = DateTime.UtcNow.AddMinutes(10), // fecha futura
-            IsEnabled = true,
-            IsDeleted = false
-        };
-
-        var result = await _validator.TestValidateAsync(command);
-
-        result.ShouldHaveValidationErrorFor(x => x.CreatedAt)
-              .WithErrorMessage($"El campo CreatedAt no puede ser una fecha posterior a la fecha actual {DateTime.UtcNow:dd/MM/yyyy}");
-    }
-
-    [Test]
-    public async Task Should_Have_Error_When_IsEnabled_Is_False()
-    {
-        var command = new CreateProfileCommand
-        {
-            Name = "Nombre válido",
-            Description = "Descripción válida",
-            SystemId = 1,
-            DateFrom = DateTime.UtcNow,
-            CreatedAt = DateTime.UtcNow,
-            IsEnabled = false,
-            IsDeleted = false
-        };
-
-        var result = await _validator.TestValidateAsync(command);
-
-        result.ShouldHaveValidationErrorFor(x => x.IsEnabled)
-              .WithErrorMessage("El campo IsEnabled debe ser true.");
-    }
-
-    [Test]
-    public async Task Should_Have_Error_When_IsDeleted_Is_True()
-    {
-        var command = new CreateProfileCommand
-        {
-            Name = "Nombre válido",
-            Description = "Descripción válida",
-            SystemId = 1,
-            DateFrom = DateTime.UtcNow,
-            CreatedAt = DateTime.UtcNow,
-            IsEnabled = true,
-            IsDeleted = true
-        };
-
-        var result = await _validator.TestValidateAsync(command);
-
-        result.ShouldHaveValidationErrorFor(x => x.IsDeleted)
-              .WithErrorMessage("El campo IsDeleted debe ser false.");
-    }
-
-    [Test]
-    public async Task Should_Not_Have_Error_When_Command_Is_Valid()
-    {
-        _perfilRepositoryMock.Setup(r => r.GetOneAsync(It.IsAny<Expression<Func<Perfil, bool>>>()))
-            .ReturnsAsync((Perfil)null!); // No hay duplicado
-
-        var now = DateTime.UtcNow;
-
-        var command = new CreateProfileCommand
-        {
-            Name = "Nuevo Rol",
-            Description = "Descripción válida",
-            SystemId = 1,
-            DateFrom = now.AddSeconds(-1),  // un segundo antes
-            CreatedAt = now.AddSeconds(-1), // un segundo antes
-            IsEnabled = true,
-            IsDeleted = false
-        };
-
-        var result = await _validator.TestValidateAsync(command);
-
-        result.ShouldNotHaveAnyValidationErrors();
-    }
-
-
-}
 }

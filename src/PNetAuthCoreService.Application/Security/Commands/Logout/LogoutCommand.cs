@@ -11,7 +11,7 @@ namespace PNetAuthCoreService.Application.Security.Commands.Logout
 {
     public record LogoutCommand : IRequest<ResultResponse<LogoutResponseDto>>
     {
-        public string Token {  get; init; } = string.Empty;
+        public string token {  get; init; } = string.Empty;
     }
 
     public class logoutCommandHandler : IRequestHandler<LogoutCommand, ResultResponse<LogoutResponseDto>> 

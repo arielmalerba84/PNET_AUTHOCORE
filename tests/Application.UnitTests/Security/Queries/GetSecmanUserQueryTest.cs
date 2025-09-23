@@ -34,27 +34,27 @@ namespace PNetauthCoreService.Application.UnitTests.Security.Queries
             {
                 new SecmanUserDto
                 {
-                    Id = 1,
-                    Email = "user1@test.com",
-                    FullName = "User One",
-                    Status = "Active",
-                    Comment = "First test user",
-                    LastLogin = DateTime.UtcNow.AddDays(-1),
-                    Created = DateTime.UtcNow.AddMonths(-2),
-                    Updated = DateTime.UtcNow,
-                    Role = new List<string> { "Admin" }
+                    id = 1,
+                    email = "user1@test.com",
+                    fullname = "User One",
+                    status = "Active",
+                    comment = "First test user",
+                    last_login = DateTime.UtcNow.AddDays(-1),
+                    created = DateTime.UtcNow.AddMonths(-2),
+                    updated = DateTime.UtcNow,
+                    role = new List<string> { "Admin" }
                 },
                 new SecmanUserDto
                 {
-                    Id = 2,
-                    Email = "user2@test.com",
-                    FullName = "User Two",
-                    Status = "Inactive",
-                    Comment = "Second test user",
-                    LastLogin = DateTime.UtcNow.AddDays(-5),
-                    Created = DateTime.UtcNow.AddMonths(-6),
-                    Updated = DateTime.UtcNow,
-                    Role = new List<string> { "User" }
+                    id = 2,
+                    email = "user2@test.com",
+                    fullname = "User Two",
+                    status = "Inactive",
+                    comment = "Second test user",
+                    last_login = DateTime.UtcNow.AddDays(-5),
+                    created = DateTime.UtcNow.AddMonths(-6),
+                    updated = DateTime.UtcNow,
+                    role = new List<string> { "User" }
                 }
             };
 
@@ -73,8 +73,8 @@ namespace PNetauthCoreService.Application.UnitTests.Security.Queries
             Assert.IsTrue(result.Success);
             Assert.IsNotNull(result.Data);
             Assert.AreEqual(2, result.Data.Count);
-            Assert.AreEqual("user1@test.com", result.Data[0].Email);
-            Assert.AreEqual("User Two", result.Data[1].FullName);
+            Assert.AreEqual("user1@test.com", result.Data[0].email);
+            Assert.AreEqual("User Two", result.Data[1].fullname);
 
             _secmanApiClientMock.Verify(c => c.GetSecmanUsers(), Times.Once);
         }

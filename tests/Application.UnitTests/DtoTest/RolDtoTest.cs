@@ -25,6 +25,7 @@ namespace PNetauthCoreService.Application.UnitTests.DtoTest
             dto.PNetSystemId = 1;
             dto.CreatedAt = DateTime.UtcNow;
             dto.UpdateAt = DateTime.UtcNow;
+
             dto.IsDeleted = false;
 
             // Assert: Verificar que las propiedades guardan los valores correctamente
@@ -36,6 +37,7 @@ namespace PNetauthCoreService.Application.UnitTests.DtoTest
             Assert.AreEqual(1, dto.PNetSystemId);
             Assert.LessOrEqual(dto.CreatedAt, DateTime.UtcNow);
             Assert.LessOrEqual(dto.UpdateAt, DateTime.UtcNow);
+
             Assert.IsFalse(dto.IsDeleted);
         }
     }

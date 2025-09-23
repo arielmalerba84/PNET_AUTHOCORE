@@ -12,7 +12,7 @@ using PNetAuthCoreService.Application.Common.Interfaces;
 using PNetAuthCoreService.Application.Interfaces.Repositories;
 using PNetAuthCoreService.Application.Interfaces.Services;
 using PNetAuthCoreService.Infrastructure.Data;
-using PNetAuthCoreService.Infrastructure.Data.Configurations;
+using PNetAuthCoreService.Infrastructure.Data.Configurations.Settings;
 using PNetAuthCoreService.Infrastructure.Repositories;
 using PNetAuthCoreService.Infrastructure.Services;
 using RestSharp;
@@ -49,14 +49,16 @@ public static class DependencyInjection
 
         // Repositories
         services.AddScoped<IProcessItemRepository, ProcessItemRepository>();
-        services.AddScoped<IPnetSystemRepository, PNetSystemRepository>();
+        services.AddScoped<IPNetSystemRepository, PNetSystemRepository>();
+        services.AddScoped<IUserRepository, UserRepository>();
          services.AddScoped<IUserRepository, UserRepository>();
         services.AddScoped<IRolRepository, RolRepository>();
         services.AddScoped<IPerfilRepository, PerfilRepository>();
+        services.AddScoped<IProfileRoleRepository, ProfileRoleRepository>();
         services.AddScoped<IUserStatesRepository, UserStateRepository>();
-
-
-
+        services.AddScoped<IUserPNetSystemRepository, UserPNetSystemRepository>();
+        services.AddScoped<IUserPermissionService, UserPermissionService>();
+        services.AddScoped<IJwtService, JwtService>();
 
 
         // Secman & HTTP client REST

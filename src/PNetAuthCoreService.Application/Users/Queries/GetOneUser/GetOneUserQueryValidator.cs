@@ -20,8 +20,9 @@ namespace PNetAuthCoreService.Application.Users.Queries.GetOneUser
             _repo = repo;
 
             RuleFor(x => x.Id)
-                  .NotEmpty().WithMessage("El campo ID es obligatorio")
-                .MustAsync(ExistId).WithMessage(x => $"El usuario con ID {x.Id} no existe");
+                  .NotEmpty().WithMessage("El campo ID es obligatorio.")
+                 .GreaterThan(0).WithMessage("El ID debe ser mayor a cero.")
+                .MustAsync(ExistId).WithMessage(x => $"El usuario con ID {x.Id} no existe.");
         }
 
 

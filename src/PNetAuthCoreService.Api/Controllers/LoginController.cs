@@ -83,36 +83,36 @@ namespace PNetAuthCoreService.Api.Controllers
             return await sender.Send(command);
         }
 
-        [HttpPost("CreateUser")]
-        public async Task<ResultResponse<SecmanCreateUserResponseDto>> CreateUser(ISender sender, [FromBody] CreateUserCommand command)
-        {
-            return await sender.Send(command);
-        }
+        //[HttpPost("CreateUser")]
+        //public async Task<ResultResponse<SecmanCreateUserResponseDto>> CreateUser(ISender sender,[FromBody] CreateUserSecmanCommand command)
+        //{
+        //    return await sender.Send(command);
+        //}
 
-        [HttpPut("DeleteUser")]
-        [SwaggerOperation(Summary = "Eliminar un usuario en Secman", Description = "Elimina un usuario por email en Secman")]
-        public async Task<ResultResponse<DeleteUserResponseDto>> DeleteUser(ISender sender, [FromBody] DeleteUserCommand command)
-        {
-            return await sender.Send(command);
-        }
+        //[HttpPut("DeleteUser")]
+        //[SwaggerOperation(Summary = "Eliminar un usuario en Secman", Description = "Elimina un usuario por email en Secman")]
+        //public async Task<ResultResponse<DeleteUserResponseDto>> DeleteUser(ISender sender,  DeleteUserCommand command)
+        //{
+        //    return await sender.Send(command);
+        //}
 
         [HttpPost("Login")]
         [SwaggerOperation(Summary = "Login de usuario", Description = "Autentica un usuario en Secman")]
-        public async Task<ResultResponse<LoginResponseDto>> Login(ISender sender, [FromBody] LoginCommand command)
+        public async Task<ResultResponse<LoginResponseDto>> Login(ISender sender, LoginCommand command)
         {
             return await sender.Send(command);
         }
 
         [HttpPost("ValidateToken")]
         [SwaggerOperation(Summary = "Valida el token de autenticacion del login", Description = "Verifica y valida la autenticación del “token JWT” retornado en respuesta de servicio /login")]
-        public async Task<ResultResponse<ValidateTokenResponseDto>> ValidateToken(ISender sender, [FromBody] ValidateTokenCommand command)
+        public async Task<ResultResponse<ValidateTokenResponseDto>> ValidateToken(ISender sender, ValidateTokenCommand command)
         {
             return await sender.Send(command);
         }
 
         [HttpPost("Logout")]
         [SwaggerOperation(Summary = "Logout del usuario", Description = "Invoca la caducidad forzada del “token JWT” generado en el servicio /login")]
-        public async Task<ResultResponse<LogoutResponseDto>> Logout(ISender sender, [FromBody] LogoutCommand command) 
+        public async Task<ResultResponse<LogoutResponseDto>> Logout(ISender sender, LogoutCommand command) 
         {
             return await sender.Send(command);
         }

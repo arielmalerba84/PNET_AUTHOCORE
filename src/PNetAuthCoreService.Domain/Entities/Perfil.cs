@@ -10,28 +10,22 @@ using System.Threading.Tasks;
 
 namespace PNetAuthCoreService.Domain.Entities
 {
-    //[Table("Profiles")]
+
+    [Auditable]
     public class Perfil : BaseEntity, ISoftDeletable
     {
-       // [Key]
-       // public int ProfileId { get; set; }
-
         public string Name { get; set; } = string.Empty;
-
         public string? Description { get; set; }
-
         public DateTime DateFrom { get; set; }
         public DateTime? DateTo { get; set; }
-
         public int PNetSystemId { get; set; }
+        public  PNetSystem? PNetSystem { get; set; }
         public DateTime CreatedAt { get; set; }
-
         public DateTime? UpdateAt { get; set; }
-
-       // public bool IsEnabled { get; set; }
-
         public bool IsDeleted { get; set; }
 
-        public List<PerfilRol> PerfilRoles { get; set; }    = new List<PerfilRol>();  
+           public List<PerfilRol>? PerfilRoles { get; set; }   
+           public List<UserPNetSystemProfile>? UserPNetSystemProfiles { get; set; } 
+
     }
 }
