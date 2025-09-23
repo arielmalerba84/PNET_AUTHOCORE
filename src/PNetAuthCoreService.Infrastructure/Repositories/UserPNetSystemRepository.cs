@@ -122,7 +122,7 @@ namespace PNetAuthCoreService.Infrastructure.Repositories
 
         public IQueryable<UserPNetSystem> GetAllQueryable()
         {
-            throw new NotImplementedException();
+            return _dbSet.AsQueryable();
         }
     }
 }

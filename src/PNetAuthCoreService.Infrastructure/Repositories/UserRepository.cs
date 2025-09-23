@@ -217,7 +217,7 @@ namespace PNetAuthCoreService.Infrastructure.Repositories
                 await _contextDB.SaveChangesAsync();
             
             return await _contextDB.Users
-                    .Include(u => u.UserPnetSystems!)
+                    .Include(u => u.UserPNetSystems!)
                         .ThenInclude(ups => ups.UserPNetSystemProfiles!)
                             .ThenInclude(usp => usp.Perfil)
                     .FirstAsync(u => u.Id == user.Id);

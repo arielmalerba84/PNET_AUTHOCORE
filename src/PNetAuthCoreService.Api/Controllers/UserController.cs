@@ -127,7 +127,7 @@ namespace PNetAuthCoreService.Api.Controllers
         Summary = "Obtener los sistemas que tiene un usuario",
         Description = "Devuelve listado de sistemas")]
 
-        public async Task<ResultResponse<List<PnetSystemResumeDto>>> GetActiveSystemsByUserId(ISender sender, [FromRoute] GetSystemsByUserIdQuery query)
+        public async Task<ResultResponse<List<PNetSystemResumeDto>>> GetActiveSystemsByUserId(ISender sender, [FromRoute] GetSystemsByUserIdQuery query)
         {
             return await sender.Send(query);
         }
