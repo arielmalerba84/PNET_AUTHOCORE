@@ -9,7 +9,7 @@ using System.Threading.Tasks;
 
 namespace PNetAuthCoreService.Application.Interfaces.Repositories
 {
-    public interface IUserPNetSystemRepository :IBaseRepository<UserPNetSystem>
+    public interface IUserPNetSystemRepository :IBaseRepository<UserPNetSystemProfile>
     {
         Task<IList<PNetSystem>> GetActiveSystemsByUserIdAsync(int userId);
         Task<List<string>> GetUserRoleCodesAsync(int userId, int sistemId);

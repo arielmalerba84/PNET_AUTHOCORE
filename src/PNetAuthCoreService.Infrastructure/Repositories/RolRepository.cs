@@ -54,12 +54,6 @@ namespace PNetAuthCoreService.Infrastructure.Repositories
                 query = query.Where(s => s.Name.ToLower().Contains(filterName));
             }
 
-
-            if (systemId > 0)
-            {
-                query = query.Where(s => s.PNetSystemId == systemId);
-            }
-
             if (dateFrom.HasValue)
             {
                 query = query.Where(s => s.DateFrom.Date >= dateFrom.Value.Date);
@@ -86,6 +80,7 @@ namespace PNetAuthCoreService.Infrastructure.Repositories
                     UpdateAt = s.UpdateAt,
             
                 });
+>>>>>>>>> Temporary merge branch 2
         }
     }
 }

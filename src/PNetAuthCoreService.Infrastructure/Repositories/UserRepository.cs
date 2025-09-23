@@ -36,38 +36,133 @@ namespace PNetAuthCoreService.Infrastructure.Repositories
             return await _dbSet.Where(u => u.UserName.Contains(name)).AsNoTracking().ToListAsync();
         }
 
-        public async Task<PaginatedList<User>> GetByNameFilterAsync(string nameFilter, int statusId, int pageNumber, int pageSize, bool asTracking = false)
+        //public async Task<PaginatedList<User>> GetByNameFilterAsync(string nameFilter, int userstateid,int perfilid, int pageNumber, int pageSize, bool asTracking = false)
+        //{
+
+
+        //    var query = _dbSet.Where(s => !s.IsDeleted);
+
+
+        //    if (!string.IsNullOrEmpty(nameFilter))
+        //    {
+        //        query = query.Where(s => EF.Functions.Like(s.UserName, $"%{nameFilter}%"));
+        //    }
+
+
+        //    if (userstateid != 0)
+        //    {
+        //        query = query.Where(s => s.UserStatesId == userstateid);
+        //    }
+
+        //    if (perfilid != 0)
+        //    {
+        //        query = query.Where(s => s.Perfiles != null && s.Perfiles.Contains(perfilid));
+        //    }
+
+
+
+        //    query = asTracking ? query.AsTracking() : query.AsNoTracking();
+
+
+        //    var totalCount = await query.CountAsync();
+
+
+        //    var items = await query
+        //        .OrderBy(s => s.UserName)
+        //        .Skip((pageNumber - 1) * pageSize)
+        //        .Take(pageSize)
+        //        .ToListAsync();
+
+        //    return new PaginatedList<User>(items, totalCount, pageNumber, pageSize);
+        //}
+        public async Task<PaginatedList<UserDto>> GetByNameFilterAsync(string nameFilter, int userstateid, List<int>? perfilid,bool isInternal,int pageNumber, int pageSize, bool asTracking = false)
         {
+            // Consulta base para usuarios
+            var userQuery = _contextDB.Users.Where(u => !u.IsDeleted);
 
-         
-            var query = _dbSet.Where(s => !s.IsDeleted);
-
-         
+            // Aplicar filtros básicos
             if (!string.IsNullOrEmpty(nameFilter))
             {
-                query = query.Where(s => EF.Functions.Like(s.UserName, $"%{nameFilter}%"));
+                userQuery = userQuery.Where(u => EF.Functions.Like(u.Email, $"%{nameFilter}%"));
             }
 
-         
-            if (statusId != 0)
+            if (userstateid != 0)
             {
-                query = query.Where(s => s.UserStatesId == statusId);
+                userQuery = userQuery.Where(u => u.UserStatesId == userstateid);
             }
 
-           
-            query = asTracking ? query.AsTracking() : query.AsNoTracking();
+            
+            
+               userQuery = userQuery.Where(u => u.IsInternal == isInternal);
 
           
             var totalCount = await query.CountAsync();
 
-           
-            var items = await query
-                .OrderBy(s => s.UserName)
+            // Si hay filtro por perfil, hacemos join con las tablas relacionadas
+            if (perfilid != null && perfilid.Any())
+            {
+                userQuery = userQuery
+                    .Join(_contextDB.UsersPNetSystems.Where(ups => !ups.IsDeleted),
+                        u => u.Id,
+                        ups => ups.UserId,
+                        (u, ups) => new { User = u, UserPNetSystem = ups })
+                   // .Join(_contextDB.UserPNetSystemProfiles.Where(upsp => !upsp.IsDeleted && upsp.ProfileId == perfilid),
+                   .Join(_contextDB.UsersPNetSystemProfiles.Where(upsp => !upsp.IsDeleted && perfilid.Contains(upsp.ProfileId)),
+                        x => x.UserPNetSystem.Id,
+                        upsp => upsp.UserPNetSystemId,
+                        (x, upsp) => x.User)
+                    .Distinct();
+            }
+
+            // Contamos el total de registros
+            var totalCount = await userQuery.CountAsync();
+
+            // Obtenemos los IDs de los usuarios después de aplicar los filtros
+            var userIds = await userQuery
+                .OrderBy(u => u.Email)
                 .Skip((pageNumber - 1) * pageSize)
                 .Take(pageSize)
+                .Select(u => u.Id)
                 .ToListAsync();
 
-            return new PaginatedList<User>(items, totalCount, pageNumber, pageSize);
+            // Obtenemos los usuarios con sus perfiles
+            var usersWithProfiles = await _contextDB.Users
+                .Where(u => userIds.Contains(u.Id))
+                .Select(u => new
+                {
+                    User = u,
+                    ProfileNames = _contextDB.UsersPNetSystems
+                        .Where(ups => !ups.IsDeleted && ups.UserId == u.Id)
+                        .Join(_contextDB.UsersPNetSystemProfiles.Where(upsp => !upsp.IsDeleted),
+                            ups => ups.Id,
+                            upsp => upsp.UserPNetSystemId,
+                            (ups, upsp) => upsp)
+                        .Join(_contextDB.Perfiles.Where(p => !p.IsDeleted),
+                            upsp => upsp.ProfileId,
+                            p => p.Id,
+                            (upsp, p) => p.Name)
+                        .Distinct()
+                        .ToList()
+                })
+                .ToListAsync();
+
+            // Mapeamos a UserDto
+            var items = usersWithProfiles.Select(x => new UserDto
+            {
+                Id = x.User.Id,
+                UserName = x.User.UserName,
+                Email = x.User.Email,
+                FullName = x.User.FullName,
+                IsInternal = x.User.IsInternal,
+                UserStatesId = x.User.UserStatesId,
+                CreatedAt = x.User.CreatedAt,
+                UpdateAt = x.User.UpdateAt,
+                IsDeleted = x.User.IsDeleted,
+                IsRoot = x.User.IsRoot,
+                ProfilesName = string.Join(", ", x.ProfileNames)
+            }).ToList();
+
+            return new PaginatedList<UserDto>(items, totalCount, pageNumber, pageSize);
         }
 
        

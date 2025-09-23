@@ -37,5 +37,6 @@ namespace PNetAuthCoreService.Application.PNetSystems.Dto
 
         public bool IsDeleted { get; set; } = false;
 
+        public string RegistrationXApiKey { get; set; } = string.Empty;
     }
 }

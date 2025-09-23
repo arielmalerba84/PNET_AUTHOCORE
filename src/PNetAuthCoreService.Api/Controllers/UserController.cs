@@ -61,14 +61,9 @@ namespace PNetAuthCoreService.Api.Controllers
             return sender.Send(query);
         }
 
+      
 
-        [HttpPost("CreateUserCommand")]
 
-        [SwaggerOperation("Crear un usuario", "Datos del usuario")]
-        public Task<ResultResponse<UserDto>> CreateUser(ISender sender, CreateUserCommand command)
-        {
-            return sender.Send(command);
-        }
 
 
 

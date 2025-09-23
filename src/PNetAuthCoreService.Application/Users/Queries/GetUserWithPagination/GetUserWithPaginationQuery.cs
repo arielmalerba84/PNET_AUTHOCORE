@@ -20,6 +20,8 @@ namespace PNetAuthCoreService.Application.Users.Queries.GetUserWithPagination
         public int PageNumber { get; init; } = 1;
         [Required]
         public int PageSize { get; init; } = 10;
+
+      
     }
 
     public class GetUserWithPaginationQueryHandler : IRequestHandler<GetUserWithPaginationQuery, PaginatedList<UserDto>>

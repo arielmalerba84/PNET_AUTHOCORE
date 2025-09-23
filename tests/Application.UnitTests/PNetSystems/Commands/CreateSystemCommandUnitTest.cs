@@ -5,6 +5,7 @@ using PNet.Framework.Aplication.Common.Exceptions;
 using PNet.Framework.Aplication.Common.Wrappers;
 using PNet.Framework.Aplication.Interfaces.Data;
 using PNetAuthCoreService.Application.Interfaces.Repositories;
+using PNetAuthCoreService.Application.Interfaces.Services;
 using PNetAuthCoreService.Application.PNetSystems.Commands.CreateSystem;
 using PNetAuthCoreService.Domain.Entities;
 using PNetAuthCoreService.Domain.Events;
@@ -19,16 +20,19 @@ namespace PNetauthCoreService.Application.UnitTests.PNetSystems.Commands
       
    
             private Mock<IPNetSystemRepository> _mockRepository;
-            private Mock<IUnitOfWork> _mockUnitOfWork;
-            private CreateSystemCommandHandler _handler;
+        private Mock<IUnitOfWork> _mockUnitOfWork;
+        private  Mock<IApiKeyService> _mockApiKey;
+        private CreateSystemCommandHandler _handler;
 
             [SetUp]
             public void Setup()
             {
                 _mockRepository = new Mock<IPNetSystemRepository>();
-                _mockUnitOfWork = new Mock<IUnitOfWork>();
-                _handler = new CreateSystemCommandHandler(_mockRepository.Object, _mockUnitOfWork.Object);
-            }
+            _mockUnitOfWork = new Mock<IUnitOfWork>();
+            _mockApiKey = new Mock<IApiKeyService>();
+            /// _handler = new CreateSystemCommandHandler(_mockRepository.Object, _mockUnitOfWork.Object,_mockApiKey.Object);
+            _handler = new CreateSystemCommandHandler(_mockRepository.Object, _mockUnitOfWork.Object);
+        }
 
             
        
@@ -40,7 +44,7 @@ namespace PNetauthCoreService.Application.UnitTests.PNetSystems.Commands
                 var command = new CreateSystemCommand
                 {
                     Name = "Test System",
-                    SystemXApiKey = "test-api-key",
+                   // SystemXApiKey = "test-api-key",
                     SystemCode = "Code1"
                 };
 
@@ -65,8 +69,8 @@ namespace PNetauthCoreService.Application.UnitTests.PNetSystems.Commands
                 // Arrange
                 var command = new CreateSystemCommand
                 {
-                    Name = "Test System",
-                    SystemXApiKey = "test-api-key"
+                    Name = "Test System"
+                   // SystemXApiKey = "test-api-key"
                 };
 
                 _mockRepository.Setup(x => x.AddAsync(It.IsAny<PNetSystem>()))
@@ -91,7 +95,7 @@ namespace PNetauthCoreService.Application.UnitTests.PNetSystems.Commands
                 var command = new CreateSystemCommand
                 {
                     Name = "Test System",
-                    SystemXApiKey = "test-api-key",
+                  //  SystemXApiKey = "test-api-key",
                     CreatedAt = customDate
                 };
 
@@ -117,9 +121,9 @@ namespace PNetauthCoreService.Application.UnitTests.PNetSystems.Commands
               
                 var command = new CreateSystemCommand
                 {
-                    Name = "Test System",
-                    SystemXApiKey = "test-api-key",
-                    UpdateAt = null
+                    Name = "Test System"
+                  //  SystemXApiKey = "test-api-key"
+                  //  UpdateAt = null
                 };
 
                 PNetSystem? createdSystem = null;
