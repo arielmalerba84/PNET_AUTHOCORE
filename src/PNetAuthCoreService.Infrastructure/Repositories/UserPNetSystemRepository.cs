@@ -120,6 +120,10 @@ namespace PNetAuthCoreService.Infrastructure.Repositories
             return availableProfiles;
         }
 
+        public IQueryable<UserPNetSystem> GetAllQueryable()
+        {
+            throw new NotImplementedException();
+        }
     }
 }
 

@@ -96,7 +96,7 @@ namespace PNetAuthCoreService.Infrastructure.Repositories
                userQuery = userQuery.Where(u => u.IsInternal == isInternal);
 
           
-            var totalCount = await query.CountAsync();
+            //var totalCount = await query.CountAsync();
 
             // Si hay filtro por perfil, hacemos join con las tablas relacionadas
             if (perfilid != null && perfilid.Any())

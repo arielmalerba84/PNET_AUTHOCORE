@@ -10,22 +10,23 @@ namespace PNetAuthCoreService.Domain.Entities
 {
     //[Auditable]
 
-[Auditable]
+    [Auditable]
 
-public class UserPnetSystem : BaseEntity, ISoftDeletable
-{
-    public int UserId { get; set; }
-    public User? User { get; set; }
+    public class UserPNetSystem : BaseEntity, ISoftDeletable
+    {
+        public int UserId { get; set; }
+        public User? User { get; set; }
 
-       
+
         public int PNetSystemId { get; set; }
-        public PNetSystem? PNetSystem { get; set; } 
+        public PNetSystem? PNetSystem { get; set; }
         public DateTime CreatedAt { get; set; }
         public bool IsDeleted { get; set; }
 
 
 
-    public ICollection<UserPNetSystemProfile> UserPNetSystemProfiles { get; set; } = new List<UserPNetSystemProfile>();
+        public ICollection<UserPNetSystemProfile> UserPNetSystemProfiles { get; set; } = new List<UserPNetSystemProfile>();
 
 
+    }
 }

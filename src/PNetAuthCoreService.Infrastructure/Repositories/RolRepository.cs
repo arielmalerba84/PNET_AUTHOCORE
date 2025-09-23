@@ -80,7 +80,7 @@ namespace PNetAuthCoreService.Infrastructure.Repositories
                     UpdateAt = s.UpdateAt,
             
                 });
->>>>>>>>> Temporary merge branch 2
+
         }
     }
 }
