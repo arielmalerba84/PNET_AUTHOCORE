@@ -24,12 +24,8 @@ namespace PNetAuthCoreService.Infrastructure.Repositories
 
 
 
-        public IQueryable<UserPNetSystem> GetAllQueryable()
-        {
-            return _dbSet.AsQueryable();
-        }
-
-        public async Task<IList<PNetSystem>> GetActiveSystemsByUserIdAsync(int userId)
+      
+           public async Task<IList<PNetSystem>> GetActiveSystemsByUserIdAsync(int userId)
         {
             //Solucion parcial harcodeada hasta que este esten los nombres validos confirmados
           
