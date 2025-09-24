@@ -1,7 +1,6 @@
 ﻿using Microsoft.AspNetCore.Http;
 using Microsoft.EntityFrameworkCore;
 using PNet.Framework.Domain.Common;
-using PNet.Framework.Helpers.Utilities;
 using PNet.Framework.Infrastructure.Data;
 using PNetAuthCoreService.Domain.Entities;
 using PNetAuthCoreService.Infrastructure.Data.Configurations;
@@ -31,22 +30,18 @@ namespace PNetAuthCoreService.Infrastructure.Data
         public DbSet<UserPNetSystem> UsersPNetSystems => Set<UserPNetSystem>();
         public DbSet<UserPNetSystemProfile> UsersPNetSystemProfiles => Set<UserPNetSystemProfile>();
 
-
-
-        protected override void OnModelCreating(ModelBuilder modelBuilder)
+    protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
-        
-            modelBuilder.ApplyConfiguration(new PerfilConfiguration());
-            modelBuilder.ApplyConfiguration(new RolConfiguration());
-            modelBuilder.ApplyConfiguration(new PerfilRolConfiguration());
-            modelBuilder.ApplyConfiguration(new AuditLogConfiguration());
-            modelBuilder.ApplyConfiguration(new PNetSystemConfiguration());
-            modelBuilder.ApplyConfiguration(new UserConfiguration());
-            modelBuilder.ApplyConfiguration(new UserPNetSystemConfiguration());
-            modelBuilder.ApplyConfiguration(new UserPNetSystemProfileConfiguration());
-            modelBuilder.ApplyConfiguration(new UserStateConfiguration());
-            modelBuilder.ApplyConfiguration(new UserStatusHistoryConfiguration());
-
+        modelBuilder.ApplyConfiguration(new PerfilConfiguration());
+        modelBuilder.ApplyConfiguration(new RolConfiguration());
+        modelBuilder.ApplyConfiguration(new PerfilRolConfiguration());
+        modelBuilder.ApplyConfiguration(new AuditLogConfiguration());
+        modelBuilder.ApplyConfiguration(new PNetSystemConfiguration());
+        modelBuilder.ApplyConfiguration(new UserConfiguration());
+        modelBuilder.ApplyConfiguration(new UserPNetSystemConfiguration());
+        modelBuilder.ApplyConfiguration(new UserPNetSystemProfileConfiguration());
+        modelBuilder.ApplyConfiguration(new UserStateConfiguration());
+        modelBuilder.ApplyConfiguration(new UserStatusHistoryConfiguration());
 
             base.OnModelCreating(modelBuilder);
         }
@@ -104,7 +99,7 @@ namespace PNetAuthCoreService.Infrastructure.Data
                     TableName = entry.Metadata.GetTableName()!,
                     UserName = _currentUser,
                     Operation = entry.State.ToString(),
-                    OperationDate = DateTime.UtcNow.ToArgentinaTime(),
+                    OperationDate = DateTime.UtcNow,
                     TransactionID = _transactionId,
                     Code = entityType.Name
                 };

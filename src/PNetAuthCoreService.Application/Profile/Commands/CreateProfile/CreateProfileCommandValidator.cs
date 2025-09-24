@@ -50,7 +50,7 @@ namespace PNetAuthCoreService.Application.Profile.Commands.CreateProfile
                  .WithMessage("El SystemId proporcionado no existe en la base de datos.");
 
 
-            /// DateFrom
+            //DateFrom
             RuleFor(x => x.DateFrom)
                 .Cascade(CascadeMode.Stop)
                 .NotNull().WithMessage("El campo DateFrom es obligatorio.")

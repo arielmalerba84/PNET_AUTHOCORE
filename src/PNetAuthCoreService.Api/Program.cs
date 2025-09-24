@@ -13,11 +13,6 @@ builder.Host.UseSerilog((context, config) =>
     config.ReadFrom.Configuration(context.Configuration));
 
 // ------------------------
-// Kestrel: escucha en todas las interfaces PARA DOCKER COMENTAR LOCAL ANYIP(80) PARA CORRER LOCAL
-// ------------------------
-//builder.WebHost.ConfigureKestrel(opt => opt.ListenAnyIP(80));
-
-// ------------------------
 // Configuración appsettings y variables de entorno
 // ------------------------
 builder.Configuration

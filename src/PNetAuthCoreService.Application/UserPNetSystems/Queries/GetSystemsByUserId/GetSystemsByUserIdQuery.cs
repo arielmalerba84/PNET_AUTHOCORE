@@ -11,13 +11,13 @@ using System.Xml;
 
 namespace PNetAuthCoreService.Application.UserPNetSystems.Queries.GetSystemsByUserId
 {
-    public record GetSystemsByUserIdQuery : IRequest<ResultResponse<List<PnetSystemResumeDto>>> 
+    public record GetSystemsByUserIdQuery : IRequest<ResultResponse<List<PNetSystemResumeDto>>> 
     {
         public int UserId { get; set; }
 
     }
 
-    public class GetSystemsByUserIdQueryHandler : IRequestHandler<GetSystemsByUserIdQuery, ResultResponse<List<PnetSystemResumeDto>>>
+    public class GetSystemsByUserIdQueryHandler : IRequestHandler<GetSystemsByUserIdQuery, ResultResponse<List<PNetSystemResumeDto>>>
     {
         private readonly IUserPNetSystemRepository _userPNetSystemProfileRepository;
 
@@ -26,11 +26,11 @@ namespace PNetAuthCoreService.Application.UserPNetSystems.Queries.GetSystemsByUs
             _userPNetSystemProfileRepository = userPNetSystemProfileRepository;
         }
 
-        public async Task<ResultResponse<List<PnetSystemResumeDto>>> Handle(GetSystemsByUserIdQuery request, CancellationToken cancellationToken)
+        public async Task<ResultResponse<List<PNetSystemResumeDto>>> Handle(GetSystemsByUserIdQuery request, CancellationToken cancellationToken)
         {
           var rst = await  _userPNetSystemProfileRepository.GetActiveSystemsByUserIdAsync(request.UserId);
 
-            return rst.Adapt<List<PnetSystemResumeDto>>();    
+            return rst.Adapt<List<PNetSystemResumeDto>>();    
         }
     }
 }

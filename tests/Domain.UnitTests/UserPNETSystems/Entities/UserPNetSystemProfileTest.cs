@@ -79,7 +79,7 @@ namespace PNetauthCoreService.Domain.UnitTests.UserPNETSystems.Entities
         public void Should_Link_UserPnetSystem_And_Perfil_To_Profile()
         {
             // Arrange
-            var userSystem = new UserPnetSystem { UserId = 1 };
+            var userSystem = new UserPNetSystem { UserId = 1 };
             var perfil = new Perfil { Id = 2, Name = "Admin" };
 
             var profile = new UserPNetSystemProfile
@@ -97,7 +97,7 @@ namespace PNetauthCoreService.Domain.UnitTests.UserPNETSystems.Entities
         public void Should_Assign_All_Properties_Correctly()
         {
             // Arrange
-            var userSystem = new UserPnetSystem { UserId = 10 };
+            var userSystem = new UserPNetSystem { UserId = 10 };
             var perfil = new Perfil { Name = "Admin Profile" };
             var dateFrom = DateTime.Today;
             var dateTo = DateTime.Today.AddDays(5);

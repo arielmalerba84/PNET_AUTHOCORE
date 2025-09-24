@@ -42,9 +42,7 @@ public class CreateRolCommandValidator : AbstractValidator<CreateRolCommand>
         RuleFor(x => x.PNetSystemId)
             .GreaterThan(0).WithMessage("El SystemId debe ser mayor a cero.");
 
-
-
-        /// DateFrom
+        //DateFrom
         RuleFor(x => x.DateFrom)
             .Cascade(CascadeMode.Stop)
             .NotNull().WithMessage("El campo DateFrom es obligatorio.")

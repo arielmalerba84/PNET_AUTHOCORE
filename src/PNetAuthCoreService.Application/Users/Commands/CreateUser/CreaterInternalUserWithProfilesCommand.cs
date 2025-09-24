@@ -126,7 +126,7 @@ namespace PNetAuthCoreService.Application.Users.Commands.CreateUser
                 IsDeleted = false,
                 IsRoot = false,
 
-                UserPnetSystems = new List<UserPNetSystem>()
+                UserPNetSystems = new List<UserPNetSystem>()
                 {
                    new UserPNetSystem
                    {
@@ -158,8 +158,8 @@ namespace PNetAuthCoreService.Application.Users.Commands.CreateUser
                 UserStateId = user.UserStatesId,
                 IsDeleted = user.IsDeleted,
                 IsInternal = user.IsInternal,
-                PNetSystemId = user.UserPnetSystems!.FirstOrDefault()?.PNetSystemId ?? 0,
-                Profiles = user.UserPnetSystems!
+                PNetSystemId = user.UserPNetSystems!.FirstOrDefault()?.PNetSystemId ?? 0,
+                Profiles = user.UserPNetSystems!
                     .SelectMany(ups => ups.UserPNetSystemProfiles!)
                     .Select(usp => usp.Perfil!.Name) //mapeamos el Name del Perfil
                     .ToList()

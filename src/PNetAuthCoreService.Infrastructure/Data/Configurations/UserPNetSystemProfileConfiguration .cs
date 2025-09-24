@@ -1,6 +1,11 @@
 ﻿using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
 using PNetAuthCoreService.Domain.Entities;
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
 
 public class UserPNetSystemProfileConfiguration : IEntityTypeConfiguration<UserPNetSystemProfile>
 {
@@ -20,11 +25,11 @@ public class UserPNetSystemProfileConfiguration : IEntityTypeConfiguration<UserP
         builder.HasOne(upsp => upsp.UserPNetSystem)
                .WithMany(ups => ups.UserPNetSystemProfiles) //  propiedad inversa explícita
                .HasForeignKey(upsp => upsp.UserPNetSystemId)
-               .OnDelete(DeleteBehavior.Restrict);
+               .OnDelete(DeleteBehavior.Cascade);
 
         builder.HasOne(upsp => upsp.Perfil)
                .WithMany(p => p.UserPNetSystemProfiles) //  propiedad inversa explícita
                .HasForeignKey(upsp => upsp.ProfileId)
-               .OnDelete(DeleteBehavior.Restrict);
+               .OnDelete(DeleteBehavior.Cascade);
     }
 }

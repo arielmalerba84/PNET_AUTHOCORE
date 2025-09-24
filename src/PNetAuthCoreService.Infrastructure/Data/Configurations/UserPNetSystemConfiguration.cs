@@ -1,5 +1,11 @@
 ﻿using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
+using PNetAuthCoreService.Domain.Entities;
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
 
 public class UserPNetSystemConfiguration : IEntityTypeConfiguration<UserPNetSystem>
 {
@@ -14,7 +20,7 @@ public class UserPNetSystemConfiguration : IEntityTypeConfiguration<UserPNetSyst
         builder.Property(x => x.IsDeleted).IsRequired();
 
         builder.HasOne(ups => ups.User)
-               .WithMany(u => u.UserPnetSystems)
+               .WithMany(u => u.UserPNetSystems)
                .HasForeignKey(ups => ups.UserId)
                .OnDelete(DeleteBehavior.Cascade);
 
@@ -26,6 +32,6 @@ public class UserPNetSystemConfiguration : IEntityTypeConfiguration<UserPNetSyst
         builder.HasMany(ups => ups.UserPNetSystemProfiles)
                .WithOne(upsp => upsp.UserPNetSystem)
                .HasForeignKey(upsp => upsp.UserPNetSystemId)
-               .OnDelete(DeleteBehavior.Restrict);
+               .OnDelete(DeleteBehavior.Cascade);
     }
 }

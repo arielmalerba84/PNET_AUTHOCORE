@@ -1,6 +1,11 @@
 ﻿using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
 using PNetAuthCoreService.Domain.Entities;
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
 
 public class PerfilConfiguration : IEntityTypeConfiguration<Perfil>
 {
@@ -26,6 +31,6 @@ public class PerfilConfiguration : IEntityTypeConfiguration<Perfil>
         builder.HasMany(p => p.UserPNetSystemProfiles)
                .WithOne(upsp => upsp.Perfil)
                .HasForeignKey(upsp => upsp.ProfileId)
-               .OnDelete(DeleteBehavior.Restrict);
+               .OnDelete(DeleteBehavior.Cascade);
     }
 }

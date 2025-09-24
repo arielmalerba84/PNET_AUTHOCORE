@@ -6,7 +6,7 @@ using System.Threading.Tasks;
 
 namespace PNetAuthCoreService.Application.UserPNetSystems.Dto
 {
-    public class PnetSystemResumeDto
+    public class PNetSystemResumeDto
     {
         public int Id { get; set; }
 

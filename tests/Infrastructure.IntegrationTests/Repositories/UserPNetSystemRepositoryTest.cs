@@ -61,7 +61,7 @@ namespace PNetAuthCoreService.Infrastructure.IntegrationTests.Repositories
             _context.PNetSystems.Add(system);
 
             // 2️ Crear UserSystem
-            var userSystem = new UserPnetSystem
+            var userSystem = new UserPNetSystem
             {
                 UserId = userId,
                 CreatedAt = DateTime.UtcNow,

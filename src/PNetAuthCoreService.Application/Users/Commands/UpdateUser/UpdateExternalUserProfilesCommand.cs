@@ -67,7 +67,7 @@ namespace PNetAuthCoreService.Application.Users.Commands.UpdateUser
             // Traigo al usuario (incluyendo eliminados lógicamente)
             var user = await _userRepository.GetUserQuery()
                 .IgnoreQueryFilters()
-                .Include(u => u.UserPnetSystems!)
+                .Include(u => u.UserPNetSystems!)
                     .ThenInclude(s => s.UserPNetSystemProfiles!)
                         .ThenInclude(usp => usp.Perfil)
                 .FirstOrDefaultAsync(u => u.Id == command.UserId);
@@ -78,10 +78,10 @@ namespace PNetAuthCoreService.Application.Users.Commands.UpdateUser
             if (!string.IsNullOrEmpty(command.Email))
                 user.Email = command.Email;
 
-            user.UserPnetSystems ??= new List<UserPNetSystem>();
+            user.UserPNetSystems ??= new List<UserPNetSystem>();
 
             // Buscar o crear relación con el sistema
-            var system = user.UserPnetSystems
+            var system = user.UserPNetSystems
                 .FirstOrDefault(s => s.PNetSystemId == command.PNetSystemId);
 
             if (system == null)
@@ -93,7 +93,7 @@ namespace PNetAuthCoreService.Application.Users.Commands.UpdateUser
                     IsDeleted = !command.IsEnabled,
                     UserPNetSystemProfiles = new List<UserPNetSystemProfile>()
                 };
-                user.UserPnetSystems.Add(system);
+                user.UserPNetSystems.Add(system);
             }
             else
             {
@@ -138,7 +138,7 @@ namespace PNetAuthCoreService.Application.Users.Commands.UpdateUser
         // Convierte la entidad User en el DTO de respuesta
         private UpdateExternalUserResponseDto MapToResponse(User user, int pNetSystemId)
         {
-            var system = user.UserPnetSystems?
+            var system = user.UserPNetSystems?
                 .FirstOrDefault(s => s.PNetSystemId == pNetSystemId);
 
             var profiles = (system?.UserPNetSystemProfiles ?? new List<UserPNetSystemProfile>())

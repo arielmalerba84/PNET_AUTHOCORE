@@ -67,5 +67,8 @@ namespace PNetAuthCoreService.Application.Role.Queries.GetAllRoles
 
             return result;
         }
+
+
+       
     }
 }

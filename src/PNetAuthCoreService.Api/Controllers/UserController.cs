@@ -45,7 +45,7 @@ namespace PNetAuthCoreService.Api.Controllers
         }
 
 
-        [HttpGet("GetFilteredWithPagination")]
+        [HttpGet("GetAllWithPagination")]
         [SwaggerOperation("Buscar Sistema por Nombre", "Busca sistemas usando coincidencias parciales en el nombre y/o estado")]
         public Task<PaginatedList<UserDto>> GetFilteredWithPagination(ISender sender, [FromQuery] GetByNameUser query)
         {
@@ -67,14 +67,9 @@ namespace PNetAuthCoreService.Api.Controllers
             return sender.Send(query);
         }
 
+      
 
-        [HttpPost("CreateUserCommand")]
 
-        [SwaggerOperation("Crear un usuario", "Datos del usuario")]
-        public Task<ResultResponse<UserDto>> CreateUser(ISender sender, CreateUserCommand command)
-        {
-            return sender.Send(command);
-        }
 
 
 
@@ -132,7 +127,7 @@ namespace PNetAuthCoreService.Api.Controllers
         Summary = "Obtener los sistemas que tiene un usuario",
         Description = "Devuelve listado de sistemas")]
 
-        public async Task<ResultResponse<List<PnetSystemResumeDto>>> GetActiveSystemsByUserId(ISender sender, [FromRoute] GetSystemsByUserIdQuery query)
+        public async Task<ResultResponse<List<PNetSystemResumeDto>>> GetActiveSystemsByUserId(ISender sender, [FromRoute] GetSystemsByUserIdQuery query)
         {
             return await sender.Send(query);
         }

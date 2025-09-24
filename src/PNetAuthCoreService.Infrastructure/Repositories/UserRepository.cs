@@ -36,41 +36,112 @@ namespace PNetAuthCoreService.Infrastructure.Repositories
             return await _dbSet.Where(u => u.UserName.Contains(name)).AsNoTracking().ToListAsync();
         }
 
-        public async Task<PaginatedList<User>> GetByNameFilterAsync(string nameFilter, int statusId, int pageNumber, int pageSize, bool asTracking = false)
+       
+
+        public async Task<PaginatedList<UserDto>> GetByNameFilterAsync( string? nameFilter = null,  int? userstateid = null,   List<int>? perfilid = null,
+    bool? isInternal = null,    int pageNumber = 1,    int pageSize = 10,
+    bool asTracking = false)
         {
+            
+            if (pageNumber < 1) pageNumber = 1;
+            if (pageSize < 1) pageSize = 10;
+            if (pageSize > 100) pageSize = 100; 
 
-         
-            var query = _dbSet.Where(s => !s.IsDeleted);
+           
+            var userQuery = _contextDB.Users.Where(u => !u.IsDeleted);
 
-         
+           
             if (!string.IsNullOrEmpty(nameFilter))
             {
-                query = query.Where(s => EF.Functions.Like(s.UserName, $"%{nameFilter}%"));
+                userQuery = userQuery.Where(u =>
+                    EF.Functions.Like(u.Email, $"%{nameFilter}%") ||
+                    EF.Functions.Like(u.UserName, $"%{nameFilter}%") ||
+                    EF.Functions.Like(u.FullName, $"%{nameFilter}%"));
             }
 
-         
-            if (statusId != 0)
+            if (userstateid.HasValue && userstateid.Value != 0)
             {
-                query = query.Where(s => s.UserStatesId == statusId);
+                userQuery = userQuery.Where(u => u.UserStatesId == userstateid.Value);
+            }
+
+            if (isInternal.HasValue)
+            {
+                userQuery = userQuery.Where(u => u.IsInternal == isInternal.Value);
             }
 
            
-            query = asTracking ? query.AsTracking() : query.AsNoTracking();
+            if (perfilid != null && perfilid.Any())
+            {
+                userQuery = userQuery
+                    .Join(_contextDB.UsersPNetSystems.Where(ups => !ups.IsDeleted),
+                        u => u.Id,
+                        ups => ups.UserId,
+                        (u, ups) => new { User = u, UserPNetSystem = ups })
+                    .Join(_contextDB.UsersPNetSystemProfiles.Where(upsp => !upsp.IsDeleted && perfilid.Contains(upsp.ProfileId)),
+                        x => x.UserPNetSystem.Id,
+                        upsp => upsp.UserPNetSystemId,
+                        (x, upsp) => x.User)
+                    .Distinct();
+            }
 
-          
-            var totalCount = await query.CountAsync();
+        
+            var totalCount = await userQuery.CountAsync();
 
            
-            var items = await query
-                .OrderBy(s => s.UserName)
+            if (totalCount == 0)
+            {
+                return new PaginatedList<UserDto>(new List<UserDto>(), 0, pageNumber, pageSize);
+            }
+
+           
+            var userIds = await userQuery
+                .OrderBy(u => u.Email)
                 .Skip((pageNumber - 1) * pageSize)
                 .Take(pageSize)
+                .Select(u => u.Id)
                 .ToListAsync();
 
-            return new PaginatedList<User>(items, totalCount, pageNumber, pageSize);
+         
+            var usersWithProfiles = await _contextDB.Users
+                .Where(u => userIds.Contains(u.Id))
+                .Select(u => new
+                {
+                    User = u,
+                    ProfileNames = _contextDB.UsersPNetSystems
+                        .Where(ups => !ups.IsDeleted && ups.UserId == u.Id)
+                        .Join(_contextDB.UsersPNetSystemProfiles.Where(upsp => !upsp.IsDeleted),
+                            ups => ups.Id,
+                            upsp => upsp.UserPNetSystemId,
+                            (ups, upsp) => upsp)
+                        .Join(_contextDB.Perfiles.Where(p => !p.IsDeleted),
+                            upsp => upsp.ProfileId,
+                            p => p.Id,
+                            (upsp, p) => p.Name)
+                        .Distinct()
+                        .ToList()
+                })
+                .ToListAsync();
+
+           
+            var items = usersWithProfiles.Select(x => new UserDto
+            {
+                Id = x.User.Id,
+                UserName = x.User.UserName,
+                Email = x.User.Email,
+                FullName = x.User.FullName,
+                IsInternal = x.User.IsInternal,
+                UserStatesId = x.User.UserStatesId,
+                CreatedAt = x.User.CreatedAt,
+                UpdateAt = x.User.UpdateAt,
+                IsDeleted = x.User.IsDeleted,
+                IsRoot = x.User.IsRoot,
+                ProfilesName = string.Join(", ", x.ProfileNames)
+            }).ToList();
+
+            return new PaginatedList<UserDto>(items, totalCount, pageNumber, pageSize);
         }
 
-       
+
 
         public async Task<IList<User>> GetExistingAsync(bool isDeleted)
         {
@@ -122,7 +193,7 @@ namespace PNetAuthCoreService.Infrastructure.Repositories
                 await _contextDB.SaveChangesAsync();
             
             return await _contextDB.Users
-                    .Include(u => u.UserPnetSystems!)
+                    .Include(u => u.UserPNetSystems!)
                         .ThenInclude(ups => ups.UserPNetSystemProfiles!)
                             .ThenInclude(usp => usp.Perfil)
                     .FirstAsync(u => u.Id == user.Id);

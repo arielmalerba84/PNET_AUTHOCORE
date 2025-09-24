@@ -53,6 +53,7 @@ namespace PNetAuthCoreService.Application.Security.Commands.CreateUser
         public async Task<ResultResponse<SecmanCreateUserResponseDto>> Handle(CreateUserSecmanCommand command, CancellationToken cancellationToken)
         {
            return await  _secmanApiClient.CreateUser(command);
+
         }
     }
 }
