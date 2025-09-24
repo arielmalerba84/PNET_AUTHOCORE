@@ -89,7 +89,7 @@ public static class DependencyInjection
         services.AddScoped<ISecmanApiClient,SecmanApiClient>();
         services.AddScoped<IRegistrationService, RegistrationService>();
         services.AddScoped<IRegistrationHelperService, RegistrationHelperService>();
-
+        services.AddScoped<IAuditService, AuditService>();
         services.AddScoped<IRequestHandler<CreateInternalUserCommand, ResultResponse<CreateUserResponseDto>>,
                 CreateInternalUserCommandHandler>();
 
