@@ -1,13 +1,18 @@
 ﻿using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
+using PNet.Framework.Aplication.Common.Models;
 using PNet.Framework.Aplication.Common.Wrappers;
+using PNetAuthCoreService.Application.ProfileRol.Dto;
 using PNetAuthCoreService.Application.Role.Dto;
 using PNetAuthCoreService.Application.Role.Queries.GetRolByName;
+using PNetAuthCoreService.Application.UserPNetSystems.Dto;
+using PNetAuthCoreService.Application.UserPNetSystems.Queries.GetAvailableProfilesForUser;
+using PNetAuthCoreService.Application.UserPNetSystems.Queries.GetProfilesByUserId;
+using PNetAuthCoreService.Application.UserPNetSystems.Queries.GetSystemsByUserId;
 using PNetAuthCoreService.Application.Users.Commands.CreateUser;
 using PNetAuthCoreService.Application.Users.Commands.DeleteUser;
 using PNetAuthCoreService.Application.Users.Commands.UpdateUser;
 using PNetAuthCoreService.Application.Users.Dto;
-using PNetAuthCoreService.Application.Users.Dto.Request;
 using PNetAuthCoreService.Application.Users.Queries.GetByNameAsync;
 using PNetAuthCoreService.Application.Users.Queries.GetExistingAsync;
 using PNetAuthCoreService.Application.Users.Queries.GetOneUser;
@@ -15,7 +20,6 @@ using PNetAuthCoreService.Application.Users.Queries.GetUserWithPagination;
 using PNetAuthCoreService.Application.UserStates.Dto;
 using PNetAuthCoreService.Application.UserStates.Queries.GetUserStates;
 using Swashbuckle.AspNetCore.Annotations;
-using static Microsoft.EntityFrameworkCore.DbLoggerCategory.Database;
 
 namespace PNetAuthCoreService.Api.Controllers
 {
@@ -23,12 +27,7 @@ namespace PNetAuthCoreService.Api.Controllers
     [ApiController]
     public class UserController : ControllerBase
     {
-        //private readonly IMediator _mediator;
 
-        //public UserController(IMediator mediator)
-        //{
-        //    _mediator = mediator;
-        //}
 
 
         [HttpGet("GetOneUSer")]
@@ -46,7 +45,7 @@ namespace PNetAuthCoreService.Api.Controllers
         }
 
 
-        [HttpGet("GetFilteredWithPagination")]
+        [HttpGet("GetAllWithPagination")]
         [SwaggerOperation("Buscar Sistema por Nombre", "Busca sistemas usando coincidencias parciales en el nombre y/o estado")]
         public Task<PaginatedList<UserDto>> GetFilteredWithPagination(ISender sender, [FromQuery] GetByNameUser query)
         {
@@ -68,14 +67,42 @@ namespace PNetAuthCoreService.Api.Controllers
             return sender.Send(query);
         }
 
-       
-
-
-
-        [HttpPost("CreateUserCommand")]
       
-        [SwaggerOperation("Crear un usuario", "Datos del usuario")]
-        public Task<ResultResponse<UserDto>> CreateUser(ISender sender, CreateUserCommand command)
+
+
+
+
+
+
+        [HttpPost("CreateExternalUserWithSystemProfiles")]
+        
+        [SwaggerOperation("Crear un usuario externo con sus perfiles de sistema", "Datos del usuario")]
+        public Task<ResultResponse<CreateUserExternalResponseDto>> CreateExternalUserWithSystemProfiles(ISender sender, CreateExternalUserWithRelationsCommand command)
+        {
+            return sender.Send(command);
+        }
+
+        [HttpPost("CreateInternalUserWithSystemProfiles")]
+
+        [SwaggerOperation("Crear un usuario interno con sus perfiles de sistema", "Datos del usuario")]
+        public  Task<ResultResponse<CreateInternalUserResponseDto>> CreateInternalUserWithSystemProfiles(ISender sender,CreateInternalUserWithProfilesCommand command)
+        {
+            return sender.Send(command);
+        }
+
+
+        [HttpPut("UpdateInternalUserWithSystemProfiles")]
+
+        [SwaggerOperation("Actualiza los perfiles de sistema del usuario interno", "Datos del usuario con sus perfiles actualizados")]
+        public Task<ResultResponse<UpdateInternalUserResponseDto>> UpdateInternalUserWithSystemProfiles(ISender sender, UpdateInternalUserProfilesCommand command)
+        {
+            return sender.Send(command);
+        }
+
+        [HttpPut("UpdateExternallUserWithSystemProfiles")]
+
+        [SwaggerOperation("Actualiza los perfiles de sistema del usario externo", "Datos del usuario con sus perfiles actualizados")]
+        public Task<ResultResponse<UpdateExternalUserResponseDto>> UpdateInternalUserWithSystemProfiles(ISender sender, UpdateExternalUserProfilesCommand command)
         {
             return sender.Send(command);
         }
@@ -93,6 +120,34 @@ namespace PNetAuthCoreService.Api.Controllers
         public Task<ResultResponse<UserDto>> DeleteUser(ISender sender, [FromQuery] DeleteUserCommand command)
         {
             return sender.Send(command);
+        }
+
+        [HttpGet("{UserId}/Systems")]
+        [SwaggerOperation(
+        Summary = "Obtener los sistemas que tiene un usuario",
+        Description = "Devuelve listado de sistemas")]
+
+        public async Task<ResultResponse<List<PNetSystemResumeDto>>> GetActiveSystemsByUserId(ISender sender, [FromRoute] GetSystemsByUserIdQuery query)
+        {
+            return await sender.Send(query);
+        }
+
+        [HttpGet("{UserId}/Systems/{PNetSystemId}/Profiles")]
+        [SwaggerOperation(
+         Summary = "Obtener los perfiles que tiene un usuario de un sistema",
+         Description = "Devuelve listado de perfiles activos del usuario dentro de un sistema específico")]
+        public async Task<ResultResponse<List<LookupDto>>> GetActiveProfilesByUserId(ISender sender, [FromRoute] GetProfilesByUserIdQuery query)
+        {
+            return await sender.Send(query);
+        }
+
+        [HttpGet("{UserId}/Systems/{PNetSystemId}/AvailableProfiles")]
+        [SwaggerOperation(
+    Summary = "Obtener perfiles disponibles de un sistema para un usuario",
+    Description = "Devuelve los perfiles del sistema que aún no están asignados al usuario")]
+        public async Task<ResultResponse<List<LookupDto>>> GetAvailableProfilesForUser(ISender sender, [FromRoute] GetAvailableProfilesForUserQuery query)
+        {
+            return await sender.Send(query);
         }
 
 

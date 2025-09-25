@@ -16,12 +16,13 @@ using static Microsoft.EntityFrameworkCore.DbLoggerCategory;
 
 namespace PNetAuthCoreService.Application.Role.Queries.GetAllRoles
 {
-    public class GetActivosWithPaginationQuery : IRequest<PaginatedList<RolDto>>
+    public record GetAllWithPaginationQuery : IRequest<PaginatedList<RolDto>>
     {
         public string? Name { get; init; }
         public DateTime? DateFrom { get; init; }
         public DateTime? DateTo { get; init; }
-
+        public int SystemId { get; init; }  
+        
         [Required]
         public int PageNumber { get; init; } = 1;
         [Required]
@@ -29,13 +30,13 @@ namespace PNetAuthCoreService.Application.Role.Queries.GetAllRoles
 
     }
 
-    public class GetActivosWithPaginationQueryHandler : IRequestHandler<GetActivosWithPaginationQuery, PaginatedList<RolDto>>
+    public class GetAllWithPaginationQueryHandler : IRequestHandler<GetAllWithPaginationQuery, PaginatedList<RolDto>>
     {
         private readonly IRolRepository _rolRepository;
         private readonly IProfileRoleRepository _profileRoleRepository;
  
 
-        public GetActivosWithPaginationQueryHandler(IRolRepository rolRepository, IProfileRoleRepository profileRoleRepository)
+        public GetAllWithPaginationQueryHandler(IRolRepository rolRepository, IProfileRoleRepository profileRoleRepository)
         {
             _rolRepository = rolRepository;
            _profileRoleRepository = profileRoleRepository;
@@ -43,10 +44,10 @@ namespace PNetAuthCoreService.Application.Role.Queries.GetAllRoles
 
 
 
-        public async Task<PaginatedList<RolDto>> Handle(GetActivosWithPaginationQuery request, CancellationToken cancellationToken)
+        public async Task<PaginatedList<RolDto>> Handle(GetAllWithPaginationQuery request, CancellationToken cancellationToken)
         {
 
-            var query = _rolRepository.GetAllSystemQuery(request.Name, request.DateFrom, request.DateTo);
+            var query = _rolRepository.GetAllRolQuery(request.Name, request.DateFrom, request.DateTo,request.SystemId);
 
 
             var result = await PaginatedList<RolDto>.CreateAsync(

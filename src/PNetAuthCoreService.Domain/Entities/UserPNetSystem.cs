@@ -10,6 +10,8 @@ namespace PNetAuthCoreService.Domain.Entities
 {
     //[Auditable]
 
+  //  [Auditable]
+
     public class UserPNetSystem : BaseEntity, ISoftDeletable
     {
         public int UserId { get; set; }
@@ -21,7 +23,9 @@ namespace PNetAuthCoreService.Domain.Entities
         public DateTime CreatedAt { get; set; }
         public bool IsDeleted { get; set; }
 
-        public virtual ICollection<UserPNetSystemProfile>? UserPNetSystemProfiles { get; set; }
+
+
+        public ICollection<UserPNetSystemProfile> UserPNetSystemProfiles { get; set; } = new List<UserPNetSystemProfile>();
 
 
     }

@@ -1,4 +1,5 @@
 ﻿using Mapster;
+using PNet.Framework.Aplication.Common.Models;
 using PNet.Framework.Aplication.Common.Wrappers;
 using PNetAuthCoreService.Application.Common.Mappings;
 using PNetAuthCoreService.Application.Interfaces.Repositories;
@@ -13,32 +14,30 @@ using System.Threading.Tasks;
 
 namespace PNetAuthCoreService.Application.ProfileRol.Queries.GetAvaiableRolesbyProfileId
 {
-    public record GetAvaibleRolesByProfileIdQuery : IRequest<ResultResponse<AvailableRolesByPerfilDto>>
+    public record GetAvaibleRolesByProfileIdQuery : IRequest<IList<LookupDto>>
     {
         public int SystemId { get; set; }
         public int ProfileId { get; set; }
     }
 
-    public class GetAvaibleRolesByProfileIdQueryHandler : IRequestHandler<GetAvaibleRolesByProfileIdQuery, ResultResponse<AvailableRolesByPerfilDto>>
+    public class GetAvaibleRolesByProfileIdQueryHandler : IRequestHandler<GetAvaibleRolesByProfileIdQuery, IList<LookupDto>>
     {
-       // private readonly IPerfilRepository _perfilRepository;
+
         private readonly IProfileRoleRepository _profileRoleRepository;
 
-        public GetAvaibleRolesByProfileIdQueryHandler(/*IPerfilRepository perfilRepository,*/ IProfileRoleRepository profileRoleRepository)
+        public GetAvaibleRolesByProfileIdQueryHandler( IProfileRoleRepository profileRoleRepository)
         {
-           //_perfilRepository = perfilRepository;
+   
             _profileRoleRepository = profileRoleRepository;
         }
 
-        public async Task<ResultResponse<AvailableRolesByPerfilDto>> Handle(GetAvaibleRolesByProfileIdQuery request, CancellationToken cancellationToken)
+        public async Task<IList<LookupDto>> Handle(GetAvaibleRolesByProfileIdQuery request, CancellationToken cancellationToken)
         {
-            var roles = await _profileRoleRepository.GetAvailableRolesbyProfileIdAsync(
-        request.SystemId, request.ProfileId);
+           return await _profileRoleRepository.GetAvailableRolesbyProfileIdAsync(
+                request.SystemId, request.ProfileId);
 
 
-            var dto = roles.Adapt<AvailableRolesByPerfilDto>();
            
-            return ResultResponse<AvailableRolesByPerfilDto>.Ok(dto);
         }
 
        

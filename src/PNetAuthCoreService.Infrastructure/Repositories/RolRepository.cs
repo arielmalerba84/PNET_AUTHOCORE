@@ -43,7 +43,7 @@ namespace PNetAuthCoreService.Infrastructure.Repositories
                 .ToListAsync();
         }
 
-        public IQueryable<RolDto> GetAllSystemQuery(string? name, DateTime? dateFrom, DateTime? dateTo)
+        public IQueryable<RolDto> GetAllRolQuery(string? name, DateTime? dateFrom, DateTime? dateTo, int? systemId)
         {
             var query = _dbSet.AsNoTracking().AsQueryable();
 
@@ -80,11 +80,7 @@ namespace PNetAuthCoreService.Infrastructure.Repositories
                     UpdateAt = s.UpdateAt,
             
                 });
-        }
 
-        public Task<IList<Rol>> GetActivosAsync()
-        {
-            throw new NotImplementedException();
         }
     }
 }

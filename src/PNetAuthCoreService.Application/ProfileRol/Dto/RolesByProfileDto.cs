@@ -9,7 +9,7 @@ namespace PNetAuthCoreService.Application.ProfileRol.Dto
 {
     public class RolesByProfileDto
     {
-        public PerfilResumenDto Perfil { get; set; } = new();
-      
+        public List<RolResumenDto> Roles { get; set; } = new();
+
     }
 }

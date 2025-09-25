@@ -6,9 +6,9 @@ using System.Text.RegularExpressions;
 
 namespace PNetAuthCoreService.Application.Security.Commands.CreateUser
 {
-    public class CreateUserCommandValidator : AbstractValidator<CreateUserCommand>
+    public class CreateUserSecmanCommandValidator : AbstractValidator<CreateUserSecmanCommand>
     {
-        public CreateUserCommandValidator(ISecmanApiClient secmanApiClient)
+        public CreateUserSecmanCommandValidator(ISecmanApiClient secmanApiClient)
         {
             var policies = secmanApiClient.GetPolicies().Result.Data;
 

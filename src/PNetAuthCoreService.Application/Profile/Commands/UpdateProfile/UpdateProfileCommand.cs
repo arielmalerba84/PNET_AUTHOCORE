@@ -21,6 +21,8 @@ namespace PNetAuthCoreService.Application.Profile.Commands.UpdateProfile
         public int Id { get; set; }
         public string Name { get; set; } = string.Empty;
         public string? Description { get; set; }
+
+        public string ProfileCode = "PRB";
         public DateTime DateFrom { get; set; } 
         public DateTime? DateTo { get; set; }  
         public int PNetSystemId { get; set; } 

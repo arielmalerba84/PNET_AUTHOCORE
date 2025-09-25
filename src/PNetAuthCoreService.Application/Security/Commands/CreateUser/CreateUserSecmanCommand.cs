@@ -11,7 +11,7 @@ using System.Threading.Tasks;
 
 namespace PNetAuthCoreService.Application.Security.Commands.CreateUser
 {
-    public record CreateUserCommand() : IRequest<ResultResponse<SecmanCreateUserResponseDto>>
+    public record CreateUserSecmanCommand() : IRequest<ResultResponse<SecmanCreateUserResponseDto>>
     {
        [JsonProperty("email")]
         public string email { get; init; } = string.Empty;
@@ -41,7 +41,7 @@ namespace PNetAuthCoreService.Application.Security.Commands.CreateUser
         public List<SecmanRol> roles { get; init; } = new();
     }
 
-    public class CreateUserCommandHandler : IRequestHandler<CreateUserCommand, ResultResponse<SecmanCreateUserResponseDto>>
+    public class CreateUserCommandHandler : IRequestHandler<CreateUserSecmanCommand, ResultResponse<SecmanCreateUserResponseDto>>
     {
         private readonly ISecmanApiClient _secmanApiClient;
 
@@ -50,7 +50,7 @@ namespace PNetAuthCoreService.Application.Security.Commands.CreateUser
             _secmanApiClient = secmanApiClient;
         }
 
-        public async Task<ResultResponse<SecmanCreateUserResponseDto>> Handle(CreateUserCommand command, CancellationToken cancellationToken)
+        public async Task<ResultResponse<SecmanCreateUserResponseDto>> Handle(CreateUserSecmanCommand command, CancellationToken cancellationToken)
         {
            return await  _secmanApiClient.CreateUser(command);
 

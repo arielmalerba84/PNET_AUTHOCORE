@@ -14,10 +14,10 @@ namespace PNetAuthCoreService.Application.Interfaces.Services
     {
      //   public Task CreateUserPnetSystemProfile(User user, CreateInternalUserCommand? intUser, CreateExternalUserCommand? extUser);
 
-        PNetAuthCoreService.Application.Security.Commands.CreateUser.CreateUserCommand CreateSecmanExtUserCommand(
+        PNetAuthCoreService.Application.Security.Commands.CreateUser.CreateUserSecmanCommand CreateSecmanExtUserCommand(
         CreateExternalUserCommand command, CancellationToken cancellationToken);
 
-        PNetAuthCoreService.Application.Security.Commands.CreateUser.CreateUserCommand CreateSecmanIntUserCommand(
+        PNetAuthCoreService.Application.Security.Commands.CreateUser.CreateUserSecmanCommand CreateSecmanIntUserCommand(
         CreateInternalUserCommand command,CancellationToken cancellationToken);
 
      //   User UserCreate(CreateInternalUserCommand? intUser, CreateExternalUserCommand? extUser, bool IsInternal);

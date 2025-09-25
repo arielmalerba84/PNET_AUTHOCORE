@@ -53,9 +53,9 @@ namespace PNetAuthCoreService.Infrastructure.Services
             _userPNetSystemProfileRepository = userPNetSystemProfileRepository;
         }
 
-        public Application.Security.Commands.CreateUser.CreateUserCommand CreateSecmanExtUserCommand(CreateExternalUserCommand command, CancellationToken cancellationToken)
+        public Application.Security.Commands.CreateUser.CreateUserSecmanCommand CreateSecmanExtUserCommand(CreateExternalUserCommand command, CancellationToken cancellationToken)
         {
-            var secmanCommand = new PNetAuthCoreService.Application.Security.Commands.CreateUser.CreateUserCommand
+            var secmanCommand = new PNetAuthCoreService.Application.Security.Commands.CreateUser.CreateUserSecmanCommand
             {
                 email = command.Request.Email,
                 fullname = string.Concat(command.Request.Name, " ", command.Request.LastName),
@@ -76,9 +76,9 @@ namespace PNetAuthCoreService.Infrastructure.Services
             return secmanCommand;
         }
 
-        public Application.Security.Commands.CreateUser.CreateUserCommand CreateSecmanIntUserCommand(CreateInternalUserCommand command,  CancellationToken cancellationToken)
+        public Application.Security.Commands.CreateUser.CreateUserSecmanCommand CreateSecmanIntUserCommand(CreateInternalUserCommand command,  CancellationToken cancellationToken)
         {
-            var secmanCommand = new PNetAuthCoreService.Application.Security.Commands.CreateUser.CreateUserCommand
+            var secmanCommand = new PNetAuthCoreService.Application.Security.Commands.CreateUser.CreateUserSecmanCommand
             {
                 email = command.Request.Email,
                 fullname = command.Request.Email.Split('@')[0],

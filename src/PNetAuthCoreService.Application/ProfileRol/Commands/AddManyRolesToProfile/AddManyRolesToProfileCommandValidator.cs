@@ -44,9 +44,9 @@ namespace PNetAuthCoreService.Application.ProfileRol.Commands.AddManyRolesToProf
                 {
                     var command = context.InstanceToValidate;
 
-                    var exists = await _profileRoleRepository.ExistsAsync(command.ProfileId, roleId);
-                    if (exists)
-                        context.AddFailure($"La combinación ProfileId + RoleId ({roleId}) ya existe.");
+                    //var exists = await _profileRoleRepository.ExistsAsync(command.ProfileId, roleId);
+                    //if (exists)
+                    //    context.AddFailure($"La combinación ProfileId + RoleId ({roleId}) ya existe.");
 
                     var rol = await _rolRepository.GetByIdAsync(roleId);
                     if (rol == null || rol.IsDeleted)

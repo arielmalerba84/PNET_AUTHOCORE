@@ -70,10 +70,10 @@ namespace PNetAuthCoreService.UnitTests.Controllers
             var paginated = new PaginatedList<PerfilDto>(perfiles, perfiles.Count, 1, 10);
 
             _mediatorMock
-                .Setup(m => m.Send(It.IsAny<GetActivosWithPaginationQuery>(), It.IsAny<CancellationToken>()))
+                .Setup(m => m.Send(It.IsAny<GetAllWithPaginationQuery>(), It.IsAny<CancellationToken>()))
                 .ReturnsAsync(paginated);
 
-            var query = new GetActivosWithPaginationQuery { PageNumber = 1, PageSize = 10 };
+            var query = new GetAllWithPaginationQuery { PageNumber = 1, PageSize = 10 };
 
             var result = await _controller.GetAllWithPagination(_mediatorMock.Object, query);
 

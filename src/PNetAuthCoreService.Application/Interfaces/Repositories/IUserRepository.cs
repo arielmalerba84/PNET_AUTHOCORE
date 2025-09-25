@@ -15,12 +15,12 @@ namespace PNetAuthCoreService.Application.Interfaces.Repositories
         IQueryable<User> GetUserQuery(bool asTracking = false);
         Task<IList<User>> GetByNameAsync(string name);
 
-
+        Task<User> AddUserWithRelationsAsync(User user);
         Task<bool> ExistsAsync(int userId);
 
         Task<IList<User>> GetExistingAsync(bool isDeleted);
 
-        Task<PaginatedList<UserDto>> GetByNameFilterAsync(string nameFilter, int userstateid, List<int>? perfilid, bool isInternal, int pageNumber, int pageSize, bool asTracking = false);
+        Task<PaginatedList<UserDto>> GetByNameFilterAsync(string? nameFilter, int? userstateid, List<int>? perfilid, bool? isInternal, int pageNumber, int pageSize, bool asTracking = false);
 
 
         Task<PaginatedList<UserDto>> GetPaginatedUsersAsync(string search, int pageNumber, int pageSize, bool asTracking);

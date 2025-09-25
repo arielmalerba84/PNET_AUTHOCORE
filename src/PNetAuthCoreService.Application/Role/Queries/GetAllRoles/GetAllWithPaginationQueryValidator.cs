@@ -6,9 +6,9 @@ using System.Threading.Tasks;
 
 namespace PNetAuthCoreService.Application.Role.Queries.GetAllRoles
 {
-    public class GetActivosWithPaginationQueryValidator :AbstractValidator<GetActivosWithPaginationQuery> 
+    public class GetAllWithPaginationQueryValidator :AbstractValidator<GetAllWithPaginationQuery> 
     {
-        public GetActivosWithPaginationQueryValidator()
+        public GetAllWithPaginationQueryValidator()
         {
             RuleFor(x => x.PageNumber)
                 .GreaterThanOrEqualTo(1).WithMessage("PageNumber debe ser mayor o igual a uno.");

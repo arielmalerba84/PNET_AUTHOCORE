@@ -53,7 +53,7 @@ namespace PNetauthCoreService.Application.UnitTests.Profile.Queries
 
 
 
-            var query = new PNetAuthCoreService.Application.Profile.Queries.GetAllPerfiles.GetActivosWithPaginationQuery
+            var query = new PNetAuthCoreService.Application.Profile.Queries.GetAllPerfiles.GetAllWithPaginationQuery
             {
                 PageNumber = 1,
                 PageSize = 2
