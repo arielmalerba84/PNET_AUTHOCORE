@@ -12,5 +12,4 @@ services:
       - PRIMARY_DB_CONNECTION=Server=172.31.28.232,1433;Database=AuthoCore;User Id=userautho;Password=ee$QbzF4;TrustServerCertificate=True;
     ports:
       - "9000:80"
-      - "9001:443"
     restart: unless-stopped
