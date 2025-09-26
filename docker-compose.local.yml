@@ -1,19 +1,15 @@
-version: '3.4'
+#version: "3.9"
 
 services:
-  authcore-api:
-    environment:
-      - ASPNETCORE_ENVIRONMENT=Development
-      - DOTNET_USE_POLLING_FILE_WATCHER=1
-      - DOTNET_RUNNING_IN_CONTAINER=true
-      - DOTNET_SYSTEM_GLOBALIZATION_INVARIANT=false
-      - ConnectionStrings__PrimaryDbConnection=Server=host.docker.internal,1433;Database=AuthoCore;User Id=userautho;Password=ee$QbzF4;TrustServerCertificate=True;
+  api:
     build:
       context: .
       dockerfile: pnet-authcore-service-be/src/PNetAuthCoreService.Api/Dockerfile
+    image: api-authocore
+    container_name: pnet-api-authocore
+    environment:
+      - DOTNET_RUNNING_IN_CONTAINER=true
+      - PRIMARY_DB_CONNECTION=Server=172.31.28.232,1433;Database=AuthoCore;User Id=userautho;Password=ee$QbzF4;TrustServerCertificate=True;
     ports:
-      - "8080:80"    # HTTP local
-      - "443:443"    # HTTPS local
-    volumes:
-      - .:/app                            # monta el código fuente local
-      - ./logs:/app/logs                  # opcional: logs en carpeta local
+      - "9000:80"
+    restart: unless-stopped

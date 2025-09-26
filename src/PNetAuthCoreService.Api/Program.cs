@@ -6,27 +6,50 @@ using Serilog;
 
 var builder = WebApplication.CreateBuilder(args);
 
-builder.Host.UseSerilog((context, configuration) =>
-    configuration.ReadFrom.Configuration(context.Configuration));
+// ------------------------
+// Serilog
+// ------------------------
+builder.Host.UseSerilog((context, config) =>
+    config.ReadFrom.Configuration(context.Configuration));
 
-builder.WebHost.ConfigureKestrel(serverOptions =>
+// ------------------------
+// Configuración Kestrel para Docker o Local
+// ------------------------
+if (Environment.GetEnvironmentVariable("DOTNET_RUNNING_IN_CONTAINER") == "true")
 {
-    serverOptions.Limits.MaxRequestHeadersTotalSize = 1048576;
-});
+    // Dentro de Docker escuchamo
+    builder.WebHost.ConfigureKestrel(options =>
+    {
+        options.ListenAnyIP(80); // HTTP
 
+    });
+}
 
+// ------------------------
+// Configuración appsettings y variables de entorno
+// ------------------------
+builder.Configuration
+    .AddJsonFile("appsettings.json", optional: false)
+    .AddJsonFile($"appsettings.{builder.Environment.EnvironmentName}.json", optional: true)
+    .AddEnvironmentVariables();
+
+// ------------------------
+// Servicios
+// ------------------------
 builder.Services.AddControllers();
+builder.Services.AddInfrastructureServices(builder.Configuration); // DB, repositorios
+builder.Services.AddWebServices(builder.Configuration); // JWT, Swagger, CORS, etc.
 
-builder.Services.AddApplicationServices();
-builder.Services.AddInfrastructureServices(builder.Configuration);
-builder.Services.AddWebServices(builder.Configuration);
-
+// ------------------------
+// Build app
+// ------------------------
 var app = builder.Build();
 
-// Configure the HTTP request pipeline.
+// ------------------------
+// Middleware / pipeline
+// ------------------------
 if (app.Environment.IsDevelopment())
 {
-    ////await app.InitialiseDatabaseAsync();
     app.UseDeveloperExceptionPage();
 }
 else
@@ -35,15 +58,40 @@ else
     app.UseHsts();
 }
 
-app.UseHealthChecks("/health");
-app.UseStaticFiles();
 app.UseRouting();
 app.UseCors("_configCors");
 app.UseMiddleware<ErrorHandlerMiddleware>();
-app.UseSwaggerWithVersion();
+
+// ------------------------
+// Swagger
+// ------------------------
+app.UseSwagger();
+app.UseSwaggerUI(c =>
+{
+    c.SwaggerEndpoint("/swagger/v1/swagger.json", "AuthCore API V1");
+
+    if (Environment.GetEnvironmentVariable("DOTNET_RUNNING_IN_CONTAINER") == "true")
+    {
+        // Docker: accesible desde http://localhost:9000
+        c.RoutePrefix = string.Empty;
+    }
+    else
+    {
+        // Local: accesible desde http://localhost:5000/swagger
+        c.RoutePrefix = "swagger";
+    }
+});
+
+// ------------------------
+// Autenticación y autorización
+// ------------------------
 app.UseAuthentication();
 app.UseAuthorization();
+
 app.MapControllers();
 app.UseSerilogRequestLogging();
 
+// ------------------------
+// Run
+// ------------------------
 app.Run();
