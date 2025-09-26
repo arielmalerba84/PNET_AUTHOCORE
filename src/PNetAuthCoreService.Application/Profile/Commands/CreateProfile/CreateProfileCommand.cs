@@ -3,6 +3,7 @@ using PNet.Framework.Aplication.Common.Exceptions;
 using PNet.Framework.Aplication.Common.Wrappers;
 using PNet.Framework.Aplication.Interfaces.Data;
 using PNetAuthCoreService.Application.Interfaces.Repositories;
+using PNetAuthCoreService.Application.Interfaces.Services;
 using PNetAuthCoreService.Application.Profile.Dto;
 using PNetAuthCoreService.Domain.Entities;
 using System;
@@ -20,7 +21,7 @@ namespace PNetAuthCoreService.Application.Profile.Commands.CreateProfile
 
         public string? Description { get; init; }
 
-        public string ProfileCode = "PRB";
+        public string ProfileCode {  get; init; }   = string.Empty ;
 
         public DateTime DateFrom { get; init; }
         public DateTime? DateTo { get; init; }
@@ -33,11 +34,13 @@ namespace PNetAuthCoreService.Application.Profile.Commands.CreateProfile
     {
         private readonly IPerfilRepository _perfilRepository;
         private readonly IUnitOfWork _unitOfWork;
+        private readonly IDateTimeHelper _dateTimeHelper;
 
-        public CreatePerfilCommandHandler(IPerfilRepository perfilRepository, IUnitOfWork unitOfWork)
+        public CreatePerfilCommandHandler(IPerfilRepository perfilRepository, IUnitOfWork unitOfWork, IDateTimeHelper dateTimeHelper)
         {
             _perfilRepository = perfilRepository;
             _unitOfWork = unitOfWork;
+            _dateTimeHelper = dateTimeHelper;
         }
 
         public async Task<ResultResponse<PerfilDto>> Handle(CreateProfileCommand command, CancellationToken cancellationToken)
@@ -47,6 +50,11 @@ namespace PNetAuthCoreService.Application.Profile.Commands.CreateProfile
             {
   
                 var perfilToAdd = command.Adapt<Perfil>();
+
+                // Normalizamos solo fecha
+                perfilToAdd.DateFrom = _dateTimeHelper.ToDateOnly(perfilToAdd.DateFrom);
+                perfilToAdd.DateTo = _dateTimeHelper.ToDateOnly(perfilToAdd.DateTo);
+                
                 await _perfilRepository.AddAsync(perfilToAdd);
                 await _unitOfWork.SaveChangesAsync();
       

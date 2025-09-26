@@ -47,7 +47,7 @@ namespace PNetAuthCoreService.Application.Users.Commands.CreateUser
 
         public async Task<ResultResponse<CreateUserExternalResponseDto>> Handle(CreateExternalUserWithRelationsCommand command, CancellationToken cancellationToken)
         {
-           var userSecman= await MapToUserSecman(command);
+            var userSecman= await MapToUserSecman(command);
             var secmanResponse = await _secmanApiClient.CreateUser(userSecman);
            
 
@@ -61,7 +61,7 @@ namespace PNetAuthCoreService.Application.Users.Commands.CreateUser
                     var UsedAddedDB = await _userRepository.AddUserWithRelationsAsync(user);
                     await _unitOfWork.CommitAsync();
 
-                    var response = MapToResponse(UsedAddedDB);
+                    var response = MapToResponse(UsedAddedDB,userSecman.password);
                     return ResultResponse<CreateUserExternalResponseDto>.Ok(response);
                 }
                 catch (Exception ex)
@@ -73,8 +73,9 @@ namespace PNetAuthCoreService.Application.Users.Commands.CreateUser
             };
 
 
-            return new ResultResponse<CreateUserExternalResponseDto>() { Data = null!,
-            Success = false, Errors =secmanResponse.Errors};
+            // Si SecMan falla => devolvemos 400
+            var errorDetail = string.Join(" | ", secmanResponse.Errors.Select(e => e.Description));
+            throw new RestApiException($"Error en registración: {errorDetail}");
 
         }
 
@@ -148,7 +149,7 @@ namespace PNetAuthCoreService.Application.Users.Commands.CreateUser
             };
         }
 
-        private CreateUserExternalResponseDto MapToResponse(User user)
+        private CreateUserExternalResponseDto MapToResponse(User user,string password)
         {
             return new CreateUserExternalResponseDto
             {
@@ -158,6 +159,7 @@ namespace PNetAuthCoreService.Application.Users.Commands.CreateUser
                 UserStateId = user.UserStatesId,
                 IsDeleted = user.IsDeleted,
                 IsInternal = user.IsInternal,
+                Password = password,
                 PNetSystemId = user.UserPNetSystems!.FirstOrDefault()?.PNetSystemId ?? 0,
                 Profiles = user.UserPNetSystems!
                     .SelectMany(ups => ups.UserPNetSystemProfiles!)

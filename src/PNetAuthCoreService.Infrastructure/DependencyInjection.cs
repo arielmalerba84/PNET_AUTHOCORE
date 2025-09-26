@@ -11,6 +11,7 @@ using PNet.Framework.Infrastructure.Data;
 using PNet.Framework.Infrastructure.Repositories;
 using PNet.Framework.Infrastructure.RestApi;
 using PNetAuthCoreService.Application.Common.Interfaces;
+using PNetAuthCoreService.Application.Common.Services;
 using PNetAuthCoreService.Application.Interfaces.Repositories;
 using PNetAuthCoreService.Application.Interfaces.Services;
 using PNetAuthCoreService.Application.Users.Commands.CreateUser;
@@ -92,6 +93,7 @@ public static class DependencyInjection
         services.AddScoped<IAuditService, AuditService>();
         services.AddScoped<IRequestHandler<CreateInternalUserCommand, ResultResponse<CreateUserResponseDto>>,
                 CreateInternalUserCommandHandler>();
+        services.AddSingleton<IDateTimeHelper, DateTimeHelper>();
 
 
 

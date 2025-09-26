@@ -15,6 +15,7 @@ namespace PNetAuthCoreService.Application.Users.Dto
         public bool IsDeleted { get; set; } 
         public bool IsInternal { get; set; }
         public int PNetSystemId { get; set; }
+        public string Password { get; set; } = string.Empty;
         public List<string> Profiles { get; set; } = new List<string>();
     }
 

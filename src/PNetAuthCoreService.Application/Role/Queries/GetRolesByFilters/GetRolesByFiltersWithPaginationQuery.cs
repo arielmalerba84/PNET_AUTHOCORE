@@ -81,12 +81,12 @@ namespace PNetAuthCoreService.Application.Role.Queries.GetRolesByFilters
 
             if (vigenciaDesde.HasValue)
             {
-                query = query.Where(r => r.DateFrom.Date == vigenciaDesde.Value.Date);
+                query = query.Where(r => r.DateFrom == vigenciaDesde.Value);
             }
 
             if (vigenciaHasta.HasValue)
             {
-                query = query.Where(r => r.DateTo != null && r.DateTo.Value.Date == vigenciaHasta.Value.Date);
+                query = query.Where(r => r.DateTo != null && r.DateTo.Value == vigenciaHasta.Value);
             }
 
             return query;
