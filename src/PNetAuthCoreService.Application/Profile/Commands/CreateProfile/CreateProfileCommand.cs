@@ -2,6 +2,7 @@
 using PNet.Framework.Aplication.Common.Exceptions;
 using PNet.Framework.Aplication.Common.Wrappers;
 using PNet.Framework.Aplication.Interfaces.Data;
+using PNet.Framework.Helpers.Utilities;
 using PNetAuthCoreService.Application.Interfaces.Repositories;
 using PNetAuthCoreService.Application.Interfaces.Services;
 using PNetAuthCoreService.Application.Profile.Dto;
@@ -23,6 +24,7 @@ namespace PNetAuthCoreService.Application.Profile.Commands.CreateProfile
 
         public string ProfileCode {  get; init; }   = string.Empty ;
 
+        public DateTime? CreatedAt { get; init; } = DateTime.UtcNow.ToArgentinaTime();
         public DateTime DateFrom { get; init; }
         public DateTime? DateTo { get; init; }
 

@@ -1,4 +1,6 @@
-﻿using PNet.Framework.Aplication.Common.Enums;
+﻿using Microsoft.Extensions.Configuration;
+using Microsoft.Extensions.Logging;
+using PNet.Framework.Aplication.Common.Enums;
 using PNet.Framework.Aplication.Common.Exceptions;
 using PNet.Framework.Aplication.Common.Wrappers;
 using PNet.Framework.Aplication.Interfaces.Data;
@@ -35,19 +37,38 @@ namespace PNetAuthCoreService.Application.Users.Commands.CreateUser
     public class CreateUserExternalWithRelationsCommandHandler : IRequestHandler<CreateExternalUserWithRelationsCommand, ResultResponse<CreateUserExternalResponseDto>>
     {
         private readonly IUserRepository _userRepository;
+        private readonly IPNetSystemRepository _pnetSystemRepository;    
         private readonly IUnitOfWork _unitOfWork;
         private readonly ISecmanApiClient _secmanApiClient;
+        private readonly IDateTimeHelper _dateTimeHelper;
+        private readonly ILogger<CreateUserExternalWithRelationsCommandHandler> _logger;
+        private readonly IConfiguration _configuration;
 
-        public CreateUserExternalWithRelationsCommandHandler(IUserRepository userRepository, IUnitOfWork unitOfWork, ISecmanApiClient secmanApiClient)
+
+        public CreateUserExternalWithRelationsCommandHandler(
+            IUserRepository userRepository,
+            IPNetSystemRepository pnetSystemRepository,
+            IUnitOfWork unitOfWork,
+            ISecmanApiClient secmanApiClient,
+            IDateTimeHelper dateTimeHelper,
+            ILogger<CreateUserExternalWithRelationsCommandHandler> logger,
+            IConfiguration configuration)
+
         {
             _userRepository = userRepository;
+            _pnetSystemRepository = pnetSystemRepository;
             _unitOfWork = unitOfWork;
             _secmanApiClient = secmanApiClient;
+            _dateTimeHelper = dateTimeHelper;
+            _logger = logger;
+            _configuration = configuration;
         }
 
         public async Task<ResultResponse<CreateUserExternalResponseDto>> Handle(CreateExternalUserWithRelationsCommand command, CancellationToken cancellationToken)
         {
             var userSecman= await MapToUserSecman(command);
+            _logger.LogInformation("Llamando a Secman con SystemId {SystemId} y ApiKey {ApiKey}", command.PNetSystemId, userSecman.SystemXApiKey);
+
             var secmanResponse = await _secmanApiClient.CreateUser(userSecman);
            
 
@@ -82,11 +103,33 @@ namespace PNetAuthCoreService.Application.Users.Commands.CreateUser
         private async Task<CreateUserSecmanCommand> MapToUserSecman(CreateExternalUserWithRelationsCommand request) 
         {
            var generatePassword = await _secmanApiClient.GeneratePasswordAsync();
+            var system = await _pnetSystemRepository.GetByIdAsync(request.PNetSystemId);
+            var apiKeyFromDB = system!.SystemXApiKey.Trim();
+
+
+            // Key desde appsettings
+            var keyFromSettings = _configuration["Secman:ApiKey"];
+
+            // Comparación byte a byte
+            bool identical = apiKeyFromDB.Length == keyFromSettings!.Length &&
+                             apiKeyFromDB.Zip(keyFromSettings, (a, b) => a == b).All(x => x);
+
+            Console.WriteLine($"Keys identical: {identical}");
+
+            // Para ver diferencias más claras
+            for (int i = 0; i < Math.Min(apiKeyFromDB.Length, keyFromSettings.Length); i++)
+            {
+                if (apiKeyFromDB[i] != keyFromSettings[i])
+                    Console.WriteLine($"Diferencia en posición {i}: DB='{apiKeyFromDB[i]}', Settings='{keyFromSettings[i]}'");
+            }
+
+
             return new CreateUserSecmanCommand
             {
                 email = request.Email,
                 fullname = request.FullName,
                 password = generatePassword.Data.Password,
+                SystemXApiKey = apiKeyFromDB,
                 status_id = 2,
                 organization_id = 1,
                 comment = "",
@@ -136,8 +179,8 @@ namespace PNetAuthCoreService.Application.Users.Commands.CreateUser
                         .Select(profileId => new UserPNetSystemProfile
                         {
                             ProfileId = profileId,
-                            DateFrom = request.DateFrom.ToArgentinaTime(),
-                            DateTo = request.DateTo.ToArgentinaTime(),  
+                            DateFrom =_dateTimeHelper.ToDateOnly(request.DateFrom),
+                            DateTo = _dateTimeHelper.ToDateOnly(request.DateTo),  
                             AssignmentDate = DateTime.UtcNow.ToArgentinaTime(),
                             IsDeleted= false ,
 

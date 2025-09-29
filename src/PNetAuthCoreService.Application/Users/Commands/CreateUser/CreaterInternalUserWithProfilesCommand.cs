@@ -2,6 +2,7 @@
 using PNet.Framework.Aplication.Common.Wrappers;
 using PNet.Framework.Aplication.Interfaces.Data;
 using PNet.Framework.Helpers.Utilities;
+using PNetAuthCoreService.Application.Common.Services;
 using PNetAuthCoreService.Application.Interfaces.Repositories;
 using PNetAuthCoreService.Application.Interfaces.Services;
 using PNetAuthCoreService.Application.Security.Commands.CreateUser;
@@ -33,12 +34,20 @@ namespace PNetAuthCoreService.Application.Users.Commands.CreateUser
         private readonly IUserRepository _userRepository;
         private readonly IUnitOfWork _unitOfWork;
         private readonly ISecmanApiClient _secmanApiClient;
+        private readonly IDateTimeHelper _dateTimeHelper;
+        private readonly IPNetSystemRepository _pnetSystemRepository;
 
-        public CreaterInternalUserWithProfilesCommandHandler(IUserRepository userRepository, IUnitOfWork unitOfWork, ISecmanApiClient secmanApiClient)
+        public CreaterInternalUserWithProfilesCommandHandler(IUserRepository userRepository, 
+                                                             IUnitOfWork unitOfWork,
+                                                             ISecmanApiClient secmanApiClient, 
+                                                             IPNetSystemRepository pNetSystemRepository,
+                                                             IDateTimeHelper dateTimeHelper)
         {
             _userRepository = userRepository;
             _unitOfWork = unitOfWork;
             _secmanApiClient = secmanApiClient;
+            _dateTimeHelper = dateTimeHelper;
+            _pnetSystemRepository = pNetSystemRepository;
         }
 
         public async Task<ResultResponse<CreateInternalUserResponseDto>> Handle(CreateInternalUserWithProfilesCommand command, CancellationToken cancellationToken)
@@ -83,11 +92,13 @@ namespace PNetAuthCoreService.Application.Users.Commands.CreateUser
         private async Task<CreateUserSecmanCommand> MapToUserSecman(CreateInternalUserWithProfilesCommand request)
         {
             var generatePassword = await _secmanApiClient.GeneratePasswordAsync();
+            var system = await _pnetSystemRepository.GetByIdAsync(request.PNetSystemId);
             return new CreateUserSecmanCommand
             {
                 email = request.Email,
                 fullname = "",
                 password = generatePassword.Data.Password,
+                SystemXApiKey = system!.SystemXApiKey.Trim(),
                 status_id = 2,
                 organization_id = 1,
                 comment = "",
@@ -137,9 +148,9 @@ namespace PNetAuthCoreService.Application.Users.Commands.CreateUser
                         .Select(profileId => new UserPNetSystemProfile
                         {
                             ProfileId = profileId,
-                            DateFrom = request.DateFrom.ToArgentinaTime(),
-                            DateTo = request.DateTo.ToArgentinaTime(),
-                            AssignmentDate = DateTime.UtcNow.ToArgentinaTime(),
+                            DateFrom = _dateTimeHelper.ToDateOnly(request.DateFrom), // solo fecha
+                            DateTo = _dateTimeHelper.ToDateOnly(request.DateTo),     // solo fecha
+                            AssignmentDate = DateTime.UtcNow.ToArgentinaTime(),       // mantiene hora real
                             IsDeleted= false ,
 
                         })

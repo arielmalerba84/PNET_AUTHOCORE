@@ -1,4 +1,5 @@
-﻿using Microsoft.Extensions.Options;
+﻿using Microsoft.Extensions.Logging;
+using Microsoft.Extensions.Options;
 using Newtonsoft.Json;
 using PNet.Framework.Aplication.Common.Enums;
 using PNet.Framework.Aplication.Common.Wrappers;
@@ -16,6 +17,9 @@ using PNetAuthCoreService.Application.Security.Dto;
 using PNetAuthCoreService.Infrastructure.Data.Configurations.Settings;
 using RestSharp;
 using System.Collections.Generic;
+using System.Net.Http;
+using System.Net.Http.Json;
+using System.Text.Json;
 using System.Threading.Tasks;
 using static System.Runtime.InteropServices.JavaScript.JSType;
 using Error = PNet.Framework.Aplication.Common.Wrappers.Error;
@@ -26,11 +30,16 @@ namespace PNetAuthCoreService.Infrastructure.Services
     {
         private readonly IClientRestApi _clientRestApi;
         private readonly SecmanSettings _settings;
+        private readonly ILogger<SecmanApiClient> _logger;
 
-        public SecmanApiClient(IClientRestApi clientRestApi, IOptions<SecmanSettings> options)
+
+        public SecmanApiClient(IClientRestApi clientRestApi, 
+                               IOptions<SecmanSettings> options,
+                                ILogger<SecmanApiClient> logger)
         {
             _clientRestApi = clientRestApi;
             _settings = options.Value;
+            _logger = logger;
         }
 
         public async Task<ResultResponse<GeneratePasswordDto>> GeneratePasswordAsync()
@@ -153,25 +162,61 @@ namespace PNetAuthCoreService.Infrastructure.Services
 
         }
 
+        //public async Task<ResultResponse<SecmanCreateUserResponseDto>> CreateUser(CreateUserSecmanCommand user)
+        //{
+        //    var url = $"{_settings.BaseUrl}/api/v1/application/users/new";
+
+        //    //var parameters = new Dictionary<string, object>
+        //    //{
+        //    //    { "x-api-key", _settings.ApiKey }
+        //    //};
+
+        //    var parameters = new Dictionary<string, object>
+        //    {
+        //        { "x-api-key", user.SystemXApiKey }
+        //    };
+
+        //    // Usando el wrapper genérico SecmanApiResponse<T>
+        //    var apiResponse = await _clientRestApi.PostAsync<SecmanApiResponse<SecmanCreateUserResponseDto>>(
+        //        url,
+        //        body: user,
+        //        parameters: parameters,
+        //        urlSegmentType: false
+        //    );
+
+        //    return ResultResponse<SecmanCreateUserResponseDto>.Ok(apiResponse.data!);
+        //}
+
         public async Task<ResultResponse<SecmanCreateUserResponseDto>> CreateUser(CreateUserSecmanCommand user)
         {
             var url = $"{_settings.BaseUrl}/api/v1/application/users/new";
 
             var parameters = new Dictionary<string, object>
-    {
-        { "x-api-key", _settings.ApiKey }
-    };
+                {
+                    { "x-api-key", user.SystemXApiKey }
+                };
 
-            // Usando el wrapper genérico SecmanApiResponse<T>
-            var apiResponse = await _clientRestApi.PostAsync<SecmanApiResponse<SecmanCreateUserResponseDto>>(
-                url,
-                body: user,
-                parameters: parameters,
-                urlSegmentType: false
-            );
+            try
+            {
+                var apiResponse = await _clientRestApi.PostAsync<SecmanApiResponse<SecmanCreateUserResponseDto>>(
+                    url,
+                    body: user,
+                    parameters: parameters,
+                    urlSegmentType: false
+                );
 
-            return ResultResponse<SecmanCreateUserResponseDto>.Ok(apiResponse.data!);
+                return ResultResponse<SecmanCreateUserResponseDto>.Ok(apiResponse.data!);
+            }
+            catch (Exception ex)
+            {
+                _logger.LogError(ex, "Error al crear usuario en Secman");
+                return ResultResponse<SecmanCreateUserResponseDto>.Failure(
+                    new Error(ErrorCodeResponse.Exception, $"Error inesperado: {ex.Message}")
+                );
+            }
         }
+
+
 
         public async Task<ResultResponse<DeleteUserResponseDto>> DeleteUserAsync(DeleteUserCommand command)
         {

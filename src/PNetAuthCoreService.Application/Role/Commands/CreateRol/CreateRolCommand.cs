@@ -25,6 +25,7 @@ namespace PNetAuthCoreService.Application.Role.Commands.CreateRol
         public string Description { get; init; } = string.Empty;
         public int PNetSystemId { get; init; }
         public string Code { get; set; } = string.Empty;    
+        public DateTime CreatedAt { get; set; } = DateTime.UtcNow.ToArgentinaTime();    
         public DateTime DateFrom { get; init; } = DateTime.UtcNow.ToArgentinaTime();
         public DateTime? DateTo { get; init; } = null;
 
