@@ -1,7 +1,9 @@
 ﻿using Microsoft.AspNetCore.Http;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.EntityFrameworkCore.Metadata.Internal;
 using PNet.Framework.Domain.Common;
 using PNet.Framework.Infrastructure.Data;
+using PNetAuthCoreService.Application.Common.Audit;
 using PNetAuthCoreService.Domain.Entities;
 using PNetAuthCoreService.Infrastructure.Data.Configurations;
 using System.Text.Json;
@@ -94,6 +96,10 @@ namespace PNetAuthCoreService.Infrastructure.Data
                 if (entry.Entity is AuditLog || entry.State == EntityState.Detached || entry.State == EntityState.Unchanged)
                     continue;
 
+
+                var tableName = entry.Metadata.GetTableName()!;
+                var auditCode = AuditCodes.GetCode(tableName);
+
                 var audit = new AuditLog
                 {
                     TableName = entry.Metadata.GetTableName()!,
@@ -101,7 +107,7 @@ namespace PNetAuthCoreService.Infrastructure.Data
                     Operation = entry.State.ToString(),
                     OperationDate = DateTime.UtcNow,
                     TransactionID = _transactionId,
-                    Code = entityType.Name
+                    Code = AuditCodes.GetCode(tableName)!//entityType.Name
                 };
 
                 //Asignar RecordId siempre, para Added/Modified/Deleted
