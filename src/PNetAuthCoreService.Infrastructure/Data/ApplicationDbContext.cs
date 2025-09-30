@@ -61,9 +61,16 @@ namespace PNetAuthCoreService.Infrastructure.Data
             // Actualizamos RecordId de las auditorías para entidades Added
             foreach (var audit in auditEntries.Where(a => a.Operation == "Added"))
             {
+                //var entry = ChangeTracker.Entries()
+                //    .FirstOrDefault(e => e.Entity.GetType().Name == audit.Code &&
+                //                         e.State != EntityState.Detached);
                 var entry = ChangeTracker.Entries()
-                    .FirstOrDefault(e => e.Entity.GetType().Name == audit.Code &&
-                                         e.State != EntityState.Detached);
+           .FirstOrDefault(e =>
+           {
+               var entityTableName = e.Metadata.GetTableName();
+               var codeFromTable = AuditCodes.GetCode(entityTableName!);
+               return codeFromTable == audit.Code && e.State != EntityState.Detached;
+           });
 
                 if (entry != null)
                 {
@@ -113,19 +120,6 @@ namespace PNetAuthCoreService.Infrastructure.Data
                 //Asignar RecordId siempre, para Added/Modified/Deleted
                 var pk = entry.Properties.First(p => p.Metadata.IsPrimaryKey());
                   audit.RecordId = Convert.ToInt32(pk.CurrentValue ?? pk.OriginalValue);
-
-                // Para entidades Added, no usar el ID temporal
-                //if (entry.State == EntityState.Added)
-                //{
-                //    // En lugar de usar el ID temporal, marcar para procesar después del save
-                //    audit.RecordId = 0; // O usar un valor placeholder
-                //                        // Guardaremos el ID real en un paso posterior
-                //}
-                //else
-                //{
-                //    // Para Modified y Deleted, el ID ya es real
-                //    audit.RecordId = (int)(pk.CurrentValue ?? pk.OriginalValue ?? 0);
-                //}
 
 
 
