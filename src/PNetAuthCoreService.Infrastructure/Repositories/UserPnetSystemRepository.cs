@@ -27,10 +27,6 @@ namespace PNetAuthCoreService.Infrastructure.Repositories
       
            public async Task<IList<PNetSystem>> GetActiveSystemsByUserIdAsync(int userId)
         {
-            //Solucion parcial harcodeada hasta que este esten los nombres validos confirmados
-          
-            var validProfiles = new[] { "Admin", "Root", "Perfil Admin", "Root" };
-
 
             // Obtener los perfiles activos del usuario
             var systems = await _contextDB.UsersPNetSystemProfiles
@@ -45,8 +41,8 @@ namespace PNetAuthCoreService.Infrastructure.Repositories
                     !usp.UserPNetSystem.PNetSystem.IsDeleted &&
                     usp.UserPNetSystem.PNetSystem.IsEnabled &&
                     usp.UserPNetSystem.UserId == userId &&
-                    usp.Perfil != null &&
-                    validProfiles.Contains(usp.Perfil.Name)
+                    usp.Perfil != null 
+                   
                 )
                 .Select(usp => usp.UserPNetSystem!.PNetSystem!)
                 .ToListAsync();
