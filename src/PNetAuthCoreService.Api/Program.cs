@@ -37,6 +37,7 @@ builder.Configuration
 // Servicios
 // ------------------------
 builder.Services.AddControllers();
+builder.Services.AddApplicationServices();
 builder.Services.AddInfrastructureServices(builder.Configuration); // DB, repositorios
 builder.Services.AddWebServices(builder.Configuration); // JWT, Swagger, CORS, etc.
 
