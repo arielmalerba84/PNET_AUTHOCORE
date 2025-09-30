@@ -112,7 +112,22 @@ namespace PNetAuthCoreService.Infrastructure.Data
 
                 //Asignar RecordId siempre, para Added/Modified/Deleted
                 var pk = entry.Properties.First(p => p.Metadata.IsPrimaryKey());
-                audit.RecordId = Convert.ToInt32(pk.CurrentValue ?? pk.OriginalValue);
+                  audit.RecordId = Convert.ToInt32(pk.CurrentValue ?? pk.OriginalValue);
+
+                // Para entidades Added, no usar el ID temporal
+                //if (entry.State == EntityState.Added)
+                //{
+                //    // En lugar de usar el ID temporal, marcar para procesar después del save
+                //    audit.RecordId = 0; // O usar un valor placeholder
+                //                        // Guardaremos el ID real en un paso posterior
+                //}
+                //else
+                //{
+                //    // Para Modified y Deleted, el ID ya es real
+                //    audit.RecordId = (int)(pk.CurrentValue ?? pk.OriginalValue ?? 0);
+                //}
+
+
 
                 switch (entry.State)
                 {
