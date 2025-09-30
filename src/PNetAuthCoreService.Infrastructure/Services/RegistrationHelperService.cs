@@ -98,7 +98,10 @@ namespace PNetAuthCoreService.Infrastructure.Services
         }
         public User UserCreate(IUserCreationData userData)
         {
-            string username = userData.Email.Split('@')[0];
+            // string username = userData.Email.Split('@')[0];
+            string username = userData.IsInternal ?
+        userData.Email.Split('@')[0] :  // Para internos: parte antes del @
+        userData.Email;                  // Para externos: email completo
             string fullname = userData.IsInternal ?
                 userData.Email.Split('@')[0] :
                 $"{((IExternalUserCreationData)userData).Name} {((IExternalUserCreationData)userData).LastName}";
@@ -110,7 +113,7 @@ namespace PNetAuthCoreService.Infrastructure.Services
                 FullName = fullname,
                 IsInternal = userData.IsInternal,
                 UserStatesId = Int32.Parse(SecmanUserStates.Active), // Activo
-                CreatedAt = DateTime.UtcNow,
+                CreatedAt = DateTime.UtcNow.ToArgentinaTime(),
                 UpdateAt = null,
                 IsRoot = false,
                 IsDeleted = false
@@ -208,9 +211,6 @@ namespace PNetAuthCoreService.Infrastructure.Services
                     };
                 }
 
-                string a = SecmanUserStates.GetStatusDescription(SecmanUserStates.Active);
-                string b = SecmanUserStates.GetStatusDescription("Inactive");
-                string c = SecmanUserStates.GetStatusDescription("Activo");
 
                 if (secmanUser.status != SecmanUserStates.GetStatusDescription(SecmanUserStates.Active) &&
                     secmanUser.status != SecmanUserStates.GetStatusDescription(SecmanUserStates.Inactive))
