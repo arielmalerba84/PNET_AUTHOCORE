@@ -91,9 +91,10 @@ public static class DependencyInjection
         services.AddScoped<IRegistrationHelperService, RegistrationHelperService>();
         services.AddScoped<IAuditService, AuditService>();
         services.AddScoped<IApiKeyService, ApiKeyService>();
-        services.AddScoped<IRequestHandler<CreateInternalUserCommand, ResultResponse<CreateUserResponseDto>>,
-                CreateInternalUserCommandHandler>();
-
+        //services.AddScoped<IRequestHandler<CreateInternalUserCommand, ResultResponse<CreateUserResponseDto>>,
+        //        CreateInternalUserCommandHandler>();
+        //services.AddScoped<IRequestHandler<CreateExternalUserCommand, ResultResponse<CreateUserResponseDto>>,
+        //      CreateExternalUserCommandHandler>();
 
 
 

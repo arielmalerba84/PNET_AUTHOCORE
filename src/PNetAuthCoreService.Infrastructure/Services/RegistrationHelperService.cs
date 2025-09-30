@@ -208,18 +208,22 @@ namespace PNetAuthCoreService.Infrastructure.Services
                     };
                 }
 
-                if (secmanUser.status != SecmanUserStates.Active &&
-                    secmanUser.status != SecmanUserStates.Inactive)
+                string a = SecmanUserStates.GetStatusDescription(SecmanUserStates.Active);
+                string b = SecmanUserStates.GetStatusDescription("Inactive");
+                string c = SecmanUserStates.GetStatusDescription("Activo");
+
+                if (secmanUser.status != SecmanUserStates.GetStatusDescription(SecmanUserStates.Active) &&
+                    secmanUser.status != SecmanUserStates.GetStatusDescription(SecmanUserStates.Inactive))
                 {
                     return new SecmanUserVerificationResult
                     {
                         Action = SecmanUserAction.InvalidState,
                         User = secmanUser,
-                        ErrorMessage = $"Usuario existe en Secman con estado inválido: {secmanUser.status}"
+                        ErrorMessage = $"Usuario existe en Secman con estado: {secmanUser.status}"
                     };
                 }
 
-                if (secmanUser.status == SecmanUserStates.Active)
+                if (secmanUser.status == SecmanUserStates.GetStatusDescription(SecmanUserStates.Active))
                 {
                     return new SecmanUserVerificationResult
                     {
@@ -233,7 +237,7 @@ namespace PNetAuthCoreService.Infrastructure.Services
                 {
                     Action = SecmanUserAction.InvalidState,
                     User = secmanUser,
-                    ErrorMessage = $"Usuario existe en Secman con estado inactivo: {secmanUser.status}"
+                    ErrorMessage = $"Usuario existe en Secman con estado: {secmanUser.status}"
                 };
             }
             catch (Exception ex)

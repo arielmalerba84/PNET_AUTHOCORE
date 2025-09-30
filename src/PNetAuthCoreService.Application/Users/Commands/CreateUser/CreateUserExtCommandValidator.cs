@@ -16,7 +16,7 @@ using System.Threading.Tasks;
 namespace PNetAuthCoreService.Application.Users.Commands.CreateUser
 {
     public class CreateUserExtCommandValidator : AbstractValidator<CreateExternalUserCommand>
-    {
+    {                                                              
 
         private readonly IRegistrationService _registrationService;
     
