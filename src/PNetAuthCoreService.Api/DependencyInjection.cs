@@ -107,7 +107,7 @@ public static class DependencyInjection
             options.DefaultAuthenticateScheme = JwtBearerDefaults.AuthenticationScheme;
             options.DefaultAuthenticateScheme = JwtBearerDefaults.AuthenticationScheme;
         })
-            .AddJwtBearer(options => 
+            .AddJwtBearer(options =>
             {
                 options.TokenValidationParameters = new TokenValidationParameters
                 {
@@ -117,7 +117,7 @@ public static class DependencyInjection
                     ValidateIssuerSigningKey = true,
 
                     ValidIssuer = jwtSettings.Issuer,
-                    ValidAudience = jwtSettings.Audience,   
+                    ValidAudience = jwtSettings.Audience,
                     IssuerSigningKey = new SymmetricSecurityKey(key),
                     ClockSkew = TimeSpan.Zero // no da tolerancia en expiración
                 };

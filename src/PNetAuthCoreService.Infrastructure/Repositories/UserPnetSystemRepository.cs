@@ -53,7 +53,7 @@ namespace PNetAuthCoreService.Infrastructure.Repositories
 
         public async Task<List<string>> GetUserRoleCodesAsync(int userId, int PntSystemId)
         {
-            // Traés la hora actual en Argentina
+        
             var nowArgentina = DateTime.UtcNow.ToArgentinaTime();
 
             var rolesCodes = await _contextDB.UsersPNetSystemProfiles

@@ -107,23 +107,6 @@ namespace PNetAuthCoreService.Application.Users.Commands.CreateUser
             var apiKeyFromDB = system!.SystemXApiKey.Trim();
 
 
-            // Key desde appsettings
-            var keyFromSettings = _configuration["Secman:ApiKey"];
-
-            // Comparación byte a byte
-            bool identical = apiKeyFromDB.Length == keyFromSettings!.Length &&
-                             apiKeyFromDB.Zip(keyFromSettings, (a, b) => a == b).All(x => x);
-
-            Console.WriteLine($"Keys identical: {identical}");
-
-            // Para ver diferencias más claras
-            for (int i = 0; i < Math.Min(apiKeyFromDB.Length, keyFromSettings.Length); i++)
-            {
-                if (apiKeyFromDB[i] != keyFromSettings[i])
-                    Console.WriteLine($"Diferencia en posición {i}: DB='{apiKeyFromDB[i]}', Settings='{keyFromSettings[i]}'");
-            }
-
-
             return new CreateUserSecmanCommand
             {
                 email = request.Email,
