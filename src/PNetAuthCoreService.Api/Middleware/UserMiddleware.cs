@@ -12,7 +12,7 @@
         public async Task InvokeAsync(HttpContext context)
         {
             // Verificar si el header con el email está presente
-            if (context.Request.Headers.TryGetValue("User-Email", out var emailHeader))
+            if (context.Request.Headers.TryGetValue("X-User-Email", out var emailHeader))
             {
                 // Guardar el email en Items para que esté disponible en el request
                 context.Items["UserEmail"] = emailHeader.ToString();
