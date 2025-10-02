@@ -1,78 +1,83 @@
-﻿using PNet.Framework.Helpers.Utilities;
+﻿using FluentValidation;
+using PNet.Framework.Helpers.Utilities;
 using PNetAuthCoreService.Application.Interfaces.Repositories;
+using PNetAuthCoreService.Domain.Entities;
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using System.Text;
+using System.Threading;
 using System.Threading.Tasks;
 
 namespace PNetAuthCoreService.Application.Profile.Commands.CreateProfile
 {
-    public class CreateProfileCommandValidator : AbstractValidator<CreateProfileCommand>    
+    public class CreateProfileCommandValidator : AbstractValidator<CreateProfileCommand>
     {
         private readonly IPerfilRepository _perfilRepository;
-        private readonly IPNetSystemRepository _pnetSystemRepository;
+        private readonly IRolRepository _rolRepository;
 
-        public CreateProfileCommandValidator(IPerfilRepository perfilRepository, IPNetSystemRepository pnetSystemRepository)
+        public CreateProfileCommandValidator(
+            IPerfilRepository perfilRepository,
+            IRolRepository rolRepository)
         {
             _perfilRepository = perfilRepository;
-            _pnetSystemRepository = pnetSystemRepository;
+            _rolRepository = rolRepository;
 
-            //Name
+            // Validación básica del perfil
             RuleFor(x => x.Name)
-               .NotEmpty().WithMessage("El campo Name es obligatorio.")
-               .MaximumLength(100).WithMessage("El campo Name no debe superar los 100 caracteres.")
-               .MustAsync(async (command, name, cancellation) =>
-               {
-                   var existingPerfil = await _perfilRepository.GetOneAsync(r => r.Name.ToLower() == name.ToLower());
-                   return existingPerfil == null;
-               })
-                 .WithMessage("Ya existe un perfil con ese nombre.");
+                .NotEmpty().WithMessage("El campo Name es obligatorio.")
+                .MaximumLength(100).WithMessage("El campo Name no debe superar los 100 caracteres.");
 
-
-            //Description
-            RuleFor(x => x.Description)
-                .NotEmpty().WithMessage("El campo Description es obligatorio.")
-                .MaximumLength(100).WithMessage("El campo Description no debe superar los 100 caracteres.");
-
-            //Code
             RuleFor(x => x.ProfileCode)
-            .NotEmpty().WithMessage("El campo Code es obligatorio.")
-            .MaximumLength(6).WithMessage("El campo Code no debe superar los 6 caracteres.");
+                .NotEmpty().WithMessage("El campo Code es obligatorio.")
+                .MaximumLength(6).WithMessage("El campo Code no debe superar los 6 caracteres.");
 
-            //SytemId
             RuleFor(x => x.PNetSystemId)
-                 .GreaterThan(0).WithMessage("El PNetSystemId debe ser mayor a cero.")
-                 .MustAsync(async (systemId, cancellation) =>
-                 {
-                     return await _pnetSystemRepository.ExistsAsync(systemId);
-                 })
-                 .WithMessage("El SystemId proporcionado no existe en la base de datos.");
+                .GreaterThan(0).WithMessage("El PNetSystemId debe ser mayor a cero.");
 
-
-            //DateFrom
             RuleFor(x => x.DateFrom)
-                .Cascade(CascadeMode.Stop)
-                .NotNull().WithMessage("El campo DateFrom es obligatorio.")
+                .NotEmpty().WithMessage("El campo DateFrom es obligatorio.")
                 .Must(date => date != default(DateTime))
-                    .WithMessage("El campo DateFrom no puede ser la fecha por defecto.");
+                .WithMessage("El campo DateFrom no puede ser la fecha por defecto.");
 
-            // DateTo
             RuleFor(x => x.DateTo)
-                .Cascade(CascadeMode.Stop)
-                .NotNull().WithMessage("El campo DateTo es obligatorio.")
+                .NotEmpty().WithMessage("El campo DateTo es obligatorio.")
                 .Must(date => date != default(DateTime))
-                    .WithMessage("El campo DateTo no puede ser la fecha por defecto.")
+                .WithMessage("El campo DateTo no puede ser la fecha por defecto.")
                 .GreaterThanOrEqualTo(DateTime.UtcNow.ToArgentinaTime().Date)
-                    .WithMessage($"El campo DateTo debe ser mayor o igual a la fecha actual {DateTime.UtcNow.ToArgentinaTime():dd/MM/yyyy}");
+                .WithMessage("El campo DateTo debe ser mayor o igual a la fecha actual.");
 
-            // Relación DateFrom < DateTo
             RuleFor(x => x)
                 .Must(x => x.DateTo != null && x.DateFrom < x.DateTo)
                 .WithMessage("El campo DateFrom debe ser menor que DateTo.");
 
-        }
+            // Validación de roles
+            RuleFor(x => x.RoleIds)
+                .NotEmpty().WithMessage("Debe asignarse al menos un rol al crear el perfil.")
+                .Must(list => list.Distinct().Count() == list.Count)
+                .WithMessage("No se permiten RoleId duplicados dentro del mismo request.");
 
-        
+            RuleForEach(x => x.RoleIds)
+                .GreaterThan(0).WithMessage("RoleId debe ser mayor que 0.");
+
+            // Validaciones complejas de roles: existencia y sistema
+            RuleFor(x => x)
+                .CustomAsync(async (command, context, cancellation) =>
+                {
+                    foreach (var roleId in command.RoleIds.Distinct())
+                    {
+                        var rol = await _rolRepository.GetByIdAsync(roleId);
+                        if (rol == null || rol.IsDeleted)
+                        {
+                            context.AddFailure($"El rol {roleId} no existe o está eliminado.");
+                            continue;
+                        }
+
+                        if (rol.PNetSystemId != command.PNetSystemId)
+                        {
+                            context.AddFailure($"El rol {roleId} no pertenece al mismo sistema que el perfil.");
+                        }
+                    }
+                });
+        }
     }
 }

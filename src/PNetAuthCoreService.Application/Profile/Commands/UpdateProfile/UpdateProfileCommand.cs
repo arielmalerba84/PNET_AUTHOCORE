@@ -23,7 +23,7 @@ namespace PNetAuthCoreService.Application.Profile.Commands.UpdateProfile
         public string Name { get; set; } = string.Empty;
         public string? Description { get; set; }
 
-        public string ProfileCode = "PRB";
+        public string ProfileCode { get; set; } = string.Empty;
         public DateTime DateFrom { get; set; } 
         public DateTime? DateTo { get; set; }  
         public int PNetSystemId { get; set; } 

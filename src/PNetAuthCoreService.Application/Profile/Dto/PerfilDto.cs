@@ -14,6 +14,7 @@ namespace PNetAuthCoreService.Application.Profile.Dto
 
         public string? Description { get; set; }
 
+        public string ProfileCode { get; set; } = string.Empty;
         public DateTime DateFrom { get; set; }   
         public DateTime? DateTo { get; set; }    
 

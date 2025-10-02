@@ -24,11 +24,13 @@ namespace PNetAuthCoreService.Application.Profile.Commands.CreateProfile
 
         public string ProfileCode {  get; init; }   = string.Empty ;
 
-        public DateTime? CreatedAt { get; init; } = DateTime.UtcNow.ToArgentinaTime();
+        public DateTime? CreatedAt { get; init; } 
         public DateTime DateFrom { get; init; }
         public DateTime? DateTo { get; init; }
-
         public int PNetSystemId { get; init; }
+
+        // Lista de roles a asignar al crear el perfil
+        public List<int> RoleIds { get; init; } = new();
 
     }
 
@@ -37,31 +39,51 @@ namespace PNetAuthCoreService.Application.Profile.Commands.CreateProfile
         private readonly IPerfilRepository _perfilRepository;
         private readonly IUnitOfWork _unitOfWork;
         private readonly IDateTimeHelper _dateTimeHelper;
+        private readonly IProfileRoleRepository _profileRoleRepository;
 
-        public CreatePerfilCommandHandler(IPerfilRepository perfilRepository, IUnitOfWork unitOfWork, IDateTimeHelper dateTimeHelper)
+        public CreatePerfilCommandHandler(
+            IPerfilRepository perfilRepository,
+            IProfileRoleRepository profileRoleRepository,
+            IUnitOfWork unitOfWork,
+            IDateTimeHelper dateTimeHelper)
         {
             _perfilRepository = perfilRepository;
+            _profileRoleRepository = profileRoleRepository;
             _unitOfWork = unitOfWork;
             _dateTimeHelper = dateTimeHelper;
         }
 
         public async Task<ResultResponse<PerfilDto>> Handle(CreateProfileCommand command, CancellationToken cancellationToken)
         {
-
+           
             try
             {
-  
+                await _unitOfWork.BeginTransactionAsync();
+                // Crear el perfil
                 var perfilToAdd = command.Adapt<Perfil>();
-
-                // Normalizamos solo fecha
                 perfilToAdd.DateFrom = _dateTimeHelper.ToDateOnly(perfilToAdd.DateFrom);
                 perfilToAdd.DateTo = _dateTimeHelper.ToDateOnly(perfilToAdd.DateTo);
-                
-                await _perfilRepository.AddAsync(perfilToAdd);
-                await _unitOfWork.SaveChangesAsync();
-      
+                perfilToAdd.CreatedAt = DateTime.UtcNow.ToArgentinaTime();
 
-                return perfilToAdd.Adapt<PerfilDto>();
+                await _perfilRepository.AddAsync(perfilToAdd);
+                
+
+                // Crear los PerfilRol asociados
+                foreach (var roleId in command.RoleIds.Distinct())
+                {
+                    var perfilRol = new PerfilRol
+                    {
+                        ProfileId = perfilToAdd.Id,
+                        RoleId = roleId,
+                        CreatedAt = DateTime.UtcNow.ToArgentinaTime(),
+                        IsDeleted = false
+                    };
+                    await _profileRoleRepository.AddAsync(perfilRol);
+                }
+
+                await _unitOfWork.SaveChangesAsync();
+
+                return ResultResponse<PerfilDto>.Ok(perfilToAdd.Adapt<PerfilDto>());
 
             }
             catch (Exception ex)
