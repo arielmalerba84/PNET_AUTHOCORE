@@ -18,7 +18,9 @@ namespace PNetAuthCoreService.Infrastructure.Data
         public ApplicationDbContext(DbContextOptions<ApplicationDbContext> options, IHttpContextAccessor accessor)
             : base(options)
         {
-            _currentUser = accessor.HttpContext?.User?.Identity?.Name ?? "System";
+            //_currentUser = accessor.HttpContext?.User?.Identity?.Name ?? "System";
+
+            _currentUser = accessor.HttpContext?.Items["UserEmail"]?.ToString() ?? "System";
         }
 
         public DbSet<ProcessItem> ProcessItems => Set<ProcessItem>();
