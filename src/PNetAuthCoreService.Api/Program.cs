@@ -17,7 +17,12 @@ builder.Host.UseSerilog((context, config) =>
 // ------------------------
 if (Environment.GetEnvironmentVariable("DOTNET_RUNNING_IN_CONTAINER") == "true")
 {
-    builder.WebHost.ConfigureKestrel(opt => opt.ListenAnyIP(80));
+    // Dentro de Docker escuchamo
+    builder.WebHost.ConfigureKestrel(options =>
+    {
+        options.ListenAnyIP(80); // HTTP
+
+    });
 }
 
 // ------------------------
