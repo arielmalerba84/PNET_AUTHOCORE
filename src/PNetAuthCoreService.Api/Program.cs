@@ -1,5 +1,6 @@
 ﻿using Microsoft.EntityFrameworkCore;
 using PNet.Framework.Aplication.Common.Middleware;
+using PNetAuthCoreService.Api.Middleware;
 using PNetAuthCoreService.Application.Common.Extensions;
 using PNetAuthCoreService.Infrastructure.Data;
 using Serilog;
@@ -64,7 +65,7 @@ else
 app.UseRouting();
 app.UseCors("_configCors");
 app.UseMiddleware<ErrorHandlerMiddleware>();
-
+app.UseMiddleware<UserMiddleware>();
 // ------------------------
 // Swagger
 // ------------------------
