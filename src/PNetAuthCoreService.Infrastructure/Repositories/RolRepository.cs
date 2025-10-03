@@ -56,12 +56,12 @@ namespace PNetAuthCoreService.Infrastructure.Repositories
 
             if (dateFrom.HasValue)
             {
-                query = query.Where(s => s.DateFrom.Date >= dateFrom.Value.Date);
+                query = query.Where(s => s.DateFrom >= dateFrom.Value);
             }
 
             if (dateTo.HasValue)
             {
-                query = query.Where(s => s.DateFrom.Date <= dateTo.Value.Date);
+                query = query.Where(s => s.DateFrom <= dateTo.Value);
             }
 
 

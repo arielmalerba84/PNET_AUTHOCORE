@@ -1,4 +1,5 @@
 ﻿using PNetAuthCoreService.Application.Security.Dto;
+using PNetAuthCoreService.Domain.Entities;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -9,6 +10,6 @@ namespace PNetAuthCoreService.Application.Interfaces.Services
 {
     public interface IJwtService
     {
-        public string GenerateJwtToken(LoginSecmanResponseDto loginSecmanResponseDto, List<string> permissions, int userId);
+        public string GenerateJwtToken(LoginSecmanResponseDto loginSecmanResponseDto, List<string> permissions, User user);
     }
 }

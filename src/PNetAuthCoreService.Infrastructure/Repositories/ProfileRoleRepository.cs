@@ -58,15 +58,16 @@ namespace PNetAuthCoreService.Infrastructure.Repositories
                             !r.IsDeleted &&
                             (r.DateTo == null || r.DateTo > argentinaNow) &&
                             !assignedRolesId.Contains(r.Id))
-                .Select(x => new LookupDto() { 
+                .Select(x => new LookupDto()
+                {
                     Id = x.Id,
                     Description = x.Name
                 })
                 .ToListAsync();
 
             return avaiableRoles;
-               
-           
+
+
         }
 
         public async Task<PerfilRol?> GetOneIncludingDeletedAsync(Expression<Func<PerfilRol, bool>> predicate)

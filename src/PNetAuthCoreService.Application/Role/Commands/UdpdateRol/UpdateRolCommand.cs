@@ -5,8 +5,10 @@ using PNet.Framework.Aplication.Common.Wrappers;
 using PNet.Framework.Aplication.Interfaces.Data;
 using PNet.Framework.Helpers.Utilities;
 using PNetAuthCoreService.Application.Interfaces.Repositories;
+using PNetAuthCoreService.Application.Interfaces.Services;
 using PNetAuthCoreService.Application.Role.Dto;
 using PNetAuthCoreService.Domain.Entities;
+using PNetAuthCoreService.Domain.Extensions;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -33,11 +35,13 @@ namespace PNetAuthCoreService.Application.Role.Commands.UdpdateRol
     {
         private readonly IRolRepository _RolRepository;
         private readonly IUnitOfWork _UnitOfWork;
+        private readonly IDateTimeHelper _dateHelper;
 
-        public UpdateRolCommandHandler(IRolRepository rolRepository, IUnitOfWork unitOfWork)
+        public UpdateRolCommandHandler(IRolRepository rolRepository, IUnitOfWork unitOfWork, IDateTimeHelper dateHelper)
         {
             _RolRepository = rolRepository;
             _UnitOfWork = unitOfWork;
+            _dateHelper = dateHelper;
         }
 
         public async Task<ResultResponse<RolDto>> Handle(UpdateRolCommand command, CancellationToken cancellationToken)
@@ -49,15 +53,25 @@ namespace PNetAuthCoreService.Application.Role.Commands.UdpdateRol
                 var roldb = await _RolRepository.GetOneAsync(x => x.Id == command.Id);
 
 
+                // Mapear propiedades simples
                 command.Adapt(roldb);
+
+                // Convertimos DateTime a DateOnly
+                if (command.DateFrom.HasValue)
+                    roldb!.DateFrom = _dateHelper.ToDateOnly(command.DateFrom.Value);
+
+                if (command.DateTo.HasValue)
+                    roldb!.DateTo = _dateHelper.ToDateOnly(command.DateTo.Value);
+
+                // Fecha de última modificación
                 roldb!.UpdateAt = DateTime.UtcNow.ToArgentinaTime();
 
                 await _UnitOfWork.BeginTransactionAsync();
                 await _RolRepository.UpdateAsync(roldb);
                 await _UnitOfWork.SaveChangesAsync();
- 
+
                 return roldb.Adapt<RolDto>();
-               
+
             }
             catch (Exception ex)
             {

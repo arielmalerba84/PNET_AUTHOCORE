@@ -39,6 +39,7 @@ builder.Configuration
 builder.Services.AddControllers();
 builder.Services.AddInfrastructureServices(builder.Configuration); // DB, repositorios
 builder.Services.AddWebServices(builder.Configuration); // JWT, Swagger, CORS, etc.
+builder.Services.AddApplicationServices(); // MediatR + Validators + Behaviours
 
 // ------------------------
 // Build app
@@ -46,40 +47,35 @@ builder.Services.AddWebServices(builder.Configuration); // JWT, Swagger, CORS, e
 var app = builder.Build();
 
 // ------------------------
-// Middleware / pipeline
+// Middleware global de errores (siempre al inicio)
 // ------------------------
-if (app.Environment.IsDevelopment())
-{
-    app.UseDeveloperExceptionPage();
-}
-else
+app.UseMiddleware<ErrorHandlerMiddleware>();
+
+// ------------------------
+// Seguridad extra solo en producción
+// ------------------------
+if (!app.Environment.IsDevelopment())
 {
     app.UseHttpsRedirection();
     app.UseHsts();
 }
 
+// ------------------------
+// Pipeline
+// ------------------------
 app.UseRouting();
 app.UseCors("_configCors");
-app.UseMiddleware<ErrorHandlerMiddleware>();
 
 // ------------------------
-// Swagger
+// Swagger (ruta según entorno / Docker)
 // ------------------------
 app.UseSwagger();
 app.UseSwaggerUI(c =>
 {
     c.SwaggerEndpoint("/swagger/v1/swagger.json", "AuthCore API V1");
-
-    if (Environment.GetEnvironmentVariable("DOTNET_RUNNING_IN_CONTAINER") == "true")
-    {
-        // Docker: accesible desde http://localhost:9000
-        c.RoutePrefix = string.Empty;
-    }
-    else
-    {
-        // Local: accesible desde http://localhost:5000/swagger
-        c.RoutePrefix = "swagger";
-    }
+    c.RoutePrefix = Environment.GetEnvironmentVariable("DOTNET_RUNNING_IN_CONTAINER") == "true"
+        ? string.Empty
+        : "swagger";
 });
 
 // ------------------------
@@ -88,6 +84,9 @@ app.UseSwaggerUI(c =>
 app.UseAuthentication();
 app.UseAuthorization();
 
+// ------------------------
+// Controllers y Logging
+// ------------------------
 app.MapControllers();
 app.UseSerilogRequestLogging();
 

@@ -36,6 +36,7 @@ namespace PNetAuthCoreService.Application.Security.Commands.CreateUser
 
         [JsonProperty("is_internal")]
         public bool is_internal { get; init; }
+        public string SystemXApiKey { get; init; }  = string.Empty ;
 
         [JsonProperty("roles")]
         public List<SecmanRol> roles { get; init; } = new();

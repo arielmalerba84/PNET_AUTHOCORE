@@ -1,9 +1,11 @@
 ﻿using FluentValidation;
 using PNetAuthCoreService.Application.Interfaces.Repositories;
 using PNetAuthCoreService.Application.Users.Commands.CreateUser;
+using PNetAuthCoreService.Domain.Entities;
 using System;
 using System.Threading;
 using System.Threading.Tasks;
+using static Microsoft.EntityFrameworkCore.DbLoggerCategory.Model;
 
 namespace PNetAuthCoreService.Application.Users.Validators
 {
@@ -51,6 +53,21 @@ namespace PNetAuthCoreService.Application.Users.Validators
 
             RuleForEach(x => x.Profiles)
                 .MustAsync(ProfileExists).WithMessage(id => $"El perfil con Id {id} no existe en la base de datos.");
+
+            //Validación de que el perfil pertenezca al sistema asignado
+            RuleForEach(x => x.Profiles)
+                .MustAsync(async (command, profileId, cancellationToken) =>
+                {
+                    var perfil = await _perfilRepository.GetOneAsync(p => p.Id == profileId);
+
+                    // Si no existe, ya lo controla la validación anterior (ProfileExists)
+                    if (perfil == null) return true;
+
+                    // Validamos que el perfil pertenezca al sistema indicado
+                    return perfil.PNetSystemId == command.PNetSystemId;
+                })
+                .WithMessage((command, profileId) =>
+                    $"El perfil con Id {profileId} no pertenece al sistema {command.PNetSystemId}.");
 
             // Validación de fechas
             RuleFor(x => x.DateFrom)

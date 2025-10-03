@@ -1,4 +1,5 @@
-﻿using System;
+﻿using PNetAuthCoreService.Domain.Entities;
+using System;
 using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
 using System.Linq;
@@ -28,5 +29,7 @@ namespace PNetAuthCoreService.Application.Users.Dto
         public bool IsDeleted { get; set; }
 
         public bool IsRoot { get; set; }
+
+       
     }
 }

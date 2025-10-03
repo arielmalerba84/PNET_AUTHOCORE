@@ -51,8 +51,8 @@ namespace PNetAuthCoreService.Application.Security.Commands.Login
             //buscamos el userId para generar el token
             var userDb = await _userRepository.GetOneAsync(u => u.Email == loginSecmanResponse.Data.email);
 
-            //data secman, uerId y permisos como data para generar el token
-            var token = _jwtService.GenerateJwtToken(loginSecmanResponse.Data, permissions,userDb!.Id);
+            //data secman, user y permisos como data para generar el token
+            var token = _jwtService.GenerateJwtToken(loginSecmanResponse.Data, permissions,userDb!);
 
             return new LoginResponseDto
             {
