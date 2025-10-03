@@ -16,6 +16,8 @@ namespace PNetAuthCoreService.Application.Interfaces.Repositories
         Task<IList<User>> GetByNameAsync(string name);
 
         Task<User> AddUserWithRelationsAsync(User user);
+
+        Task<User> DeleteUserWithRelationsAsync(int userId);
         Task<bool> ExistsAsync(int userId);
 
         Task<IList<User>> GetExistingAsync(bool isDeleted);

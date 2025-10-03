@@ -1,7 +1,5 @@
-﻿using Microsoft.AspNetCore.Builder;
-using Microsoft.EntityFrameworkCore;
+﻿using Microsoft.EntityFrameworkCore;
 using PNet.Framework.Aplication.Common.Middleware;
-using PNetAuthCoreService.Api.Middleware;
 using PNetAuthCoreService.Application.Common.Extensions;
 using PNetAuthCoreService.Infrastructure.Data;
 using Serilog;
@@ -39,7 +37,6 @@ builder.Configuration
 // Servicios
 // ------------------------
 builder.Services.AddControllers();
-builder.Services.AddApplicationServices();
 builder.Services.AddInfrastructureServices(builder.Configuration); // DB, repositorios
 builder.Services.AddWebServices(builder.Configuration); // JWT, Swagger, CORS, etc.
 
@@ -61,10 +58,12 @@ else
     app.UseHsts();
 }
 
+// ------------------------
+// Pipeline
+// ------------------------
 app.UseRouting();
 app.UseCors("_configCors");
 app.UseMiddleware<ErrorHandlerMiddleware>();
-app.UseMiddleware<UserMiddleware>();
 
 // ------------------------
 // Swagger
@@ -92,6 +91,9 @@ app.UseSwaggerUI(c =>
 app.UseAuthentication();
 app.UseAuthorization();
 
+// ------------------------
+// Controllers y Logging
+// ------------------------
 app.MapControllers();
 app.UseSerilogRequestLogging();
 

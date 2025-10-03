@@ -199,5 +199,32 @@ namespace PNetAuthCoreService.Infrastructure.Repositories
                     .FirstAsync(u => u.Id == user.Id);
 
         }
+
+        public async Task<User> DeleteUserWithRelationsAsync(int userId)
+        {
+            var user = await _contextDB.Users
+               .Include(u => u.UserPNetSystems!)
+                   .ThenInclude(ups => ups.UserPNetSystemProfiles!)
+               .FirstOrDefaultAsync(u => u.Id == userId);
+
+        
+            user!.IsDeleted = true;
+            user.UpdateAt = DateTime.UtcNow;
+
+            foreach (var ups in user.UserPNetSystems!)
+            {
+                ups.IsDeleted = true;
+
+                foreach (var upsp in ups.UserPNetSystemProfiles!)
+                {
+                    upsp.IsDeleted = true;
+                }
+            }
+
+            _contextDB.Users.Update(user);
+            await _context.SaveChangesAsync();
+
+            return user;
+        }
     }
 }

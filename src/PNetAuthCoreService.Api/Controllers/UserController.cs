@@ -114,10 +114,14 @@ namespace PNetAuthCoreService.Api.Controllers
             return sender.Send(command);
         }
 
-
-        [HttpDelete("DeleteUserCommand")]
-        [SwaggerOperation("Actualizar un sistema", "dfdfdf")]
-        public Task<ResultResponse<UserDto>> DeleteUser(ISender sender, [FromQuery] DeleteUserCommand command)
+        [HttpDelete("DeleteUser")]
+        [SwaggerOperation(
+            Summary = "Eliminar un usuario con sus systemProfiles",
+            Description = "Permite eliminar un usuario por Id y Email"
+        )]
+        public Task<ResultResponse<UserDto>> DeleteUser(
+            ISender sender,
+            [FromBody] DeleteUserWithProfilesCommand command)
         {
             return sender.Send(command);
         }

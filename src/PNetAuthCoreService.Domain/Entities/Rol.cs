@@ -24,8 +24,10 @@ namespace PNetAuthCoreService.Domain.Entities
 
         public string? Description { get; set; }
 
-        public DateTime DateFrom { get; set; } 
+        // Usamos DateOnly para guardar solo fecha
+        public DateTime DateFrom { get; set; }
         public DateTime? DateTo { get; set; }
+
 
         public int PNetSystemId { get; set; }
 

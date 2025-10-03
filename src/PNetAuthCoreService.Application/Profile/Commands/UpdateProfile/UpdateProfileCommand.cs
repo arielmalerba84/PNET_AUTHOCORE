@@ -6,6 +6,7 @@ using PNet.Framework.Aplication.Common.Wrappers;
 using PNet.Framework.Aplication.Interfaces.Data;
 using PNet.Framework.Helpers.Utilities;
 using PNetAuthCoreService.Application.Interfaces.Repositories;
+using PNetAuthCoreService.Application.Interfaces.Services;
 using PNetAuthCoreService.Application.Profile.Dto;
 using PNetAuthCoreService.Domain.Entities;
 using System;
@@ -22,7 +23,7 @@ namespace PNetAuthCoreService.Application.Profile.Commands.UpdateProfile
         public string Name { get; set; } = string.Empty;
         public string? Description { get; set; }
 
-        public string ProfileCode = "PRB";
+        public string ProfileCode { get; set; } = string.Empty;
         public DateTime DateFrom { get; set; } 
         public DateTime? DateTo { get; set; }  
         public int PNetSystemId { get; set; } 
@@ -33,26 +34,27 @@ namespace PNetAuthCoreService.Application.Profile.Commands.UpdateProfile
     {
         private readonly IPerfilRepository _perfilRepository;
         private readonly IUnitOfWork _unitOfWork;
+        private readonly IDateTimeHelper _dateTimeHelper;
 
-        public UpdateProfileCommandHandler(IPerfilRepository perfilRepository, IUnitOfWork unitOfWork)
+        public UpdateProfileCommandHandler(IPerfilRepository perfilRepository, IUnitOfWork unitOfWork, IDateTimeHelper dateTimeHelper)
         {
             _perfilRepository = perfilRepository;
             _unitOfWork = unitOfWork;
+            _dateTimeHelper = dateTimeHelper;
         }
 
         public async Task<ResultResponse<PerfilDto>> Handle(UpdateProfileCommand command, CancellationToken cancellationToken)
         {
-            try
-            {
+            
                var perfilDb = await _perfilRepository.GetOneAsync( x => x.Id == command.Id );
 
-                if(perfilDb == null)
-                    throw new CommandException($"Perfil con Id {command.Id} no encontrado");
+              
 
-                perfilDb.Name = command.Name;
+                perfilDb!.Name = command.Name;
                 perfilDb.Description = command.Description;
-                perfilDb.DateFrom = command.DateFrom;
-                perfilDb.DateTo = command.DateTo;
+                // Normalizamos solo fecha
+                perfilDb.DateFrom = _dateTimeHelper.ToDateOnly(command.DateFrom);
+                perfilDb.DateTo = _dateTimeHelper.ToDateOnly(command.DateTo);
                 perfilDb.PNetSystemId = command.PNetSystemId; 
                 perfilDb.UpdateAt = DateTime.UtcNow.ToArgentinaTime();
 
@@ -62,12 +64,8 @@ namespace PNetAuthCoreService.Application.Profile.Commands.UpdateProfile
 
 
                 return perfilDb.Adapt<PerfilDto>();
-            }
-            catch (Exception ex)
-            {
-
-                throw new CommandException("Error al Guardar los datos", ex);
-            }
+       
+         
 
          
         }
