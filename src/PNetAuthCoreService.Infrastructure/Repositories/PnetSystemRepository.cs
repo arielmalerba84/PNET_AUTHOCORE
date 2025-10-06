@@ -1,5 +1,6 @@
 ﻿using Mapster;
 using Microsoft.EntityFrameworkCore;
+using PNet.Framework.Aplication.Common.Models;
 using PNet.Framework.Aplication.Common.Wrappers;
 using PNet.Framework.Infrastructure.Data;
 using PNet.Framework.Infrastructure.Repositories;
@@ -74,14 +75,20 @@ namespace PNetAuthCoreService.Infrastructure.Repositories
             return await _dbSet.Where(u => u.Name.Contains(name)).ToListAsync();
         }
 
-        public async Task<IList<PNetSystem>> GetEnabledAsync(bool IsEnabled )
+        public async Task<IList<LookupDto>> GetEnabledAsync(bool IsEnabled)
         {
 
             return await _dbSet
                             .Where(s => s.IsEnabled == IsEnabled)
                             .AsNoTracking()  // Recomendado para operaciones de solo lectura
+                            .Select(s => new LookupDto
+                            {
+                                Id = s.Id,
+                                Description = s.Name
+                            })
                             .ToListAsync();
         }
+
 
         public async Task<IList<PNetSystem>> GetExistingAsync(bool isDeleted)
         {

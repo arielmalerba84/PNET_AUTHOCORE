@@ -1,4 +1,5 @@
-﻿using PNet.Framework.Aplication.Common.Wrappers;
+﻿using PNet.Framework.Aplication.Common.Models;
+using PNet.Framework.Aplication.Common.Wrappers;
 using PNet.Framework.Aplication.Interfaces.Repositories.Base;
 using PNetAuthCoreService.Application.Common.Interfaces;
 using PNetAuthCoreService.Application.PNetSystems.Dto;
@@ -11,7 +12,7 @@ namespace PNetAuthCoreService.Application.Interfaces.Repositories
         IQueryable<PNetSystem> GetSystemQuery(bool asTracking = false);
         Task<IList<PNetSystem>> GetByNameAsync(string name);
 
-        Task<IList<PNetSystem>> GetEnabledAsync(bool IsEnabled);
+        Task<IList<LookupDto>> GetEnabledAsync(bool IsEnabled);
 
         Task<IList<PNetSystem>> GetExistingAsync(bool isDeleted);
 

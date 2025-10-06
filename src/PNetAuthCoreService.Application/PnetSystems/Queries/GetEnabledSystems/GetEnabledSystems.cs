@@ -1,4 +1,5 @@
 ﻿using Mapster;
+using PNet.Framework.Aplication.Common.Models;
 using PNet.Framework.Aplication.Common.Wrappers;
 using PNetAuthCoreService.Application.Interfaces.Repositories;
 using PNetAuthCoreService.Application.PNetSystems.Dto;
@@ -14,16 +15,14 @@ namespace PNetAuthCoreService.Application.PNetSystems.Queries.GetEnabledSystems
 {
 
 
-    public record GetEnabledSystems : IRequest<ResultResponse<IList<PNetSystemsDto>>>
+    public record GetEnabledSystems : IRequest<ResultResponse<IList<LookupDto>>>
     {
-        //[Required]
-        //public int Id { get; init; }
         [Required]
         public bool IsEnabled { get; set; }
 
     }
 
-    public class GetEnabledSystemsQueryHandler : IRequestHandler<GetEnabledSystems, ResultResponse<IList<PNetSystemsDto>>>
+    public class GetEnabledSystemsQueryHandler : IRequestHandler<GetEnabledSystems, ResultResponse<IList<LookupDto>>>
     {
         private readonly IPNetSystemRepository _pnetsystemRepository;
 
@@ -32,14 +31,17 @@ namespace PNetAuthCoreService.Application.PNetSystems.Queries.GetEnabledSystems
             _pnetsystemRepository = pnetsystemRepository;
         }
 
-        public async Task<ResultResponse<IList<PNetSystemsDto>>> Handle(GetEnabledSystems request, CancellationToken cancellationToken)
+        public async Task<ResultResponse<IList<LookupDto>>> Handle(GetEnabledSystems request, CancellationToken cancellationToken)
         {
             var systems = await _pnetsystemRepository.GetEnabledAsync(request.IsEnabled);
 
-            var dtos = systems.Adapt<IList<PNetSystemsDto>>();
+            if (systems == null)
+            {
+                systems = new List<LookupDto>();
+            }
 
-            return ResultResponse<IList<PNetSystemsDto>>.Ok(dtos);
-           
+            return ResultResponse<IList<LookupDto>>.Ok(systems);
+
         }
     }
 }

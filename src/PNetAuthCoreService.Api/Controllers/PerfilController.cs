@@ -40,19 +40,19 @@ namespace PNetAuthCoreService.Api.Controllers
         }
 
 
-        [HttpGet("GetAllWithCombo")]
-        [SwaggerOperation("Obtener todos los perfiles", "Devuelve paginated list de perfiles vigentes")]
+        [HttpGet("GetAllPerfilesByDescripcion")]
+        [SwaggerOperation("Obtener todos los perfiles por descripcion", "Devuelve todos los perfiles con su nombre descripcion")]
         public Task<IList<LookupDto>> GetAllWithCombo(ISender sender, [FromQuery] GetAllWithSelectComboQuery query)
         {
             return sender.Send(query);
         }
 
-        [HttpGet("GetPerfilesByName")]
-        [SwaggerOperation("Busqueda de perfiles por nombre ", "Devuelve paginated list PerfilDto")]
-        public  Task<PaginatedList<PerfilDto>> GetPerfilesBy(ISender sender, [FromQuery] GetPerfilesByNameWithPaginationQuery query)
-        {
-            return sender.Send(query);
-        }
+        //[HttpGet("GetPerfilesByName")]
+        //[SwaggerOperation("Busqueda de perfiles por nombre ", "Devuelve paginated list PerfilDto")]
+        //public  Task<PaginatedList<PerfilDto>> GetPerfilesBy(ISender sender, [FromQuery] GetPerfilesByNameWithPaginationQuery query)
+        //{
+        //    return sender.Send(query);
+        //}
 
         [HttpPost("CreatePerfil")]
         [SwaggerOperation("Crear un perfil", "Devuelve el perfildto creado")]
