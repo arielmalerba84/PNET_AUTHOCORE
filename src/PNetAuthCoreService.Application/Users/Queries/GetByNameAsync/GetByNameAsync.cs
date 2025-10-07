@@ -21,7 +21,7 @@ namespace PNetAuthCoreService.Application.Users.Queries.GetByNameAsync
 
         public List<int>? PerfilId { get; set; }
 
-        public bool IsInternal { get; set; }
+        public bool? IsInternal { get; set; }
 
         [Required]
         public int PageNumber { get; set; } 
