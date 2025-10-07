@@ -5,6 +5,7 @@ using PNet.Framework.Infrastructure.Data;
 using PNet.Framework.Infrastructure.Repositories;
 using PNetAuthCoreService.Application.Common.Interfaces;
 using PNetAuthCoreService.Application.Interfaces.Repositories;
+using PNetAuthCoreService.Application.Profile.Dto;
 using PNetAuthCoreService.Application.Users.Dto;
 using PNetAuthCoreService.Domain.Entities;
 using PNetAuthCoreService.Infrastructure.Data;
@@ -36,21 +37,21 @@ namespace PNetAuthCoreService.Infrastructure.Repositories
             return await _dbSet.Where(u => u.UserName.Contains(name)).AsNoTracking().ToListAsync();
         }
 
-       
 
-        public async Task<PaginatedList<UserDto>> GetByNameFilterAsync( string? nameFilter = null,  int? userstateid = null,   List<int>? perfilid = null,
-    bool? isInternal = null,    int pageNumber = 1,    int pageSize = 10,
+
+        public async Task<PaginatedList<UserDto>> GetByNameFilterAsync(string? nameFilter = null, int? userstateid = null, List<int>? perfilid = null,
+    bool? isInternal = null, int pageNumber = 1, int pageSize = 10,
     bool asTracking = false)
         {
-            
+
             if (pageNumber < 1) pageNumber = 1;
             if (pageSize < 1) pageSize = 10;
-            if (pageSize > 100) pageSize = 100; 
+            if (pageSize > 100) pageSize = 100;
 
-           
+
             var userQuery = _contextDB.Users.Where(u => !u.IsDeleted);
 
-           
+
             if (!string.IsNullOrEmpty(nameFilter))
             {
                 userQuery = userQuery.Where(u =>
@@ -69,7 +70,7 @@ namespace PNetAuthCoreService.Infrastructure.Repositories
                 userQuery = userQuery.Where(u => u.IsInternal == isInternal.Value);
             }
 
-           
+
             if (perfilid != null && perfilid.Any())
             {
                 userQuery = userQuery
@@ -84,16 +85,16 @@ namespace PNetAuthCoreService.Infrastructure.Repositories
                     .Distinct();
             }
 
-        
+
             var totalCount = await userQuery.CountAsync();
 
-           
+
             if (totalCount == 0)
             {
                 return new PaginatedList<UserDto>(new List<UserDto>(), 0, pageNumber, pageSize);
             }
 
-           
+
             var userIds = await userQuery
                 .OrderBy(u => u.Email)
                 .Skip((pageNumber - 1) * pageSize)
@@ -101,7 +102,7 @@ namespace PNetAuthCoreService.Infrastructure.Repositories
                 .Select(u => u.Id)
                 .ToListAsync();
 
-         
+
             var usersWithProfiles = await _contextDB.Users
                 .Where(u => userIds.Contains(u.Id))
                 .Select(u => new
@@ -122,7 +123,7 @@ namespace PNetAuthCoreService.Infrastructure.Repositories
                 })
                 .ToListAsync();
 
-           
+
             var items = usersWithProfiles.Select(x => new UserDto
             {
                 Id = x.User.Id,
@@ -174,7 +175,7 @@ namespace PNetAuthCoreService.Infrastructure.Repositories
 
         public IQueryable<User> GetUserQuery(bool asTracking = false)
         {
-            var a = _contextDB.Users.AsNoTracking().ToList(); 
+            var a = _contextDB.Users.AsNoTracking().ToList();
 
             var query = _dbSet.OrderBy(x => x.UserName);
 
@@ -188,10 +189,10 @@ namespace PNetAuthCoreService.Infrastructure.Repositories
 
         public async Task<User> AddUserWithRelationsAsync(User user)
         {
-           
-                _contextDB.Users.Add(user);
-                await _contextDB.SaveChangesAsync();
-            
+
+            _contextDB.Users.Add(user);
+            await _contextDB.SaveChangesAsync();
+
             return await _contextDB.Users
                     .Include(u => u.UserPNetSystems!)
                         .ThenInclude(ups => ups.UserPNetSystemProfiles!)
@@ -207,7 +208,7 @@ namespace PNetAuthCoreService.Infrastructure.Repositories
                    .ThenInclude(ups => ups.UserPNetSystemProfiles!)
                .FirstOrDefaultAsync(u => u.Id == userId);
 
-        
+
             user!.IsDeleted = true;
             user.UpdateAt = DateTime.UtcNow;
 
@@ -225,6 +226,29 @@ namespace PNetAuthCoreService.Infrastructure.Repositories
             await _context.SaveChangesAsync();
 
             return user;
+        }
+
+        public async Task<List<PerfilDto>> GetUserProfilesAsync(int userId, int systemId)
+        {
+            return await _contextDB.UsersPNetSystems
+                .Where(ups => !ups.IsDeleted &&
+                             ups.UserId == userId &&
+                             ups.PNetSystemId == systemId)
+                .Join(_contextDB.UsersPNetSystemProfiles.Where(upsp => !upsp.IsDeleted),
+                    ups => ups.Id,
+                    upsp => upsp.UserPNetSystemId,
+                    (ups, upsp) => upsp)
+                .Join(_contextDB.Perfiles.Where(p => !p.IsDeleted),
+                    upsp => upsp.ProfileId,
+                    p => p.Id,
+                    (upsp, p) => new PerfilDto
+                    {
+                        Id = p.Id,
+                        Description = p.Description, // Ajusta según tu modelo
+                        Name = p.Name
+                    })
+                .Distinct()
+                .ToListAsync();
         }
     }
 }
