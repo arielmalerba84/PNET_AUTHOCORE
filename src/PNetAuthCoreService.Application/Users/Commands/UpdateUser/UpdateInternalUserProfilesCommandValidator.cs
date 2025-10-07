@@ -24,9 +24,9 @@ namespace PNetAuthCoreService.Application.Users.Validators
             _perfilRepository = perfilRepository;
 
             // Validación del UserId
-            RuleFor(x => x.UserId)
+            RuleFor(x => x.Id)
                 .GreaterThan(0).WithMessage("El UserId es obligatorio y debe ser mayor a cero.")
-                .MustAsync(UserExists).WithMessage(x => $"No se encontró un usuario con Id {x.UserId}");
+                .MustAsync(UserExists).WithMessage(x => $"No se encontró un usuario con Id {x.Id}");
 
             // Validación del PNetSystemId
             RuleFor(x => x.PNetSystemId)

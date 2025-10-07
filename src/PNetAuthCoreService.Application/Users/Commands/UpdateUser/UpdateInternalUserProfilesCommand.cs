@@ -16,7 +16,7 @@ namespace PNetAuthCoreService.Application.Users.Commands.UpdateUser
 {
     public class UpdateInternalUserProfilesCommand : IRequest<ResultResponse<UpdateInternalUserResponseDto>>
     {
-        public int UserId { get; set; }
+        public int Id { get; set; }
         public int PNetSystemId { get; set; }
         public List<int> Profiles { get; set; } = new List<int>();
         public DateTime? DateFrom { get; set; }
@@ -66,7 +66,7 @@ namespace PNetAuthCoreService.Application.Users.Commands.UpdateUser
                 .Include(u => u.UserPNetSystems!)
                     .ThenInclude(s => s.UserPNetSystemProfiles!)
                         .ThenInclude(usp => usp.Perfil)
-                .FirstOrDefaultAsync(u => u.Id == command.UserId);
+                .FirstOrDefaultAsync(u => u.Id == command.Id);
 
             Guard.Against.Null(user, nameof(user));
 
