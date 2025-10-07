@@ -22,7 +22,7 @@ namespace PNetAuthCoreService.Application.Profile.Commands.CreateProfile
 
         public string? Description { get; init; }
 
-        public string ProfileCode = "PRB";
+        public string ProfileCode = string.Empty;
 
         public DateTime? CreatedAt { get; init; } 
         public DateTime DateFrom { get; init; }
