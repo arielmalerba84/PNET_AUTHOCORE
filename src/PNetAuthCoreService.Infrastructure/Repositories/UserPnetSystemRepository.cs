@@ -29,7 +29,7 @@ namespace PNetAuthCoreService.Infrastructure.Repositories
         {
             //Solucion parcial harcodeada hasta que este esten los nombres validos confirmados
           
-            var validProfiles = new[] { "Admin", "Root", "Perfil Admin", "Root" };
+           // var validProfiles = new[] { "Admin", "Root", "Perfil Admin", "Root" };
 
 
             // Obtener los perfiles activos del usuario
@@ -45,8 +45,8 @@ namespace PNetAuthCoreService.Infrastructure.Repositories
                     !usp.UserPNetSystem.PNetSystem.IsDeleted &&
                     usp.UserPNetSystem.PNetSystem.IsEnabled &&
                     usp.UserPNetSystem.UserId == userId &&
-                    usp.Perfil != null &&
-                    validProfiles.Contains(usp.Perfil.Name)
+                    usp.Perfil != null 
+                    //&& validProfiles.Contains(usp.Perfil.Name)
                 )
                 .Select(usp => usp.UserPNetSystem!.PNetSystem!)
                 .ToListAsync();
@@ -124,6 +124,40 @@ namespace PNetAuthCoreService.Infrastructure.Repositories
         {
             return _dbSet.AsQueryable();
         }
+
+        public async Task<UserPNetSystem> AddUserSystemWithProfilesAsync(int userId, int pnetSystemId,List<int> profileIds)
+
+        {
+            var now = DateTime.UtcNow.ToArgentinaTime();
+
+            // Crear entidad  UserPNetSystem)
+            var userSystem = new UserPNetSystem
+            {
+                UserId = userId,
+                PNetSystemId = pnetSystemId,
+                CreatedAt = now,
+                IsDeleted = false,
+                UserPNetSystemProfiles = profileIds.Select(pid => new UserPNetSystemProfile
+                {
+                    ProfileId = pid,
+                    DateFrom = now,
+                    AssignmentDate = now,
+                    IsDeleted = false
+                }).ToList()
+            };
+
+            
+            _contextDB.UsersPNetSystems.Add(userSystem);
+            await _contextDB.SaveChangesAsync();
+
+            // Retornar con las relaciones cargadas
+            return await _contextDB.UsersPNetSystems
+                .Include(us => us.PNetSystem)
+                .Include(us => us.UserPNetSystemProfiles!)
+                    .ThenInclude(usp => usp.Perfil)
+                .FirstAsync(us => us.Id == userSystem.Id);
+        }
+
     }
 }
 

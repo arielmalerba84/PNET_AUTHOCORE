@@ -2,9 +2,12 @@
 using Microsoft.AspNetCore.Mvc;
 using PNet.Framework.Aplication.Common.Models;
 using PNet.Framework.Aplication.Common.Wrappers;
+using PNetAuthCoreService.Application.Profile.Commands.CreateProfile;
+using PNetAuthCoreService.Application.Profile.Dto;
 using PNetAuthCoreService.Application.ProfileRol.Dto;
 using PNetAuthCoreService.Application.Role.Dto;
 using PNetAuthCoreService.Application.Role.Queries.GetRolByName;
+using PNetAuthCoreService.Application.UserPNetSystems.Commands;
 using PNetAuthCoreService.Application.UserPNetSystems.Dto;
 using PNetAuthCoreService.Application.UserPNetSystems.Queries.GetAvailableProfilesForUser;
 using PNetAuthCoreService.Application.UserPNetSystems.Queries.GetProfilesByUserId;
@@ -17,6 +20,7 @@ using PNetAuthCoreService.Application.Users.Queries.GetByNameAsync;
 using PNetAuthCoreService.Application.Users.Queries.GetExistingAsync;
 using PNetAuthCoreService.Application.Users.Queries.GetOneUser;
 using PNetAuthCoreService.Application.Users.Queries.GetUserWithPagination;
+using PNetAuthCoreService.Application.UsersPNetSystems.Dto;
 using PNetAuthCoreService.Application.UserStates.Dto;
 using PNetAuthCoreService.Application.UserStates.Queries.GetUserStates;
 using Swashbuckle.AspNetCore.Annotations;
@@ -67,7 +71,13 @@ namespace PNetAuthCoreService.Api.Controllers
             return sender.Send(query);
         }
 
-      
+        [HttpPost("AddSystemProfilesToUser")]
+        [SwaggerOperation("agregar perfiles de un sistema al usuario", "Devuelve el UserPNetSystemProfilesDto creado")]
+        public Task<ResultResponse<UserSystemProfilesDto>> CretePerfil(ISender sender, AddSystemProfilesToUserCommand command)
+        {
+            return sender.Send(command);
+        }
+
 
 
 

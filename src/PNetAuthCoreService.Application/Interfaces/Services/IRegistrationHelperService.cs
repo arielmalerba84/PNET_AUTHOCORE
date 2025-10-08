@@ -22,7 +22,7 @@ namespace PNetAuthCoreService.Application.Interfaces.Services
 
      //   User UserCreate(CreateInternalUserCommand? intUser, CreateExternalUserCommand? extUser, bool IsInternal);
 
-        Task<SecmanUserVerificationResult> VerifySecmanUserAsync(string email);
+        Task<SecmanUserVerificationResult> VerifySecmanUserAsync(string email, string apikey);
 
         User UserCreate(IUserCreationData userData);
         Task CreateUserPNetSystemProfile(User user, IUserCreationData userData);

@@ -179,12 +179,12 @@ namespace PNetAuthCoreService.Infrastructure.Services
 
 
 
-        public async Task<SecmanUserVerificationResult> VerifySecmanUserAsync(string email)
+        public async Task<SecmanUserVerificationResult> VerifySecmanUserAsync(string email, string apikey)
         {
             try
             {
                 // 1. Obtener usuarios de Secman
-                var secmanUsers = await _secmanApiClient.GetSecmanUsers();
+                var secmanUsers = await _secmanApiClient.GetSecmanUsers(apikey);
 
                 if (!secmanUsers.Success)
                 {
