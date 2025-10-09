@@ -12,5 +12,7 @@ namespace PNetAuthCoreService.Application.UserPNetSystems.Dto
 
 
         public string Name { get; set; } = string.Empty;
+
+        public string? Description { get; set; }
     }
 }

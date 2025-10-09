@@ -20,17 +20,34 @@ namespace PNetAuthCoreService.Application.UserPNetSystems.Queries.GetSystemsByUs
     public class GetSystemsByUserIdQueryHandler : IRequestHandler<GetSystemsByUserIdQuery, ResultResponse<List<PNetSystemResumeDto>>>
     {
         private readonly IUserPNetSystemRepository _userPNetSystemProfileRepository;
+        private readonly IPNetSystemRepository _pNetSystemRepository;
+        private readonly IUserRepository _userRepository;
 
-        public GetSystemsByUserIdQueryHandler(IUserPNetSystemRepository userPNetSystemProfileRepository)
+        public GetSystemsByUserIdQueryHandler(IUserPNetSystemRepository userPNetSystemProfileRepository, IPNetSystemRepository pNetSystemRepository, IUserRepository userRepository)
         {
             _userPNetSystemProfileRepository = userPNetSystemProfileRepository;
+            _pNetSystemRepository = pNetSystemRepository;
+            _userRepository = userRepository;
         }
 
         public async Task<ResultResponse<List<PNetSystemResumeDto>>> Handle(GetSystemsByUserIdQuery request, CancellationToken cancellationToken)
         {
-          var rst = await  _userPNetSystemProfileRepository.GetActiveSystemsByUserIdAsync(request.UserId);
+           var user = await _userRepository.GetByIdAsync(request.UserId);
 
-            return rst.Adapt<List<PNetSystemResumeDto>>();    
+            if(!user!.IsRoot)
+            {
+                var rst = await _userPNetSystemProfileRepository.GetActiveSystemsByUserIdAsync(request.UserId);
+                return rst.Adapt<List<PNetSystemResumeDto>>();
+            }
+            else
+            {
+                var rst = await _pNetSystemRepository.GetEnabledAsync(true);
+                return rst.Adapt<List<PNetSystemResumeDto>>();
+            }
+
+          
+
+           
         }
     }
 }

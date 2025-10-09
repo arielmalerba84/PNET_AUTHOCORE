@@ -96,7 +96,29 @@ namespace PNetAuthCoreService.Infrastructure.Repositories
 
             return perfiles;
         }
-          public async Task<List<Perfil>> GetAvailableProfilesForUserAsync(int userId, int systemId)
+
+        public async Task<IList<string>> GetProfileNameByUserIdAsync(int userId, int pnetSystemId)
+        {
+            var nowArgentina = DateTime.UtcNow.ToArgentinaTime();
+
+            var perfiles = await _contextDB.UsersPNetSystemProfiles
+                .Include(usp => usp.Perfil)
+                .Where(usp => !usp.IsDeleted &&
+                              usp.UserPNetSystem!.UserId == userId &&
+                              usp.UserPNetSystem.PNetSystemId == pnetSystemId &&
+                              usp.UserPNetSystem.PNetSystem!.IsEnabled &&
+                              usp.Perfil != null &&
+                              !usp.Perfil.IsDeleted &&
+                              usp.Perfil.PNetSystemId == pnetSystemId &&
+                              (usp.DateTo == null || usp.DateTo > nowArgentina))
+                .Select(usp => usp.Perfil!.Name)
+                .Distinct()
+                .AsNoTracking()
+                .ToListAsync();
+
+            return perfiles;
+        }
+        public async Task<List<Perfil>> GetAvailableProfilesForUserAsync(int userId, int systemId)
           {
             var now = DateTime.UtcNow.ToArgentinaTime();
 

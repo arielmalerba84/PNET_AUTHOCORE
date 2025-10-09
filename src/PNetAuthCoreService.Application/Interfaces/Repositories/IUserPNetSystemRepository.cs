@@ -16,6 +16,8 @@ namespace PNetAuthCoreService.Application.Interfaces.Repositories
         Task<IList<Perfil>> GetActiveProfilesByUserIdAsync(int userId, int pnetSystemId);
 
         Task<List<Perfil>> GetAvailableProfilesForUserAsync(int userId, int systemId);
+
+        Task<IList<string>> GetProfileNameByUserIdAsync(int userId, int pnetSystemId);
         Task<List<string>> GetUserRoleCodesAsync(int userId, int sistemId);
 
         IQueryable<UserPNetSystem> GetAllQueryable();
