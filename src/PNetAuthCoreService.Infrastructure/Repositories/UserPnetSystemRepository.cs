@@ -27,10 +27,6 @@ namespace PNetAuthCoreService.Infrastructure.Repositories
       
            public async Task<IList<PNetSystem>> GetActiveSystemsByUserIdAsync(int userId)
         {
-            //Solucion parcial harcodeada hasta que este esten los nombres validos confirmados
-          
-           // var validProfiles = new[] { "Admin", "Root", "Perfil Admin", "Root" };
-
 
             // Obtener los perfiles activos del usuario
             var systems = await _contextDB.UsersPNetSystemProfiles
@@ -46,7 +42,7 @@ namespace PNetAuthCoreService.Infrastructure.Repositories
                     usp.UserPNetSystem.PNetSystem.IsEnabled &&
                     usp.UserPNetSystem.UserId == userId &&
                     usp.Perfil != null 
-                    //&& validProfiles.Contains(usp.Perfil.Name)
+                   
                 )
                 .Select(usp => usp.UserPNetSystem!.PNetSystem!)
                 .ToListAsync();
@@ -57,7 +53,7 @@ namespace PNetAuthCoreService.Infrastructure.Repositories
 
         public async Task<List<string>> GetUserRoleCodesAsync(int userId, int PntSystemId)
         {
-            // Traés la hora actual en Argentina
+        
             var nowArgentina = DateTime.UtcNow.ToArgentinaTime();
 
             var rolesCodes = await _contextDB.UsersPNetSystemProfiles
@@ -118,6 +114,7 @@ namespace PNetAuthCoreService.Infrastructure.Repositories
 
             return perfiles;
         }
+
         public async Task<List<Perfil>> GetAvailableProfilesForUserAsync(int userId, int systemId)
           {
             var now = DateTime.UtcNow.ToArgentinaTime();
@@ -147,12 +144,10 @@ namespace PNetAuthCoreService.Infrastructure.Repositories
             return _dbSet.AsQueryable();
         }
 
-        public async Task<UserPNetSystem> AddUserSystemWithProfilesAsync(int userId, int pnetSystemId,List<int> profileIds)
-
+        public async Task<UserPNetSystem> AddUserSystemWithProfilesAsync(int userId, int pnetSystemId, List<int> profileIds)
         {
             var now = DateTime.UtcNow.ToArgentinaTime();
 
-            // Crear entidad  UserPNetSystem)
             var userSystem = new UserPNetSystem
             {
                 UserId = userId,
@@ -168,18 +163,15 @@ namespace PNetAuthCoreService.Infrastructure.Repositories
                 }).ToList()
             };
 
-            
             _contextDB.UsersPNetSystems.Add(userSystem);
             await _contextDB.SaveChangesAsync();
 
-            // Retornar con las relaciones cargadas
             return await _contextDB.UsersPNetSystems
                 .Include(us => us.PNetSystem)
                 .Include(us => us.UserPNetSystemProfiles!)
                     .ThenInclude(usp => usp.Perfil)
                 .FirstAsync(us => us.Id == userSystem.Id);
         }
-
     }
 }
 
