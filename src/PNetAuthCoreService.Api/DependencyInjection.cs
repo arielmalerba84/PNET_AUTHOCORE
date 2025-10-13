@@ -5,6 +5,7 @@ using MediatR;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.ResponseCompression;
+using Microsoft.Extensions.Options;
 using Microsoft.IdentityModel.Tokens;
 using Newtonsoft.Json;
 using Newtonsoft.Json.Serialization;
@@ -111,8 +112,8 @@ public static class DependencyInjection
             {
                 options.TokenValidationParameters = new TokenValidationParameters
                 {
-                    ValidateIssuer = true,
-                    ValidateAudience = true,
+                    ValidateIssuer = false,
+                    ValidateAudience = false,
                     ValidateLifetime = true,
                     ValidateIssuerSigningKey = true,
 
@@ -121,8 +122,25 @@ public static class DependencyInjection
                     IssuerSigningKey = new SymmetricSecurityKey(key),
                     ClockSkew = TimeSpan.Zero // no da tolerancia en expiración
                 };
-            });
 
+                //Nuevo bloque para capturar errores y derivarlos al middleware
+                options.Events = new JwtBearerEvents
+                {
+                    OnAuthenticationFailed = context =>
+                    {
+                        throw new UnauthorizedAccessException("El token JWT es inválido o ha expirado.");
+                    },
+                    OnChallenge = context =>
+                    {
+                        context.HandleResponse();
+                        throw new UnauthorizedAccessException("Acceso denegado. Token no encontrado o inválido.");
+                    }
+                };
+
+
+            });
+   
+       
         services.AddAuthorization();
 
         return services;

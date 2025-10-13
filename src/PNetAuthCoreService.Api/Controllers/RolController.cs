@@ -1,4 +1,5 @@
-﻿using Microsoft.AspNetCore.Http;
+﻿using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using PNet.Framework.Aplication.Common.Models;
 using PNet.Framework.Aplication.Common.Wrappers;
@@ -39,7 +40,7 @@ namespace PNetAuthCoreService.Api.Controllers
         {
             return sender.Send(query);
         }
-
+        [Authorize]
         [HttpPost("CreateRol")]
         [SwaggerOperation("Crear un rol", "Devuelve el rolDto creado")]
         public Task<ResultResponse<RolDto>> CreteRol([FromServices] ISender sender, [FromBody] CreateRolCommand command)
