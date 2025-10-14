@@ -10,6 +10,6 @@ namespace PNetAuthCoreService.Application.Interfaces.Services
 {
     public interface IJwtService
     {
-        public string GenerateJwtToken(LoginSecmanResponseDto loginSecmanResponseDto, List<string> permissions, User user);
+        public string GenerateJwtToken(LoginSecmanResponseDto loginSecmanResponseDto, List<string> permissions, User user, IList<string> perfiles);
     }
 }

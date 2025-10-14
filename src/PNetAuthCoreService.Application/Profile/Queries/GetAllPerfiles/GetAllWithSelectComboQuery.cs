@@ -8,7 +8,7 @@ using System.Threading.Tasks;
 
 namespace PNetAuthCoreService.Application.Profile.Queries.GetAllPerfiles
 {
-    public class GetAllWithSelectComboQuery : IRequest<IList<LookupDto>>
+    public record GetAllWithSelectComboQuery : IRequest<IList<LookupDto>>
     {
         public int? ProfileId { get; init; }
         public int? PNetSystemId { get; init; }

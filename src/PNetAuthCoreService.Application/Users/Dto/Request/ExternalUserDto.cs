@@ -11,6 +11,8 @@ namespace PNetAuthCoreService.Application.Users.Dto.Request
     {
         public string Email { get; set; } = string.Empty;
         public string SystemCode { get; set; } = string.Empty;
+
+        public string SystemApiKey {  get; set; } = string.Empty;   
         public string ProfileCode { get; set; } = string.Empty;
         public string Name { get; set; } = string.Empty;
         public string LastName { get; set; } = string.Empty;

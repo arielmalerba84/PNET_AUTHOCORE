@@ -1,4 +1,5 @@
 ﻿using Microsoft.EntityFrameworkCore;
+using PNet.Framework.Aplication.Common.Models;
 using PNet.Framework.Helpers.Utilities;
 using PNet.Framework.Infrastructure.Repositories;
 using PNetAuthCoreService.Application.Interfaces.Repositories;
@@ -80,6 +81,31 @@ namespace PNetAuthCoreService.Infrastructure.Repositories
                     UpdateAt = s.UpdateAt,
             
                 });
+
+        }
+
+        public async Task<IList<LookupDto>> GetAllWithSelectAsync(int? PNetSystemId, int? RoleId)
+        {
+            var query = _dbSet.AsNoTracking().AsQueryable();
+
+            if (PNetSystemId > 0)
+            {
+                query = query.Where(p => p.PNetSystemId == PNetSystemId);
+
+            }
+
+            if (RoleId > 0)
+            {
+                query = query.Where(p => p.Id == RoleId);
+            }
+
+
+            return await query.Select(p => new LookupDto
+            {
+                Id = p.Id,
+                Description = p.Name
+
+            }).ToListAsync();
 
         }
     }

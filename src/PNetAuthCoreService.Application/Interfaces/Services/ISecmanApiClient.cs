@@ -21,7 +21,7 @@ namespace PNetAuthCoreService.Application.Interfaces.Services
         Task<ResultResponse<GeneratePasswordDto>> GeneratePasswordAsync();
         Task<ResultResponse<HealthCheckDto>> GetHealthCheck();
         Task<ResultResponse<PoliciesDto>> GetPolicies();
-        Task<ResultResponse<List<SecmanUserDto>>> GetSecmanUsers();
+        Task<ResultResponse<List<SecmanUserDto>>> GetSecmanUsers(string apikey);
         Task<ResultResponse<SecmanRolesData>> GetSecmanRoles();
         Task<ResultResponse<RecoveryTokenDto>> RecoveryToken(GenerateRecoveryTokenCommand command);
         Task<ResultResponse<SecmanCreateUserResponseDto>> CreateUser(CreateUserSecmanCommand command);

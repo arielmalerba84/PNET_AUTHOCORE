@@ -67,7 +67,7 @@ namespace PNetAuthCoreService.Application.Users.Commands.CreateUser
             try
             {
                 // 1. Verificar usuario en Secman usando el helper
-                var verificationResult = await _helperservice.VerifySecmanUserAsync(request.Request.Email);
+                var verificationResult = await _helperservice.VerifySecmanUserAsync(request.Request.Email, request.Request.SystemApiKey);
 
                 // 2. Manejar el resultado de la verificación
                 switch (verificationResult.Action)

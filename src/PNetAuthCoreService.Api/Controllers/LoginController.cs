@@ -53,9 +53,9 @@ namespace PNetAuthCoreService.Api.Controllers
         [HttpGet("GetUsers")]
         [SwaggerOperation(Summary = "Mostrar los usuarios de secman",
          Description = "Retorna la lista de usuarios de secman con sus propiedades respectivas")]
-        public async Task<ResultResponse<List<SecmanUserDto>>> GetUsers(ISender sender)
+        public async Task<ResultResponse<List<SecmanUserDto>>> GetUsers(ISender sender,[FromQuery]GetSecmanUsersQuery request)
         {
-            return await sender.Send(new GetSecmanUsersQuery());
+            return await sender.Send(request);
         }
 
         [HttpGet("GetRoles")]

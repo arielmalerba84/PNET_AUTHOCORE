@@ -1,11 +1,9 @@
 ﻿using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.Logging;
-using PNet.Framework.Aplication.Common.Enums;
 using PNet.Framework.Aplication.Common.Exceptions;
 using PNet.Framework.Aplication.Common.Wrappers;
 using PNet.Framework.Aplication.Interfaces.Data;
 using PNet.Framework.Helpers.Utilities;
-using PNet.Framework.Infrastructure.Data;
 using PNetAuthCoreService.Application.Interfaces.Repositories;
 using PNetAuthCoreService.Application.Interfaces.Services;
 using PNetAuthCoreService.Application.Security.Commands.CreateUser;
@@ -13,10 +11,8 @@ using PNetAuthCoreService.Application.Security.Dto;
 using PNetAuthCoreService.Application.Users.Dto;
 using PNetAuthCoreService.Domain.Entities;
 using System;
-using System.Collections.Generic;
 using System.Linq;
-using System.Security.Cryptography.Xml;
-using System.Text;
+using System.Threading;
 using System.Threading.Tasks;
 
 namespace PNetAuthCoreService.Application.Users.Commands.CreateUser
@@ -31,32 +27,32 @@ namespace PNetAuthCoreService.Application.Users.Commands.CreateUser
         public DateTime DateTo { get; set; }
         public int PNetSystemId { get; set; }
         public List<int> Profiles { get; set; } = new List<int>();
-
     }
 
     public class CreateUserExternalWithRelationsCommandHandler : IRequestHandler<CreateExternalUserWithRelationsCommand, ResultResponse<CreateUserExternalResponseDto>>
     {
         private readonly IUserRepository _userRepository;
-        private readonly IPNetSystemRepository _pnetSystemRepository;    
+        private readonly IPNetSystemRepository _pnetSystemRepository;
+        private readonly IUserPNetSystemRepository _userPNetSystemRepository;
         private readonly IUnitOfWork _unitOfWork;
         private readonly ISecmanApiClient _secmanApiClient;
         private readonly IDateTimeHelper _dateTimeHelper;
         private readonly ILogger<CreateUserExternalWithRelationsCommandHandler> _logger;
         private readonly IConfiguration _configuration;
 
-
         public CreateUserExternalWithRelationsCommandHandler(
             IUserRepository userRepository,
             IPNetSystemRepository pnetSystemRepository,
+            IUserPNetSystemRepository userPNetSystemRepository,
             IUnitOfWork unitOfWork,
             ISecmanApiClient secmanApiClient,
             IDateTimeHelper dateTimeHelper,
             ILogger<CreateUserExternalWithRelationsCommandHandler> logger,
             IConfiguration configuration)
-
         {
             _userRepository = userRepository;
             _pnetSystemRepository = pnetSystemRepository;
+            _userPNetSystemRepository = userPNetSystemRepository;
             _unitOfWork = unitOfWork;
             _secmanApiClient = secmanApiClient;
             _dateTimeHelper = dateTimeHelper;
@@ -66,76 +62,80 @@ namespace PNetAuthCoreService.Application.Users.Commands.CreateUser
 
         public async Task<ResultResponse<CreateUserExternalResponseDto>> Handle(CreateExternalUserWithRelationsCommand command, CancellationToken cancellationToken)
         {
-            var userSecman= await MapToUserSecman(command);
+            var userSecman = await MapToUserSecman(command);
             _logger.LogInformation("Llamando a Secman con SystemId {SystemId} y ApiKey {ApiKey}", command.PNetSystemId, userSecman.SystemXApiKey);
 
             var secmanResponse = await _secmanApiClient.CreateUser(userSecman);
-           
 
-           if (secmanResponse.Success) {
-
+            if (secmanResponse.Success)
+            {
                 await _unitOfWork.BeginTransactionAsync();
-
                 try
                 {
-                    var user = MapToUser(command);
-                    var UsedAddedDB = await _userRepository.AddUserWithRelationsAsync(user);
-                    await _unitOfWork.CommitAsync();
+                    var existingUser = await _userRepository.GetByNameAsync(command.UserName);
 
-                    var response = MapToResponse(UsedAddedDB,userSecman.password);
-                    return ResultResponse<CreateUserExternalResponseDto>.Ok(response);
+                    //  Caso 1: Usuario NO existe → se crea completo con relaciones
+                    if (existingUser is null)
+                    {
+                        var newUser = MapToUser(command);
+                        var userAdded = await _userRepository.AddUserWithRelationsAsync(newUser);
+                        await _unitOfWork.CommitAsync();
+
+                        var response = MapToResponse(userAdded, userSecman.password, command.PNetSystemId);
+                        return ResultResponse<CreateUserExternalResponseDto>.Ok(response);
+                    }
+
+                    // Caso 2: Usuario EXISTE → verificamos si ya tiene el sistema vinculado
+                    var alreadyLinked = existingUser.UserPNetSystems!
+                        .Any(ups => ups.PNetSystemId == command.PNetSystemId);
+
+                    if (!alreadyLinked)
+                    {
+                        // Solo agregamos el nuevo sistema y sus perfiles
+                        await _userPNetSystemRepository.AddUserSystemWithProfilesAsync(
+                            existingUser.Id,
+                            command.PNetSystemId,
+                            command.Profiles
+                        );
+
+                        await _unitOfWork.CommitAsync();
+                    }
+
+                    // Consultamos nuevamente para devolver los datos actualizados
+                    var userUpdated = await _userRepository.GetByNameAsync(command.UserName);
+                    var responseExisting = MapToResponse(userUpdated!, userSecman.password, command.PNetSystemId);
+
+                    return ResultResponse<CreateUserExternalResponseDto>.Ok(responseExisting);
                 }
                 catch (Exception ex)
                 {
                     await _unitOfWork.RollbackAsync();
                     throw new CommandException("Error al guardar datos", ex);
-
                 }
-            };
+            }
 
-
-            // Si SecMan falla => devolvemos 400
-            var errorDetail = string.Join(" | ", secmanResponse.Errors.Select(e => e.Description));
+            // Si Secman falla → devolvemos error
+           var errorDetail = string.Join(" | ", secmanResponse.Errors.Select(e => e.Description));
             throw new RestApiException($"Error en registración: {errorDetail}");
-
         }
 
-        private async Task<CreateUserSecmanCommand> MapToUserSecman(CreateExternalUserWithRelationsCommand request) 
+        private async Task<CreateUserSecmanCommand> MapToUserSecman(CreateExternalUserWithRelationsCommand request)
         {
-           var generatePassword = await _secmanApiClient.GeneratePasswordAsync();
+            var generatePassword = await _secmanApiClient.GeneratePasswordAsync();
             var system = await _pnetSystemRepository.GetByIdAsync(request.PNetSystemId);
-            var apiKeyFromDB = system!.SystemXApiKey.Trim();
-
 
             return new CreateUserSecmanCommand
             {
                 email = request.Email,
                 fullname = request.FullName,
                 password = generatePassword.Data.Password,
-                SystemXApiKey = apiKeyFromDB,
+                SystemXApiKey = system!.SystemXApiKey.Trim(),
                 status_id = 2,
                 organization_id = 1,
                 comment = "",
                 sendPasswordByEmail = 0,
-                is_internal = request.IsInternal,
-                roles = new List<SecmanRol> 
-                { 
-                   new SecmanRol()
-                   {
-                       Id = 93,
-                       Name ="admin",
-                       IsDefault = false
-                   },
-
-                   new SecmanRol()
-                   {
-                       Id = 94,
-                       Name ="user",
-                       IsDefault = false
-                   }
-                }
+                is_internal = request.IsInternal
             };
-        
         }
 
         private User MapToUser(CreateExternalUserWithRelationsCommand request)
@@ -150,33 +150,32 @@ namespace PNetAuthCoreService.Application.Users.Commands.CreateUser
                 IsInternal = request.IsInternal,
                 IsDeleted = false,
                 IsRoot = false,
-
-                UserPNetSystems = new List<UserPNetSystem>()
+                UserPNetSystems = new[]
                 {
-                   new UserPNetSystem
-                   {
-                    PNetSystemId = request.PNetSystemId,
-                    CreatedAt = DateTime.UtcNow.ToArgentinaTime(),
-                    IsDeleted = false ,
-                    UserPNetSystemProfiles = request.Profiles
-                        .Select(profileId => new UserPNetSystemProfile
-                        {
-                            ProfileId = profileId,
-                            DateFrom =_dateTimeHelper.ToDateOnly(request.DateFrom),
-                            DateTo = _dateTimeHelper.ToDateOnly(request.DateTo),  
-                            AssignmentDate = DateTime.UtcNow.ToArgentinaTime(),
-                            IsDeleted= false ,
-
-                        })
-                        .ToList()
-                   }
-                }
-
+                    new UserPNetSystem
+                    {
+                        PNetSystemId = request.PNetSystemId,
+                        CreatedAt = DateTime.UtcNow.ToArgentinaTime(),
+                        IsDeleted = false,
+                        UserPNetSystemProfiles = request.Profiles
+                            .Select(profileId => new UserPNetSystemProfile
+                            {
+                                ProfileId = profileId,
+                                DateFrom = _dateTimeHelper.ToDateOnly(request.DateFrom),
+                                DateTo = _dateTimeHelper.ToDateOnly(request.DateTo),
+                                AssignmentDate = DateTime.UtcNow.ToArgentinaTime(),
+                                IsDeleted = false
+                            }).ToList()
+                    }
+                }.ToList()
             };
         }
 
-        private CreateUserExternalResponseDto MapToResponse(User user,string password)
+        private CreateUserExternalResponseDto MapToResponse(User user, string password, int pNetSystemId)
         {
+            var currentSystem = user.UserPNetSystems!
+                .FirstOrDefault(ups => ups.PNetSystemId == pNetSystemId);
+
             return new CreateUserExternalResponseDto
             {
                 UserName = user.UserName,
@@ -186,14 +185,11 @@ namespace PNetAuthCoreService.Application.Users.Commands.CreateUser
                 IsDeleted = user.IsDeleted,
                 IsInternal = user.IsInternal,
                 Password = password,
-                PNetSystemId = user.UserPNetSystems!.FirstOrDefault()?.PNetSystemId ?? 0,
-                Profiles = user.UserPNetSystems!
-                    .SelectMany(ups => ups.UserPNetSystemProfiles!)
-                    .Select(usp => usp.Perfil!.Name) //mapeamos el Name del Perfil
-                    .ToList()
+                PNetSystemId = currentSystem?.PNetSystemId ?? 0,
+                Profiles = currentSystem?.UserPNetSystemProfiles?
+                    .Select(usp => usp.Perfil!.Name)
+                    .ToList() ?? new List<string>()
             };
         }
-
-        
     }
 }
