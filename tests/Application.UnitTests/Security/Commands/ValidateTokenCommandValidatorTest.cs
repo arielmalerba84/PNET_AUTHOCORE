@@ -5,6 +5,7 @@ using PNet.Framework.Aplication.Common.Wrappers;
 using PNetAuthCoreService.Application.Interfaces.Services;
 using PNetAuthCoreService.Application.Security.Commands.ValidateToken;
 using PNetAuthCoreService.Application.Security.Dto;
+using PNetAuthCoreService.Application.Security.Queries.ValidateToken;
 using System.Threading;
 using System.Threading.Tasks;
 
