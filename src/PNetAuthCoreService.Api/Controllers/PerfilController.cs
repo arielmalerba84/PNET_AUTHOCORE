@@ -1,4 +1,5 @@
-﻿using Microsoft.AspNetCore.Http;
+﻿using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using PNet.Framework.Aplication.Common.Models;
 using PNet.Framework.Aplication.Common.Wrappers;
@@ -25,6 +26,7 @@ namespace PNetAuthCoreService.Api.Controllers
     {
 
 
+        [Authorize]
         [HttpGet("GetOnePerfilById")]
         [SwaggerOperation("Obtener un perfil by id", "Devuelve el Result response de PerfiDto")]
         public Task<ResultResponse<PerfilDto>> GetPerfilById(ISender sender, [FromQuery] GetOnePerfilById query)
