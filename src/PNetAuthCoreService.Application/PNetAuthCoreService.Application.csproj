@@ -1,0 +1,27 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <RootNamespace>PNetAuthCoreService.Application</RootNamespace>
+    <AssemblyName>PNetAuthCoreService.Application</AssemblyName>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Ardalis.GuardClauses" />
+    <PackageReference Include="Mapster" />
+    <PackageReference Include="Mapster.DependencyInjection" />
+    <PackageReference Include="Mapster.EFCore" />
+    <PackageReference Include="Microsoft.AspNetCore.Http.Abstractions" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore" />
+    <PackageReference Include="Newtonsoft.Json" />
+    <PackageReference Include="Swashbuckle.AspNetCore" />
+    <PackageReference Include="Swashbuckle.AspNetCore.Annotations" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\..\pnet-framework-be\ApiBase\PNet.Framework.Aplication\PNet.Framework.Aplication.csproj" />
+    <ProjectReference Include="..\..\..\pnet-framework-be\ApiBase\PNet.Framework.Infrastructure\PNet.Framework.Infrastructure.csproj" />
+    <ProjectReference Include="..\..\..\pnet-framework-be\Helpers\PNet.Framework.Helpers.Utilities\PNet.Framework.Helpers.Utilities.csproj" />
+    <ProjectReference Include="..\PNetAuthCoreService.Domain\PNetAuthCoreService.Domain.csproj" />
+  </ItemGroup>
+
+</Project>

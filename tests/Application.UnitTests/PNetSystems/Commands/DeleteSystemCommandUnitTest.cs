@@ -1,0 +1,142 @@
+﻿using FluentAssertions;
+using Moq;
+using NUnit.Framework;
+using PNet.Framework.Aplication.Common.Enums;
+using PNet.Framework.Aplication.Common.Wrappers;
+using PNet.Framework.Aplication.Interfaces.Data;
+using PNet.Framework.Helpers.Utilities;
+using PNetAuthCoreService.Application.Interfaces.Repositories;
+using PNetAuthCoreService.Application.PNetSystems.Commands.DeleteSystem;
+using PNetAuthCoreService.Domain.Entities;
+using System;
+using System.Threading;
+using System.Threading.Tasks;
+
+namespace PNetauthCoreService.Application.UnitTests.PNetSystems.Commands
+{
+    [TestFixture]
+    public class DeleteSystemCommandUnitTest
+    {
+        private Mock<IPNetSystemRepository> _mockRepository;
+        private Mock<IUnitOfWork> _mockUnitOfWork;
+        private DeleteSystemCommandHandler _handler;
+
+        [SetUp]
+        public void Setup()
+        {
+            _mockRepository = new Mock<IPNetSystemRepository>();
+            _mockUnitOfWork = new Mock<IUnitOfWork>();
+            _handler = new DeleteSystemCommandHandler(_mockRepository.Object, _mockUnitOfWork.Object);
+        }
+
+        [Test]
+        public async Task Handle_WithValidSystemId_ShouldSetIsDeletedToTrue()
+        {
+            // Arrange
+            var systemId = 1;
+            var existingSystem = new PNetSystem
+            {
+                Id = systemId,
+                IsDeleted = false,
+                Name = "Test System"
+            };
+
+            _mockRepository.Setup(x => x.GetByIdAsync(systemId))
+                .ReturnsAsync(existingSystem);
+
+            _mockUnitOfWork.Setup(x => x.SaveChangesAsync())
+                .Returns(Task.CompletedTask);
+
+            var command = new DeleteSystemCommand
+            {
+                SystemId = systemId
+            };
+
+            // Act
+            var result = await _handler.Handle(command, CancellationToken.None);
+
+            // Assert
+            // result.Should().Be(systemId);
+            result.Should().NotBeNull();
+            result.Data.Id.Should().Be(systemId);
+            existingSystem.IsDeleted.Should().BeTrue();
+            existingSystem.UpdateAt.Should().BeCloseTo(DateTime.UtcNow.ToArgentinaTime(), TimeSpan.FromSeconds(1));
+
+            _mockRepository.Verify(x => x.UpdateAsync(existingSystem), Times.Once);
+            _mockUnitOfWork.Verify(x => x.SaveChangesAsync(), Times.Once);
+        }
+
+        [Test]
+        public void Handle_WithNonExistingSystemId_ShouldThrowKeyNotFoundException()
+        {
+            // Arrange
+            var systemId = 99;
+
+            _mockRepository.Setup(x => x.GetByIdAsync(systemId))
+                .ReturnsAsync((PNetSystem?)null);
+
+            var command = new DeleteSystemCommand { SystemId = systemId };
+
+            // Act & Assert
+            Func<Task> act = async () => await _handler.Handle(command, CancellationToken.None);
+
+            act.Should().ThrowAsync<KeyNotFoundException>()
+                .WithMessage($"Sistema con ID {systemId} no encontrado.");
+
+        }
+
+        [Test]
+        public async Task Handle_WhenSaveFails_ShouldRollbackTransaction()
+        {
+            // Arrange
+            var systemId = 1;
+            var existingSystem = new PNetSystem { Id = systemId };
+
+            _mockRepository.Setup(x => x.GetByIdAsync(systemId))
+                .ReturnsAsync(existingSystem);
+
+            _mockUnitOfWork.Setup(x => x.SaveChangesAsync())
+                .ThrowsAsync(new Exception("Error al Guardar los datos"));
+
+            var command = new DeleteSystemCommand { SystemId = systemId };
+
+            // Act & Assert
+            Func<Task> act = async () => await _handler.Handle(command, CancellationToken.None);
+
+            await act.Should().ThrowAsync<Exception>().WithMessage("Error al Guardar los datos");
+        }
+
+        [Test]
+        public async Task Handle_WhenSystemAlreadyDeleted_ShouldStillProcess()
+        {
+            // Arrange
+            var systemId = 1;
+            var existingSystem = new PNetSystem
+            {
+                Id = systemId,
+                IsDeleted = true // Ya estaba borrado
+            };
+
+            _mockRepository.Setup(x => x.GetByIdAsync(systemId))
+                .ReturnsAsync(existingSystem);
+
+            var command = new DeleteSystemCommand
+            {
+                SystemId = systemId
+            };
+
+            // Act
+            var result = await _handler.Handle(command, CancellationToken.None);
+
+            // Assert
+            result.Should().NotBeNull();
+            result.Data.Id.Should().Be(systemId);
+
+            // Verificar que se actualizó con el valor correcto
+            _mockRepository.Verify(x => x.UpdateAsync(existingSystem), Times.Once);
+        }
+
+       
+
+    }
+}

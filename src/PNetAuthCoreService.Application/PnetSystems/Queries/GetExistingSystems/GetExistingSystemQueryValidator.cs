@@ -1,0 +1,29 @@
+﻿using PNetAuthCoreService.Application.Interfaces.Repositories;
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace PNetAuthCoreService.Application.PNetSystems.Queries.GetExistingSystems
+{
+    public class GetExistingSystemQueryValidator : AbstractValidator<GetExistingSystems>
+    {
+
+        private readonly IPNetSystemRepository _repo;
+        public GetExistingSystemQueryValidator(IPNetSystemRepository repo)
+        {
+
+            _repo = repo;
+
+
+            RuleFor(x => x.IsDeleted)
+              .NotNull().WithMessage("El campo es obligatorio");
+             
+        }
+
+       
+
+
+    }
+}
