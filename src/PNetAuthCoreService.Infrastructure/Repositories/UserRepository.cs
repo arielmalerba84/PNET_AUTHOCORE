@@ -31,10 +31,14 @@ namespace PNetAuthCoreService.Infrastructure.Repositories
         {
             throw new NotImplementedException();
         }
-
-        public async Task<IList<User>> GetByNameAsync(string name)
+       
+        public async Task<User?> GetByNameAsync(string name)
         {
-            return await _dbSet.Where(u => u.UserName.Contains(name)).AsNoTracking().ToListAsync();
+            return await _dbSet.Where(u => u.UserName.Contains(name))
+                    .Include(x => x.UserPNetSystems!)
+                    .ThenInclude( x => x!.UserPNetSystemProfiles)
+                    .FirstOrDefaultAsync();
+
         }
 
 
@@ -185,6 +189,11 @@ namespace PNetAuthCoreService.Infrastructure.Repositories
         public async Task<bool> ExistsAsync(int userId)
         {
             return await _dbSet.AnyAsync(u => u.Id == userId && !u.IsDeleted);
+        }
+
+        public async Task<bool> ExistsByUserNameAsync(string username)
+        {
+            return await _dbSet.AnyAsync(u => u.UserName == username && !u.IsDeleted);
         }
 
         public async Task<User> AddUserWithRelationsAsync(User user)

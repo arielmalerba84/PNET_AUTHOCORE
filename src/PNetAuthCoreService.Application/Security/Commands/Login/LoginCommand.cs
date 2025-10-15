@@ -27,21 +27,28 @@ namespace PNetAuthCoreService.Application.Security.Commands.Login
         private readonly IUserPermissionService _userPermissionService;
         private readonly IJwtService _jwtService; 
         private readonly IUserRepository _userRepository;
+        private readonly IUserPNetSystemRepository _userPNetSystemRepository;
+        private readonly IPNetSystemRepository _pNetSystemRepository;
 
-        public LoginCommandRequest(ISecmanApiClient secmanApiClient, 
+        public LoginCommandRequest(ISecmanApiClient secmanApiClient,
                                    IUserPermissionService userPermissionService,
                                    IUserRepository userRepository,
+                                   IUserPNetSystemRepository userPNetSystemRepository,
+                                   IPNetSystemRepository pNetSystemRepository,
                                    IJwtService jwtService)
         {
             _secmanApiClient = secmanApiClient;
             _userPermissionService = userPermissionService;
-            _userRepository = userRepository;   
+            _userRepository = userRepository;
+            _userPNetSystemRepository = userPNetSystemRepository;
+            _pNetSystemRepository = pNetSystemRepository;
             _jwtService = jwtService;   
         }
 
         public async Task<ResultResponse<LoginResponseDto>> Handle(LoginCommand request, CancellationToken cancellationToken)
         {
 
+            var pnsystem =await _pNetSystemRepository.GetOneAsync(x => x.SystemCode == request.systemcode);
             //validamos la autenticacion por secman
             var loginSecmanResponse = await _secmanApiClient.LoginAsync(request);
 
@@ -51,8 +58,11 @@ namespace PNetAuthCoreService.Application.Security.Commands.Login
             //buscamos el userId para generar el token
             var userDb = await _userRepository.GetOneAsync(u => u.Email == loginSecmanResponse.Data.email);
 
+            //nombre de los perfiles para el token
+            var perfiles = await _userPNetSystemRepository.GetProfileNameByUserIdAsync(userDb!.Id, pnsystem!.Id);
+
             //data secman, user y permisos como data para generar el token
-            var token = _jwtService.GenerateJwtToken(loginSecmanResponse.Data, permissions,userDb!);
+            var token = _jwtService.GenerateJwtToken(loginSecmanResponse.Data, permissions,userDb!,perfiles);
 
             return new LoginResponseDto
             {

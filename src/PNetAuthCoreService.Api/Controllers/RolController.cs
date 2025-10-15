@@ -1,5 +1,7 @@
-﻿using Microsoft.AspNetCore.Http;
+﻿using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
+using PNet.Framework.Aplication.Common.Models;
 using PNet.Framework.Aplication.Common.Wrappers;
 using PNetAuthCoreService.Application.Role.Commands.CreateRol;
 using PNetAuthCoreService.Application.Role.Commands.DeleteRol;
@@ -25,9 +27,9 @@ namespace PNetAuthCoreService.Api.Controllers
             return sender.Send(query);
         }
 
-        [HttpGet("GetRolesByName")]
-        [SwaggerOperation("Obtener roles by Name ", "Devuelve el paginado con los RolesDto")]
-        public Task<PaginatedList<RolDto>> GetRolesByName(ISender sender, [FromQuery] GetPefilesByNameWithPaginationQuery query)
+        [HttpGet("GetAllRolesByDescription")]
+        [SwaggerOperation("Obtener roles con descripcion ", "Devuelve los roles con la descripcion name para el select combo")]
+        public Task<IList<LookupDto>> GetRolesByName(ISender sender, [FromQuery] GetAllRolesWithSelectComboQuery query)
         {
             return sender.Send(query);
         }
@@ -38,7 +40,7 @@ namespace PNetAuthCoreService.Api.Controllers
         {
             return sender.Send(query);
         }
-
+        [Authorize]
         [HttpPost("CreateRol")]
         [SwaggerOperation("Crear un rol", "Devuelve el rolDto creado")]
         public Task<ResultResponse<RolDto>> CreteRol([FromServices] ISender sender, [FromBody] CreateRolCommand command)

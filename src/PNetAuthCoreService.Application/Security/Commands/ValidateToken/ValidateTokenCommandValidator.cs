@@ -6,9 +6,9 @@ using System.Threading.Tasks;
 
 namespace PNetAuthCoreService.Application.Security.Commands.ValidateToken
 {
-    public class ValidateTokenCommandValidator : AbstractValidator<ValidateTokenCommand>
+    public class ValidateTokenJWTCommandValidator : AbstractValidator<ValidateTokenCommand>
     {
-        public ValidateTokenCommandValidator()
+        public ValidateTokenJWTCommandValidator()
         {
             RuleFor(x => x.Token)
                 .NotEmpty()

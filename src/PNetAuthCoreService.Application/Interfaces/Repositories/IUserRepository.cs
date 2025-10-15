@@ -14,7 +14,7 @@ namespace PNetAuthCoreService.Application.Interfaces.Repositories
     public interface IUserRepository : IBaseRepository<User>
     {
         IQueryable<User> GetUserQuery(bool asTracking = false);
-        Task<IList<User>> GetByNameAsync(string name);
+        Task<User?> GetByNameAsync(string name);
 
         Task<User> AddUserWithRelationsAsync(User user);
 
@@ -22,6 +22,8 @@ namespace PNetAuthCoreService.Application.Interfaces.Repositories
         Task<bool> ExistsAsync(int userId);
 
         Task<IList<User>> GetExistingAsync(bool isDeleted);
+
+        Task<bool> ExistsByUserNameAsync(string username);
 
         Task<PaginatedList<UserDto>> GetByNameFilterAsync(string? nameFilter, int? userstateid, List<int>? perfilid, bool? isInternal, int pageNumber, int pageSize, bool asTracking = false);
 

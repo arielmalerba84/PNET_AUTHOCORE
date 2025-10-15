@@ -9,6 +9,7 @@ using PNetAuthCoreService.Application.Security.Commands.Login;
 using PNetAuthCoreService.Application.Security.Commands.Logout;
 using PNetAuthCoreService.Application.Security.Commands.ResetPassword;
 using PNetAuthCoreService.Application.Security.Commands.ValidateToken;
+using PNetAuthCoreService.Application.Security.Commands.ValidateTokenJWT;
 using PNetAuthCoreService.Application.Security.Dto;
 using PNetAuthCoreService.Application.Security.Queries.GeneratePassword;
 using PNetAuthCoreService.Application.Security.Queries.HealthCheck;
@@ -53,9 +54,9 @@ namespace PNetAuthCoreService.Api.Controllers
         [HttpGet("GetUsers")]
         [SwaggerOperation(Summary = "Mostrar los usuarios de secman",
          Description = "Retorna la lista de usuarios de secman con sus propiedades respectivas")]
-        public async Task<ResultResponse<List<SecmanUserDto>>> GetUsers(ISender sender)
+        public async Task<ResultResponse<List<SecmanUserDto>>> GetUsers(ISender sender,[FromQuery]GetSecmanUsersQuery request)
         {
-            return await sender.Send(new GetSecmanUsersQuery());
+            return await sender.Send(request);
         }
 
         [HttpGet("GetRoles")]
@@ -103,16 +104,23 @@ namespace PNetAuthCoreService.Api.Controllers
             return await sender.Send(command);
         }
 
-        [HttpPost("ValidateToken")]
-        [SwaggerOperation(Summary = "Valida el token de autenticacion del login", Description = "Verifica y valida la autenticación del “token JWT” retornado en respuesta de servicio /login")]
-        public async Task<ResultResponse<ValidateTokenResponseDto>> ValidateToken(ISender sender, ValidateTokenCommand command)
+        [HttpPost("ValidateTokenAuthCore")]
+        [SwaggerOperation(Summary = "Valida el token de autenticacion del login Authcore", Description = "Verifica y valida la autenticación del “token JWT” retornado en respuesta de servicio /login")]
+        public async Task<ResultResponse<bool>> ValidateToken(ISender sender, ValidateTokenJWTCommand command)
         {
             return await sender.Send(command);
         }
 
+        //[HttpPost("ValidateTokenSecman")]
+        //[SwaggerOperation(Summary = "Valida el token de autenticacion del login de secman", Description = "Verifica y valida la autenticación del “token JWT” retornado en respuesta de servicio /login")]
+        //public async Task<ResultResponse<ValidateTokenResponseDto>> ValidateTokenSecman(ISender sender, ValidateTokenCommand command)
+        //{
+        //    return await sender.Send(command);
+        //}
+
         [HttpPost("Logout")]
-        [SwaggerOperation(Summary = "Logout del usuario", Description = "Invoca la caducidad forzada del “token JWT” generado en el servicio /login")]
-        public async Task<ResultResponse<LogoutResponseDto>> Logout(ISender sender, LogoutCommand command) 
+        [SwaggerOperation(Summary = "Logout del usuario en Authocore", Description = "Invoca la caducidad forzada del “token JWT” generado en el servicio /login")]
+        public async Task<ResultResponse<bool>> Logout(ISender sender, LogoutCommand command) 
         {
             return await sender.Send(command);
         }

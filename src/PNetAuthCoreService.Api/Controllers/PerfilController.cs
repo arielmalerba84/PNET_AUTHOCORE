@@ -1,4 +1,5 @@
-﻿using Microsoft.AspNetCore.Http;
+﻿using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using PNet.Framework.Aplication.Common.Models;
 using PNet.Framework.Aplication.Common.Wrappers;
@@ -25,6 +26,7 @@ namespace PNetAuthCoreService.Api.Controllers
     {
 
 
+        [Authorize]
         [HttpGet("GetOnePerfilById")]
         [SwaggerOperation("Obtener un perfil by id", "Devuelve el Result response de PerfiDto")]
         public Task<ResultResponse<PerfilDto>> GetPerfilById(ISender sender, [FromQuery] GetOnePerfilById query)
@@ -40,19 +42,19 @@ namespace PNetAuthCoreService.Api.Controllers
         }
 
 
-        [HttpGet("GetAllWithCombo")]
-        [SwaggerOperation("Obtener todos los perfiles", "Devuelve paginated list de perfiles vigentes")]
+        [HttpGet("GetAllPerfilesByDescripcion")]
+        [SwaggerOperation("Obtener todos los perfiles por descripcion", "Devuelve todos los perfiles con su nombre descripcion")]
         public Task<IList<LookupDto>> GetAllWithCombo(ISender sender, [FromQuery] GetAllWithSelectComboQuery query)
         {
             return sender.Send(query);
         }
 
-        [HttpGet("GetPerfilesByName")]
-        [SwaggerOperation("Busqueda de perfiles por nombre ", "Devuelve paginated list PerfilDto")]
-        public  Task<PaginatedList<PerfilDto>> GetPerfilesBy(ISender sender, [FromQuery] GetPerfilesByNameWithPaginationQuery query)
-        {
-            return sender.Send(query);
-        }
+        //[HttpGet("GetPerfilesByName")]
+        //[SwaggerOperation("Busqueda de perfiles por nombre ", "Devuelve paginated list PerfilDto")]
+        //public  Task<PaginatedList<PerfilDto>> GetPerfilesBy(ISender sender, [FromQuery] GetPerfilesByNameWithPaginationQuery query)
+        //{
+        //    return sender.Send(query);
+        //}
 
         [HttpPost("CreatePerfil")]
         [SwaggerOperation("Crear un perfil", "Devuelve el perfildto creado")]

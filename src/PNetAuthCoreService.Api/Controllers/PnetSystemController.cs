@@ -1,4 +1,5 @@
 ﻿using Microsoft.AspNetCore.Mvc;
+using PNet.Framework.Aplication.Common.Models;
 using PNet.Framework.Aplication.Common.Wrappers;
 using PNetAuthCoreService.Application.PNetSystems.Commands.CreateSystem;
 using PNetAuthCoreService.Application.PNetSystems.Commands.DeleteSystem;
@@ -40,12 +41,15 @@ namespace PNetAuthCoreService.Api.Controllers
             return sender.Send(query);
         }
 
-        [HttpGet("GetEnabledSystems")]
-        [SwaggerOperation("Obtener sistemas activas", "Listado de sistemas Activos")]
-        public Task<ResultResponse<IList<PNetSystemsDto>>> GetEnabledAreas(ISender sender, [FromQuery] GetEnabledSystems query)
+
+        [HttpGet("GetAllSystemsWithSelectCombo")]
+        [SwaggerOperation("Obtener sistemas", "Listado de sistemas Habilitado/Desabilitados")]
+        public Task<ResultResponse<IList<LookupDto>>> GetEnabled(ISender sender, [FromQuery] GetEnabledSystems query)
         {
             return sender.Send(query);
         }
+
+
 
 
         [HttpGet("GetFilteredList")]

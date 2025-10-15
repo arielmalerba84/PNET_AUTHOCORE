@@ -9,23 +9,24 @@ using System.Threading.Tasks;
 
 namespace PNetAuthCoreService.Application.Security.Commands.Logout
 {
-    public record LogoutCommand : IRequest<ResultResponse<LogoutResponseDto>>
+    public record LogoutCommand : IRequest<ResultResponse<bool>>
     {
         public string token {  get; init; } = string.Empty;
     }
 
-    public class logoutCommandHandler : IRequestHandler<LogoutCommand, ResultResponse<LogoutResponseDto>> 
+    public class logoutCommandHandler : IRequestHandler<LogoutCommand, ResultResponse<bool>> 
     { 
-        private readonly ISecmanApiClient _secmanApiClient;
+        private readonly IJwtService _jwtService;
 
-        public logoutCommandHandler(ISecmanApiClient secmanApiClient)
+        public logoutCommandHandler(IJwtService jwtService)
         {
-            _secmanApiClient = secmanApiClient;
+            _jwtService = jwtService;
         }
 
-        public async Task<ResultResponse<LogoutResponseDto>> Handle(LogoutCommand command, CancellationToken cancellationToken)
+        public Task<ResultResponse<bool>> Handle(LogoutCommand request, CancellationToken cancellationToken)
         {
-           return await _secmanApiClient.LogoutAsync(command);
+          var rst =  _jwtService.Logout(request.token);
+          return  Task.FromResult(rst);
         }
     }
 }

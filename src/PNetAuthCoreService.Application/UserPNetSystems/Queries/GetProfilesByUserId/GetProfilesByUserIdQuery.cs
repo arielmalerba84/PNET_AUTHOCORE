@@ -36,7 +36,7 @@ namespace PNetAuthCoreService.Application.UserPNetSystems.Queries.GetProfilesByU
             {
                 var perfiles = await _userPNetSystemRepository.GetActiveProfilesByUserIdAsync(request.UserId, request.PNetSystemId);
 
-                return perfiles.Adapt<List<LookupDto>>();
+               return perfiles.Adapt<List<LookupDto>>();
             }
         }
     }

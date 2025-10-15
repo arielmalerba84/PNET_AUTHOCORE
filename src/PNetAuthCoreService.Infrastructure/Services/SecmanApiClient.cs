@@ -100,16 +100,20 @@ namespace PNetAuthCoreService.Infrastructure.Services
 
         }
 
-        public async Task<ResultResponse<List<SecmanUserDto>>> GetSecmanUsers()
+        public async Task<ResultResponse<List<SecmanUserDto>>> GetSecmanUsers(string apikey)
         {
 
             var url = $"{_settings.BaseUrl}/api/v1/application/users";
 
+            //var parameters = new Dictionary<string, object>
+            //{
+            //    { "x-api-key", _settings.ApiKey}
+            //};
+
             var parameters = new Dictionary<string, object>
             {
-                { "x-api-key", _settings.ApiKey}
+                { "x-api-key", apikey}
             };
-
             var apiResponse = await _clientRestApi
             .GetAsync<SecmanApiResponse<List<SecmanUserDto>>>(
                 url,
