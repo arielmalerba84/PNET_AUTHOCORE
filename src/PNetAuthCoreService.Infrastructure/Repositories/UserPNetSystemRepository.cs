@@ -24,7 +24,7 @@ namespace PNetAuthCoreService.Infrastructure.Repositories
 
 
 
-
+      
         public async Task<IList<PNetSystem>> GetActiveSystemsByUserIdAsync(int userId)
         {
 
