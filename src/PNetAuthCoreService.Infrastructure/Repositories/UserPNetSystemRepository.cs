@@ -116,7 +116,7 @@ namespace PNetAuthCoreService.Infrastructure.Repositories
         }
 
         public async Task<List<Perfil>> GetAvailableProfilesForUserAsync(int userId, int systemId)
-          {
+        {
             var now = DateTime.UtcNow.ToArgentinaTime();
 
             // IDs de perfiles que ya tiene el usuario en este sistema
@@ -143,6 +143,8 @@ namespace PNetAuthCoreService.Infrastructure.Repositories
         {
             return _dbSet.AsQueryable();
         }
+    }
+}
 
         public async Task<UserPNetSystem> AddUserSystemWithProfilesAsync(int userId, int pnetSystemId, List<int> profileIds)
         {
@@ -174,11 +176,3 @@ namespace PNetAuthCoreService.Infrastructure.Repositories
         }
     }
 }
-
-
-
-
-
-
-
-
