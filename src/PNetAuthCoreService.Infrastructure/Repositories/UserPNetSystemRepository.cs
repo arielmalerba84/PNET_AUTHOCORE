@@ -24,15 +24,14 @@ namespace PNetAuthCoreService.Infrastructure.Repositories
 
 
 
-      
-           public async Task<IList<PNetSystem>> GetActiveSystemsByUserIdAsync(int userId)
+        public async Task<IList<PNetSystem>> GetActiveSystemsByUserIdAsync(int userId)
         {
 
             // Obtener los perfiles activos del usuario
             var systems = await _contextDB.UsersPNetSystemProfiles
-                .Include(usp => usp.UserPNetSystem)      
-                    .ThenInclude(us => us!.PNetSystem)   
-                .Include(usp => usp.Perfil)              
+                .Include(usp => usp.UserPNetSystem)
+                    .ThenInclude(us => us!.PNetSystem)
+                .Include(usp => usp.Perfil)
                 .Where(usp =>
                     !usp.IsDeleted &&
                     usp.UserPNetSystem != null &&
@@ -41,8 +40,7 @@ namespace PNetAuthCoreService.Infrastructure.Repositories
                     !usp.UserPNetSystem.PNetSystem.IsDeleted &&
                     usp.UserPNetSystem.PNetSystem.IsEnabled &&
                     usp.UserPNetSystem.UserId == userId &&
-                    usp.Perfil != null 
-                   
+                    usp.Perfil != null
                 )
                 .Select(usp => usp.UserPNetSystem!.PNetSystem!)
                 .ToListAsync();
@@ -53,7 +51,6 @@ namespace PNetAuthCoreService.Infrastructure.Repositories
 
         public async Task<List<string>> GetUserRoleCodesAsync(int userId, int PntSystemId)
         {
-        
             var nowArgentina = DateTime.UtcNow.ToArgentinaTime();
 
             var rolesCodes = await _contextDB.UsersPNetSystemProfiles
@@ -122,18 +119,18 @@ namespace PNetAuthCoreService.Infrastructure.Repositories
             // IDs de perfiles que ya tiene el usuario en este sistema
             var assignedProfileIds = await _contextDB.UsersPNetSystemProfiles
                 .Where(up => !up.IsDeleted
-                          && up.UserPNetSystem!.UserId == userId
-                          && up.UserPNetSystem.PNetSystemId == systemId
-                          && (up.DateTo == null || up.DateTo > now))
+&& up.UserPNetSystem!.UserId == userId
+&& up.UserPNetSystem.PNetSystemId == systemId
+&& (up.DateTo == null || up.DateTo > now))
                 .Select(up => up.ProfileId)
                 .ToListAsync();
 
             // Perfiles del sistema que no están asignados al usuario
             var availableProfiles = await _contextDB.Perfiles
                 .Where(p => !p.IsDeleted
-                         && p.PNetSystemId == systemId
-                         && (p.DateTo == null || p.DateTo > now)
-                         && !assignedProfileIds.Contains(p.Id))
+&& p.PNetSystemId == systemId
+&& (p.DateTo == null || p.DateTo > now)
+&& !assignedProfileIds.Contains(p.Id))
                 .ToListAsync();
 
             return availableProfiles;
@@ -143,8 +140,6 @@ namespace PNetAuthCoreService.Infrastructure.Repositories
         {
             return _dbSet.AsQueryable();
         }
-    }
-}
 
         public async Task<UserPNetSystem> AddUserSystemWithProfilesAsync(int userId, int pnetSystemId, List<int> profileIds)
         {
