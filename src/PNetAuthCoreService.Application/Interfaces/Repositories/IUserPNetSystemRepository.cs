@@ -20,7 +20,8 @@ namespace PNetAuthCoreService.Application.Interfaces.Repositories
         Task<List<string>> GetUserRoleCodesAsync(int userId, int sistemId);
 
         IQueryable<UserPNetSystem> GetAllQueryable();
-
         Task<UserPNetSystem> AddUserSystemWithProfilesAsync(int userId, int pnetSystemId, List<int> profileIds);
+
+        IQueryable<User> GetUsersFilteredQueryable(int? userId,int? pnetSystemId, int? profileId, string? search, bool? isInternal, int? userStateId);
     }
 }

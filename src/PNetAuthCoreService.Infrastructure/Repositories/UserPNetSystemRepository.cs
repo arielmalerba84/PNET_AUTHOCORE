@@ -169,5 +169,53 @@ namespace PNetAuthCoreService.Infrastructure.Repositories
                     .ThenInclude(usp => usp.Perfil)
                 .FirstAsync(us => us.Id == userSystem.Id);
         }
+
+        public IQueryable<User> GetUsersFilteredQueryable(int? userId, int? pnetSystemId, int? profileId, string? search, bool? isInternal, int? userStateId)
+        {
+            var query = _contextDB.UsersPNetSystemProfiles
+                .Include(usp => usp.UserPNetSystem)
+                    .ThenInclude(us => us!.User)
+                .Where(usp =>
+                    !usp.IsDeleted &&
+                    !usp.UserPNetSystem!.IsDeleted &&
+                    !usp.UserPNetSystem.User!.IsDeleted);
+
+            //  Filtrar por userId
+            if (userId.HasValue)
+                query = query.Where(usp => usp.UserPNetSystem!.User!.Id == userId.Value);
+
+            //  Filtrar por sistema
+            if (pnetSystemId.HasValue)
+                query = query.Where(usp => usp.UserPNetSystem!.PNetSystemId == pnetSystemId.Value);
+
+            //  Filtrar por perfil
+            if (profileId.HasValue)
+                query = query.Where(usp => usp.ProfileId == profileId.Value);
+
+            //  Búsqueda flexible (fullname, username o email)
+            if (!string.IsNullOrEmpty(search))
+            {
+                string searchLower = search.ToLower();
+                query = query.Where(usp =>
+                    usp.UserPNetSystem!.User!.FullName.ToLower().Contains(searchLower) ||
+                    usp.UserPNetSystem!.User!.UserName.ToLower().Contains(searchLower) ||
+                    usp.UserPNetSystem!.User!.Email.ToLower().Contains(searchLower));
+            }
+
+            //  Filtrar por tipo de usuario (interno/externo)
+            if (isInternal.HasValue)
+                query = query.Where(usp => usp.UserPNetSystem!.User!.IsInternal == isInternal.Value);
+
+            // Filtro adicional por estado (UserStateId)
+            if (userStateId.HasValue)
+            {
+                query = query.Where(ups => ups.UserPNetSystem!.User!.UserStatesId == userStateId.Value);
+            }
+
+            return query
+                .Select(usp => usp.UserPNetSystem!.User!)
+                .Distinct()
+                .AsNoTracking();
+        }
     }
 }

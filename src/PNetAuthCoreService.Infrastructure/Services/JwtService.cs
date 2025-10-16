@@ -33,6 +33,7 @@ namespace PNetAuthCoreService.Infrastructure.Services
                 new Claim("Email", loginSecmanResponseDto.email),
                 new Claim("FullName", loginSecmanResponseDto.fullname),
                 new Claim("IsInternal", loginSecmanResponseDto.is_internal.ToString()),
+                new Claim("IsRoot",user.IsRoot.ToString()),
                 new Claim("perfiles", string.Join(",", perfiles)),
                 new Claim("Permission", string.Join(",", permissions)),
                 new Claim("TokenSecman", loginSecmanResponseDto.token)
