@@ -1,5 +1,6 @@
 ﻿using Microsoft.EntityFrameworkCore;
 using PNet.Framework.Aplication.Common.Middleware;
+using PNetAuthCoreService.Api.Middleware;
 using PNetAuthCoreService.Application.Common.Extensions;
 using PNetAuthCoreService.Infrastructure.Data;
 using Serilog;
@@ -37,9 +38,9 @@ builder.Configuration
 // Servicios
 // ------------------------
 builder.Services.AddControllers();
+builder.Services.AddApplicationServices();
 builder.Services.AddInfrastructureServices(builder.Configuration); // DB, repositorios
 builder.Services.AddWebServices(builder.Configuration); // JWT, Swagger, CORS, etc.
-builder.Services.AddApplicationServices(); // MediatR + Validators + Behaviours
 
 // ------------------------
 // Build app
@@ -47,14 +48,13 @@ builder.Services.AddApplicationServices(); // MediatR + Validators + Behaviours
 var app = builder.Build();
 
 // ------------------------
-// Middleware global de errores (siempre al inicio)
+// Middleware / pipeline
 // ------------------------
-app.UseMiddleware<ErrorHandlerMiddleware>();
-
-// ------------------------
-// Seguridad extra solo en producción
-// ------------------------
-if (!app.Environment.IsDevelopment())
+if (app.Environment.IsDevelopment())
+{
+    app.UseDeveloperExceptionPage();
+}
+else
 {
     app.UseHttpsRedirection();
     app.UseHsts();
@@ -65,17 +65,26 @@ if (!app.Environment.IsDevelopment())
 // ------------------------
 app.UseRouting();
 app.UseCors("_configCors");
-
+app.UseMiddleware<ErrorHandlerMiddleware>();
+app.UseMiddleware<UserMiddleware>();
 // ------------------------
-// Swagger (ruta según entorno / Docker)
+// Swagger
 // ------------------------
 app.UseSwagger();
 app.UseSwaggerUI(c =>
 {
     c.SwaggerEndpoint("/swagger/v1/swagger.json", "AuthCore API V1");
-    c.RoutePrefix = Environment.GetEnvironmentVariable("DOTNET_RUNNING_IN_CONTAINER") == "true"
-        ? string.Empty
-        : "swagger";
+
+    if (Environment.GetEnvironmentVariable("DOTNET_RUNNING_IN_CONTAINER") == "true")
+    {
+        // Docker: accesible desde http://localhost:9000
+        c.RoutePrefix = string.Empty;
+    }
+    else
+    {
+        // Local: accesible desde http://localhost:5000/swagger
+        c.RoutePrefix = "swagger";
+    }
 });
 
 // ------------------------

@@ -12,7 +12,7 @@ namespace PNetAuthCoreService.Application.Users.Commands.UpdateUser
     // Command que llega desde la capa de presentación
     public class UpdateExternalUserProfilesCommand : IRequest<ResultResponse<UpdateExternalUserResponseDto>>
     {
-        public int UserId { get; set; }
+        public int Id { get; set; }
         public int PNetSystemId { get; set; }
         public List<int> Profiles { get; set; } = new List<int>();
         public DateTime? DateFrom { get; set; }
@@ -70,7 +70,7 @@ namespace PNetAuthCoreService.Application.Users.Commands.UpdateUser
                 .Include(u => u.UserPNetSystems!)
                     .ThenInclude(s => s.UserPNetSystemProfiles!)
                         .ThenInclude(usp => usp.Perfil)
-                .FirstOrDefaultAsync(u => u.Id == command.UserId);
+                .FirstOrDefaultAsync(u => u.Id == command.Id);
 
             Guard.Against.Null(user, nameof(user));
 

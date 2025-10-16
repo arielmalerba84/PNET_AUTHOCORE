@@ -14,6 +14,7 @@ using PNetAuthCoreService.Application.Users.Dto.Response;
 using PNetAuthCoreService.Domain.Entities;
 using System;
 using System.Collections.Generic;
+using System.ComponentModel.DataAnnotations;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
@@ -65,7 +66,8 @@ namespace PNetAuthCoreService.Infrastructure.Services
                 comment = "Usuario externo creado automáticamente",
                 sendPasswordByEmail = 0, // No enviar por email
                 is_internal = command.Request.IsInternal,
-                roles = _secmanApiClient.GetSecmanRoles().Result.Data.Roles 
+                roles = _secmanApiClient.GetSecmanRoles().Result.Data.Roles ,
+                SystemXApiKey = command.Request.SystemApiKey
 
             };
 
@@ -88,7 +90,8 @@ namespace PNetAuthCoreService.Infrastructure.Services
                 comment = "Usuario externo creado automáticamente",
                 sendPasswordByEmail = 0, // No enviar por email
                 is_internal = command.Request.IsInternal,
-                roles = _secmanApiClient.GetSecmanRoles().Result.Data.Roles
+                roles = _secmanApiClient.GetSecmanRoles().Result.Data.Roles,
+                SystemXApiKey = command.Request.SystemApiKey
 
             };
 
@@ -98,7 +101,10 @@ namespace PNetAuthCoreService.Infrastructure.Services
         }
         public User UserCreate(IUserCreationData userData)
         {
-            string username = userData.Email.Split('@')[0];
+            // string username = userData.Email.Split('@')[0];
+            string username = userData.IsInternal ?
+        userData.Email.Split('@')[0] :  // Para internos: parte antes del @
+        userData.Email;                  // Para externos: email completo
             string fullname = userData.IsInternal ?
                 userData.Email.Split('@')[0] :
                 $"{((IExternalUserCreationData)userData).Name} {((IExternalUserCreationData)userData).LastName}";
@@ -110,47 +116,11 @@ namespace PNetAuthCoreService.Infrastructure.Services
                 FullName = fullname,
                 IsInternal = userData.IsInternal,
                 UserStatesId = Int32.Parse(SecmanUserStates.Active), // Activo
-                CreatedAt = DateTime.UtcNow,
+                CreatedAt = DateTime.UtcNow.ToArgentinaTime(),
                 UpdateAt = null,
                 IsRoot = false,
                 IsDeleted = false
             };
-        }
-
-
-        public async Task CreateUserPNetSystemProfile(User user, IUserCreationData userData)
-        {
-            var existingSystem = await _netSystemRepository.GetOneAsync(s =>
-                s.SystemCode.ToLower() == userData.SystemCode.ToLower());
-
-            var existingProfile = await _perfilRepository.GetOneAsync(s =>
-                s.ProfileCode.ToLower() == userData.ProfileCode.ToLower());
-
-            var userPNetSystem = new UserPNetSystem
-            {
-                UserId = user.Id,
-                PNetSystemId = existingSystem!.Id,
-                CreatedAt = DateTime.UtcNow.ToArgentinaTime(),
-                IsDeleted = false
-            };
-
-            await _userPNetSystemRepository.AddAsync(userPNetSystem);
-           
-            // await _unitOfWork.SaveChangesAsync();
-
-            var userPNetSystemProfile = new UserPNetSystemProfile
-            {
-                UserPNetSystemId = userPNetSystem.Id,
-                ProfileId = existingProfile!.Id,
-                DateFrom = DateTime.UtcNow.ToArgentinaTime(),
-                DateTo = null,
-                AssignmentDate = DateTime.UtcNow.ToArgentinaTime(),
-                IsDeleted = false
-            };
-
-            await _userPNetSystemProfileRepository.AddAsync(userPNetSystemProfile);
-          
-            // await _unitOfWork.SaveChangesAsync();
         }
 
         public User UserCreateFromExternal(CreateExternalUserCommand command)
@@ -163,22 +133,7 @@ namespace PNetAuthCoreService.Infrastructure.Services
             return UserCreate(command.Request);
         }
 
-        public async Task CreateUserPNetSystemProfileFromExternal(User user, CreateExternalUserCommand command)
-        {
-            await CreateUserPNetSystemProfile(user, command.Request);
-           
-
-        }
-
-        public async Task CreateUserPNetSystemProfileFromInternal(User user, CreateInternalUserCommand command)
-        {
-            await CreateUserPNetSystemProfile(user, command.Request);
-          
-        }
-
-
-
-
+  
         public async Task<SecmanUserVerificationResult> VerifySecmanUserAsync(string email, string apikey)
         {
             try
@@ -208,18 +163,19 @@ namespace PNetAuthCoreService.Infrastructure.Services
                     };
                 }
 
-                if (secmanUser.status != SecmanUserStates.Active &&
-                    secmanUser.status != SecmanUserStates.Inactive)
+
+                if (secmanUser.status != SecmanUserStates.GetStatusDescription(SecmanUserStates.Active) &&
+                    secmanUser.status != SecmanUserStates.GetStatusDescription(SecmanUserStates.Inactive))
                 {
                     return new SecmanUserVerificationResult
                     {
                         Action = SecmanUserAction.InvalidState,
                         User = secmanUser,
-                        ErrorMessage = $"Usuario existe en Secman con estado inválido: {secmanUser.status}"
+                        ErrorMessage = $"Usuario existe en Secman con estado: {secmanUser.status}"
                     };
                 }
 
-                if (secmanUser.status == SecmanUserStates.Active)
+                if (secmanUser.status == SecmanUserStates.GetStatusDescription(SecmanUserStates.Active))
                 {
                     return new SecmanUserVerificationResult
                     {
@@ -233,7 +189,7 @@ namespace PNetAuthCoreService.Infrastructure.Services
                 {
                     Action = SecmanUserAction.InvalidState,
                     User = secmanUser,
-                    ErrorMessage = $"Usuario existe en Secman con estado inactivo: {secmanUser.status}"
+                    ErrorMessage = $"Usuario existe en Secman con estado: {secmanUser.status}"
                 };
             }
             catch (Exception ex)

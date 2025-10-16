@@ -54,8 +54,9 @@ namespace PNetAuthCoreService.Application.Profile.Commands.UpdateProfile
                 perfilDb.Description = command.Description;
                 // Normalizamos solo fecha
                 perfilDb.DateFrom = _dateTimeHelper.ToDateOnly(command.DateFrom);
-                perfilDb.DateTo = _dateTimeHelper.ToDateOnly(command.DateTo);
-                perfilDb.PNetSystemId = command.PNetSystemId; 
+            perfilDb.DateTo = _dateTimeHelper.ToDateOnly(command.DateTo);
+            perfilDb.ProfileCode = command.ProfileCode;
+            perfilDb.PNetSystemId = command.PNetSystemId; 
                 perfilDb.UpdateAt = DateTime.UtcNow.ToArgentinaTime();
 
 

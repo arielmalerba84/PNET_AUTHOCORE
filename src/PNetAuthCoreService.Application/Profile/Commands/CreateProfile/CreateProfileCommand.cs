@@ -22,11 +22,12 @@ namespace PNetAuthCoreService.Application.Profile.Commands.CreateProfile
 
         public string? Description { get; init; }
 
-        public string ProfileCode {  get; init; }   = string.Empty ;
+        public string ProfileCode = string.Empty;
 
         public DateTime? CreatedAt { get; init; } 
         public DateTime DateFrom { get; init; }
         public DateTime? DateTo { get; init; }
+
         public int PNetSystemId { get; init; }
 
         // Lista de roles a asignar al crear el perfil
@@ -55,7 +56,7 @@ namespace PNetAuthCoreService.Application.Profile.Commands.CreateProfile
 
         public async Task<ResultResponse<PerfilDto>> Handle(CreateProfileCommand command, CancellationToken cancellationToken)
         {
-           
+
             try
             {
                 await _unitOfWork.BeginTransactionAsync();
@@ -82,6 +83,7 @@ namespace PNetAuthCoreService.Application.Profile.Commands.CreateProfile
                 }
 
                 await _unitOfWork.SaveChangesAsync();
+      
 
                 return ResultResponse<PerfilDto>.Ok(perfilToAdd.Adapt<PerfilDto>());
 
