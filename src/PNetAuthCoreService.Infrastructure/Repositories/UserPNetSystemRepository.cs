@@ -169,7 +169,7 @@ namespace PNetAuthCoreService.Infrastructure.Repositories
                     .ThenInclude(usp => usp.Perfil)
                 .FirstAsync(us => us.Id == userSystem.Id);
         }
-
+        //ultimo cambio
         public IQueryable<User> GetUsersFilteredQueryable(int? userId, int? pnetSystemId, int? profileId, string? search, bool? isInternal, int? userStateId)
         {
             var query = _contextDB.UsersPNetSystemProfiles
