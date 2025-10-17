@@ -49,6 +49,13 @@ namespace PNetAuthCoreService.Api.Controllers
             return sender.Send(query);
         }
 
+        [HttpGet("GetUSerStatesByName")]
+        [SwaggerOperation("Obtener estados de Usuario by Name ", "Devuelve el paginado con los UserStatesDto")]
+        public Task<PaginatedList<UserStatesDto>> GetUserStates(ISender sender, [FromQuery] GetUserStatesQuery query)
+        {
+            return sender.Send(query);
+        }
+
 
         [HttpGet("GetUSerStatesByName")]
         [SwaggerOperation("Obtener estados de Usuario by Name ", "Devuelve el paginado con los UserStatesDto")]

@@ -5,6 +5,7 @@ using PNetAuthCoreService.Application.Users.Dto;
 using PNetAuthCoreService.Domain.Entities;
 using System;
 using System.Collections.Generic;
+using System.ComponentModel.DataAnnotations;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
@@ -19,7 +20,11 @@ namespace PNetAuthCoreService.Application.UserPNetSystems.Queries.GetAllUsersFil
         public string? Search { get; set; }          // opcional (fullname, username o email)
         public bool? IsInternal { get; set; }        // opcional
         public int? UserStateId { get; set; }        // opcional
+
+        [Required]
         public int? PageNumber { get; set; }         // obligatorio (nullable)
+        
+        [Required]
         public int? PageSize { get; set; }           // obligatorio (nullable)
     }
 
