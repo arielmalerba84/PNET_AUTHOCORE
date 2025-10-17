@@ -8,9 +8,9 @@ using System.Threading.Tasks;
 
 namespace PNetAuthCoreService.Domain.Entities
 {
-    //[Auditable]
+    
 
-  //  [Auditable]
+    [Auditable]
 
     public class UserPNetSystem : BaseEntity, ISoftDeletable
     {

@@ -92,7 +92,7 @@ namespace PNetAuthCoreService.Api.Controllers
             return sender.Send(command);
         }
 
-        [HttpPut("UpdateExternallUserWithSystemProfiles")]
+        [HttpPut("UpdateExternalUserWithSystemProfiles")]
 
         [SwaggerOperation("Actualiza los perfiles de sistema del usario externo", "Datos del usuario con sus perfiles actualizados")]
         public Task<ResultResponse<UpdateExternalUserResponseDto>> UpdateInternalUserWithSystemProfiles(ISender sender, UpdateExternalUserProfilesCommand command)

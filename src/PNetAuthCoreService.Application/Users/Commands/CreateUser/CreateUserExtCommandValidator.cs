@@ -16,7 +16,7 @@ using System.Threading.Tasks;
 namespace PNetAuthCoreService.Application.Users.Commands.CreateUser
 {
     public class CreateUserExtCommandValidator : AbstractValidator<CreateExternalUserCommand>
-    {
+    {                                                              
 
         private readonly IRegistrationService _registrationService;
     
@@ -58,8 +58,8 @@ namespace PNetAuthCoreService.Application.Users.Commands.CreateUser
 
             RuleFor(x => x.Request.Email)
               .NotEmpty().WithMessage("El email es obligatorio")
-              .EmailAddress().WithMessage("El email no tiene formato valido")
-              .MustAsync(async (email, cancellation) => await EmailExists(email)).WithMessage("Ese email ya esta registrado");
+              .EmailAddress().WithMessage("El email no tiene formato valido");
+              //.MustAsync(async (email, cancellation) => await EmailExists(email)).WithMessage("Ese email ya esta registrado");
 
             RuleFor(x => x.Request.SystemCode)
                .NotEmpty().WithMessage("El SystemCode es obligatorio")
@@ -69,8 +69,8 @@ namespace PNetAuthCoreService.Application.Users.Commands.CreateUser
               .NotEmpty().WithMessage("El ProfileCode es obligatorio")
               .MustAsync(async (profilecode, cancellation) => await ProfileExists(profilecode)).WithMessage("El perfil no existe"); // Corregir mensaje
 
-            RuleFor(x => x)
-                .MustAsync(Existusername).WithMessage("Ese username ya esta registrado"); // Descomentada y corregida
+            //RuleFor(x => x)
+            //    .MustAsync(Existusername).WithMessage("Ese username ya esta registrado"); // Descomentada y corregida
         }
 
         private async Task<bool> Existusername(CreateExternalUserCommand command, CancellationToken token)

@@ -94,6 +94,7 @@ public static class DependencyInjection
         services.AddScoped<IRequestHandler<CreateInternalUserCommand, ResultResponse<CreateUserResponseDto>>,
                 CreateInternalUserCommandHandler>();
         services.AddSingleton<IDateTimeHelper, DateTimeHelper>();
+        services.AddScoped<IApiKeyService, ApiKeyService>();
 
 
 

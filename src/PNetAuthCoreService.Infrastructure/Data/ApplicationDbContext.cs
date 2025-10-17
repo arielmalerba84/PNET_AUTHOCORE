@@ -1,7 +1,9 @@
 ﻿using Microsoft.AspNetCore.Http;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.EntityFrameworkCore.Metadata.Internal;
 using PNet.Framework.Domain.Common;
 using PNet.Framework.Infrastructure.Data;
+using PNetAuthCoreService.Application.Common.Audit;
 using PNetAuthCoreService.Domain.Entities;
 using PNetAuthCoreService.Infrastructure.Data.Configurations;
 using System.Text.Json;
@@ -16,7 +18,9 @@ namespace PNetAuthCoreService.Infrastructure.Data
         public ApplicationDbContext(DbContextOptions<ApplicationDbContext> options, IHttpContextAccessor accessor)
             : base(options)
         {
-            _currentUser = accessor.HttpContext?.User?.Identity?.Name ?? "System";
+            //_currentUser = accessor.HttpContext?.User?.Identity?.Name ?? "System";
+
+            _currentUser = accessor.HttpContext?.Items["UserEmail"]?.ToString() ?? "System";
         }
 
         public DbSet<ProcessItem> ProcessItems => Set<ProcessItem>();
@@ -59,9 +63,16 @@ namespace PNetAuthCoreService.Infrastructure.Data
             // Actualizamos RecordId de las auditorías para entidades Added
             foreach (var audit in auditEntries.Where(a => a.Operation == "Added"))
             {
+                //var entry = ChangeTracker.Entries()
+                //    .FirstOrDefault(e => e.Entity.GetType().Name == audit.Code &&
+                //                         e.State != EntityState.Detached);
                 var entry = ChangeTracker.Entries()
-                    .FirstOrDefault(e => e.Entity.GetType().Name == audit.Code &&
-                                         e.State != EntityState.Detached);
+           .FirstOrDefault(e =>
+           {
+               var entityTableName = e.Metadata.GetTableName();
+               var codeFromTable = AuditCodes.GetCode(entityTableName!);
+               return codeFromTable == audit.Code && e.State != EntityState.Detached;
+           });
 
                 if (entry != null)
                 {
@@ -94,6 +105,10 @@ namespace PNetAuthCoreService.Infrastructure.Data
                 if (entry.Entity is AuditLog || entry.State == EntityState.Detached || entry.State == EntityState.Unchanged)
                     continue;
 
+
+                var tableName = entry.Metadata.GetTableName()!;
+                var auditCode = AuditCodes.GetCode(tableName);
+
                 var audit = new AuditLog
                 {
                     TableName = entry.Metadata.GetTableName()!,
@@ -101,12 +116,14 @@ namespace PNetAuthCoreService.Infrastructure.Data
                     Operation = entry.State.ToString(),
                     OperationDate = DateTime.UtcNow,
                     TransactionID = _transactionId,
-                    Code = entityType.Name
+                    Code = AuditCodes.GetCode(tableName)!//entityType.Name
                 };
 
                 //Asignar RecordId siempre, para Added/Modified/Deleted
                 var pk = entry.Properties.First(p => p.Metadata.IsPrimaryKey());
-                audit.RecordId = Convert.ToInt32(pk.CurrentValue ?? pk.OriginalValue);
+                  audit.RecordId = Convert.ToInt32(pk.CurrentValue ?? pk.OriginalValue);
+
+
 
                 switch (entry.State)
                 {
