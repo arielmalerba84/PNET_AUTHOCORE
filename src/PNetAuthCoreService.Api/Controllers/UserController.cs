@@ -57,15 +57,6 @@ namespace PNetAuthCoreService.Api.Controllers
         }
 
 
-        [HttpGet("GetUSerStatesByName")]
-        [SwaggerOperation("Obtener estados de Usuario by Name ", "Devuelve el paginado con los UserStatesDto")]
-        public Task<PaginatedList<UserStatesDto>> GetUserStates(ISender sender, [FromQuery] GetUserStatesQuery query)
-        {
-            return sender.Send(query);
-        }
-
-
-
         [HttpPost("AddSystemProfilesToUser")]
         [SwaggerOperation("agregar perfiles de un sistema al usuario", "Devuelve el UserPNetSystemProfilesDto creado")]
         public Task<ResultResponse<UserSystemProfilesDto>> CretePerfil(ISender sender, AddSystemProfilesToUserCommand command)
