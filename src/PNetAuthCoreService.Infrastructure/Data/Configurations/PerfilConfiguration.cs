@@ -32,5 +32,11 @@ public class PerfilConfiguration : IEntityTypeConfiguration<Perfil>
                .WithOne(upsp => upsp.Perfil)
                .HasForeignKey(upsp => upsp.ProfileId)
                .OnDelete(DeleteBehavior.Cascade);
+
+        builder.HasMany(p => p.PerfilRoles)
+       .WithOne(pr => pr.Perfil)
+       .HasForeignKey(pr => pr.ProfileId)
+       .OnDelete(DeleteBehavior.Cascade);
+
     }
 }

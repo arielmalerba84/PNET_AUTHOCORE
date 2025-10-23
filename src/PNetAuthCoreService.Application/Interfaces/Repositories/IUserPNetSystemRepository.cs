@@ -21,7 +21,6 @@ namespace PNetAuthCoreService.Application.Interfaces.Repositories
 
         IQueryable<UserPNetSystem> GetAllQueryable();
         Task<UserPNetSystem> AddUserSystemWithProfilesAsync(int userId, int pnetSystemId, List<int> profileIds);
-
-        IQueryable<User> GetUsersFilteredQueryable(int? userId,int? pnetSystemId, int? profileId, string? search, bool? isInternal, int? userStateId);
+        IQueryable<UserPNetSystemProfile> GetUsersFilteredQueryable(int? userId,int? pnetSystemId, int? profileId, string? search, bool? isInternal, int? userStateId);
     }
 }
