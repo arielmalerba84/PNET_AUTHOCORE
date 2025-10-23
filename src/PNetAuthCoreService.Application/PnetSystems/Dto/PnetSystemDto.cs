@@ -33,9 +33,9 @@ namespace PNetAuthCoreService.Application.PNetSystems.Dto
         public DateTime? UpdateAt { get; set; }
 
 
-        public bool IsEnabled { get; set; } = true;
+        public bool? IsEnabled { get; set; }
 
-        public bool IsDeleted { get; set; } = false;
+        public bool? IsDeleted { get; set; }
 
         public string RegistrationXApiKey { get; set; } = string.Empty;
     }

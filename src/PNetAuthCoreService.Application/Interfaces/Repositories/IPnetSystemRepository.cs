@@ -26,7 +26,7 @@ namespace PNetAuthCoreService.Application.Interfaces.Repositories
         Task<bool> ExistsNameAsync(string name);
         Task<bool> ExistsCodeAsync(string code);
         Task<bool> ExistsApiKeyAsync(string key);
-        IQueryable<PNetSystemsDto> GetAllSystemQuery(string? name, string? code, bool? enabled);
+        IQueryable<PNetSystemsDto> GetAllSystemQuery(string? name, string? code, bool? enabled, bool? deleted);
 
     }
 }
