@@ -35,12 +35,12 @@ namespace PNetAuthCoreService.Api.Controllers
 
 
 
-        //[HttpGet("GetOneUSer")]
-        //[SwaggerOperation("Obtener un usuario", "Detalle del Usuario")]
-        //public Task<ResultResponse<UserDto>> GetUser(ISender sender, [FromQuery] GetOneUserQuery query)
-        //{
-        //    return sender.Send(query);
-        //}
+        [HttpGet("GetOneUSer")]
+        [SwaggerOperation("Obtener un usuario", "Detalle del Usuario")]
+        public Task<ResultResponse<UserDto>> GetUser(ISender sender, [FromQuery] GetOneUserQuery query)
+        {
+            return sender.Send(query);
+        }
 
         [HttpGet("GetAllFilteredWithPagination")]
         [SwaggerOperation("Obtener todos los usuarios", "Listado de Usuarios Paginadas")]

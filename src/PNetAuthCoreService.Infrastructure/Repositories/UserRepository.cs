@@ -3,6 +3,7 @@ using Microsoft.EntityFrameworkCore;
 using PNet.Framework.Aplication.Common.Wrappers;
 using PNet.Framework.Infrastructure.Data;
 using PNet.Framework.Infrastructure.Repositories;
+using PNet.Framework.Helpers.Utilities;
 using PNetAuthCoreService.Application.Common.Interfaces;
 using PNetAuthCoreService.Application.Interfaces.Repositories;
 using PNetAuthCoreService.Application.Profile.Dto;
@@ -219,7 +220,7 @@ namespace PNetAuthCoreService.Infrastructure.Repositories
 
 
             user!.IsDeleted = true;
-            user.UpdateAt = DateTime.UtcNow;
+            user.UpdateAt = DateTime.UtcNow.ToArgentinaTime();
 
             foreach (var ups in user.UserPNetSystems!)
             {
