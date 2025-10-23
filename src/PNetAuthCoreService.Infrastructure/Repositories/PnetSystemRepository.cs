@@ -30,9 +30,9 @@ namespace PNetAuthCoreService.Infrastructure.Repositories
             return asTracking ? query.AsTracking() : query.AsNoTracking();
         }
 
-        public IQueryable<PNetSystemsDto> GetAllSystemQuery(string? name, string? code, bool? enabled)
+        public IQueryable<PNetSystemsDto> GetAllSystemQuery(string? name, string? code, bool? enabled, bool? deleted)
         {
-            var query = _dbSet.AsNoTracking().AsQueryable();
+            var query = _dbSet.AsNoTracking().IgnoreQueryFilters().AsQueryable();
 
             // Filtros condicionales
             if (!string.IsNullOrWhiteSpace(name))
@@ -50,6 +50,11 @@ namespace PNetAuthCoreService.Infrastructure.Repositories
             if (enabled.HasValue)
             {
                 query = query.Where(s => s.IsEnabled == enabled.Value);
+            }
+
+            if (deleted.HasValue)
+            {
+                query = query.Where(s => s.IsDeleted == deleted.Value);
             }
 
             return query
@@ -79,6 +84,7 @@ namespace PNetAuthCoreService.Infrastructure.Repositories
         {
 
             return await _dbSet
+                .IgnoreQueryFilters()
                             .Where(s => s.IsEnabled == IsEnabled)
                             .AsNoTracking()  // Recomendado para operaciones de solo lectura
                             .Select(s => new LookupDto
@@ -94,6 +100,7 @@ namespace PNetAuthCoreService.Infrastructure.Repositories
         {
             
             return await _dbSet
+                .IgnoreQueryFilters()
                        .Where(s => s.IsDeleted == isDeleted)
                        .AsNoTracking()  
                        .ToListAsync();
