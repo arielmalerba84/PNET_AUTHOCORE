@@ -17,6 +17,8 @@ namespace PNetAuthCoreService.Application.PNetSystems.Queries.GetSystemsWithPagi
         public string Name { get; init; } = string.Empty;
         public string Code { get; init; } = string.Empty;
         public bool? IsEnabled { get; init; }
+        public bool? IsDeleted { get; init; }
+
         [Required]
         public int PageNumber { get; init; } = 1;
         [Required]
@@ -42,7 +44,7 @@ namespace PNetAuthCoreService.Application.PNetSystems.Queries.GetSystemsWithPagi
         {
 
 
-            var query =  _pnetsystemRepository.GetAllSystemQuery(request.Name, request.Code, request.IsEnabled);
+            var query =  _pnetsystemRepository.GetAllSystemQuery(request.Name, request.Code, request.IsEnabled,request.IsDeleted);
                 
 
             var result = await PaginatedList<PNetSystemsDto>.CreateAsync(
