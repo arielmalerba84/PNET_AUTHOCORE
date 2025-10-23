@@ -43,6 +43,9 @@ namespace PNetAuthCoreService.Application.Users.Commands.UpdateUser
             {
                 var user = await MapToUserAsync(command);
 
+                //evitamos error de trackeo
+                _userRepository.ClearTracking();
+
                 await _userRepository.UpdateAsync(user);
 
                 var response = MapToResponse(user, command.PNetSystemId);

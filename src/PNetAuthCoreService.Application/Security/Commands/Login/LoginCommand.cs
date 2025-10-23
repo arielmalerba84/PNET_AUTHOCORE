@@ -68,6 +68,8 @@ namespace PNetAuthCoreService.Application.Security.Commands.Login
             {
                 Email = loginSecmanResponse.Data.email,
                 FullName = loginSecmanResponse.Data.fullname,
+                Perfiles = (List<string>)perfiles,
+                Permissions = permissions,
                 Token = token,
             };
            

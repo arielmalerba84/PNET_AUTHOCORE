@@ -119,19 +119,19 @@ namespace PNetAuthCoreService.Infrastructure.Repositories
             // IDs de perfiles que ya tiene el usuario en este sistema
             var assignedProfileIds = await _contextDB.UsersPNetSystemProfiles
                 .Where(up => !up.IsDeleted
-&& up.UserPNetSystem!.UserId == userId
-&& up.UserPNetSystem.PNetSystemId == systemId
-&& (up.DateTo == null || up.DateTo > now))
-                .Select(up => up.ProfileId)
-                .ToListAsync();
+                    && up.UserPNetSystem!.UserId == userId
+                    && up.UserPNetSystem.PNetSystemId == systemId
+                    && (up.DateTo == null || up.DateTo > now))
+                                    .Select(up => up.ProfileId)
+                                    .ToListAsync();
 
             // Perfiles del sistema que no están asignados al usuario
             var availableProfiles = await _contextDB.Perfiles
                 .Where(p => !p.IsDeleted
-&& p.PNetSystemId == systemId
-&& (p.DateTo == null || p.DateTo > now)
-&& !assignedProfileIds.Contains(p.Id))
-                .ToListAsync();
+                    && p.PNetSystemId == systemId
+                    && (p.DateTo == null || p.DateTo > now)
+                    && !assignedProfileIds.Contains(p.Id))
+                                    .ToListAsync();
 
             return availableProfiles;
         }
@@ -170,11 +170,13 @@ namespace PNetAuthCoreService.Infrastructure.Repositories
                 .FirstAsync(us => us.Id == userSystem.Id);
         }
         //ultimo cambio
-        public IQueryable<User> GetUsersFilteredQueryable(int? userId, int? pnetSystemId, int? profileId, string? search, bool? isInternal, int? userStateId)
+        public IQueryable<UserPNetSystemProfile> GetUsersFilteredQueryable(int? userId, int? pnetSystemId, int? profileId, string? search, bool? isInternal, int? userStateId)
         {
             var query = _contextDB.UsersPNetSystemProfiles
+                .Include(usp => usp.Perfil)
                 .Include(usp => usp.UserPNetSystem)
                     .ThenInclude(us => us!.User)
+                .Include( p => p.Perfil)
                 .Where(usp =>
                     !usp.IsDeleted &&
                     !usp.UserPNetSystem!.IsDeleted &&
@@ -212,10 +214,7 @@ namespace PNetAuthCoreService.Infrastructure.Repositories
                 query = query.Where(ups => ups.UserPNetSystem!.User!.UserStatesId == userStateId.Value);
             }
 
-            return query
-                .Select(usp => usp.UserPNetSystem!.User!)
-                .Distinct()
-                .AsNoTracking();
+            return query.AsNoTracking();
         }
     }
 }

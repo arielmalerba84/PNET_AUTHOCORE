@@ -1,6 +1,7 @@
 ﻿using Mapster;
 using PNet.Framework.Aplication.Common.Wrappers;
 using PNetAuthCoreService.Application.Interfaces.Repositories;
+using PNetAuthCoreService.Application.UserPNetSystems.Dto;
 using PNetAuthCoreService.Application.Users.Dto;
 using PNetAuthCoreService.Domain.Entities;
 using System;
@@ -12,7 +13,7 @@ using System.Threading.Tasks;
 
 namespace PNetAuthCoreService.Application.UserPNetSystems.Queries.GetAllUsersFiltered
 {
-    public record GetAllUsersFilteredQuery : IRequest<PaginatedList<UserDto>>
+    public record GetAllUsersFilteredQuery : IRequest<PaginatedList<UserWithProfilesDto>>
     {
         public int? UserId { get; set; }
         public int? PNetSystemId { get; set; }       // opcional
@@ -23,12 +24,12 @@ namespace PNetAuthCoreService.Application.UserPNetSystems.Queries.GetAllUsersFil
 
         [Required]
         public int? PageNumber { get; set; }         // obligatorio (nullable)
-        
+
         [Required]
         public int? PageSize { get; set; }           // obligatorio (nullable)
     }
 
-    public class GetUsersBySystemIdQueryHandler : IRequestHandler<GetAllUsersFilteredQuery, PaginatedList<UserDto>>
+    public class GetUsersBySystemIdQueryHandler : IRequestHandler<GetAllUsersFilteredQuery, PaginatedList<UserWithProfilesDto>>
     {
         private readonly IUserPNetSystemRepository _userPNetSystemRepository;
 
@@ -37,32 +38,65 @@ namespace PNetAuthCoreService.Application.UserPNetSystems.Queries.GetAllUsersFil
             _userPNetSystemRepository = userPNetSystemRepository;
         }
 
-        public async Task<PaginatedList<UserDto>> Handle(GetAllUsersFilteredQuery request, CancellationToken cancellationToken)
+        public async Task<PaginatedList<UserWithProfilesDto>> Handle(GetAllUsersFilteredQuery request, CancellationToken cancellationToken)
         {
-            var query = _userPNetSystemRepository
-                .GetUsersFilteredQueryable(
-                    request.UserId,
-                    request.PNetSystemId,
-                    request.ProfileId,
-                    request.Search,
-                    request.IsInternal,
-                    request.UserStateId)
-                .OrderBy(u => u.Email);
+          // Obtenemos la consulta base de la capa de repositorio(IQueryable),
+          // aplicando todos los filtros dinámicos (userId, pnetSystemId, profileId, search, etc.)
+        var query = _userPNetSystemRepository
+            .GetUsersFilteredQueryable(
+                request.UserId,
+                request.PNetSystemId,
+                request.ProfileId,
+                request.Search,
+                request.IsInternal,
+                request.UserStateId)
+        // Agrupamos los registros por usuario para poder consolidar los perfiles
+        .GroupBy(usp => usp.UserPNetSystem!.User!)
+        // Proyectamos cada grupo a un DTO temporal que contiene el usuario y la lista de perfiles
+        .Select(g => new UserWithProfilesTemp
+        {
+            User = g.Key, // La clave del grupo es el usuario
+            Profiles = g.Select(x => x.Perfil!.Name).Distinct().ToList() // Todos los nombres de perfiles 
+        })
+       
+        .OrderBy(u => u.User.Email);
 
-            var paginated = await PaginatedList<User>.CreateAsync(
+           
+            var paginated = await PaginatedList<UserWithProfilesTemp>.CreateAsync(
                 query,
                 request.PageNumber!.Value,
                 request.PageSize!.Value
             );
 
-            var items = paginated.Items.Adapt<List<UserDto>>();
+            // Mapeo manual del DTO temporal al DTO final que se devolverá a la API
+            var items = paginated.Items.Select(item => new UserWithProfilesDto
+            {
+                Id = item.User.Id, 
+                UserName = item.User.UserName, 
+                FullName = item.User.FullName, 
+                Email = item.User.Email,
+                IsInternal = item.User.IsInternal, 
+                UserStatesId = item.User.UserStatesId, 
+                Profiles = item.Profiles 
+            }).ToList();
 
-            return new PaginatedList<UserDto>(
-                items,
-                paginated.TotalCount,
-                request.PageNumber.Value,
-                request.PageSize.Value
+            
+            return new PaginatedList<UserWithProfilesDto>(
+                items, 
+                paginated.TotalCount, 
+                request.PageNumber.Value, 
+                request.PageSize.Value 
+
+
             );
+        }
+
+        // DTO temporal para facilitar la agrupación y mapeo
+        // No se expone fuera del handler
+        private class UserWithProfilesTemp
+        {
+            public User User { get; set; } = null!; 
+            public List<string> Profiles { get; set; } = new();
         }
     }
 }

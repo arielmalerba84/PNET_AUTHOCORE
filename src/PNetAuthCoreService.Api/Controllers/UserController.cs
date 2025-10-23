@@ -44,7 +44,7 @@ namespace PNetAuthCoreService.Api.Controllers
 
         [HttpGet("GetAllFilteredWithPagination")]
         [SwaggerOperation("Obtener todos los usuarios", "Listado de Usuarios Paginadas")]
-        public Task<PaginatedList<UserDto>> GetAllFilteredWithPagination(ISender sender, [FromQuery] GetAllUsersFilteredQuery query)
+        public Task<PaginatedList<UserWithProfilesDto>> GetAllFilteredWithPagination(ISender sender, [FromQuery] GetAllUsersFilteredQuery query)
         {
             return sender.Send(query);
         }
@@ -93,7 +93,7 @@ namespace PNetAuthCoreService.Api.Controllers
         [HttpPut("UpdateExternalUserWithSystemProfiles")]
 
         [SwaggerOperation("Actualiza los perfiles de sistema del usario externo", "Datos del usuario con sus perfiles actualizados")]
-        public Task<ResultResponse<UpdateExternalUserResponseDto>> UpdateInternalUserWithSystemProfiles(ISender sender, UpdateExternalUserProfilesCommand command)
+        public Task<ResultResponse<UpdateExternalUserResponseDto>> UpdateExternalUserWithSystemProfiles(ISender sender, UpdateExternalUserProfilesCommand command)
         {
             return sender.Send(command);
         }
