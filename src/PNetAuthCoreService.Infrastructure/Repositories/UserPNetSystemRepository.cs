@@ -180,7 +180,8 @@ namespace PNetAuthCoreService.Infrastructure.Repositories
                 .Where(usp =>
                     !usp.IsDeleted &&
                     !usp.UserPNetSystem!.IsDeleted &&
-                    !usp.UserPNetSystem.User!.IsDeleted);
+                    !usp.UserPNetSystem.User!.IsDeleted &&
+                    !usp.Perfil!.IsDeleted); // <-- filtramos los perfiles borrados
 
             //  Filtrar por userId
             if (userId.HasValue)

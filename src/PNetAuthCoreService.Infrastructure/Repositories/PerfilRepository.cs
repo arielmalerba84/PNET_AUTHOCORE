@@ -36,50 +36,60 @@ namespace PNetAuthCoreService.Infrastructure.Repositories
              .ToListAsync();
         }
 
-        public IQueryable<Perfil> GetAllPerfilQuery(string? name, DateTime? dateFrom, DateTime? dateTo, int? systemId)
+      
+          public IQueryable<Perfil> GetAllPerfilQuery(string? name, DateTime? dateFrom, DateTime? dateTo, int? systemId)
         {
             var query = _dbSet.AsNoTracking().AsQueryable();
 
-            // Filtros condicionales
+            // 1️ Filtrar por nombre si se proporciona
             if (!string.IsNullOrWhiteSpace(name))
             {
                 var filterName = name.Trim().ToLower();
                 query = query.Where(s => s.Name.ToLower().Contains(filterName));
             }
 
-
+            // 2️ Filtrar por sistema si se proporciona
             if (systemId > 0)
             {
                 query = query.Where(s => s.PNetSystemId == systemId);
             }
 
+            // 3️ Filtrar por fecha de inicio (DateFrom) si se proporciona
             if (dateFrom.HasValue)
             {
-                query = query.Where(s => s.DateFrom.Date >= dateFrom.Value.Date);
+                DateTime fromDate = dateFrom.Value.Date;
+                query = query.Where(s => s.DateFrom.Date >= fromDate); // Comparamos solo la fecha
             }
 
+            // 4️ Filtrar por fecha de fin (DateTo) si se proporciona
             if (dateTo.HasValue)
             {
-                query = query.Where(s => s.DateFrom.Date <= dateTo.Value.Date);
+                DateTime toDate = dateTo.Value.Date;
+
+                // Incluir perfiles que:
+                // - No tienen fecha de finalización definida (DateTo == null)
+                // - O cuya fecha de finalización coincide exactamente con la fecha solicitada
+                query = query.Where(s => !s.DateTo.HasValue || s.DateTo.Value.Date == toDate);
             }
 
-
+            // 5️ Ordenar y proyectar a Perfil (manteniendo navegación para filtros en el handler)
             return query
                 .OrderBy(s => s.Name)
                 .Select(s => new Perfil
                 {
                     Id = s.Id,
                     Name = s.Name,
-                    // Code = s.Code,
                     Description = s.Description,
                     DateFrom = s.DateFrom,
                     DateTo = s.DateTo,
                     PNetSystemId = s.PNetSystemId,
                     CreatedAt = s.CreatedAt,
                     UpdateAt = s.UpdateAt,
-
+                    PerfilRoles = s.PerfilRoles, // Mantener navegación para filtros en el handler
+                    UserPNetSystemProfiles = s.UserPNetSystemProfiles
                 });
         }
+
 
         public IQueryable<Perfil> GetAllQueryable()
         {

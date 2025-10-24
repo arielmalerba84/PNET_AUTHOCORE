@@ -10,6 +10,8 @@ using System.ComponentModel.DataAnnotations;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using static Microsoft.EntityFrameworkCore.DbLoggerCategory;
+using static System.Runtime.InteropServices.JavaScript.JSType;
 
 namespace PNetAuthCoreService.Application.Profile.Queries.GetAllPerfiles
 {
@@ -41,40 +43,36 @@ namespace PNetAuthCoreService.Application.Profile.Queries.GetAllPerfiles
 
         public async Task<PaginatedList<PerfilDto>> Handle(GetAllWithPaginationQuery request, CancellationToken cancellationToken)
         {
-            // Armamos query base
-            var query = _perfilRepository.GetAllPerfilQuery(request.Name,request.DateFrom,request.DateTo, request.PNetSystemId).AsNoTracking();
+            // 1 Armamos la query base con filtros de nombre, fechas y sistema
+            var query = _perfilRepository
+                            .GetAllPerfilQuery(request.Name, request.DateFrom, request.DateTo, request.PNetSystemId)
+                            .AsNoTracking();
 
-            // Total antes de paginar
+            // 2️ Filtrar perfiles que tengan al menos un rol activo o un usuario asociado
+            //  Usamos propiedades de navegación para que EF Core lo traduzca correctamente a SQL
+            query = query.Where(perfil =>
+                (perfil.PerfilRoles != null && perfil.PerfilRoles.Any(r => !r.IsDeleted)) // Tiene al menos un rol activo
+                ||
+                (perfil.UserPNetSystemProfiles != null && perfil.UserPNetSystemProfiles.Any()) // Tiene al menos un usuario asociado
+            );
+
+            // 3️ Contar total antes de aplicar paginado
             var totalCount = await query.CountAsync(cancellationToken);
 
-            // Aplicamos paginado en BD
+            // 4️ Aplicar paginado
             var perfiles = await query
                 .OrderBy(p => p.Name)
                 .Skip((request.PageNumber - 1) * request.PageSize)
                 .Take(request.PageSize)
                 .ToListAsync(cancellationToken);
 
-            foreach (var perfil in perfiles) 
-            {
-                bool hasRoles = await _profileRoleRepository.GetAllQueryable()
-                           .AsNoTracking()
-                           .AnyAsync(p=> p.ProfileId == perfil.Id && !perfil.IsDeleted, cancellationToken);
-
-                perfil.IsDeleted = !(hasRoles);
-
-                bool HasUserPnetSystems = await _userPNetSystemRepository.GetAllQueryable()
-                                                .AsNoTracking()
-                                                .AnyAsync(upsp =>
-                                                upsp.UserPNetSystemProfiles!.Any(u => u.ProfileId == perfil.Id), cancellationToken);
-                
-                perfil.IsDeleted = !(hasRoles || HasUserPnetSystems);
-            }
-
-            // Mapeamos a DTO
+            // 5️ Mapear a DTO
             var items = perfiles.Adapt<List<PerfilDto>>();
 
+            // 6️ Retornar resultado paginado
             return new PaginatedList<PerfilDto>(items, totalCount, request.PageNumber, request.PageSize);
         }
 
+        }
+
     }
-}
