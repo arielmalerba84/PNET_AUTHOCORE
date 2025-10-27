@@ -55,15 +55,30 @@ namespace PNetAuthCoreService.Infrastructure.Repositories
                 query = query.Where(s => s.Name.ToLower().Contains(filterName));
             }
 
+            if (systemId > 0)
+            {
+                query = query.Where(s => s.PNetSystemId == systemId);
+            }
+
             if (dateFrom.HasValue)
             {
-                query = query.Where(s => s.DateFrom >= dateFrom.Value);
+                // Tomamos solo la parte de la fecha (sin la hora) Ejemplo: 2025-10-24 15:45:00 → 2025-10-24
+                DateTime fromDate = dateFrom.Value.Date;
+
+                // Usamos ".Date" también en el campo para comparar solo las fechas.
+                query = query.Where(s => s.DateFrom.Date >= fromDate);
             }
 
             if (dateTo.HasValue)
             {
-                query = query.Where(s => s.DateFrom <= dateTo.Value);
+                // De nuevo, tomamos solo la parte de la fecha (ignorando hora)
+                DateTime toDate = dateTo.Value.Date;
+
+                // Usamos ".Date" también en el campo para comparar solo las fechas en caso de que tenga valor
+                query = query.Where(s => s.DateTo == null || s.DateTo.Value.Date <= toDate);
             }
+
+
 
 
             return query

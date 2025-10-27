@@ -56,7 +56,11 @@ namespace PNetAuthCoreService.Application.UserPNetSystems.Queries.GetAllUsersFil
         .Select(g => new UserWithProfilesTemp
         {
             User = g.Key, // La clave del grupo es el usuario
-            Profiles = g.Select(x => x.Perfil!.Name).Distinct().ToList() // Todos los nombres de perfiles 
+                          //  Concatenamos los nombres de los perfiles (en vez de List<string>)
+            Perfiles = string.Join(", ", g
+                        .Where(x => x.Perfil != null)
+                        .Select(x => x.Perfil!.Name)
+                        .Distinct())
         })
        
         .OrderBy(u => u.User.Email);
@@ -77,7 +81,7 @@ namespace PNetAuthCoreService.Application.UserPNetSystems.Queries.GetAllUsersFil
                 Email = item.User.Email,
                 IsInternal = item.User.IsInternal, 
                 UserStatesId = item.User.UserStatesId, 
-                Profiles = item.Profiles 
+                Profiles = item.Perfiles 
             }).ToList();
 
             
@@ -95,8 +99,9 @@ namespace PNetAuthCoreService.Application.UserPNetSystems.Queries.GetAllUsersFil
         // No se expone fuera del handler
         private class UserWithProfilesTemp
         {
-            public User User { get; set; } = null!; 
-            public List<string> Profiles { get; set; } = new();
+            public User User { get; set; } = null!;
+            public string Perfiles { get; set; } = string.Empty;
+            //public List<string> Profiles { get; set; } = new();
         }
     }
 }
