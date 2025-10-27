@@ -16,6 +16,7 @@ public class PerfilConfiguration : IEntityTypeConfiguration<Perfil>
 
         builder.Property(p => p.Name).HasMaxLength(100).IsUnicode(false).IsRequired();
         builder.Property(p => p.Description).HasMaxLength(500).IsUnicode(false);
+        builder.Property(p => p.ProfileCode).HasMaxLength(10).IsUnicode(false).IsRequired();
         builder.Property(p => p.DateFrom).IsRequired();
         builder.Property(p => p.DateTo).IsRequired(false);
         builder.Property(p => p.PNetSystemId).IsRequired();

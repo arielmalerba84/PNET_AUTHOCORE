@@ -21,7 +21,7 @@ namespace PNetAuthCoreService.Application.Role.Queries.GetAllRoles
         public string? Name { get; init; }
         public DateTime? DateFrom { get; init; }
         public DateTime? DateTo { get; init; }
-        public int SystemId { get; init; }  
+        public int PNetSystemId { get; init; }  
         
         [Required]
         public int PageNumber { get; init; } = 1;
@@ -47,7 +47,7 @@ namespace PNetAuthCoreService.Application.Role.Queries.GetAllRoles
         public async Task<PaginatedList<RolDto>> Handle(GetAllWithPaginationQuery request, CancellationToken cancellationToken)
         {
 
-            var query = _rolRepository.GetAllRolQuery(request.Name, request.DateFrom, request.DateTo,request.SystemId);
+            var query = _rolRepository.GetAllRolQuery(request.Name, request.DateFrom, request.DateTo,request.PNetSystemId);
 
 
             var result = await PaginatedList<RolDto>.CreateAsync(

@@ -80,6 +80,7 @@ namespace PNetAuthCoreService.Infrastructure.Repositories
                     Id = s.Id,
                     Name = s.Name,
                     Description = s.Description,
+                    ProfileCode = s.ProfileCode,
                     DateFrom = s.DateFrom,
                     DateTo = s.DateTo,
                     PNetSystemId = s.PNetSystemId,

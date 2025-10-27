@@ -54,7 +54,12 @@ namespace PNetAuthCoreService.Infrastructure.Repositories
                 var filterName = name.Trim().ToLower();
                 query = query.Where(s => s.Name.ToLower().Contains(filterName));
             }
-        
+
+            if (systemId > 0)
+            {
+                query = query.Where(s => s.PNetSystemId == systemId);
+            }
+
             if (dateFrom.HasValue)
             {
                 // Tomamos solo la parte de la fecha (sin la hora) Ejemplo: 2025-10-24 15:45:00 → 2025-10-24

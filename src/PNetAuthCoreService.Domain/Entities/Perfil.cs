@@ -16,6 +16,7 @@ namespace PNetAuthCoreService.Domain.Entities
     {
         public string Name { get; set; } = string.Empty;
         public string? Description { get; set; }
+        public string ProfileCode { get; set; } = string.Empty;
         public DateTime DateFrom { get; set; }
         public DateTime? DateTo { get; set; }
         public int PNetSystemId { get; set; }
@@ -27,7 +28,7 @@ namespace PNetAuthCoreService.Domain.Entities
         public List<PerfilRol>? PerfilRoles { get; set; }
         public List<UserPNetSystemProfile>? UserPNetSystemProfiles { get; set; }
 
-        public string ProfileCode { get; set; } = string.Empty;
+        
 
     }
 }
